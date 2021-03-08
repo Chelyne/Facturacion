@@ -71,7 +71,8 @@
       <ion-col class="detallesVenta" size="12" size-lg="7" size-md="7" size-sm="12" size-xs="12">
         <ion-grid>
           <ion-row>
-            <ion-col size="5">
+            <!-- ACTIVAR DESPUES -->
+            <!-- <ion-col size="5">
               <ion-item *ngIf="venta" lines="none">
                 <ion-button  *ngIf="tipoComprobante!=='factura'" fill="outline" (click)="SeleccionarComprobante('factura')">
                   <ion-label color="primary">Factura</ion-label>
@@ -85,14 +86,15 @@
                 <ion-button *ngIf="tipoComprobante==='boleta'" (click)="SeleccionarComprobante('boleta')">
                   <ion-label color="light">Boleta</ion-label>
                 </ion-button>
-                <!-- <ion-button color="light" *ngIf="tipoComprobante!=='n. venta'" fill="outline" (click)="SeleccionarComprobante('n. venta')">
-                  <ion-label color="light">N. Venta</ion-label>
-                </ion-button>
-                <ion-button color="light" *ngIf="tipoComprobante==='n. venta'" (click)="SeleccionarComprobante('n. venta')">
-                  <ion-label color="light">N. Venta</ion-label>
-                </ion-button> -->
               </ion-item>
-            </ion-col>
+            </ion-col> -->
+                              <!-- QUITDO PRA ESCONDER -->
+                              <!-- <ion-button color="light" *ngIf="tipoComprobante!=='n. venta'" fill="outline" (click)="SeleccionarComprobante('n. venta')">
+                                <ion-label color="light">N. Venta</ion-label>
+                              </ion-button>
+                              <ion-button color="light" *ngIf="tipoComprobante==='n. venta'" (click)="SeleccionarComprobante('n. venta')">
+                                <ion-label color="light">N. Venta</ion-label>
+                              </ion-button> -->
             <!-- <ion-col size="2" >
               <ion-item lines="none" class="boton-superior" (click)="SeleccionarComprobante('FACTURA')" [color]="tipoComprobante=='FACTURA'?'primary':''">
                 <ion-label>FACTURA</ion-label>
@@ -375,7 +377,7 @@
                 </ion-button>
               </ion-col>
               <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
-                <ion-button [disabled]="generandoPago" expand="block" color="primary" [disabled]="0>vuelto" (click)="generarPago()">
+                <ion-button [disabled]="generandoPago" expand="block" color="primary" [disabled]="0>vuelto" (click)="finalizarNotaVenta()">
                   <ion-label color="light">Confirmar venta</ion-label>
                 </ion-button>
               </ion-col>

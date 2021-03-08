@@ -452,12 +452,12 @@ export class ModalVentasPage implements OnInit {
           doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 19, {align: 'center'}); // 13
           doc.text('DOCUMENTO NO VALIDO PARA SUNAT', 22.5, index + 21, {align: 'center'});
           doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
-          doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
-          index = index + 24;
-          doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-          doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-          doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-          doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+          // doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
+          // index = index + 24;
+          // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
+          // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
+          // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
+          // doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
 
           doc.autoPrint();
           // doc.output('datauristring');

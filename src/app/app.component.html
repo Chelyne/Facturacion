@@ -5,7 +5,7 @@
       <ion-header class="ion-no-border">
         <div class="menuHeader">
           <div class="datosNegocio">
-            <img src="https://image.freepik.com/vector-gratis/doctor-icono-o-avatar-blanco_136162-58.jpg" alt=""><br>
+            <img src="https://scontent.faqp2-1.fna.fbcdn.net/v/t1.0-9/106988534_3405393489480114_5834240800504934806_o.jpg?_nc_cat=107&ccb=1-3&_nc_sid=09cbfe&_nc_eui2=AeHnYOcNgv6c5BftPTHcnMpryRrr8kCfLVDJGuvyQJ8tUOpeVEjxq9UwUFjoDRQUb8sp6Dj3L6tVM198PCeN2su1&_nc_ohc=Rd3Ewr0knKYAX-M2eB-&_nc_ht=scontent.faqp2-1.fna&oh=f4918596767e840ef6b317832e57a2b5&oe=606BFDFF" alt=""><br>
             <ion-label class="tienda"  *ngIf="this.storage.datosAdmi">{{this.storage.datosAdmi.nombre | titlecase}} {{this.storage.datosAdmi.apellidos | titlecase}}</ion-label>
         <hr>
         <ion-label class="ubicacion" color="light" *ngIf="this.storage.datosAdmi && this.storage.datosAdmi.rol === 'Administrador'"><ion-icon name="location" color="light"></ion-icon>&nbsp;{{this.storage.datosAdmi.sede}}</ion-label>
