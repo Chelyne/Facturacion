@@ -68,10 +68,10 @@ export class DashboardPage implements OnInit {
       if (data.length) {
         for (const iterator of data) {
           if (iterator.tipo === 'ingreso') {
-            this.totalIngreso += parseInt(iterator.monto, 10);
+            this.totalIngreso += parseFloat(iterator.monto);
           }
           if (iterator.tipo === 'egreso') {
-            this.totalEgreso += parseInt(iterator.monto, 10);
+            this.totalEgreso += parseFloat(iterator.monto);
           }
         }
       }
@@ -80,7 +80,7 @@ export class DashboardPage implements OnInit {
 
   consultaVentas() {
     const hoy  = formatDate(new Date(), 'dd-MM-yyyy', 'es');
-    this.dataApi.ObtenerListaDeVentas(this.sede, hoy).subscribe(ventas => {
+    this.dataApi.obtenerVentasPorDiaObs(this.sede, hoy).subscribe(ventas => {
       console.log('VENTAS: ', ventas);
       const datos = [];
       const intervalo = [];
