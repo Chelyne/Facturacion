@@ -13,7 +13,7 @@ import { Observable } from 'rxjs';
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit{
   menuSeleccionado = 'Dashboard';
   datosAdmi;
   componentes: Observable<any[]>;
@@ -43,8 +43,6 @@ export class AppComponent {
         this.statusBar.styleDefault();
         this.statusBar.backgroundColorByHexString('#ffffff');
         this.splashScreen.hide();
-        this.componentes = this.menu.getMenu();
-        console.log('menu', this.componentes);
         // this.fcmSrv.escuchaNotificaciones().pipe(
         //   tap(msg => {
         //     // this.presentToast(msg.body);
@@ -67,7 +65,10 @@ export class AppComponent {
   //       icon: '../assets/img/TOOBY LOGO.png'
   //     });
   //   }
-
+  ngOnInit() {
+   this.componentes = this.menu.getMenu();
+   console.log('menu', this.componentes);
+  }
   menuSelected(page) {
     this.menuSeleccionado = page.name;
   }

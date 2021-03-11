@@ -263,10 +263,23 @@ export class ConfirmarVentaPage implements OnInit {
         this.generarQR(this.RUC +  '|'  + '03' +  '|' + this.serieComprobante +  '|' + this.venta.numeroComprobante +  '|' +
         this.venta.totalPagarVenta +  '|' + fecha +  '|' + this.venta.cliente.numDoc);
         this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
-          for (const itemVenta of this.venta.listaItemsDeVenta) {
-            this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+          if (!this.venta.extra || this.venta.extra.evento !== 'fiar') {
+            for (const itemVenta of this.venta.listaItemsDeVenta) {
+              this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+            }
           }
           this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
+          if (this.venta.extra && this.venta.extra.adelanto > 0) {
+            const ingresoEgreso = {
+              monto: this.venta.extra.adelanto,
+              detalles: 'Adelanto de ' + this.venta.cliente.nombre,
+              tipo: 'egreso',
+              idReservaFiado: this.venta.extra.id
+            };
+            this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
+              this.servGlobal.presentToast('Adelanto guardado como ingreso');
+            });
+          }
           this.resetFormPago();
           this.cantidadBolsa = 0;
           this.bolsa = false;

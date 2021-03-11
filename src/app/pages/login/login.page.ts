@@ -32,7 +32,7 @@ export class LoginPage implements OnInit {
               // private fcm: FCM,
               private Pltform: Platform,
               private toastController: ToastController) {
-    this.obtenerfcm();
+    // this.obtenerfcm();
     this.LoginForm = this.createFormGroup();
    }
 
@@ -52,14 +52,14 @@ export class LoginPage implements OnInit {
 
   get email() { return this.LoginForm.get('email'); }
   get password() { return this.LoginForm.get('password'); }
-  obtenerfcm(){
-    console.log('entra a funcion de obtener fcm');
-    if (this.Pltform.is('cordova')) {
-      //  this.fcm.getToken().then( tok => {this.token = tok; })
-      //  .catch(err => {});
-    } else { this.token = 'token laptop'; console.log('token', this.token); }
+  // obtenerfcm(){
+  //   console.log('entra a funcion de obtener fcm');
+  //   if (this.Pltform.is('cordova')) {
+  //     //  this.fcm.getToken().then( tok => {this.token = tok; })
+  //     //  .catch(err => {});
+  //   } else { this.token = 'token laptop'; console.log('token', this.token); }
 
-  }
+  // }
   logIn() {
     if (this.LoginForm.valid) {
       this.presentLoading('Iniciando Sesión');

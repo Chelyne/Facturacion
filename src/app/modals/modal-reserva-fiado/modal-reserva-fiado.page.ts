@@ -4,6 +4,7 @@ import { ClienteInterface } from '../../models/cliente-interface';
 import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
+import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
 
 @Component({
   selector: 'app-modal-reserva-fiado',
@@ -15,7 +16,7 @@ export class ModalReservaFiadoPage implements OnInit {
   @Input() dataModal: {
     evento: 'reservar' | 'fiar',
     cliente: ClienteInterface,
-    productos: [],
+    productos: ItemDeVentaInterface[],
     adelanto?: number,
     readonly?: boolean
   };
@@ -69,6 +70,25 @@ export class ModalReservaFiadoPage implements OnInit {
     };
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {
+        const ingresoEgreso = {
+          monto: data.adelanto,
+          detalles: this.dataModal.evento + ' ' + data.productos.length + ' productos para ' + data.cliente.nombre,
+          tipo: 'ingreso',
+          idReservaFiado: id
+        };
+        if (data.adelanto > 0) {
+          this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
+            this.servGlobal.presentToast('Adelanto guardado como ingreso');
+          });
+        }
+        if (data.evento === 'fiar') {
+          for (const item of data.productos) {
+            console.log('Antes: ', item);
+            this.dataApi.decrementarStockProducto(item.producto.id, this.sede, item.cantidad).then(() => {
+              this.servGlobal.presentToast('Stock actualizado', {position: 'middle'});
+            });
+          }
+        }
         this.servGlobal.presentToast('Guardado correctamente', {color: 'success'});
       } else {
         this.servGlobal.presentToast('No se pudo guardar ' + this.dataModal.evento, {color: 'danger'});

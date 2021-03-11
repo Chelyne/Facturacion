@@ -81,6 +81,8 @@ export class DataBaseService {
   }
 
   guardarProducto(newProducto: ProductoInterface, sede: string) {
+    const arrayNombre = newProducto.nombre.toLocaleLowerCase().split(' ');
+    newProducto.arrayNombre = arrayNombre;
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos').ref.add(newProducto).then(data => {
       if (data.id) {
         return data.id;
@@ -206,7 +208,7 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
   obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
-    ref.where('evento', '==', tipo).orderBy('fecha', 'asc'))
+    ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {
@@ -664,9 +666,11 @@ export class DataBaseService {
   }
 
   actualizarProducto(productoObtenido: ProductoInterface) {
+    const arrayNombre1 = productoObtenido.nombre.toLocaleLowerCase().split(' ');
     const producto = {
       img: productoObtenido.img ? productoObtenido.img : null,
       nombre: productoObtenido.nombre,
+      arrayNombre: arrayNombre1,
       cantidad: productoObtenido.cantidad,
       medida: productoObtenido.medida,
       marca: productoObtenido.marca,

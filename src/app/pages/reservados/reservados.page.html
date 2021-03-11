@@ -31,4 +31,15 @@
       </ion-col>
     </ion-row>
   </ion-grid>
+  <div class="sinDatos" *ngIf="sinDatos===true">
+    <div class="textoSindatos">
+      <ion-icon class="icono" name="people-outline" color="medium"></ion-icon> <br><br>
+      <ion-label color="medium">No existe ningun usuario registrado</ion-label> <br> <br>
+    </div>
+  </div>
+  <div class="cargando" *ngIf="(sinDatos===null || sinDatos===undefined)">
+    <div class="textoCargando">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+  </div>
 </ion-content>

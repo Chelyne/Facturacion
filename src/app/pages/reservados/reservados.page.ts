@@ -16,6 +16,7 @@ import { VentaInterface } from '../../models/venta/venta';
 export class ReservadosPage implements OnInit {
   sede =  this.storage.datosAdmi.sede.toLocaleLowerCase();
   listaReservas = [];
+  sinDatos;
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
               private storage: StorageService,
@@ -35,6 +36,9 @@ export class ReservadosPage implements OnInit {
       if (datos.length) {
         this.listaReservas = datos;
         this.formatearFechas();
+        this.sinDatos = false;
+      } else {
+        this.sinDatos = true;
       }
     });
   }
@@ -76,7 +80,8 @@ export class ReservadosPage implements OnInit {
       montoNeto: this.calcularTotalGeneral(item.productos),
       extra: {
         adelanto: item.adelanto,
-        id: item.id
+        id: item.id,
+        evento: 'reservar'
       }
     };
   }

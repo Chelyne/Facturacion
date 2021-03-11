@@ -8,6 +8,7 @@ import { map } from 'rxjs/operators';
 import { ExportarPDFService } from '../services/exportar-pdf.service';
 import { GENERAL_CONFIG } from '../../config/apiPeruConfig';
 import { DataBaseService } from '../services/data-base.service';
+import { CategoriasService } from '../services/categorias.service';
 
 @Component({
   selector: 'app-home',
@@ -32,7 +33,8 @@ export class HomePage {
               private dataApi: DataBaseService,
               private afs: AngularFirestore,
               private firebaseStorage: AngularFireStorage,
-              private exportar: ExportarPDFService) {
+              private exportar: ExportarPDFService,
+              private categorias: CategoriasService) {
     this.menuCtrl.enable(true);
   }
 
@@ -154,6 +156,9 @@ export class HomePage {
   //           element.precio = parseFloat(element.precio);
   //           element.cantStock = parseInt(element.cantStock, 10);
   //           element.cantidad = parseInt(element.cantidad, 10);
+  //           // Particion para buscador
+  //           const arrayNombre = element.nombre.toLocaleLowerCase().split(' ');
+  //           element.arrayNombre = arrayNombre;
   //           // if (element.codigo) {
   //           // element.codigo = element.codigo.toString();
   //           // }

@@ -34,6 +34,7 @@ interface jsPDFWithPlugin extends jsPDF {
 export class CajaChicaPage implements OnInit {
   sede =  this.storage.datosAdmi.sede;
   rolDatosAdmi = this.storage.datosAdmi.rol;
+  dniAdmi = this.storage.datosAdmi.dni;
   LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
@@ -67,6 +68,7 @@ export class CajaChicaPage implements OnInit {
   }
   listaCajaChicaSede(sede: string){
     this.dataApi.obtenerListaCajaChica(sede).subscribe(data => {
+      console.log(data);
       this.listaCajaChica = data;
       this.convertirFecha(this.listaCajaChica);
     });
