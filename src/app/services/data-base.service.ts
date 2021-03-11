@@ -21,6 +21,18 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
   //                          GUARDAR                            */
   // ----------------------------------------------------------- */
+  guardarReservaFiado(newData: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados').ref.add(newData).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
+
   guardarCategoria(newCategoria: CategoriaInterface, sede: string) {
     const sede1 =  sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede1).collection('categorias').ref.add(newCategoria).then(data => {
@@ -192,6 +204,21 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
   //                          OBTENER                            */
   // ----------------------------------------------------------- */
+  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).orderBy('fecha', 'asc'))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
   obtenerListaCategorias(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede1).collection('categorias', ref => ref.orderBy('categoria', 'asc'))
@@ -707,8 +734,16 @@ export class DataBaseService {
     .catch(err => {
       throw String('fail');
     });
-
   }
+
+  // ACTUALIZAR Reserva Fiado a PAGADO
+  actualizarPagoReservaFiado(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+}
   // -------------------------------LIBIO---------------------------- */
   async actualizarCompra(idCompra: string, datosCompra: CompraInterface, sede: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras').doc(idCompra).ref

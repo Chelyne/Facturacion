@@ -77,6 +77,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.comprobarSerieComprobante();
     this.generandoPago = false;
     this.venta = this.confirmarVentaServ.getVentaService();
+    console.log(this.venta);
     if (isNullOrUndefined(this.venta)) {
       this.router.navigate(['/punto-venta']);
     } else {
@@ -273,6 +274,12 @@ export class ConfirmarVentaPage implements OnInit {
           this.confirmarVentaServ.resetService();
           this.router.navigate(['/punto-venta']);
           this.generarComprobante();
+          // Actualizar RESERVA O FIADO COMO PAGADO
+          if (this.venta.extra) {
+            this.dataApi.actualizarPagoReservaFiado(this.sede, this.venta.extra.id, true).then(() => {
+              this.servGlobal.presentToast('Se actualizo el estado', {position: 'middle'});
+            });
+          }
           console.log('guardado', data);
           this.loading.dismiss();
           this.servGlobal.presentToast('Venta exitosa', {color: 'success'});

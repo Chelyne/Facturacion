@@ -20,6 +20,7 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
 import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/modal-ingresos-egresos.page';
+import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @Component({
   selector: 'app-punto-venta',
@@ -257,8 +258,44 @@ export class PuntoVentaPage implements OnInit {
   }
 
   // ......................................
-  // nuevas funcionalidades
+  // RESERVAR Y FIAR FUNCIONALIDAD GATTOP
 
+  // RESERVAR
+  reservarFiar(accion: string){
+    if (this.cliente) {
+      if (this.hayProductosVentaCero()) {
+        this.servGlobal.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
+      } else {
+        this.listaDeVentas.push(this.CrearItemDeVentas());
+        console.log(this.listaDeVentas);
+        this.modalReservaFiado(accion);
+      }
+    } else {
+      this.servGlobal.presentToast('Selecione un cliente', {color: 'danger'});
+    }
+  }
+
+  async modalReservaFiado(accion: string){
+    const modal =  await this.modalCtlr.create({
+      component: ModalReservaFiadoPage,
+      componentProps: {
+        dataModal: {
+          evento: accion,
+          cliente: this.cliente,
+          productos: this.listaItemsDeVenta
+        }
+      }
+    });
+    await modal.present();
+    const {data} = await modal.onWillDismiss();
+    if (data && data.data === true) {
+      this.listaItemsDeVenta = [];
+      this.cliente = null;
+      this.importeTotalPagar = 0;
+    }
+  }
+
+  // nuevas funcionalidades
   AgregaraListaDeEspera(){
     // poner la venta en la lista de espera
     // anadir el array de itemsDeVenta a listaDeVentas

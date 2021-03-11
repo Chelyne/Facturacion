@@ -169,10 +169,19 @@ const routes: Routes = [
   {
     path: 'modal-ingresos-egresos',
     loadChildren: () => import('./modals/modal-ingresos-egresos/modal-ingresos-egresos.module').then( m => m.ModalIngresosEgresosPageModule)
+  },
+  {
+    path: 'modal-reserva-fiado',
+    loadChildren: () => import('./modals/modal-reserva-fiado/modal-reserva-fiado.module').then( m => m.ModalReservaFiadoPageModule)
+  },
+  {
+    path: 'reservados',
+    loadChildren: () => import('./pages/reservados/reservados.module').then( m => m.ReservadosPageModule)
+  },
+  {
+    path: 'fiados',
+    loadChildren: () => import('./pages/fiados/fiados.module').then( m => m.FiadosPageModule)
   }
-
-
-
 ];
 
 @NgModule({
