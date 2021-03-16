@@ -205,7 +205,7 @@ export class ModalAgregarProductoPage implements OnInit {
       codigo: new FormControl('', [Validators.minLength(1), Validators.maxLength(20)]),
       codigoBarra: new FormControl('', [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl('', [Validators.required]),
-      cantStock: new FormControl('', [Validators.min(1)]),
+      cantStock: new FormControl('', [Validators.min(0)]),
       fechaDeVencimiento: new FormControl(),
       img: new FormControl(''),
       fechaRegistro: new FormControl(''),
