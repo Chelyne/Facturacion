@@ -20,7 +20,7 @@ export class CatalogoPage implements OnInit {
   listaDeProductosObservada: ProductoInterface[] = [];
   listaDeProductos: ProductoInterface[] = [];
   buscando = false;
-
+  ordenarStock =  false;
   constructor(
     private dataApi2: DataBaseService,
     private buscadorService: BuscadorService,
@@ -46,6 +46,19 @@ export class CatalogoPage implements OnInit {
       this.listaDeProductos = data;
 
     });
+  }
+
+  verPorStock(event: any) {
+    const estado = event.detail.checked;
+    console.log(estado);
+    if (estado === true) {
+      this.dataApi2.obtenerListaProductosStock(this.sedes).subscribe(productos => {
+        console.log(productos);
+        this.listaDeProductos = productos;
+      });
+    } else {
+      this.ObtenerProductos();
+    }
   }
 
   /* -------------------------------------------------------------------------- */
