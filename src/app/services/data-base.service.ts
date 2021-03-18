@@ -35,6 +35,7 @@ export class DataBaseService {
 
   guardarCategoria(newCategoria: CategoriaInterface, sede: string) {
     const sede1 =  sede.toLocaleLowerCase();
+    newCategoria.correlacionCategoria = 0;
     return this.afs.collection('sedes').doc(sede1).collection('categorias').ref.add(newCategoria).then(data => {
       if (data.id) {
         return data.id;
@@ -59,24 +60,13 @@ export class DataBaseService {
     });
   }
 
-  async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string, correlacionActual: number) {
-    const correlacion = parseInt(newProducto.codigo, 10);
+  async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string, categoria: CategoriaInterface) {
     this.guardarProducto(newProducto, sede).then(async (idProducto) => {
       if (idProducto) {
-        if (correlacionActual === correlacion ){
-          // Incrementa la correlacion
-          const resp = await this.incrementarCorrelacion(correlacionActual + 1, sede.toLocaleLowerCase());
-          if (resp === 'exito'){
-            return 'exito';
-          }else {
-            throw String('no se pudo incrementar la correlacion');
-          }
+        if (newProducto.codigo === (categoria.letraCategoria + (categoria.correlacionCategoria + 1))) {
+          await this.incrementarCorrelacion(categoria.correlacionCategoria + 1, sede.toLocaleLowerCase(), categoria.id).then(res => res);
         }
-        throw String('fail');
-
       }
-
-
     });
   }
 
@@ -602,8 +592,9 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
   //                          ACTUALIZAR                         */
   // ----------------------------------------------------------- */
-  incrementarCorrelacion(newCorrelacion: number, sede: string){
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).ref.update({correlacionProducto: newCorrelacion})
+  incrementarCorrelacion(newCorrelacion: number, sede: string, idCategoria: string){
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('categorias').doc(idCategoria)
+    .ref.update({correlacionCategoria: newCorrelacion})
     .then(() => 'exito').catch(err => {
       console.log('error', err);
       throw String('fail');

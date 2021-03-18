@@ -38,6 +38,8 @@ export class ModalAgregarProductoPage implements OnInit {
   loading;
   correlacionActual;
 
+  categoriaSelect: CategoriaInterface;
+
   medidas = MEDIDAS;
 
   constructor(
@@ -56,11 +58,28 @@ export class ModalAgregarProductoPage implements OnInit {
 
   ngOnInit() {
   }
+
+  cambiarCodigo(event) {
+    console.log(event);
+    for (const cat of this.listaDeCategorias) {
+      if (cat.categoria === event.detail.value){
+        this.categoriaSelect = cat;
+        this.productoForm.setControl('codigo',
+        // tslint:disable-next-line:max-line-length
+        new FormControl((cat.letraCategoria +  (cat.correlacionCategoria + 1)), [Validators.minLength(1), Validators.maxLength(20)]) );
+        return;
+      }
+    }
+  }
   // obtener lista de categorias
    ObtenerCategorias(){
-    this.dataApi.obtenerListaCategorias(this.sede).subscribe(data => {
+    this.dataApi.obtenerListaCategorias(this.sede).subscribe((data: CategoriaInterface[]) => {
       if (data.length) {
         this.listaDeCategorias = data;
+        this.categoriaSelect = this.listaDeCategorias[0];
+        this.productoForm.setControl('codigo',
+        // tslint:disable-next-line:max-line-length
+        new FormControl((this.listaDeCategorias[0].letraCategoria +  (this.listaDeCategorias[0].correlacionCategoria + 1)), [Validators.minLength(1), Validators.maxLength(20)]) );
       } else {
         this.globalservice.presentToast('Por favor agregue un categoria para agregar productos');
       }
@@ -238,7 +257,7 @@ export class ModalAgregarProductoPage implements OnInit {
   guardarProducto() {
     this.sinFoto = null;
     this.mensaje = null;
-
+    console.log(this.productoForm.value);
     if (this.productoForm.valid ) {
       this.productoForm.value.nombre = this.productoForm.value.nombre.toLowerCase();
       this.productoForm.value.categoria = 'petshop'; // SOLO TOOBY
@@ -250,7 +269,7 @@ export class ModalAgregarProductoPage implements OnInit {
         this.uploadImages(this.image).then( url => {
           console.log('La url:', url);
           this.productoForm.value.img = url;
-          this.dataApi.guardarProductoIncrementaCodigo(this.productoForm.value, this.sede, this.correlacionActual).then( resp => {
+          this.dataApi.guardarProductoIncrementaCodigo(this.productoForm.value, this.sede, this.categoriaSelect).then( resp => {
             this.cerrarModal();
             this.loading.dismiss();
             this.globalservice.presentToast('Se agregó correctamente.', {color: 'success', position: 'top'});
@@ -271,7 +290,7 @@ export class ModalAgregarProductoPage implements OnInit {
         });
       }else{
           this.productoForm.value.img = null;
-          this.dataApi.guardarProductoIncrementaCodigo(this.productoForm.value, this.sede, this.correlacionActual).then( resp => {
+          this.dataApi.guardarProductoIncrementaCodigo(this.productoForm.value, this.sede, this.categoriaSelect).then( resp => {
             this.cerrarModal();
             this.onResetForm();
             this.globalservice.presentToast('Se agregó correctamente.', {color: 'success', position: 'top'});

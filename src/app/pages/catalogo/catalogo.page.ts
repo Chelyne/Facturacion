@@ -42,6 +42,7 @@ export class CatalogoPage implements OnInit {
   // btener lista de productos
   ObtenerProductos(){
     this.dataApi2.obtenerListaProductos(this.sedes).subscribe(data => {
+      console.log(data);
       this.listaDeProductosObservada = data;
       this.listaDeProductos = data;
 
