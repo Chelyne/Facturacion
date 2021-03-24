@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController, ModalController, AlertController, PopoverController } from '@ionic/angular';
+import { MenuController, ModalController, AlertController, PopoverController, LoadingController } from '@ionic/angular';
 import { AbrirCerrarCajaPage } from '../../modals/abrir-cerrar-caja/abrir-cerrar-caja.page';
 import { StorageService } from '../../services/storage.service';
 import * as moment from 'moment';
@@ -46,9 +46,12 @@ export class CajaChicaPage implements OnInit {
   totalEfectivo = 0;
   totalTargeta = 0;
   totalGeneral = 0;
+  totalEnCaja = 0;
 
   contadorConsultaProdcutos = 0;
   apilados = [];
+
+  loading;
   constructor(
     private dataApi: DataBaseService,
     private globalSrv: GlobalService,
@@ -59,7 +62,8 @@ export class CajaChicaPage implements OnInit {
     private datePipe: DatePipe,
     private popoverCtrl: PopoverController,
     private reportesservice: ReportesService,
-    private modalController: ModalController) {
+    private modalController: ModalController,
+    private loadingController: LoadingController) {
       this.listaCajaChicaSede(this.sede);
     }
 
@@ -87,7 +91,9 @@ export class CajaChicaPage implements OnInit {
     });
   }
 
-  async modalAperturaCajaChica(modoCaja: string, datos: any) {
+  async modalAperturaCajaChica(modoCaja: string, datos: CajaChicaInterface) {
+    await this.ReporteProductosVendedorDia( datos, 'pdf');
+    datos.saldoFinal = this.totalEnCaja;
     const modal = await this.modalController.create({
       component: AbrirCerrarCajaPage,
       cssClass: 'my-custom-class',
@@ -97,6 +103,7 @@ export class CajaChicaPage implements OnInit {
         datosCaja: datos
       }
     });
+    this.loading.dismiss();
     return await modal.present();
   }
 
@@ -134,7 +141,16 @@ export class CajaChicaPage implements OnInit {
     });
   }
 
-  async confirmarCerrarCaja(id) {
+  async presentLoading(mensaje: string) {
+    this.loading = await this.loadingController.create({
+      cssClass: 'my-custom-class',
+      message: mensaje,
+      duration: 10000
+    });
+    await this.loading.present();
+  }
+
+  async confirmarCerrarCaja(dataCaja: CajaChicaInterface) {
     const alert = await this.alertCtrl.create({
       cssClass: 'my-custom-class',
       header: 'Cerrar Caja Chica POS',
@@ -151,7 +167,8 @@ export class CajaChicaPage implements OnInit {
         }, {
           text: 'Aceptar',
           handler: () => {
-            this.modalAperturaCajaChica('cerrar', id);
+            this.presentLoading('Cerrando caja...');
+            this.modalAperturaCajaChica('cerrar', dataCaja);
           }
         }
       ]
@@ -248,7 +265,8 @@ export class CajaChicaPage implements OnInit {
           theme: 'grid',
         });
       }
-      doc.save('reporte Punto de Venta ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
+      window.open(doc.output('bloburl').toString(), '_blank');
+      // doc.save('reporte Punto de Venta ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
     });
   }
 
@@ -365,8 +383,24 @@ export class CajaChicaPage implements OnInit {
             theme: 'grid',
           });
         }
-      doc.save('reporteIngresos' + datosCaja.FechaConsulta + '.pdf');
+      window.open(doc.output('bloburl').toString(), '_blank');
+      // doc.save('reporteIngresos' + datosCaja.FechaConsulta + '.pdf');
       });
+  }
+  consultaIngresoEgreso(dia) {
+    // this.Ingresos = 0;
+    // this.Egresos = 0;
+    return this.dataApi.obtenerIngresoEgresoDia(this.sede.toLowerCase(), dia).then( snapshot => {
+      console.log('snapshot', snapshot);
+      if (snapshot.length === 0) {
+        // this.Ingresos = 0;
+        // this.Egresos = 0;
+        return null;
+      } else {
+        return snapshot;
+      }
+    });
+
   }
 
   async ReporteProductos(ev: any, item: CajaChicaInterface) {
@@ -391,11 +425,12 @@ export class CajaChicaPage implements OnInit {
     }
   }
 
-  ReporteProductosVendedorDia(datosCaja: CajaChicaInterface, formato: string) {
+  async ReporteProductosVendedorDia(datosCaja: CajaChicaInterface, formato: string) {
     console.log('datos caja', datosCaja );
-    this.ConsultaRepProductosVendedorDia(datosCaja.FechaConsulta, datosCaja.dniVendedor, formato, datosCaja).then( listaProductos => {
+    await this.ConsultaRepProductosVendedorDia(datosCaja.FechaConsulta, datosCaja.dniVendedor, formato, datosCaja)
+    .then( async listaProductos => {
       console.log('datos obtenidos', listaProductos);
-      this.crearArchivoExportar(datosCaja, formato, listaProductos);
+      await this.crearArchivoExportar(datosCaja, formato, listaProductos.productos, listaProductos.listaDeVentas);
     });
   }
 
@@ -405,31 +440,49 @@ export class CajaChicaPage implements OnInit {
     .then( async (listaVentas: VentaInterface[]) => {
       if (!listaVentas.length) {
         productosArray = null;
-        this.crearArchivoExportar(datosCaja, extencionDoc, null);
-        return (productosArray);
+        this.crearArchivoExportar(datosCaja, extencionDoc, null, null); // no hay productos
+        const juntos = {
+          productos: productosArray,
+          listaDeVentas: null
+        };
+        return (juntos);
 
       } else {
         for (const venta of listaVentas) {
-          await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
-            const produtosformteados: any[] = [];
-            for (const producto of productoVenta) {
-              produtosformteados.push({
-                serieComprobante: venta.serieComprobante + '-' +
-                this.digitosFaltantes('0', (8 - venta.numeroComprobante.length))  + venta.numeroComprobante, ... producto
-              });
-            }
-            productosArray = [...productosArray, ... produtosformteados];
-          });
+          if (venta.estadoVenta !== 'anulado'){
+            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
+              const produtosformteados: any[] = [];
+              for (const producto of productoVenta) {
+                produtosformteados.push({
+                  serieComprobante: venta.serieComprobante + '-' +
+                  this.digitosFaltantes('0', (8 - venta.numeroComprobante.length))  + venta.numeroComprobante, ... producto
+                });
+              }
+              productosArray = [...productosArray, ... produtosformteados];
+            });
+          }
         }
-        return (productosArray);
+        const juntos = {
+          productos: productosArray,
+          listaDeVentas: listaVentas
+        };
+        return (juntos);
       }
     });
 
   }
 
-  crearArchivoExportar(datosCaja: CajaChicaInterface, formato: string, productos: any) {
+  async crearArchivoExportar(datosCaja: CajaChicaInterface, formato: string, productos: any, ventas: any) {
       if (formato === 'pdf') {
+        await this.consultaIngresoEgreso(datosCaja.FechaConsulta).then(ingresos => {
         console.log('formato pdf');
+        let ingreso = 0;
+        let egreso = 0;
+        let totalVentas = 0;
+        let totalAnulados = 0;
+        let descuento = 0;
+        let totalEfectivo = 0;
+        let totalETarjeta = 0;
         const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
         doc.setFontSize(16);
         doc.setFont('bold');
@@ -437,7 +490,7 @@ export class CajaChicaPage implements OnInit {
         doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
         doc.setLineWidth(0.5);
         doc.line(100, 35, 305, 35);
-        doc.rect(30, 50, 387, 50); // empty square
+        doc.rect(30, 50, 387, 80); // empty square
         doc.setFontSize(12);
         doc.text( 'Empresa:', 40, 60);
         doc.text( 'RUC:', 40, 70);
@@ -457,12 +510,13 @@ export class CajaChicaPage implements OnInit {
         doc.setFontSize(11);
         doc.text( datosCaja.sede, 247, 70);
         doc.text( datosCaja.FechaApertura, 267, 80);
-        doc.text( datosCaja.FechaCierre, 258, 90);
+        doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
         if (isNullOrUndefined(productos)) {
           doc.setFontSize(15);
           doc.text( 'No se encontraron registros.', 35, 120);
-          } else {
+        } else {
             let contador = 0;
+            this.datosReporteIngresoPagoVendedorDia = [];
             productos.forEach(datos => {
               contador++ ;
               // tslint:disable-next-line:no-shadowed-variable
@@ -472,17 +526,84 @@ export class CajaChicaPage implements OnInit {
                 datos.producto.nombre.toUpperCase() || null,
                 datos.cantidad || null,
                 datos.serieComprobante || null,
+                datos.totalxprod || null,
               ];
               this.datosReporteIngresoPagoVendedorDia.push(formato);
             });
+            if (!isNullOrUndefined(ingresos)) {
+              console.log('entra cuando hay');
+              ingresos.forEach(datos => {
+                if (datos.tipo === 'ingreso'){
+                  ingreso += parseFloat(datos.monto);
+                }
+                else if (datos.tipo === 'egreso') {
+                  egreso += parseFloat(datos.monto);
+                }
+                contador++ ;
+                // tslint:disable-next-line:no-shadowed-variable
+                let formato1: any;
+                formato1 = [
+                  contador,
+                  datos.detalles.toUpperCase() || null,
+                   1,
+                  datos.tipo.toUpperCase() || null,
+                  parseFloat(datos.monto) || null,
+                ];
+                this.datosReporteIngresoPagoVendedorDia.push(formato1);
+            });
+            }else {
+              ingreso = 0;
+              egreso = 0;
+              console.log('no hay ingresos');
+            }
+            if (!isNullOrUndefined(ventas)) {
+              for (const item of ventas) {
+                if (item.estadoVenta === 'anulado'){
+                  totalAnulados += item.totalPagarVenta;
+                }else {
+                  totalVentas += item.totalPagarVenta;
+                  if (item.tipoPago === 'efectivo') {
+                    totalEfectivo += item.totalPagarVenta;
+                  }
+                  if (item.tipoPago === 'tarjeta') {
+                    totalETarjeta += item.totalPagarVenta;
+                  }
+                  if (item.descuentoVenta) {
+                    descuento += item.descuentoVenta;
+
+                  }
+                }
+              }
+              doc.setFont('Arial');
+              doc.text( 'Total Venta: ' + totalVentas.toFixed(2), 40, 100);
+              doc.text( 'Total Anulados: ' + totalAnulados.toFixed(2), 180, 100);
+              doc.text( 'Saldo Inicial: ' + datosCaja.saldoInicial.toFixed(2), 300, 100);
+              doc.text( 'Ingresos: ' + ingreso.toFixed(2), 40, 110);
+              doc.text( 'Egresos: ' + egreso.toFixed(2), 180, 110);
+              doc.text( 'Descuento: ' + descuento.toFixed(2) , 300, 110);
+
+              // doc.text( 'N° Notas de Venta: ', 300, 85);
+              // doc.text( 'Total Facturas: ' + totalFacturas.toFixed(2), 40, 100);
+              // doc.text( 'Total Boletas: ' + totalBoletas.toFixed(2), 180, 100);
+              // doc.text( 'Total N. Venta: ' + totalNotas.toFixed(2), 300, 100);
+              doc.text( 'Total Efectivo: ' + totalEfectivo.toFixed(2) , 40, 120);
+              doc.text( 'Total Tarjeta: ' + totalETarjeta.toFixed(2) , 180, 120);
+              this.totalEnCaja = datosCaja.saldoInicial + totalVentas + ingreso - egreso - totalETarjeta;
+              doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) ,
+               300, 120);
+            }
+
+
             doc.autoTable({
-              head: [['#', 'Producto', 'cantidad', 'Comprobante']],
+              head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
               body: this.datosReporteIngresoPagoVendedorDia,
-              startY: 110,
+              startY: 140,
               theme: 'grid',
             });
           }
-        doc.save('reporteProductos' + datosCaja.FechaConsulta + '.pdf');
+        window.open(doc.output('bloburl').toString(), '_blank');
+      });
+        // doc.save('reporteProductos' + datosCaja.FechaConsulta + '.pdf');
       }
       if (formato === 'excel') {
         const dataExcel = [];

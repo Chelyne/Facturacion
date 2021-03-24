@@ -312,6 +312,7 @@ export class DataBaseService {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
     .collection('productos').doc(idProducto).ref.get()
     .then((doc: any) => {
+      console.log(doc);
       if (doc.exists) {
         return {id: doc.id, ...doc.data()};
       } else {

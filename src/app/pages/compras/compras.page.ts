@@ -169,7 +169,7 @@ export class ComprasPage implements OnInit {
 
   createFormComprobante(){
     return new FormGroup({
-      tipoComp: new FormControl('facElectronica', [Validators.required]),
+      tipoComp: new FormControl('factura', [Validators.required]),
       serieComp: new FormControl('', [Validators.required]),
       numeroComp: new FormControl('', [Validators.required]),
       fechaEmisionComp: new FormControl('', [])
@@ -287,7 +287,35 @@ export class ComprasPage implements OnInit {
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
+  // AGREGAR NUEVO ITEM A COMPRA
 
+  async modalAgregarItemDeCompra(item: ProductoInterface){
+    const itemDeCompra: ItemDeCompraInterface = {
+      producto: item,
+      descuento: 0,
+      // cantidad: 0,
+      id: item.id,
+      // pu_compra: 0,
+      totalCompraxProducto: 0
+    };
+    console.log('ADD ITEM', itemDeCompra);
+    const modal =  await this.modalCtlr.create({
+      component: ModalEditarItemCompraPage,
+      // cssClass: 'modal-fullscreen',
+      componentProps: {
+        dataModal: {itemCompra: itemDeCompra}
+      }
+    });
+    await modal.present();
+
+    const {data} = await modal.onDidDismiss();
+    if (data){
+      console.log(data);
+      this.listaItemsDeCompra.push(data.itemCompraModicado);
+      this.calcularTotalaPagar();
+      // this.actualizarItemEnListaItemCompra(data.itemCompraModicado);
+    }
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                         modal editar itemDeCompra                          */
@@ -297,7 +325,7 @@ export class ComprasPage implements OnInit {
     console.log('ITEM DE COMPRA EN COMPRAS', itemDeCompra);
     const modal =  await this.modalCtlr.create({
       component: ModalEditarItemCompraPage,
-      cssClass: 'modal-fullscreen',
+      // cssClass: 'modal-fullscreen',
       componentProps: {
         dataModal: {itemCompra: itemDeCompra}
       }
@@ -319,7 +347,6 @@ export class ComprasPage implements OnInit {
       }
       index++;
     }
-
     this.calcularTotalaPagar();
   }
 
@@ -333,37 +360,41 @@ export class ComprasPage implements OnInit {
   /* -------------------------------------------------------------------------- */
 
   async generarCompra(){
-    const compra = {
-      proveedor: this.provedorObtenido,
-      listaItemsDeCompra: this.listaItemsDeCompra,
-      IGV_compra: 0,
-      totalxCompra: this.totalxCompra,
-      typoComprobante: this.formComprobante.value.tipoComp,
-      serieComprobante: this.formComprobante.value.serieComp,
-      numeroComprobante: this.formComprobante.value.numeroComp,
-      fechaDeEmision: this.formComprobante.value.fechaEmisionComp,
-      fechaRegistro: new Date()
+    if (this.listaItemsDeCompra.length > 0) {
+      const compra = {
+        proveedor: this.provedorObtenido,
+        listaItemsDeCompra: this.listaItemsDeCompra,
+        IGV_compra: 0,
+        totalxCompra: this.totalxCompra,
+        typoComprobante: this.formComprobante.value.tipoComp,
+        serieComprobante: this.formComprobante.value.serieComp,
+        numeroComprobante: this.formComprobante.value.numeroComp,
+        fechaDeEmision: this.formComprobante.value.fechaEmisionComp,
+        fechaRegistro: new Date()
 
-    };
+      };
 
-    /** actualizar Stock de productos */
-    for (const itemCompra of compra.listaItemsDeCompra) {
-      await this.dataApi.incrementarStockProducto(itemCompra.producto.id, this.sede, itemCompra.cantidad);
-    }
-
-    this.dataApi.guardarCompra(compra, this.sede).then((ventaId) => {
-      if (ventaId){
-        this.limpiarListaDeCompras();
-        /** Resetear formulario de comprobante */
-        this.formComprobante = this.createFormComprobante();
-        this.globalService.presentToast('Guardó la compra con exito.', {color: 'success', position: 'top'});
-      } else {
-        this.globalService.presentToast('La compra no se guardo.', {color: 'danger', position: 'top'});
+      /** actualizar Stock de productos */
+      for (const itemCompra of compra.listaItemsDeCompra) {
+        await this.dataApi.incrementarStockProducto(itemCompra.producto.id, this.sede, itemCompra.cantidad);
       }
-    }).catch( err => {
-      console.log(err);
-      this.globalService.presentToast('La compra no se guardo.', {color: 'danger',  position: 'top'});
-    });
+
+      this.dataApi.guardarCompra(compra, this.sede).then((ventaId) => {
+        if (ventaId){
+          this.limpiarListaDeCompras();
+          /** Resetear formulario de comprobante */
+          this.formComprobante = this.createFormComprobante();
+          this.globalService.presentToast('Guardó la compra con exito.', {color: 'success', position: 'top'});
+        } else {
+          this.globalService.presentToast('La compra no se guardo.', {color: 'danger', position: 'top'});
+        }
+      }).catch( err => {
+        console.log(err);
+        this.globalService.presentToast('La compra no se guardo.', {color: 'danger',  position: 'top'});
+      });
+    } else {
+      this.globalService.presentToast('No tienes productos agregados', {color: 'danger'});
+    }
   }
 
   actualizarCompra(){
@@ -509,7 +540,7 @@ export class ComprasPage implements OnInit {
   async modalAgregarNuevoProveedor(){
     const modal = await this.modalCtlr.create({
       component: AgregarEditarProveedorPage,
-      cssClass: 'modal-fullscreen',
+      // cssClass: 'modal-fullscreen',
       componentProps: {
         dataModal: {
           evento: 'agregar'

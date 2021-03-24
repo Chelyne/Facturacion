@@ -159,27 +159,27 @@ export class PuntoVentaPage implements OnInit {
   }
 
   AgregarItemDeVenta(prodItem: ProductoInterface){
-
-    let producExist = false;
-    const idProdItem: string = prodItem.id;
-
-    if (this.listaItemsDeVenta.length > 0) {
-      for (const item of this.listaItemsDeVenta) {
-        if (idProdItem === item.idProducto){
-            producExist = true;
-            item.cantidad += 1;
-            item.totalxprod = item.cantidad * item.producto.precio;
-            break;
+    if (prodItem.cantStock > 0) {
+      let producExist = false;
+      const idProdItem: string = prodItem.id;
+      if (this.listaItemsDeVenta.length > 0) {
+        for (const item of this.listaItemsDeVenta) {
+          if (idProdItem === item.idProducto){
+              producExist = true;
+              item.cantidad += 1;
+              item.totalxprod = item.cantidad * item.producto.precio;
+              break;
+          }
         }
       }
+      if (!producExist){
+        this.listaItemsDeVenta.unshift( this.CrearItemDeVenta(prodItem));
+      }
+      this.calcularTotalaPagar();
+      this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
+    } else {
+      this.servGlobal.presentToast('No puedes vender productos con stock 0', {color: 'danger'});
     }
-
-    if (!producExist){
-      this.listaItemsDeVenta.unshift( this.CrearItemDeVenta(prodItem));
-    }
-
-    this.calcularTotalaPagar();
-    this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
   }
 
   CrearItemDeVenta(prodItem: ProductoInterface): ItemDeVentaInterface{
