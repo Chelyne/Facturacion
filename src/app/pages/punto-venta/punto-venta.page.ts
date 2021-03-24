@@ -165,18 +165,26 @@ export class PuntoVentaPage implements OnInit {
       if (this.listaItemsDeVenta.length > 0) {
         for (const item of this.listaItemsDeVenta) {
           if (idProdItem === item.idProducto){
+            if (item.cantidad < item.producto.cantStock) {
+              console.log(prodItem, item);
               producExist = true;
               item.cantidad += 1;
               item.totalxprod = item.cantidad * item.producto.precio;
+              this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
               break;
+            } else {
+              producExist = true;
+              this.servGlobal.presentToast('No tenemos más en stock', {color: 'danger', duracion: 500, position: 'top'});
+              break;
+            }
           }
         }
       }
       if (!producExist){
         this.listaItemsDeVenta.unshift( this.CrearItemDeVenta(prodItem));
+        this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
       }
       this.calcularTotalaPagar();
-      this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
     } else {
       this.servGlobal.presentToast('No puedes vender productos con stock 0', {color: 'danger'});
     }

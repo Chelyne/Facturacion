@@ -92,8 +92,11 @@ export class CajaChicaPage implements OnInit {
   }
 
   async modalAperturaCajaChica(modoCaja: string, datos: CajaChicaInterface) {
-    await this.ReporteProductosVendedorDia( datos, 'pdf');
-    datos.saldoFinal = this.totalEnCaja;
+    if (modoCaja === 'cerrar'){
+      await this.ReporteProductosVendedorDia( datos, 'pdf');
+      datos.saldoFinal = this.totalEnCaja;
+      this.loading.dismiss();
+    }
     const modal = await this.modalController.create({
       component: AbrirCerrarCajaPage,
       cssClass: 'my-custom-class',
@@ -103,7 +106,6 @@ export class CajaChicaPage implements OnInit {
         datosCaja: datos
       }
     });
-    this.loading.dismiss();
     return await modal.present();
   }
 
@@ -204,9 +206,11 @@ export class CajaChicaPage implements OnInit {
     }
   }
 
-  ReportePuntoVenta(datosCaja: CajaChicaInterface) {
+  async ReportePuntoVenta(datosCaja: CajaChicaInterface) {
+    await this.presentLoading('Generando reporte...');
     console.log('fecha consulta', datosCaja.FechaConsulta , ' dni', datosCaja.dniVendedor);
     this.ConsultaPuntoVentaVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor, 'ventas').then((data: any) => {
+      this.loading.dismiss();
       const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
 
       doc.setFontSize(18);
@@ -328,8 +332,9 @@ export class CajaChicaPage implements OnInit {
     });
   }
 
-  ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
-    this.ConsultaPuntoVentaVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor, 'ventasMetodoPago').then(data => {
+  async ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
+    await this.presentLoading('Generando reporte...');
+    await this.ConsultaPuntoVentaVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor, 'ventasMetodoPago').then(data => {
       const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
       doc.setFontSize(16);
       doc.setFont('bold');
@@ -383,6 +388,7 @@ export class CajaChicaPage implements OnInit {
             theme: 'grid',
           });
         }
+      this.loading.dismiss();
       window.open(doc.output('bloburl').toString(), '_blank');
       // doc.save('reporteIngresos' + datosCaja.FechaConsulta + '.pdf');
       });
@@ -426,6 +432,7 @@ export class CajaChicaPage implements OnInit {
   }
 
   async ReporteProductosVendedorDia(datosCaja: CajaChicaInterface, formato: string) {
+    await this.presentLoading('Generando reporte...');
     console.log('datos caja', datosCaja );
     await this.ConsultaRepProductosVendedorDia(datosCaja.FechaConsulta, datosCaja.dniVendedor, formato, datosCaja)
     .then( async listaProductos => {
@@ -601,12 +608,14 @@ export class CajaChicaPage implements OnInit {
               theme: 'grid',
             });
           }
+        this.loading.dismiss();
         window.open(doc.output('bloburl').toString(), '_blank');
       });
         // doc.save('reporteProductos' + datosCaja.FechaConsulta + '.pdf');
       }
       if (formato === 'excel') {
         const dataExcel = [];
+        this.loading.dismiss();
         if (!isNullOrUndefined(productos)) {
           console.log(productos);
           let contador = 0;

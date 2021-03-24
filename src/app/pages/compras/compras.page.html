@@ -5,11 +5,11 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Compras</ion-title>
-    <ion-buttons slot="end">
-      <ion-button color="primary" [routerLink]="[ '/lista-de-compras' ]">
+    <!-- <ion-buttons slot="end"> FALLA PARA EDITAR LA COMPRA
+      <ion-button color="primary" (click)="irPagina()">
         <ion-label>Lista de Compras</ion-label>
       </ion-button>
-    </ion-buttons>
+    </ion-buttons> -->
   </ion-toolbar>
 </ion-header>
 
@@ -125,8 +125,8 @@
               <ion-button color="danger" (click)="limpiarListaDeCompras()"  [disabled]="!listaItemsDeCompra.length">
                 Cancelar
               </ion-button>
-              <ion-button color="success" (click)="generarCompra()" [disabled]="formComprobante.invalid">
-                Comprar/Generar
+              <ion-button color="success" (click)="generarCompra()" [disabled]="formComprobante.invalid || comprando">
+                Generar Compra
               </ion-button>
             </ion-item>
             <ion-item  *ngIf="ACTUALIZAR_COMPRA">
@@ -135,8 +135,8 @@
               <ion-button color="danger" [disabled]="!listaItemsDeCompra.length" routerLink="/lista-de-compras" (click)="cancelarActulizarCompra()">
                 Cancelar
               </ion-button>
-              <ion-button color="success" (click)="actualizarCompra()" [disabled]="formComprobante.invalid" routerLink="/lista-de-compras">
-                Actualiazar
+              <ion-button color="success" (click)="actualizarCompra()" [disabled]="formComprobante.invalid || comprando">
+                Actualizar Compra
               </ion-button>
             </ion-item>
           </ion-col>

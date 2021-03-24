@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ModalController, MenuController} from '@ionic/angular';
+import { ModalController, MenuController, LoadingController } from '@ionic/angular';
 import { CompraInterface, ItemDeCompraInterface } from 'src/app/models/Compra';
 import { ProductoInterface } from 'src/app/models/ProductoInterface';
 import { ProveedorInterface } from 'src/app/models/proveedor';
@@ -15,6 +15,8 @@ import { ModalAgregarProductoPage } from 'src/app/modals/modal-agregar-producto/
 import { ModalEditarItemCompraPage } from 'src/app/modals/modal-editar-item-compra/modal-editar-item-compra.page';
 import { EditarProductoPage } from 'src/app/modals/editar-producto/editar-producto.page';
 import { AgregarEditarProveedorPage } from 'src/app/modals/agregar-editar-proveedor/agregar-editar-proveedor.page';
+import { isNullOrUndefined } from 'util';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-compras',
@@ -46,7 +48,9 @@ export class ComprasPage implements OnInit {
   compra: CompraInterface = {};
   listaItemsDeCompra: ItemDeCompraInterface[] = [];
   totalxCompra = 0;
+  loading;
 
+  comprando = false;
   constructor(
     private dataApi: DataBaseService,
     private storage: StorageService,
@@ -55,6 +59,8 @@ export class ComprasPage implements OnInit {
     private editCompra: EditarCompraService,
     private globalService: GlobalService,
     private buscadorService: BuscadorService,
+    private loadingController: LoadingController,
+    private router: Router
   ) {
     this.obtenerProductos();
     this.formItemDeCompras = this.createFormCompras();
@@ -353,14 +359,27 @@ export class ComprasPage implements OnInit {
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
-
+  async presentLoading(mensaje: string) {
+    this.loading = await this.loadingController.create({
+      cssClass: 'my-custom-class',
+      message: mensaje,
+      duration: 10000
+    });
+    await this.loading.present();
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                               GUARDAR Y ACTUALIZAR COMPRA                  */
   /* -------------------------------------------------------------------------- */
 
   async generarCompra(){
+    if (isNullOrUndefined(this.provedorObtenido)) {
+      this.globalService.presentToast('Seleccione un proveedor', {color: 'danger'});
+      return;
+    }
     if (this.listaItemsDeCompra.length > 0) {
+      this.comprando = true;
+      await this.presentLoading('Generando compra...');
       const compra = {
         proveedor: this.provedorObtenido,
         listaItemsDeCompra: this.listaItemsDeCompra,
@@ -382,43 +401,62 @@ export class ComprasPage implements OnInit {
       this.dataApi.guardarCompra(compra, this.sede).then((ventaId) => {
         if (ventaId){
           this.limpiarListaDeCompras();
+          this.provedorObtenido = null;
           /** Resetear formulario de comprobante */
           this.formComprobante = this.createFormComprobante();
-          this.globalService.presentToast('Guardó la compra con exito.', {color: 'success', position: 'top'});
+          this.globalService.presentToast('Se guardó la compra con éxito.', {color: 'success', position: 'top'});
+          this.loading.dismiss();
+          this.comprando = false;
         } else {
-          this.globalService.presentToast('La compra no se guardo.', {color: 'danger', position: 'top'});
+          this.globalService.presentToast('La compra no se guardó.', {color: 'danger', position: 'top'});
+          this.loading.dismiss();
+          this.comprando = false;
         }
       }).catch( err => {
         console.log(err);
-        this.globalService.presentToast('La compra no se guardo.', {color: 'danger',  position: 'top'});
+        this.globalService.presentToast('La compra no se guardó.', {color: 'danger',  position: 'top'});
+        this.loading.dismiss();
+        this.comprando = false;
       });
     } else {
       this.globalService.presentToast('No tienes productos agregados', {color: 'danger'});
     }
   }
 
-  actualizarCompra(){
-    const compra = {
-      proveedor: this.provedorObtenido,
-      listaItemsDeCompra: this.listaItemsDeCompra,
-      IGV_compra: 0,
-      totalxCompra: this.totalxCompra,
-      typoComprobante: this.formComprobante.value.tipoComp,
-      serieComprobante: this.formComprobante.value.serieComp,
-      numeroComprobante: this.formComprobante.value.numeroComp,
-      fechaDeEmision: this.formComprobante.value.fechaEmisionComp,
-      // fechaRegistro: new Date()
-    };
-
-    this.actualizarStockProductos2(compra);
-
-
-    this.dataApi.actualizarCompra(this.compra.id, compra, this.sede).then(() => {
-      this.globalService.presentToast('Actualizó la compra con exito.', {color: 'success', duracion: 2000, position: 'top'});
-    }).catch( () => {
-      this.globalService.presentToast('No se pudo actualizó la compra con exito.', {color: 'success', duracion: 2000, position: 'top'});
-    });
-
+  async actualizarCompra() {
+    if (isNullOrUndefined(this.provedorObtenido)) {
+      this.globalService.presentToast('Seleccione un proveedor', {color: 'danger'});
+      return;
+    }
+    if (this.listaItemsDeCompra.length > 0) {
+      this.comprando = true;
+      await this.presentLoading('Generando compra...');
+      console.log('Actualizando', this.listaItemsDeCompra);
+      const compra = {
+        proveedor: this.provedorObtenido,
+        listaItemsDeCompra: this.listaItemsDeCompra,
+        IGV_compra: 0,
+        totalxCompra: this.totalxCompra,
+        typoComprobante: this.formComprobante.value.tipoComp,
+        serieComprobante: this.formComprobante.value.serieComp,
+        numeroComprobante: this.formComprobante.value.numeroComp,
+        fechaDeEmision: this.formComprobante.value.fechaEmisionComp,
+        // fechaRegistro: new Date()
+      };
+      this.actualizarStockProductos2(compra);
+      this.dataApi.actualizarCompra(this.compra.id, compra, this.sede).then(() => {
+        this.globalService.presentToast('Actualizó la compra con exito.', {color: 'success', duracion: 2000, position: 'top'});
+        this.comprando = false;
+        this.loading.dismiss();
+        this.router.navigate(['/lista-de-compras']);
+      }).catch( () => {
+        this.globalService.presentToast('No se pudo actualizar la compra.', {color: 'danger', duracion: 2000, position: 'top'});
+        this.comprando = false;
+        this.loading.dismiss();
+      });
+    } else {
+      this.globalService.presentToast('No tienes productos agregados', {color: 'danger'});
+    }
   }
 
   actualizarStockItemsCompra(compraActual: CompraInterface){
@@ -612,8 +650,6 @@ export class ComprasPage implements OnInit {
     this.productSelect = null;
     this.formItemDeCompras = this.createFormCompras();
   }
-
-
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
