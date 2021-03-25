@@ -319,6 +319,7 @@ export class ComprasPage implements OnInit {
       console.log(data);
       this.listaItemsDeCompra.push(data.itemCompraModicado);
       this.calcularTotalaPagar();
+      this.globalService.presentToast('Producto agregado', {duracion: 500});
       // this.actualizarItemEnListaItemCompra(data.itemCompraModicado);
     }
   }
@@ -396,6 +397,7 @@ export class ComprasPage implements OnInit {
       /** actualizar Stock de productos */
       for (const itemCompra of compra.listaItemsDeCompra) {
         await this.dataApi.incrementarStockProducto(itemCompra.producto.id, this.sede, itemCompra.cantidad);
+        await this.dataApi.actualizarPrecioCompraProducto(itemCompra.producto.id, this.sede, itemCompra.pu_compra);
       }
 
       this.dataApi.guardarCompra(compra, this.sede).then((ventaId) => {
@@ -499,21 +501,26 @@ export class ComprasPage implements OnInit {
   }
 
   actualizarStockProductos2(compraActual: CompraInterface){
-    const interseccion: {id: string, cantidad: number}[] = [];
-    const soloActual: {id: string, cantidad: number}[] = [];
-    const soloAnterior: {id: string, cantidad: number}[] = [];
+    const interseccion: {id: string, cantidad: number, pu_compra?: number}[] = [];
+    const soloActual: {id: string, cantidad: number, pu_compra?: number}[] = [];
+    const soloAnterior: {id: string, cantidad: number, pu_compra?: number}[] = [];
 
     for (const itemCompra of compraActual.listaItemsDeCompra) {
       let itemCompraEstaEnAmbos = false;
       for (const itemAnterior of this.compraAserActualizada.listaItemsDeCompra) {
         if (itemCompra.producto.id === itemAnterior.producto.id){
-          interseccion.push({id: itemCompra.producto.id, cantidad: itemCompra.cantidad - itemAnterior.cantidad});
+
+          const format: any = {id: itemCompra.producto.id, cantidad: itemCompra.cantidad - itemAnterior.cantidad};
+          if (itemCompra.producto.precioCompra !== itemAnterior.pu_compra){
+            format.pu_compra = itemCompra.pu_compra;
+          }
+          interseccion.push(format);
           itemCompraEstaEnAmbos = true;
           break;
         }
       }
       if (!itemCompraEstaEnAmbos){
-        soloActual.push({id: itemCompra.producto.id, cantidad: itemCompra.cantidad});
+        soloActual.push({id: itemCompra.producto.id, cantidad: itemCompra.cantidad, pu_compra: itemCompra.pu_compra});
       }
     }
 
@@ -527,20 +534,25 @@ export class ComprasPage implements OnInit {
       }
 
       if (!itemCompraEstaEnAmbos){
-        soloAnterior.push({id: itemAnterior.producto.id, cantidad: -itemAnterior.cantidad});
+        soloAnterior.push({id: itemAnterior.producto.id, cantidad: -itemAnterior.cantidad, pu_compra: itemAnterior.pu_compra});
       }
     }
 
 
     console.log('LISTA FILTRADA', interseccion, soloAnterior, soloActual);
 
-    const actulizarStock = (listaProductos: {id: string, cantidad: number}[]) => {
+    const actulizarStock = async (listaProductos: {id: string, cantidad: number, pu_compra?: number}[]) => {
       for (const producto of listaProductos) {
         if (producto.cantidad > 0){
-          this.dataApi.incrementarStockProducto(producto.id, this.sede, producto.cantidad);
+          await this.dataApi.incrementarStockProducto(producto.id, this.sede, producto.cantidad);
         } else if (producto.cantidad < 0) {
-          this.dataApi.decrementarStockProducto(producto.id, this.sede, -producto.cantidad);
+          await this.dataApi.decrementarStockProducto(producto.id, this.sede, -producto.cantidad);
         }
+
+        if (producto.pu_compra){
+          await this.dataApi.actualizarPrecioCompraProducto(producto.id, this.sede, producto.pu_compra);
+        }
+
       }
     };
 

@@ -697,6 +697,15 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  // ACTUALIZAR PRECIO DE COMPRA
+  actualizarPrecioCompraProducto(idProducto: string, sede: string, precioDeCompra: number) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos')
+    .doc(idProducto).ref.update({precioCompra: precioDeCompra})
+    .then(() => 'exito').catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
 
   // ACTUALIZAR CLIENTE
   actualizarCliente(idCliente: string, newCliente: ClienteInterface) {

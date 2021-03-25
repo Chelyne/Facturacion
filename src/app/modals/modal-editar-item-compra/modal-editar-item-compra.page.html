@@ -28,6 +28,9 @@
               <div class="mensajeError" *ngIf="pu_compra.errors.pattern">
                 *solo formato de moneda 00.00
               </div>
+              <div class="mensajeError" *ngIf="pu_compra.errors.min">
+                *El monto debe ser numero positivo
+              </div>
             </div>
           </ion-item>
         </ion-col>
