@@ -123,11 +123,6 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'test-page',
-    loadChildren: () => import('./pages/test-page/test-page.module').then( m => m.TestPagePageModule),
-    canActivate: [AuthGuard]
-  },
-  {
     path: 'lista-de-ventas',
     loadChildren: () => import('./pages/lista-de-ventas/lista-de-ventas.module').then( m => m.ListaDeVentasPageModule),
     canActivate: [AuthGuard, NoVendedorGuard]
@@ -189,6 +184,10 @@ const routes: Routes = [
     path: 'fiados',
     loadChildren: () => import('./pages/fiados/fiados.module').then( m => m.FiadosPageModule),
     canActivate: [AuthGuard]
+  },
+  {
+    path: 'print/:sede/:fecha/:id',
+    loadChildren: () => import('./pages/print/print.module').then( m => m.PrintPageModule)
   }
 ];
 

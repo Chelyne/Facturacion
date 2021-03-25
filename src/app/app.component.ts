@@ -35,6 +35,12 @@ export class AppComponent implements OnInit{
     //   });
     // });
   }
+
+  ngOnInit() {
+    this.componentes = this.menu.getMenu();
+    console.log('menu', this.componentes);
+  }
+
   initializeApp() {
     this.platform.ready().then(() => {
       this.menuCtrl.enable(false);
@@ -65,10 +71,6 @@ export class AppComponent implements OnInit{
   //       icon: '../assets/img/TOOBY LOGO.png'
   //     });
   //   }
-  ngOnInit() {
-   this.componentes = this.menu.getMenu();
-   console.log('menu', this.componentes);
-  }
   menuSelected(page) {
     this.menuSeleccionado = page.name;
   }

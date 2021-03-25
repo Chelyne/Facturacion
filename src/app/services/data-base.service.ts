@@ -61,11 +61,16 @@ export class DataBaseService {
   }
 
   async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string, categoria: CategoriaInterface) {
+    const correlacion = parseInt(newProducto.codigo, 10);
+    const arrayNombre = newProducto.nombre.toLowerCase().split(' ');
+    newProducto.arrayNombre = arrayNombre;
+    console.log('GYARDAR: ', newProducto);
     this.guardarProducto(newProducto, sede).then(async (idProducto) => {
       if (idProducto) {
         if (newProducto.codigo === (categoria.letraCategoria + (categoria.correlacionCategoria + 1))) {
           await this.incrementarCorrelacion(categoria.correlacionCategoria + 1, sede.toLocaleLowerCase(), categoria.id).then(res => res);
         }
+        throw String('fail');
       }
     });
   }
@@ -408,7 +413,7 @@ export class DataBaseService {
 
   obtenerListaProductosSinLIMITE(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
-    return this.afs.collection('sedes').doc(sede1).collection('productos', ref => ref.orderBy('fechaRegistro', 'desc').limit(5))
+    return this.afs.collection('sedes').doc(sede1).collection('productos', ref => ref.orderBy('fechaRegistro', 'desc'))
     .snapshotChanges().pipe(map(changes => {
       const datos: ProductoInterface[] = [];
 
@@ -585,6 +590,23 @@ export class DataBaseService {
       return datos;
     }));
   }
+
+  // obtener una venta por id
+  obtenerUnaVentaPorId(sede: string, fecha: string, id: string) {
+    return this.afs.doc(`sedes/${sede.toLocaleLowerCase()}/ventas/${fecha}/ventasDia/${id}`)
+    .snapshotChanges().pipe(map(action => {
+      let datos: any = {};
+      if (action.payload.exists === false) {
+        return null;
+      } else {
+        datos = {
+          ...action.payload.data() as VentaInterface,
+          id: action.payload.id
+        };
+        return datos;
+      }
+    }));
+  }
   // ----------------------------------------------------------- */
   // ----------------------------------------------------------- */
 
@@ -679,7 +701,7 @@ export class DataBaseService {
     const producto = {
       img: productoObtenido.img ? productoObtenido.img : null,
       nombre: productoObtenido.nombre,
-      arrayNombre: arrayNombre1,
+      arrayNombre: productoObtenido.nombre.toLowerCase().split(' '),
       cantidad: productoObtenido.cantidad,
       medida: productoObtenido.medida,
       marca: productoObtenido.marca,
@@ -690,6 +712,7 @@ export class DataBaseService {
       fechaDeVencimiento: productoObtenido.fechaDeVencimiento,
       descripcionProducto: productoObtenido.descripcionProducto
     };
+    console.log(producto);
     return this.afs.collection('sedes').doc(productoObtenido.sede.toLocaleLowerCase()).collection('productos')
     .doc(productoObtenido.id).ref.update(producto)
     .then(() => 'exito').catch(err => {
