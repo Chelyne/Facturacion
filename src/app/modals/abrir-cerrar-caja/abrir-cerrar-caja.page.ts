@@ -150,17 +150,17 @@ export class AbrirCerrarCajaPage implements OnInit {
       saldoFinal: this.CerrarCajaChicaForm.value.montoFinal,
       FechaCierre: new Date(),
     };
-    if (this.CerrarCajaChicaForm.value.montoFinal >= this.datosCaja.saldoInicial) {
-      console.log('cerrar caja', cajaCierre);
-      this.dataApi.cerrarCajaChica(this.datosCaja.id, cajaCierre).then(res => {
-        this.globalSrv.presentToast('Cerraste la caja correctamente',
-                                    {color: 'success', icon: 'checkmark-circle-outline', position: 'top'});
-        this.cerrarModal();
-      });
-    } else {
-      this.globalSrv.presentToast('Ingrese un monto mayor o igual al Monto de Apertura: ' + this.datosCaja.saldoInicial + ' Soles.', {color: 'danger', icon: 'alert-circle-outline', position: 'top'});
-    }
-
+    // if (this.CerrarCajaChicaForm.value.montoFinal >= this.datosCaja.saldoInicial) {
+    console.log('cerrar caja', cajaCierre);
+    this.dataApi.cerrarCajaChica(this.datosCaja.id, cajaCierre).then(res => {
+      this.globalSrv.presentToast('Cerraste la caja correctamente',
+                                  {color: 'success', icon: 'checkmark-circle-outline', position: 'top'});
+      this.cerrarModal();
+    });
+    // } else {
+    // tslint:disable-next-line:max-line-length
+    //   this.globalSrv.presentToast('Ingrese un monto mayor o igual al Monto de Apertura: ' + this.datosCaja.saldoInicial + ' Soles.', {color: 'danger', icon: 'alert-circle-outline', position: 'top'});
+    // }
     console.log('cerramos caja', this.CerrarCajaChicaForm.value.montoFinal, new Date());
   }
 
