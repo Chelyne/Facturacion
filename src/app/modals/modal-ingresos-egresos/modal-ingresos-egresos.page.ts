@@ -18,8 +18,8 @@ export class ModalIngresosEgresosPage implements OnInit {
   @Input() dataModal: {
     evento: 'ingreso' | 'egreso',
   };
-
-
+  dniVendedor = this.storage.datosAdmi.dni;
+  nombreVendedor = this.storage.datosAdmi.nombre;
   loading;
   constructor(
     private modalCtlr: ModalController,
@@ -29,6 +29,7 @@ export class ModalIngresosEgresosPage implements OnInit {
     private servGlobal: GlobalService
   ) {
     this.ingresoEgresoForm = this.createFormIngresoEgreso();
+    console.log(this.dniVendedor);
   }
 
   ngOnInit() {
@@ -38,7 +39,7 @@ export class ModalIngresosEgresosPage implements OnInit {
     return new FormGroup({
       monto: new FormControl('', [Validators.required,  Validators.pattern('[0-9]*[\.]?[0-9]+$')]),
       detalles: new FormControl('', [Validators.required]),
-      tipo: new FormControl('')
+      tipo: new FormControl(''),
     });
   }
 
@@ -65,6 +66,8 @@ export class ModalIngresosEgresosPage implements OnInit {
       monto: parseFloat(this.ingresoEgresoForm.value.monto),
       detalles: this.ingresoEgresoForm.value.detalles,
       tipo: this.ingresoEgresoForm.value.tipo,
+      dniVendedor: this.dniVendedor,
+      nombreVendedor: this.nombreVendedor
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       const monto: number = parseFloat(this.ingresoEgresoForm.value.monto);
@@ -81,6 +84,8 @@ export class ModalIngresosEgresosPage implements OnInit {
       monto: parseFloat(this.ingresoEgresoForm.value.monto),
       detalles: this.ingresoEgresoForm.value.detalles,
       tipo: this.ingresoEgresoForm.value.tipo,
+      dniVendedor: this.dniVendedor,
+      nombreVendedor: this.nombreVendedor
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       const monto: number = parseFloat(this.ingresoEgresoForm.value.monto);
