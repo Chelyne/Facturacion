@@ -16,18 +16,18 @@
 // };
 
 /** PRODUCCION FACTURACION TOBBY */
-export const environment = {
-  production: false,
-  firebaseConfig: {
-    apiKey: 'AIzaSyBOGG8rAAF6Vbh8acFNKZRVsgK5BPRpFwo',
-    authDomain: 'facturaciontooby.firebaseapp.com',
-    projectId: 'facturaciontooby',
-    storageBucket: 'facturaciontooby.appspot.com',
-    messagingSenderId: '881542252579',
-    appId: '1:881542252579:web:c7e95e674367d6ff9ec996',
-    measurementId: 'G-KQ9E3XQ5KS'
-  }
-};
+// export const environment = {
+//   production: false,
+//   firebaseConfig: {
+//     apiKey: 'AIzaSyBOGG8rAAF6Vbh8acFNKZRVsgK5BPRpFwo',
+//     authDomain: 'facturaciontooby.firebaseapp.com',
+//     projectId: 'facturaciontooby',
+//     storageBucket: 'facturaciontooby.appspot.com',
+//     messagingSenderId: '881542252579',
+//     appId: '1:881542252579:web:c7e95e674367d6ff9ec996',
+//     measurementId: 'G-KQ9E3XQ5KS'
+//   }
+// };
 
 /** FACTURACION GATTTOP */
 // export const environment = {
@@ -42,6 +42,19 @@ export const environment = {
 //     measurementId: 'G-WFVVZ3623N'
 //   }
 // };
+
+// FACTURACION MUEBLES ALVA
+export const environment = {
+  production: false,
+  firebaseConfig: {
+    apiKey: 'AIzaSyCqWqBph8V79hXnIP0xbUn6K2z6AJGTSJo',
+    authDomain: 'facturacionmueblesalva.firebaseapp.com',
+    projectId: 'facturacionmueblesalva',
+    storageBucket: 'facturacionmueblesalva.appspot.com',
+    messagingSenderId: '853164703525',
+    appId: '1:853164703525:web:1f4f7de45dbaa39f4324cc'
+  }
+};
 
 /*
  * For easier debugging in development mode, you can import the following file

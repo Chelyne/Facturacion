@@ -53,12 +53,12 @@ export class HomePage {
 
   // FUNCIONES PARA USAR RARAS VECES
 
-  // getAll() {
-  //   this.dataApi.obtenerListaProductosTodos('abancay').subscribe(todos => {
-  //     console.log(todos);
-  //     this.todosProductos = todos;
-  //   });
-  // }
+  getAll() {
+    this.dataApi.obtenerListaProductosTodos('mercado').subscribe(todos => {
+      console.log(todos);
+      this.todosProductos = todos;
+    });
+  }
 
   // SUBIRARRAY() {
   //   let contador = 0;
@@ -74,26 +74,26 @@ export class HomePage {
   //   });
   // }
 
-  // ActualizarUrlProductos() {
-  //   let contador = 0;
-  //   this.todosProductos.forEach(element => {
-  //     console.log(element);
-  //     // tslint:disable-next-line:prefer-const
-  //     let storageRef = this.firebaseStorage.storage.ref();
-  //     // tslint:disable-next-line:prefer-const
-  //     let imageRef = storageRef.child('productos/' + element.id + '.jpg');
-  //     console.log('REF: ', imageRef);
-  //     imageRef.getDownloadURL().then((url) => {
-  //       console.log(url);
-  //       this.dataApi.actualizarUrlFoto('abancay', element.id, url).then(() => {
-  //         console.log(contador, 'Actualizado foto de ', element.nombre);
-  //         contador++;
-  //       });
-  //     }).catch(err => {
-  //       console.log('error: ', err);
-  //     });
-  //   });
-  // }
+  ActualizarUrlProductos() {
+    let contador = 0;
+    this.todosProductos.forEach(element => {
+      console.log(element);
+      // tslint:disable-next-line:prefer-const
+      let storageRef = this.firebaseStorage.storage.ref();
+      // tslint:disable-next-line:prefer-const
+      let imageRef = storageRef.child('productos/' + element.nombre + '.jpg');
+      console.log('REF: ', imageRef);
+      imageRef.getDownloadURL().then((url) => {
+        console.log(url);
+        this.dataApi.actualizarUrlFoto('mercado', element.id, url).then(() => {
+          console.log(contador, 'Actualizado foto de ', element.nombre);
+          contador++;
+        });
+      }).catch(err => {
+        console.log('error: ', err);
+      });
+    });
+  }
 
   // consultar(nombre) {
   //   const consulta = this.afs.collection('sedes').doc('abancay').collection('productos', ref => ref.where('nombre', '==', nombre)
@@ -139,71 +139,74 @@ export class HomePage {
   //   this.exportar.exportAsExcelFile(this.todosProductos, 'datosAbancay');
   // }
 
-  // subirDatos() {
-  //     // tslint:disable-next-line:prefer-const
-  //     let data = this.categorias.getData();
-  //     // console.log(this.datos);
-  //     data.forEach( (obj: []) => {
-  //       console.log(obj);
-  //       obj.forEach( (res: any[]) => {
-  //         let contador = 0;
-  //         let contadorFallos = 0;
-  //         this.listaFallos = [];
-  //         res.forEach(element => {
-  //           // element.producto = element.producto.toLocaleLowerCase();
-  //           // element.subCategoria = element.subCategoria.toLocaleLowerCase();
-  //           // element.codigo = element.codigo.toLocaleLowerCase();
-  //           // element.precioCompra = parseFloat(element.precioCompra);
-  //           // element.cantStock = parseInt(element.cantStock, 10);
-  //           // element.cantidad = parseInt(element.cantidad, 10);
-  //           // if (element.codigo) {
-  //           // element.codigo = element.codigo.toString();
-  //           // }
-  //           // if (element.codigoBarra) {
-  //           //   element.codigoBarra = element.codigoBarra.toString();
-  //           //   }
-  //           console.log(element);
-  //             // tslint:disable-next-line:no-shadowed-variable
-  //           // const sus = this.consultar(element.producto).subscribe(async (data: any) => {
-  //           // sus.unsubscribe();
-  //           if (element.cantStock) {
-  //           element.cantStock = parseInt(element.cantStock, 10);
-  //           contador++;
-  //           console.log(contador, element.uid, element.cantStock);
-  //           this.afs.collection('sedes').doc('andahuaylas').collection('productos')
-  //           .doc(element.uid).update({cantStock: element.cantStock}).then(() => {
-  //             contador++;
-  //             console.log(contador, ' Actualizado ' + element.uid + ' : ' + element.precioCompra);
-  //           });
-  //           } else {
-  //           contadorFallos++;
-  //           console.log('FALLOOOOOOOOOOOOOOOOOOOOOOO', contadorFallos, element);
-  //           // this.presentToast('FALLOS' + element.nombre + 'Cant:' + contadorFallos);
-  //           this.listaFallos.push(element);
-  //           console.log('LISTA FALLOS', this.listaFallos);
-  //           }
-  //           // });
-  //           // nuevos
-  //           // this.afs.collection('sedes').doc('albrook').collection('productos').add(element).then( resp => {
-  //           //   console.log(contador, 'Ingresado', resp);
-  //           //   contador++;
-  //           //   }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
-  //         });
-  //         // contador++;
-  //         // console.log(contador, ' ', res.dni);
-  //         // const dni = res.dni.toString();
-  //         // const dato = {
-  //         //   dni: res.dni.toString(),
-  //         //   codigo: res.codigo.toString(),
-  //         //   nombres: res.nombres.toString(),
-  //         //   apellidos: res.apellidos.toString(),
-  //         //   carrera : res.carrera.toString(),
-  //         //   facultad : res.facultad.toString(),
-  //         //   tipo : res.tipo.toString()
-  //         // };
-  //         console.log('LISTA FALLOS', this.listaFallos);
-  //         console.log(res);
-  //       });
-  //     } );
-  //   }
+  subirDatos() {
+      // tslint:disable-next-line:prefer-const
+      let data = this.categorias.getData();
+      // console.log(this.datos);
+      data.forEach( (obj: []) => {
+        console.log(obj);
+        obj.forEach( (res: any[]) => {
+          let contador = 0;
+          // let contadorFallos = 0;
+          this.listaFallos = [];
+          res.forEach(element => {
+            element.nombre = element.nombre.toLocaleLowerCase();
+            const arrayNombre = element.nombre.toLowerCase().split(' ');
+            element.arrayNombre = arrayNombre;
+            element.subCategoria = element.subCategoria.toLocaleLowerCase();
+            element.precio = parseFloat(element.precio);
+            element.cantStock = parseInt(element.cantStock, 10);
+            element.cantidad = parseInt(element.cantidad, 10);
+            if (element.codigo) {
+            element.codigo = element.codigo.toLocaleLowerCase();
+
+            element.codigo = element.codigo.toString();
+            }
+            if (element.codigoBarra) {
+              element.codigoBarra = element.codigoBarra.toString();
+              }
+            console.log(element);
+              // tslint:disable-next-line:no-shadowed-variable
+            // const sus = this.consultar(element.producto).subscribe(async (data: any) => {
+            // sus.unsubscribe();
+            // if (element.cantStock) {
+            // element.cantStock = parseInt(element.cantStock, 10);
+            // contador++;
+            // console.log(contador, element.uid, element.cantStock);
+            // this.afs.collection('sedes').doc('andahuaylas').collection('productos')
+            // .doc(element.uid).update({cantStock: element.cantStock}).then(() => {
+            //   contador++;
+            //   console.log(contador, ' Actualizado ' + element.uid + ' : ' + element.precioCompra);
+            // });
+            // } else {
+            // contadorFallos++;
+            // console.log('FALLOOOOOOOOOOOOOOOOOOOOOOO', contadorFallos, element);
+            // // this.presentToast('FALLOS' + element.nombre + 'Cant:' + contadorFallos);
+            // this.listaFallos.push(element);
+            // console.log('LISTA FALLOS', this.listaFallos);
+            // }
+            // });
+            // nuevos
+            this.afs.collection('sedes').doc('mercado').collection('productos').add(element).then( resp => {
+              console.log(contador, 'Ingresado', resp);
+              contador++;
+              }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+          });
+          // contador++;
+          // console.log(contador, ' ', res.dni);
+          // const dni = res.dni.toString();
+          // const dato = {
+          //   dni: res.dni.toString(),
+          //   codigo: res.codigo.toString(),
+          //   nombres: res.nombres.toString(),
+          //   apellidos: res.apellidos.toString(),
+          //   carrera : res.carrera.toString(),
+          //   facultad : res.facultad.toString(),
+          //   tipo : res.tipo.toString()
+          // };
+          console.log('LISTA FALLOS', this.listaFallos);
+          console.log(res);
+        });
+      } );
+    }
 }

@@ -107,7 +107,7 @@
           </div>
           <ion-grid class="categorias">
             <ion-row>
-              <ion-col size-lg="3" size-md="3" size-sm="6" size-xs="6" *ngFor="let categoria of categorias">
+              <ion-col size-lg="6" size-md="6" size-sm="6" size-xs="6" *ngFor="let categoria of categorias">
                 <ion-card (click)="listaProductosCategoria(categoria.categoria)">
                   <img *ngIf="categoria.img" [src]="categoria.img" alt="">
                   <img *ngIf="!categoria.img" src="../../../assets/img/categoria_default.png" alt="">

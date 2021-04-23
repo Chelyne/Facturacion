@@ -89,15 +89,15 @@ ion-card:hover {
 
 .categorias {
   ion-card {
-    height: 100px;
+    height: 200px;
     text-align: center;
     img {
-      height: 70%;
+      height: 80%;
       width: 100%;
       object-fit: cover;
     }
     ion-label {
-      height: 30%;
+      height: 20%;
       font-size: 2vh;
     }
   }

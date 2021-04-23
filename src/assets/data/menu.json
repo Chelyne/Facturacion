@@ -23,27 +23,6 @@
     },
 
     {
-        "icon": "cart-outline",
-        "name": "Compras",
-        "sub": [{
-                "icon": "receipt-outline",
-                "name": "Nuevo",
-                "redirecTo": "/compras"
-            },
-            {
-                "icon": "receipt-outline",
-                "name": "Lista de Compras",
-                "redirecTo": "/lista-de-compras"
-            },
-            {
-                "icon": "receipt-outline",
-                "name": "Proveedores",
-                "redirecTo": "/lista-de-proveedores"
-            }
-        ]
-    },
-
-    {
         "icon": "cash-outline",
         "name": "Ventas",
         "sub": [
@@ -85,11 +64,7 @@
     {
         "icon": "stats-chart-outline",
         "name": "Reportes",
-        "sub": [{
-                "icon": "receipt-outline",
-                "name": "Compras",
-                "redirecTo": "#"
-            },
+        "sub": [
             {
                 "icon": "receipt-outline",
                 "name": "Ventas",

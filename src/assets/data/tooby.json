@@ -1,208 +1,202 @@
 [
     [
         {
-            "uid": "kICmaqAGkUQSa3kvm66b",
-            "cantStock": "12"
+            "nombre": "escritorio estante",
+            "precio": "400.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "y9HPPmzbsZxxvrKog3oX",
-            "cantStock": "12"
+            "nombre": "escritorio recto",
+            "precio": "390.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "sSs2giysEuC5DJmCeEJR",
-            "cantStock": "12"
+            "nombre": "escritorio general",
+            "precio": "800.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "fp3XDYd3yxFQu0zlGGJu",
-            "cantStock": "9"
+            "nombre": "escritorio para niños",
+            "precio": "250.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "EkhPCzOHNVqIwUJqItAs",
-            "cantStock": "7"
+            "nombre": "escritorio en l",
+            "precio": "600.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "K2PuSsbHrRHrSflw99J8",
-            "cantStock": "7"
+            "nombre": "ropero puertas batientes",
+            "precio": "1020.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "QnwZ1ruShi0wv251B3lA",
-            "cantStock": "4"
+            "nombre": "ropero puerta corrediza",
+            "precio": "1500.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "yUpc7srsdhb8un7TOFbL",
-            "cantStock": "7"
+            "nombre": "ropero pequeño",
+            "precio": "850.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "z7FooCc6MHuagaIbQaGP",
-            "cantStock": "11"
+            "nombre": "ropero tocador",
+            "precio": "1300.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "yV0YRm0MvX3sk0g0jmei",
-            "cantStock": "12"
+            "nombre": "shyni silla",
+            "precio": "620.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "xqb0JkrJHOMufsdMxWCV",
-            "cantStock": "6"
+            "nombre": "silla pequeña",
+            "precio": "400.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "w9eY266MIWDGSbyQZp9u",
-            "cantStock": "12"
+            "nombre": "silla alva",
+            "precio": "590.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "oK8vRVuu6q2wi8YqdiJS",
-            "cantStock": "11"
+            "nombre": "silla awora",
+            "precio": "585.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "oAfzv0KGp2GvXojPt3I3",
-            "cantStock": "12"
+            "nombre": "silla toscana",
+            "precio": "550.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "netXIIbR4jDjFXyqLXZV",
-            "cantStock": "6"
+            "nombre": "tocador 9 cajones y espejo",
+            "precio": "750.00",
+            "cantStock": "12",
+            "subCategoria": "tocadores",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "myp8TKDSLrqMwKtqrgeh",
-            "cantStock": "17"
+            "nombre": "tocador simple",
+            "precio": "500.00",
+            "cantStock": "12",
+            "subCategoria": "tocadores",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "moCZCBwlmWc47AlQAzGA",
-            "cantStock": "9"
+            "nombre": "estante archivador",
+            "precio": "420.00",
+            "cantStock": "12",
+            "subCategoria": "estantes",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         },
         {
-            "uid": "mb6zftZ8WxvIp2NcHB30",
-            "cantStock": "29"
-        },
-        {
-            "uid": "iBJbuBLNEPnOww0qZ1lk",
-            "cantStock": "12"
-        },
-        {
-            "uid": "hcNWFBNARZUnkDfFaeq2",
-            "cantStock": "22"
-        },
-        {
-            "uid": "hAp7PpZdN0nuzW3BGZLV",
-            "cantStock": "12"
-        },
-        {
-            "uid": "gVze9wsAI7PreRVKg7Fq",
-            "cantStock": "13"
-        },
-        {
-            "uid": "fMAJnO3qKGS2a6IkNEDz",
-            "cantStock": "21"
-        },
-        {
-            "uid": "eqBbJtyfbndoTsDKAPgN",
-            "cantStock": "24"
-        },
-        {
-            "uid": "ebXferOtr0qmMbjhRcTv",
-            "cantStock": "12"
-        },
-        {
-            "uid": "WvcAreSsVwhMX63fSSWd",
-            "cantStock": "7"
-        },
-        {
-            "uid": "WCD1GTtqtC8SgqDpOVrO",
-            "cantStock": "14"
-        },
-        {
-            "uid": "V5z336cLsOyjm6fvllJt",
-            "cantStock": "15"
-        },
-        {
-            "uid": "UxsRD5a8s1NC0kamI5FB",
-            "cantStock": "12"
-        },
-        {
-            "uid": "Ux2JzAEQZzuhvDR6lQPH",
-            "cantStock": "7"
-        },
-        {
-            "uid": "RMdmbMorj6W1p8fWF1EI",
-            "cantStock": "75"
-        },
-        {
-            "uid": "O51ugEdR3T6VDQZKEsUc",
-            "cantStock": "12"
-        },
-        {
-            "uid": "MT2bjzSkeN5xXDSs4Q73",
-            "cantStock": "11"
-        },
-        {
-            "uid": "M7Hn07IkKhVkRboSvSvg",
-            "cantStock": "6"
-        },
-        {
-            "uid": "LwGMTWh5R72wgoyyPlVk",
-            "cantStock": "6"
-        },
-        {
-            "uid": "J8YLD24ninP8QIjJSv2Y",
-            "cantStock": "12"
-        },
-        {
-            "uid": "IRfDNrg68siRHh4121IG",
-            "cantStock": "12"
-        },
-        {
-            "uid": "HUIWM7zTU1i6Kpqi5wZL",
-            "cantStock": "6"
-        },
-        {
-            "uid": "HELGTvXsFH4Enm1P7GYE",
-            "cantStock": "11"
-        },
-        {
-            "uid": "GXZ0BebDuGG4Ki7YUNdJ",
-            "cantStock": "13"
-        },
-        {
-            "uid": "E628x1dbeRUzfCIZTMDE",
-            "cantStock": "30"
-        },
-        {
-            "uid": "DDlWP7m9nfDKfPFaSfTV",
-            "cantStock": "13"
-        },
-        {
-            "uid": "AMncR36Pr3uijK8sKZAl",
-            "cantStock": "30"
-        },
-        {
-            "uid": "A7J0eAW9W4N9Ed2dsL6I",
-            "cantStock": "3"
-        },
-        {
-            "uid": "7sNLHwhH0LmPbFtTXKNd",
-            "cantStock": "6"
-        },
-        {
-            "uid": "72GPznF1L8NTFXDSMg33",
-            "cantStock": "6"
-        },
-        {
-            "uid": "5lw5rZgYv0VqiwzTHoJ3",
-            "cantStock": "12"
-        },
-        {
-            "uid": "5YTKheQT9OWZODAhX9Ok",
-            "cantStock": "12"
-        },
-        {
-            "uid": "574ynVm3Pxpoc83o8RFw",
-            "cantStock": "8"
-        },
-        {
-            "uid": "0kFe39WzKzVRgOhOCKcT",
-            "cantStock": "11"
-        },
-        {
-            "uid": "087jfZbiLWTzvYECfNpD",
-            "cantStock": "18"
+            "nombre": "estante diseño",
+            "precio": "450.00",
+            "cantStock": "12",
+            "subCategoria": "estantes",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
         }
     ]
 ]

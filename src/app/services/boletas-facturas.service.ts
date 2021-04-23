@@ -7,6 +7,7 @@ import { ItemDeVentaInterface } from 'src/app/models/venta/item-de-venta';
 import { GENERAL_CONFIG } from '../../config/generalConfig';
 import { DataBaseService } from './data-base.service';
 import * as moment from 'moment';
+import { StorageService } from 'src/app/services/storage.service';
 
 
 
@@ -19,9 +20,10 @@ export class BoletasFacturasService {
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
   valueQR;
+  sede = this.storage.datosAdmi.sede.toLowerCase();
 
 
-  constructor(  private dataApi: DataBaseService) { }
+  constructor(  private dataApi: DataBaseService, private storage: StorageService) { }
   // getImage() {
   //   const canvas = document.querySelector('canvas') as HTMLCanvasElement;
   //   const imageData = canvas.toDataURL('image/jpeg').toString();
@@ -46,18 +48,9 @@ export class BoletasFacturasService {
           doc.setFontSize(6);
           doc.setFont('helvetica');
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          if (venta.vendedor.sede === 'Andahuaylas') {
-          doc.text('Av. Peru 236 Andahuaylas Apurimac ', 22.5, 14, {align: 'center'});
-          doc.text('Parque Lampa de Oro ', 22.5, 16, {align: 'center'});
-
-          doc.text('Telefono: 983905066', 22.5, 19, {align: 'center'});
-          }
-          if (venta.vendedor.sede === 'Abancay') {
-            doc.text('Av. Seoane 100 Abancay Apurimac', 22.5, 14, {align: 'center'});
-            doc.text('Parque el Olivo', 22.5, 16, {align: 'center'});
-
-            doc.text('Telefono: 988907777', 22.5, 19, {align: 'center'});
-            }
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -139,7 +132,7 @@ export class BoletasFacturasService {
           // doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
           index = index + 30;
           doc.setFontSize(4);
-          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
           // doc.autoPrint();
@@ -158,16 +151,9 @@ export class BoletasFacturasService {
           doc.setFontSize(6);
           doc.setFont('helvetica');
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          if (venta.vendedor.sede === 'Andahuaylas') {
-          doc.text('Av. Peru 236 Andahuaylas Apurimac ', 22.5, 14, {align: 'center'});
-          doc.text('Parque Lampa de Oro ', 22.5, 16, {align: 'center'});
-          doc.text('Telefono: 983905066', 22.5, 19, {align: 'center'});
-          }
-          if (venta.vendedor.sede  === 'Abancay') {
-            doc.text('Av. Seoane 100 Abancay Apurimac', 22.5, 14, {align: 'center'});
-            doc.text('Parque el Olivo', 22.5, 16, {align: 'center'});
-            doc.text('Telefono: 988907777', 22.5, 19, {align: 'center'});
-            }
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -255,7 +241,7 @@ export class BoletasFacturasService {
           // doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
           index = index + 25;
           doc.setFontSize(4);
-          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           // doc.save('tiket' + '.pdf');
           doc.autoPrint();

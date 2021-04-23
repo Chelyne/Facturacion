@@ -421,7 +421,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
         index = index + 30;
         doc.setFontSize(4);
-        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
@@ -548,7 +548,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
         index = index + 25;
         doc.setFontSize(4);
-        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');

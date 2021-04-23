@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "facturaciongattop",
+    "site": "facturacionmueblesalva",
     "public": "www",
     "ignore": [
       "firebase.json",

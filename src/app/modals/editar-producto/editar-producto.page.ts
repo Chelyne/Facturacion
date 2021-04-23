@@ -20,7 +20,7 @@ import { MEDIDAS } from 'src/config/medidasConfig';
 export class EditarProductoPage implements OnInit {
   medidas = MEDIDAS;
 
-  @Input()dataProducto;
+  @Input() dataProducto: ProductoInterface;
   listaDeVariantes: VariantesInterface[] = [];
 
   // ----------------
