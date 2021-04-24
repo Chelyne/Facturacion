@@ -54,7 +54,7 @@ export class HomePage {
   // FUNCIONES PARA USAR RARAS VECES
 
   getAll() {
-    this.dataApi.obtenerListaProductosTodos('mercado').subscribe(todos => {
+    this.dataApi.obtenerListaProductosTodos('andahuaylas').subscribe(todos => {
       console.log(todos);
       this.todosProductos = todos;
     });
@@ -85,7 +85,7 @@ export class HomePage {
       console.log('REF: ', imageRef);
       imageRef.getDownloadURL().then((url) => {
         console.log(url);
-        this.dataApi.actualizarUrlFoto('mercado', element.id, url).then(() => {
+        this.dataApi.actualizarUrlFoto('andahuaylas', element.id, url).then(() => {
           console.log(contador, 'Actualizado foto de ', element.nombre);
           contador++;
         });
@@ -187,7 +187,7 @@ export class HomePage {
             // }
             // });
             // nuevos
-            this.afs.collection('sedes').doc('mercado').collection('productos').add(element).then( resp => {
+            this.afs.collection('sedes').doc('andahuaylas').collection('productos').add(element).then( resp => {
               console.log(contador, 'Ingresado', resp);
               contador++;
               }).catch(error => {console.error('No se  pudo ingresar los datos', error); });

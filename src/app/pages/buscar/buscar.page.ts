@@ -85,7 +85,7 @@ export class BuscarPage implements OnInit {
   obtenerComprobante(fechaVenta: string, numero: string, serie: string){
     if (this.buscarForm.valid){
       if (this.serie === 'F001' || this.serie === 'B001' ){
-        this.sede = 'mercado';
+        this.sede = 'andahuaylas';
       }
       // else if (this.serie === 'F002' || this.serie === 'B002' ){
       //   this.sede = 'abancay';

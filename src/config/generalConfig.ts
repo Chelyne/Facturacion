@@ -13,7 +13,7 @@ export const GENERAL_CONFIG = {
         // apisPeruId: 401,
     },
     sedes: {
-        mercado: {
+        andahuaylas: {
             direccion: {
                 ubigueo: '030201',
                 direccion : 'Av. Lazaro Carrillo N° 131 (Pasando puente warma kuyay) APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',

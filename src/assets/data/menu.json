@@ -23,6 +23,27 @@
     },
 
     {
+        "icon": "cart-outline",
+        "name": "Compras",
+        "sub": [{
+                "icon": "receipt-outline",
+                "name": "Nuevo",
+                "redirecTo": "/compras"
+            },
+            {
+                "icon": "receipt-outline",
+                "name": "Lista de Compras",
+                "redirecTo": "/lista-de-compras"
+            },
+            {
+                "icon": "receipt-outline",
+                "name": "Proveedores",
+                "redirecTo": "/lista-de-proveedores"
+            }
+        ]
+    },
+
+    {
         "icon": "cash-outline",
         "name": "Ventas",
         "sub": [

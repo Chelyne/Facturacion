@@ -50,7 +50,7 @@ export class ModalAgregarProductoPage implements OnInit {
     private loadingController: LoadingController,
     private storage: StorageService,
   ) {
-    this.ObtenerCorrelacionProducto();
+    // this.ObtenerCorrelacionProducto();
     this.productoForm = this.createFormAgregarProducto();
     this.ObtenerCategorias();
    }

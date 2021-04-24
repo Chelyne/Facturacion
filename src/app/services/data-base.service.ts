@@ -64,10 +64,10 @@ export class DataBaseService {
           if (resp === 'exito'){
             return 'exito';
           }else {
-            throw String('no se pudo incrementar la correlacion');
+            return String('no se pudo incrementar la correlacion');
           }
         }
-        throw String('fail');
+        return String('fail');
       }
     });
   }
@@ -823,6 +823,7 @@ export class DataBaseService {
   }
 
   actualizarProducto(productoObtenido: ProductoInterface) {
+    console.log('obtenido: ', productoObtenido);
     const producto: ProductoInterface = {
       img: productoObtenido.img ? productoObtenido.img : null,
       nombre: productoObtenido.nombre,
@@ -833,6 +834,7 @@ export class DataBaseService {
       codigo: productoObtenido.codigo,
       codigoBarra: productoObtenido.codigoBarra,
       precio: productoObtenido.precio,
+      categoria: productoObtenido.categoria,
       cantStock: productoObtenido.cantStock,
       fechaDeVencimiento: productoObtenido.fechaDeVencimiento,
       descripcionProducto: productoObtenido.descripcionProducto,
