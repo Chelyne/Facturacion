@@ -522,7 +522,7 @@ export class CajaChicaPage implements OnInit {
         doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
         if (isNullOrUndefined(productos)) {
           if (!isNullOrUndefined(ingresos)) {
-            console.log('entra cuando hay ingresos');
+            console.log('entra cuando hay ingresos y no hay productos');
             let contador = 0;
             ingresos.forEach(datos => {
               console.log('.......', datos.dniVendedor, datosCaja.dniVendedor);
@@ -558,6 +558,7 @@ export class CajaChicaPage implements OnInit {
                   this.datosReporteIngresoPagoVendedorDia.push(formato1);
                 }
               }
+              this.totalEnCaja = datosCaja.saldoInicial + (ingreso - egreso );
               // tslint:disable-next-line:no-shadowed-variable
               doc.autoTable({
                 head: [['#', 'Vendedor', 'Dni', 'Tipo', 'Detalles', 'Monto']],
@@ -568,10 +569,12 @@ export class CajaChicaPage implements OnInit {
             });
             doc.text( 'Ingresos: ' + ingreso.toFixed(2), 40, 110);
             doc.text( 'Egresos: ' + egreso.toFixed(2), 180, 110);
-            doc.text( 'Cierre Caja: ' + datosCaja.saldoFinal.toFixed(2), 180, 100);
+            doc.text( 'Cierre Caja: ' + this.totalEnCaja, 180, 100);
             doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
 
           }else {
+            console.log('entra cuando no hay ingresos y no hay productos');
+
             doc.setFontSize(15);
             doc.text( 'No se encontraron registros de Productos, Ingresos y Egresos.', 35, 120);
             ingreso = 0;

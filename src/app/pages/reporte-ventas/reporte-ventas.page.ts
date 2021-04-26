@@ -100,6 +100,7 @@ export class ReporteVentasPage implements OnInit {
             Stock: datos.cantStock ? datos.cantStock  : null,
             Categoria: datos.subCategoria ? datos.subCategoria : null,
             'precio de Compra': datos.precioCompra ? datos.precioCompra : null,
+            'precio de Venta': datos.precio ? datos.precio : null,
             Estado: null
           };
           dataExcel.push(formato);

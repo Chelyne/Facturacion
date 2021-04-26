@@ -483,7 +483,7 @@ export class ReportesService {
       if (snapshot.length === 0) {
         this.Ingresos = 0;
         this.Egresos = 0;
-        throw null;
+        return null;
       } else {
         for (const datos of snapshot) {
           if (datos.tipo === 'ingreso'){
