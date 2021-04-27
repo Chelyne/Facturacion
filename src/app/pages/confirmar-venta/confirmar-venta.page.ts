@@ -340,11 +340,12 @@ export class ConfirmarVentaPage implements OnInit {
         let index = 41;
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 7 + 30 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-        doc.setFontSize(6);
         doc.setFont('helvetica');
+        doc.setFontSize(5.4);
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
 
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.setFontSize(6);
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
         doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
 
@@ -454,11 +455,12 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:no-shadowed-variable
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-        doc.setFontSize(6);
         doc.setFont('helvetica');
+        doc.setFontSize(5.4);
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
         // COMPROBAR DATOS DE LA EMPRESA POR SEDE
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.setFontSize(6);
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
         doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
         doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
@@ -582,10 +584,11 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:no-shadowed-variable
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 20 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-        doc.setFontSize(6);
         doc.setFont('helvetica');
+        doc.setFontSize(5.4);
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.setFontSize(6);
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
         doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
         doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
@@ -712,7 +715,12 @@ export class ConfirmarVentaPage implements OnInit {
   }
 
   convertirMayuscula(letra: string) {
-    return letra.charAt(0).toUpperCase() + letra.slice(1);
+    const textoAreaDividido = letra.split(' ');
+    let letraCompleta = '';
+    for (const iterator of textoAreaDividido) {
+      letraCompleta = letraCompleta + iterator.charAt(0).toUpperCase() + iterator.slice(1) + ' ';
+    }
+    return letraCompleta;
   }
 
   calcularIGVincluido(montoTotalPagar: number){

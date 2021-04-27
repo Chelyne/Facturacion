@@ -44,21 +44,25 @@ export class GenerarComprobanteService {
           let index = 41;
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 7 + 30 + 12]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-          doc.setFontSize(6);
           doc.setFont('helvetica');
+          doc.setFontSize(5.4);
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          if (venta.vendedor.sede === 'Andahuaylas') {
-          doc.text('Av. Peru 236 Andahuaylas Apurimac ', 22.5, 14, {align: 'center'});
-          doc.text('Parque Lampa de Oro ', 22.5, 16, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[venta.vendedor.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+          doc.setFontSize(6);
+          doc.text(GENERAL_CONFIG.sedes[venta.vendedor.sede].direccion.referencia, 22.5, 16, {align: 'center'});
+          doc.text('Telefonoooo: ' + GENERAL_CONFIG.sedes[venta.vendedor.sede].telefono, 22.5, 19, {align: 'center'});
+          // if (venta.vendedor.sede === 'Andahuaylas') {
+          // doc.text('Av. Peru 236 Andahuaylas Apurimac ', 22.5, 14, {align: 'center'});
+          // doc.text('Parque Lampa de Oro ', 22.5, 16, {align: 'center'});
 
-          doc.text('Telefono: 983905066', 22.5, 19, {align: 'center'});
-          }
-          if (venta.vendedor.sede === 'Abancay') {
-            doc.text('Av. Seoane 100 Abancay Apurimac', 22.5, 14, {align: 'center'});
-            doc.text('Parque el Olivo', 22.5, 16, {align: 'center'});
+          // doc.text('Telefono: 983905066', 22.5, 19, {align: 'center'});
+          // }
+          // if (venta.vendedor.sede === 'Abancay') {
+          //   doc.text('Av. Seoane 100 Abancay Apurimac', 22.5, 14, {align: 'center'});
+          //   doc.text('Parque el Olivo', 22.5, 16, {align: 'center'});
 
-            doc.text('Telefono: 988907777', 22.5, 19, {align: 'center'});
-            }
+          //   doc.text('Telefono: 988907777', 22.5, 19, {align: 'center'});
+          //   }
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length

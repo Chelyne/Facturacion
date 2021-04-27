@@ -65,6 +65,8 @@ export class ModalIngresosEgresosPage implements OnInit {
       monto: parseFloat(this.ingresoEgresoForm.value.monto),
       detalles: this.ingresoEgresoForm.value.detalles,
       tipo: this.ingresoEgresoForm.value.tipo,
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       const monto: number = parseFloat(this.ingresoEgresoForm.value.monto);
@@ -81,6 +83,8 @@ export class ModalIngresosEgresosPage implements OnInit {
       monto: parseFloat(this.ingresoEgresoForm.value.monto),
       detalles: this.ingresoEgresoForm.value.detalles,
       tipo: this.ingresoEgresoForm.value.tipo,
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       const monto: number = parseFloat(this.ingresoEgresoForm.value.monto);

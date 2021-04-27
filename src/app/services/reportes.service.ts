@@ -48,11 +48,11 @@ export class ReportesService {
       doc.setFontSize(12);
       doc.text( 'Empresa:', 40, 55);
       doc.text( 'RUC:', 40, 70);
-      doc.text( this.nombreEmpresa + ' ,' + this.sede, 75, 55);
+      doc.text( this.nombreEmpresa + ' - ' + this.sede.toUpperCase(), 75, 55);
       doc.text( this.RUC, 64, 70);
       doc.setFontSize(12);
-      doc.text( 'Fecha reporte:', 300, 55);
-      doc.text( dia, 355, 55);
+      doc.text( 'Fecha reporte: ' + dia, 300, 64);
+      // doc.text( dia, 355, 55);
       let totalVentas = 0;
       let totalAnulados = 0;
       let numBoletas = 0;
@@ -428,11 +428,11 @@ export class ReportesService {
       doc.setFontSize(12);
       doc.text( 'Empresa:', 40, 55);
       doc.text( 'RUC:', 40, 70);
-      doc.text( this.nombreEmpresa + ' ,' + this.sede, 75, 55);
+      doc.text( this.nombreEmpresa + ' - ' + this.sede.toUpperCase(), 75, 55);
       doc.text( this.RUC, 64, 70);
       doc.setFontSize(12);
-      doc.text( 'Fecha reporte:', 300, 55);
-      doc.text( dia, 355, 55);
+      doc.text( 'Fecha reporte: ' + dia, 300, 70);
+      // doc.text( dia, 355, 55);
       if (isNullOrUndefined(data)) {
         doc.text( 'No se encontraron registros.', 40, 115);
         } else {
@@ -453,6 +453,8 @@ export class ReportesService {
             let formato: any;
             formato = [
               contador,
+              item.dniVendedor ? item.dniVendedor : null,
+              item.nombreVendedor ? item.nombreVendedor : null,
               item.tipo.toUpperCase(),
               item.detalles.toUpperCase(),
               item.monto
@@ -463,7 +465,7 @@ export class ReportesService {
           doc.text( 'Ingresos: ' + ingreso.toFixed(2)  , 40, 85);
           doc.text( 'Egresos: ' + egreso.toFixed(2) , 180, 85);
           doc.autoTable({
-            head: [['#', 'Tipo', 'Detalles', 'Monto']],
+            head: [['#', 'Dni', 'Nombre', 'Tipo', 'Detalles', 'Monto']],
             body: datosEgresoIngreso,
             startY: 115 ,
             theme: 'grid',
