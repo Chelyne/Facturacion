@@ -13,6 +13,8 @@ import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
 })
 export class ModalReservaFiadoPage implements OnInit {
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
+  dniVendedor = this.storage.datosAdmi.dni;
+  nombreVendedor = this.storage.datosAdmi.nombre;
   @Input() dataModal: {
     evento: 'reservar' | 'fiar',
     cliente: ClienteInterface,
@@ -66,7 +68,7 @@ export class ModalReservaFiadoPage implements OnInit {
       adelanto: this.adelanto,
       cliente: this.dataModal.cliente,
       productos: this.dataModal.productos,
-      fecha: new Date()
+      fecha: new Date(),
     };
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {
@@ -74,7 +76,9 @@ export class ModalReservaFiadoPage implements OnInit {
           monto: data.adelanto,
           detalles: this.dataModal.evento + ' ' + data.productos.length + ' productos para ' + data.cliente.nombre,
           tipo: 'ingreso',
-          idReservaFiado: id
+          idReservaFiado: id,
+          dniVendedor: this.dniVendedor,
+          nombreVendedor: this.nombreVendedor
         };
         if (data.adelanto > 0) {
           this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {

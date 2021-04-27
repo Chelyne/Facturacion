@@ -24,6 +24,8 @@ import { DataBaseService } from '../../services/data-base.service';
 })
 export class ConfirmarVentaPage implements OnInit {
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
+  dniVendedor = this.storage.datosAdmi.dni;
+  nombreVendedor = this.storage.datosAdmi.nombre;
   formPago: FormGroup;
 
   // Datos de la empresa
@@ -275,10 +277,12 @@ export class ConfirmarVentaPage implements OnInit {
                 monto: this.venta.extra.adelanto,
                 detalles: 'Adelanto de ' + this.venta.cliente.nombre,
                 tipo: 'egreso',
-                idReservaFiado: this.venta.extra.id
+                idReservaFiado: this.venta.extra.id,
+                dniVendedor: this.dniVendedor,
+                nombreVendedor: this.nombreVendedor
               };
               this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
-                this.servGlobal.presentToast('Adelanto guardado como ingreso');
+                this.servGlobal.presentToast('Adelanto guardado como egreso');
               });
             }
             this.resetFormPago();
