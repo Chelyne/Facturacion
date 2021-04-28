@@ -455,6 +455,21 @@ export class DataBaseService {
       throw String ('fail');
     });
   }
+  // INGRESO Y EGRESO
+  obtenerIngresoEgresoDiaVendedor(sede: string, fecha: string, dniVendedor: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.where('dniVendedor', '==', dniVendedor).get()
+    .then((querySnapshot) => {
+      const datos: any[] = [];
+      querySnapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener los ingresos', err);
+      throw String ('fail');
+    });
+  }
   // -----------------------CELINE------------------------------------ */
 
   obtenerListaProductosSinLIMITE(sede: string) {
@@ -949,6 +964,13 @@ export class DataBaseService {
 
   actualizarUrlFoto(sede: string, id: string, url: string) {
     return this.afs.collection('sedes').doc(sede).collection('productos').doc(id).update({img: url}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+
+  actualizarSede(sede1: string, id: string) {
+    return this.afs.collection('sedes').doc(sede1).collection('productos').doc(id).update({sede: sede1}).then(() => 'exito')
     .catch(err => {
       throw String('fail');
     });

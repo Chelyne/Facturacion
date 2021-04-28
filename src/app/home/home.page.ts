@@ -95,6 +95,16 @@ export class HomePage {
     });
   }
 
+  ActualizarSede() {
+    let contador = 0;
+    this.todosProductos.forEach(element => {
+      this.dataApi.actualizarSede('andahuaylas', element.id).then(() => {
+        console.log(contador, 'Actualizado sede ', element.nombre);
+        contador++;
+      });
+    });
+  }
+
   // consultar(nombre) {
   //   const consulta = this.afs.collection('sedes').doc('abancay').collection('productos', ref => ref.where('nombre', '==', nombre)
   //   .limit(1));

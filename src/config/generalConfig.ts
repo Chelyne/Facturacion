@@ -1,16 +1,16 @@
 export const GENERAL_CONFIG = {
-    // datosApiPeru: {
-    //     usuario: 'friendscode',
-    //     password: 'friends2019peru'
-    // },
+    datosApiPeru: {
+        usuario: 'friendscode',
+        password: 'friends2019peru'
+    },
     datosEmpresa: {
         logo: '../../../assets/img/logo_app.png',
         ruc: '20602765050',
         razon_social: 'CONTRATISTAS GENERALES ALVA R.A. S.A.C.',
         nombreComercial: 'MUEBLES ALVA',
         // tslint:disable-next-line:max-line-length
-        // token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE2MDk2MTUzMDAsInVzZXJuYW1lIjoiZnJpZW5kc2NvZGUiLCJjb21wYW55IjoiMjA2MDE4MzEwMzIiLCJleHAiOjQ3NjMyMTUzMDB9.JIikuy-l6I74EB5-DNMlFjdqtIhIwR4CDDc10LLuiUuwt3AdxSbpQlgZbIHsGA7cMFAGkhP0trdZVFp40Z35Ayr9fL-JA4NX6Scd6VdnlIBkf2FT32irpGwkY71bEUnjDxGARWGtFnZwhK3MMLWAdjemGrTP25AqtGK8IjkiFZSKQ90toFxpd1Ije6zigRxrkFl0vS6WsFWwHXG-vmCyBqw_i_qE8MVT1zVemas1RZxaDH3UIhCB7mXxZqEUO8QqcmUB8L9OY6tCFOYm_whDjOdkz4GrxdfWMoAQHwDhEhI85k4fwrdynbGyonH1Invcv5xejz0u99geEJmTns9TdqV0dDjhvE4Prqtb53PwRSpJ6Bpo9lIq_YFoMcJk9duXqS2iVNgFDEc3oa35OeM75x0xfrv5i7uIr_JajjQ1-LLz36hJpc1lt9dwAEPrtGoEoSwImGByBZA7yU19cw_3r429-bHMAjnvdF9tPBPJCfVFfW0SYsLfR_UVXoZNzWk1gYDLUvvQw5PtLh6GVGtphy4sSTElZ1-fZ1Q2lmf8Jh8XSdeE4qDfXhW9YHIBUwn99K_9H80Hd8mi2rqJzig4ftudNZtAU0YqLHq6WohTXWNwf9Fob7b66vlwXHawQ6HGoN046kAebuWKBQeYwJFYzfQJOznEtkw5aiJ2wo9hcaU',
-        // apisPeruId: 401,
+        token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE2MTkyMzI4MTQsImV4cCI6NDc3MjgzMjgxNCwidXNlcm5hbWUiOiJmcmllbmRzY29kZSIsImNvbXBhbnkiOiIyMDYwMjc2NTA1MCJ9.UyzZpde2K6fmdToFnvtU1Do5sIRjEFZS0qPOoueeYeeKlf9Bt9wE6Oyx86AtYWMV6yyk5f4cw_I1RtbJ6U4J2gT1U_AM0HScbfpl-zejHF3yDzYFRS0YTGutGTkMO-xGu0Z_h7qyK-nKI2O07QrdU3YorAIhhnasRU-obwq43IFqogWZQpVh3Oo4rfXwaMKKfmCKxEona1U6Re8-HCZ3_rLRUgSgkkixtFDhhdlWX8yMkR0wfNP1GtJg9GliX2Jut5zHi60YvI23f7E4KWbpAFb6nwTpI4y-bYyD_JzycHkKIyfLgvPNY-35Wx52u6ryegdzpHTmXz3x9hRJv_t1P8iNVXej2FFJaN6NRFZ6i5hYUi4yUEyI54bY41P0T7kftP7i3VXipd-VXOh6g4suI1tUE90ZC_E_XWjppEb1Pgz4B4XADEbiCURHSKlQTp_VHr_cQaH1sYXNEI1ccqii8R5-RPWEfdh7hxvrExScSjtT5LqkDkzD542ZFxdsp6s5p23OdeeJGDunuuv6EGF2YgaSpsUobeOyHIPyeoc9RH_MUQEA5wdmB9Un-VZQuCFUbx6f39YwJGtpKDGwxA2W0QkmVHQqbAlXY2l6yRwSzk_N90ag4lx2MzEK_QAxrCZBhSSZwsSPxSZrgXXSlpTgTdfojoEwyRqb4sbGnt8bUKc',
+        apisPeruId: 823,
     },
     sedes: {
         andahuaylas: {

@@ -6,11 +6,11 @@
     </ion-buttons>
     <ion-title color="primary">Lista de Ventas</ion-title>
     <!-- ACTIVR LUEGO. -->
-    <!-- <ion-item slot="end" [color]="(enviroment && enviroment!=='beta') ? 'success' : 'medium'">
+    <ion-item slot="end" [color]="(enviroment && enviroment!=='beta') ? 'success' : 'medium'">
       <ion-spinner color="light" *ngIf="!enviroment" name="crescent"></ion-spinner>
       <ion-label *ngIf="enviroment">{{enviroment | titlecase}}</ion-label>
       <ion-toggle [disabled]="!enviroment" color="light" (click)="cambiarBetaProduccion($event)" [(ngModel)]="activo"></ion-toggle>
-    </ion-item> -->
+    </ion-item>
   </ion-toolbar>
 </ion-header>
 
@@ -230,7 +230,7 @@
                   {{(venta.cdr.sunatResponse.success) ? 'Aceptado' : 'Rechazado' | titlecase}}</ion-input>
                 <ion-badge slot="end" color="danger" *ngIf="venta.estadoVenta==='anulado'">{{venta.estadoVenta | titlecase}}</ion-badge>
               </ion-item>
-              <!-- <ion-item *ngIf="venta.tipoComprobante !== 'n. venta'">
+              <ion-item *ngIf="venta.tipoComprobante !== 'n. venta'">
                 <ion-icon slot="start" name="extension-puzzle-outline" color="primary"></ion-icon>
                 <ion-button *ngIf="!venta.cdr && venta.estadoVenta !== 'anulado'" color="danger">
                   <ion-label>Anular</ion-label>
@@ -249,7 +249,7 @@
                 </ion-button><ion-button *ngIf="venta.cdr" color="warning" (click)="descargarXML(venta)">
                   <ion-label>XML</ion-label>
                 </ion-button>
-              </ion-item> -->
+              </ion-item>
             </ion-col>
           </ion-row>
         </ion-grid>

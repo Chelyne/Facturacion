@@ -35,6 +35,7 @@ export class CajaChicaPage implements OnInit {
   sede =  this.storage.datosAdmi.sede;
   rolDatosAdmi = this.storage.datosAdmi.rol;
   dniAdmi = this.storage.datosAdmi.dni;
+  nombreVendedor;
   LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
@@ -65,6 +66,7 @@ export class CajaChicaPage implements OnInit {
     private modalController: ModalController,
     private loadingController: LoadingController) {
       this.listaCajaChicaSede(this.sede);
+      this.nombreVendedor = this.storage.datosAdmi.nombre;
     }
 
   ngOnInit() {
@@ -93,9 +95,9 @@ export class CajaChicaPage implements OnInit {
 
   async modalAperturaCajaChica(modoCaja: string, datos: CajaChicaInterface) {
     if (modoCaja === 'cerrar'){
+      this.loading.dismiss();
       await this.ReporteProductosVendedorDia( datos, 'pdf');
       datos.saldoFinal = this.totalEnCaja;
-      this.loading.dismiss();
     }
     const modal = await this.modalController.create({
       component: AbrirCerrarCajaPage,
@@ -168,8 +170,8 @@ export class CajaChicaPage implements OnInit {
           }
         }, {
           text: 'Aceptar',
-          handler: () => {
-            this.presentLoading('Cerrando caja...');
+          handler: async () => {
+            await this.presentLoading('Cerrando caja...');
             this.modalAperturaCajaChica('cerrar', dataCaja);
           }
         }
@@ -181,6 +183,10 @@ export class CajaChicaPage implements OnInit {
   ReportePDFDiaIngresoEgreso(){
     const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
     this.reportesservice.ReportePDFDiaIngresoEgreso(dia);
+  }
+  ReporteVendedorDiaIngresoEgreso(){
+    const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+    this.reportesservice.ReportePDFDiaIngresoEgresoVendedor(dia, this.dniAdmi, this.storage.datosAdmi.nombre);
   }
 
   async ReporteVentaGeneralDia(ev: any){

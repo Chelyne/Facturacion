@@ -9,6 +9,9 @@ import { GlobalService } from '../../global/global.service';
 import { VariantesInterface } from '../../models/variantes';
 import { ProductoInterface } from '../../models/ProductoInterface';
 import { MEDIDAS } from 'src/config/medidasConfig';
+import { DataBaseService } from '../../services/data-base.service';
+import { StorageService } from '../../services/storage.service';
+import { CategoriaInterface } from '../../models/CategoriaInterface';
 
 
 @Component({
@@ -18,10 +21,12 @@ import { MEDIDAS } from 'src/config/medidasConfig';
   providers: [DatePipe]
 })
 export class EditarProductoPage implements OnInit {
+  sede = this.storage.datosAdmi.sede;
   medidas = MEDIDAS;
 
   @Input() dataProducto: ProductoInterface;
   listaDeVariantes: VariantesInterface[] = [];
+  listaDeCategorias: CategoriaInterface[] = [{categoria: 'escritorios'}];
 
   // ----------------
   processing: boolean;
@@ -40,11 +45,14 @@ export class EditarProductoPage implements OnInit {
     private datePipe: DatePipe,
     private firebaseStorage: AngularFireStorage,
     private loadingController: LoadingController,
-    private globalservice: GlobalService
+    private globalservice: GlobalService,
+    private dataApi: DataBaseService,
+    private storage: StorageService
   ) {
   }
 
   ngOnInit() {
+    this.listaDeCategorias.push({categoria: this.dataProducto.subCategoria});
     this.updateForm = this.createFormGroup();
     console.log(this.dataProducto);
     if (this.dataProducto.variantes && this.dataProducto.variantes.length) {
@@ -52,6 +60,21 @@ export class EditarProductoPage implements OnInit {
     } else {
       this.listaDeVariantes = [];
     }
+  }
+
+  ionViewWillEnter() {
+    this.ObtenerCategorias();
+  }
+
+  // obtener lista de categorias
+  ObtenerCategorias(){
+    this.dataApi.obtenerListaCategorias(this.sede).subscribe(data => {
+      if (data.length) {
+        this.listaDeCategorias = data;
+      } else {
+        this.globalservice.presentToast('Por favor agregue un categoria para agregar productos');
+      }
+    });
   }
 
     // --------------------------

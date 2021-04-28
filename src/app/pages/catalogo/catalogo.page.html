@@ -46,7 +46,8 @@
                     </ion-row>
                     <ion-row>
                       <ion-col>
-                        <h3>{{prod.cantidad}} {{prod.medida}}</h3>
+                        <h3 *ngIf="prod.descripcionProducto">{{prod.descripcionProducto}}</h3>
+                        <!-- <h3>{{prod.cantidad}} {{prod.medida}}</h3> -->
                         <h3><b>Stock: {{prod.cantStock}}</b></h3>
                       </ion-col>
                       <ion-col

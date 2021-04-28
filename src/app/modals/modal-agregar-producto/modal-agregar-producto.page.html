@@ -98,7 +98,7 @@
                   formControlName="subCategoria" placeholder="categorias" cancelText="Cancelar" okText="Aceptar"
                   mode="ios">
                   <ion-select-option *ngFor="let item of listaDeCategorias" [value]="item.categoria">
-                    {{item.categoria}}
+                    {{item.categoria | titlecase}}
                   </ion-select-option>
                 </ion-select>
               </ion-item>
@@ -186,7 +186,7 @@
               </ion-button>
             </ion-buttons>
           </ion-item-divider>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <!-- <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="stacked">Fecha de vencimiento:</ion-label>
               <ion-input type="date" formControlName="fechaDeVencimiento" class="form-control"></ion-input>
@@ -197,25 +197,7 @@
                 Ingrese fecha de vencimiento
               </div>
             </div>
-          </ion-col>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
-            <ion-item lines="none">
-              <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
-              <ion-input maxLength="35" formControlName="marca" class="marca" placeholder="Ingrese marca del producto">
-              </ion-input>
-            </ion-item>
-            <div class="alertDanger" *ngIf="marca.invalid && (marca.dirty || marca.touched)">
-              <div class="mensajeError" *ngIf="!!marca.errors.required">
-                Complete el marca
-              </div>
-              <div class="mensajeError" *ngIf="!!marca.errors.minlength">
-                El marca debe tener al menos 3 caracteres.
-              </div>
-              <div class="mensajeError" *ngIf="!!marca.errors.maxlength">
-                El marca debe tener máximo 35 caracteres.
-              </div>
-            </div>
-          </ion-col>
+          </ion-col> -->
           <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="stacked">Descripción</ion-label>
@@ -224,14 +206,32 @@
           </ion-col>
         </ion-col>
         <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
-          <ion-item-divider>Variantes del producto
+          <ion-item-divider>Datos extra
           <ion-buttons slot="end">
             <ion-button>
               <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
             </ion-button>
           </ion-buttons>
         </ion-item-divider>
-        <ion-col>
+        <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <ion-item lines="none">
+            <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
+            <ion-input maxLength="35" formControlName="marca" class="marca" placeholder="Ingrese marca del producto">
+            </ion-input>
+          </ion-item>
+          <div class="alertDanger" *ngIf="marca.invalid && (marca.dirty || marca.touched)">
+            <div class="mensajeError" *ngIf="!!marca.errors.required">
+              Complete el marca
+            </div>
+            <div class="mensajeError" *ngIf="!!marca.errors.minlength">
+              El marca debe tener al menos 3 caracteres.
+            </div>
+            <div class="mensajeError" *ngIf="!!marca.errors.maxlength">
+              El marca debe tener máximo 35 caracteres.
+            </div>
+          </div>
+        </ion-col>
+        <!-- <ion-col>
           <ion-row>
             <ion-col size="3.5">
               <ion-item lines="none">
@@ -279,7 +279,7 @@
               </ion-row>
             </ion-col>
           </ion-row>
-        </ion-col>
+        </ion-col> -->
         </ion-col>
       </ion-row>
       <ion-row>

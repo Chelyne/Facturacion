@@ -22,7 +22,7 @@ import { MEDIDAS } from 'src/config/medidasConfig';
 export class ModalAgregarProductoPage implements OnInit {
   sede = this.storage.datosAdmi.sede;
 
-  listaDeCategorias: CategoriaInterface[] = [{categoria: 'accesorios'}];
+  listaDeCategorias: CategoriaInterface[] = [{categoria: 'escritorios'}];
   listaDeVariantes: VariantesInterface[] = [];
 
 // ----------------
@@ -200,7 +200,7 @@ export class ModalAgregarProductoPage implements OnInit {
   createFormAgregarProducto() {
     return new FormGroup({
       nombre: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(60)]),
-      cantidad: new FormControl('', [Validators.required, Validators.min(1)]),
+      cantidad: new FormControl(1, [Validators.required, Validators.min(1)]),
       medida: new FormControl('unidad', [Validators.required]),
       marca: new FormControl('', [Validators.minLength(3), Validators.maxLength(65)]),
       codigo: new FormControl('', [Validators.minLength(1), Validators.maxLength(20)]),

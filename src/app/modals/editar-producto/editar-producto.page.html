@@ -97,7 +97,14 @@
             <ion-col>
               <ion-item lines="none">
                 <ion-label color="primary" position="floating">Categoria (*)</ion-label>
-                <ion-input value="{{dataProducto.subCategoria}}"></ion-input>
+                <ion-select class="custom-options" [value]="listaDeCategorias && listaDeCategorias.length ? dataProducto.subCategoria : 'escritorios'" interface="popover"
+                  formControlName="categoria" placeholder="categorias" cancelText="Cancelar" okText="Aceptar"
+                  mode="ios">
+                  <ion-select-option *ngFor="let item of listaDeCategorias" [value]="item.categoria">
+                    {{item.categoria | titlecase}}
+                  </ion-select-option>
+                </ion-select>
+                <!-- <ion-input value="{{dataProducto.subCategoria}}"></ion-input> -->
               </ion-item>
             </ion-col>
           </ion-row>
@@ -185,7 +192,7 @@
               </ion-button>
             </ion-buttons>
           </ion-item-divider>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <!-- <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="stacked">Fecha de vencimiento:</ion-label>
               <ion-input type="date" formControlName="fechaDeVencimiento" class="form-control"
@@ -197,7 +204,23 @@
                 Ingrese fecha de vencimiento
               </div>
             </div>
+          </ion-col> -->
+          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+            <ion-item lines="none">
+              <ion-label color="primary" position="floating">Descripción</ion-label>
+              <ion-textarea formControlName="descripcionProducto" placeholder="Ingrese una descripción del producto...">
+              </ion-textarea>
+            </ion-item>
           </ion-col>
+        </ion-col>
+        <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
+          <ion-item-divider>Datos extra
+            <ion-buttons slot="end">
+              <ion-button>
+                <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item-divider>
           <ion-col>
             <ion-item lines="none" size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
               <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
@@ -216,23 +239,7 @@
               </div>
             </div>
           </ion-col>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
-            <ion-item lines="none">
-              <ion-label color="primary" position="floating">Descripción</ion-label>
-              <ion-textarea formControlName="descripcionProducto" placeholder="Ingrese una descripción del producto...">
-              </ion-textarea>
-            </ion-item>
-          </ion-col>
-        </ion-col>
-        <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
-          <ion-item-divider>Variantes del producto
-            <ion-buttons slot="end">
-              <ion-button>
-                <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
-              </ion-button>
-            </ion-buttons>
-          </ion-item-divider>
-          <ion-col>
+          <!-- <ion-col>
             <ion-row>
               <ion-col size="3.5">
                 <ion-item lines="none">
@@ -280,7 +287,7 @@
                 </ion-row>
               </ion-col>
             </ion-row>
-          </ion-col>
+          </ion-col> -->
         </ion-col>
       </ion-row>
     </ion-grid>
