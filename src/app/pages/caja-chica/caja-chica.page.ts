@@ -521,6 +521,7 @@ export class CajaChicaPage implements OnInit {
         doc.text( datosCaja.FechaApertura, 267, 80);
         doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
         if (isNullOrUndefined(productos)) {
+          this.datosReportePuntoVentaVendedor = [];
           if (!isNullOrUndefined(ingresos)) {
             console.log('entra cuando hay ingresos y no hay productos');
             let contador = 0;
