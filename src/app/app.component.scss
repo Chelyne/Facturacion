@@ -90,11 +90,11 @@
     cursor: pointer;
 }
 .desactive-parent:hover {
-    --ion-item-background: #80a3c4; 
+    --ion-item-background: var(--ion-color-light); 
 }
 
 .active-parent:hover {
-    --ion-item-background: #80a3c4;
+    --ion-item-background: var(--ion-color-light);
 }
 .subItem {
     padding-left: 2.5em;

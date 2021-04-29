@@ -51,6 +51,16 @@
                 "icon": "document-text-outline",
                 "name": "Lista de ventas",
                 "redirecTo": "/lista-de-ventas"
+            },
+            {
+                "icon": "bag-handle-outline",
+                "name": "Ventas Reservadas",
+                "redirecTo": "/reservados"
+            },
+            {
+                "icon": "bag-handle-outline",
+                "name": "Cuentas por cobrar",
+                "redirecTo": "/cobrar"
             }
         ]
     },

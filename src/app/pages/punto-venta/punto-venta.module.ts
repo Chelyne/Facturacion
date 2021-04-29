@@ -12,6 +12,7 @@ import { PoppoverClientesComponent } from '../../components/poppover-clientes/po
 import { PipesModule } from '../../pipes/pipes.module';
 import { NgxQRCodeModule } from '@techiediaries/ngx-qrcode';
 import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
+import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @NgModule({
   imports: [
@@ -23,6 +24,6 @@ import { PopoverVariantesComponent } from '../../components/popover-variantes/po
     NgxQRCodeModule,
     ReactiveFormsModule
   ],
-  declarations: [PuntoVentaPage, ProductoVentaComponent, PoppoverClientesComponent, PopoverVariantesComponent]
+  declarations: [PuntoVentaPage, ProductoVentaComponent, PoppoverClientesComponent, PopoverVariantesComponent, ModalReservaFiadoPage]
 })
 export class PuntoVentaPageModule {}

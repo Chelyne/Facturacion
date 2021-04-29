@@ -173,7 +173,16 @@ const routes: Routes = [
   {
     path: 'print/:sede/:fecha/:id',
     loadChildren: () => import('./pages/print/print.module').then( m => m.PrintPageModule)
-  }
+  },
+  {
+    path: 'reservados',
+    loadChildren: () => import('./pages/reservados/reservados.module').then( m => m.ReservadosPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'cobrar',
+    loadChildren: () => import('./pages/cobrar/cobrar.module').then( m => m.CobrarPageModule)
+  },
 ];
 
 @NgModule({
