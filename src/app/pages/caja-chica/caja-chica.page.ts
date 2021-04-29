@@ -414,6 +414,21 @@ export class CajaChicaPage implements OnInit {
     });
 
   }
+  consultaIngresoEgresoVendedor(dia, dniVendedor: string) {
+    // this.Ingresos = 0;
+    // this.Egresos = 0;
+    return this.dataApi.obtenerIngresoEgresoDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor).then( snapshot => {
+      console.log('snapshot', snapshot);
+      if (snapshot.length === 0) {
+        // this.Ingresos = 0;
+        // this.Egresos = 0;
+        return null;
+      } else {
+        return snapshot;
+      }
+    });
+
+  }
 
   async ReporteProductos(ev: any, item: CajaChicaInterface) {
     const popover = await this.popoverCtrl.create({
@@ -461,14 +476,15 @@ export class CajaChicaPage implements OnInit {
         return (juntos);
 
       } else {
+        productosArray = [];
+        console.log('lista de ventas', listaVentas, 'productos array', productosArray);
         for (const venta of listaVentas) {
           if (venta.estadoVenta !== 'anulado'){
             await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
               const produtosformteados: any[] = [];
               for (const producto of productoVenta) {
                 produtosformteados.push({
-                  serieComprobante: venta.serieComprobante + '-' +
-                  this.digitosFaltantes('0', (8 - venta.numeroComprobante.length))  + venta.numeroComprobante, ... producto
+                  serieComprobante: venta.serieComprobante + '-'   + venta.numeroComprobante, ... producto
                 });
               }
               productosArray = [...productosArray, ... produtosformteados];
@@ -487,7 +503,7 @@ export class CajaChicaPage implements OnInit {
 
   async crearArchivoExportar(datosCaja: CajaChicaInterface, formato: string, productos: any, ventas: any) {
     if (formato === 'pdf') {
-      await this.consultaIngresoEgreso(datosCaja.FechaConsulta).then(ingresos => {
+      await this.consultaIngresoEgresoVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor).then(ingresos => {
       console.log('formato pdf');
       let ingreso = 0;
       let egreso = 0;
@@ -499,7 +515,7 @@ export class CajaChicaPage implements OnInit {
       const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
       doc.setFontSize(16);
       doc.setFont('bold');
-      doc.text('Resúmen de ingresos por métodos de pago', 100, 30);
+      doc.text('Resúmen de ingresos por métodos de pago : ' + datosCaja.nombreVendedor.toUpperCase(), 100, 30);
       doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
       doc.setLineWidth(0.5);
       doc.line(100, 35, 305, 35);
@@ -525,13 +541,14 @@ export class CajaChicaPage implements OnInit {
       doc.text( datosCaja.FechaApertura, 267, 80);
       doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
       if (isNullOrUndefined(productos)) {
+        this.datosReporteIngresoPagoVendedorDia = [];
         if (!isNullOrUndefined(ingresos)) {
           console.log('entra cuando hay ingresos y no hay productos');
           let contador = 0;
           ingresos.forEach(datos => {
             console.log('.......', datos.dniVendedor, datosCaja.dniVendedor);
             if (datos.tipo === 'ingreso'){
-              if (datos.dniVendedor === datosCaja.dniVendedor){
+              // if (datos.dniVendedor === datosCaja.dniVendedor){
                 ingreso += parseFloat(datos.monto);
                 contador++ ;
                 let formato1: any;
@@ -544,10 +561,10 @@ export class CajaChicaPage implements OnInit {
                   datos.monto ? parseFloat(datos.monto) : null,
                 ];
                 this.datosReporteIngresoPagoVendedorDia.push(formato1);
-              }
+              // }
             }
             else if (datos.tipo === 'egreso') {
-              if (datos.dniVendedor === datosCaja.dniVendedor){
+              // if (datos.dniVendedor === datosCaja.dniVendedor){
                 egreso += parseFloat(datos.monto);
                 contador++ ;
                 let formato1: any;
@@ -560,7 +577,7 @@ export class CajaChicaPage implements OnInit {
                   datos.monto ? parseFloat(datos.monto) : null,
                 ];
                 this.datosReporteIngresoPagoVendedorDia.push(formato1);
-              }
+              // }
             }
             this.totalEnCaja = datosCaja.saldoInicial + (ingreso - egreso );
             // tslint:disable-next-line:no-shadowed-variable
