@@ -75,7 +75,18 @@
   <ion-item-divider lines="none">
     <ion-title>Listado de cajas</ion-title>
   </ion-item-divider>
-  <ion-grid class="gridCajas">
+  <div class="sinDatos" *ngIf="sinDatos===true">
+    <div class="textoSindatos">
+      <ion-icon class="icono" name="cart-outline" color="medium"></ion-icon> <br><br>
+      <ion-label color="medium">No se encontró ninguna caja registrada</ion-label> <br> <br>
+    </div>
+  </div>
+  <div class="cargando" *ngIf="(sinDatos===null || sinDatos===undefined)">
+    <div class="textoCargando">
+      <ion-spinner name="lines" color="primary"></ion-spinner>
+    </div>
+  </div>
+  <ion-grid class="gridCajas" *ngIf="sinDatos === false">
     <ion-row>
       <ion-col size-lg="6" *ngFor="let item of listaCajaChica">
         <ion-card mode="ios" class="cardCaja">
