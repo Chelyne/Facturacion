@@ -106,6 +106,7 @@ export class DataBaseService {
           numeroComprobante: venta.numeroComprobante,
           fechaEmision: new Date(),
           bolsa: venta.bolsa,
+          porCobrar: venta.porCobrar,
           cantidadBolsa: venta.cantidadBolsa,
           tipoPago: venta.tipoPago,
           estadoVenta: venta.estadoVenta,
@@ -181,6 +182,21 @@ export class DataBaseService {
         throw String('fail');
       });
   }
+
+   // POR COBRAR
+   guardarPorCobrar(datos: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('porCobrar').ref.add(datos)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
   // ------------------------------LIBIO----------------------------- */
 
   guardarCompra(newCompra: CompraInterface, sede: string) {
@@ -767,6 +783,21 @@ export class DataBaseService {
       return datos;
     }));
   }
+
+  obtenerListaPorCobrar(sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('porCobrar', ref =>
+    ref.orderBy('fechaVenta', 'desc').limit(30))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
   // ----------------------------------------------------------- */
 
 
@@ -944,6 +975,24 @@ export class DataBaseService {
       throw String('fail');
     });
 
+  }
+
+  // ACTUALIZAR Reserva Fiado a PAGADO
+  actualizarPagoReservaFiado(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+
+  // ACTUALIZAR PAGO POR COBRAR
+  actualizarPagoPorCobrar(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('porCobrar').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
   }
   // -------------------------------LIBIO---------------------------- */
   async actualizarCompra(idCompra: string, datosCompra: CompraInterface, sede: string) {

@@ -24,6 +24,8 @@ import { DataBaseService } from '../../services/data-base.service';
 })
 export class ConfirmarVentaPage implements OnInit {
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
+  dniVendedor = this.storage.datosAdmi.dni;
+  nombreVendedor = this.storage.datosAdmi.nombre;
   formPago: FormGroup;
 
   // Datos de la empresa
@@ -52,6 +54,7 @@ export class ConfirmarVentaPage implements OnInit {
   venta: VentaInterface;
 
   bolsa = false;
+  porCobrar = false;
   cantidadBolsa = 0;
 
   loading;
@@ -208,6 +211,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.confirmarVentaServ.resetService();
     this.resetFormPago();
     this.bolsa = false;
+    this.porCobrar = false;
     this.router.navigate(['/punto-venta']);
   }
 
@@ -246,6 +250,7 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.serieComprobante = this.serieComprobante;
       this.venta.vendedor = this.storage.datosAdmi;
       this.venta.bolsa = this.bolsa;
+      this.venta.porCobrar = this.porCobrar;
       this.venta.cantidadBolsa = this.cantidadBolsa;
       this.venta.tipoPago = this.tipoPago;
       this.venta.montoNeto = this.importeNeto;
@@ -254,7 +259,6 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.igv = this.igvImporteBase;
       this.venta.montoBase = this.importeBase;
       this.venta.estadoVenta = 'registrado';
-      this.venta.cantidadBolsa = this.cantidadBolsa;
       this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
       this.venta.montoPagado = this.montoEntrante;
       console.log('Se generó el pago');
@@ -264,17 +268,61 @@ export class ConfirmarVentaPage implements OnInit {
           this.generarQR(this.RUC +  '|'  + '03' +  '|' + this.serieComprobante +  '|' + this.venta.numeroComprobante +  '|' +
           this.venta.totalPagarVenta +  '|' + fecha +  '|' + this.venta.cliente.numDoc);
           this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
-            for (const itemVenta of this.venta.listaItemsDeVenta) {
-              this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+            if (!this.venta.extra || this.venta.extra.evento !== 'fiar') {
+              for (const itemVenta of this.venta.listaItemsDeVenta) {
+                this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+              }
             }
             this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
+            if (this.venta.extra && this.venta.extra.adelanto > 0) {
+              const ingresoEgreso = {
+                monto: this.venta.extra.adelanto,
+                detalles: 'Adelanto de ' + this.venta.cliente.nombre,
+                tipo: 'egreso',
+                idReservaFiado: this.venta.extra.id,
+                dniVendedor: this.dniVendedor,
+                nombreVendedor: this.nombreVendedor
+              };
+              this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
+                this.servGlobal.presentToast('Adelanto guardado como egreso');
+              });
+            }
+            if (this.venta.porCobrar) {
+              const porCobrarDatos = {
+                monto: this.venta.montoNeto,
+                detalles: 'Cuenta pendiente de ' + this.venta.cliente.nombre.toUpperCase(),
+                dniVendedor: this.dniVendedor,
+                nombreVendedor: this.nombreVendedor,
+                productos: this.venta.listaItemsDeVenta,
+                cliente: {
+                  id: this.venta.cliente.id,
+                  nombre: this.venta.cliente.nombre,
+                  dni: this.venta.cliente.numDoc,
+                },
+                fechaVenta: new Date()
+              };
+              this.dataApi.guardarPorCobrar(porCobrarDatos, this.sede).then(() => {
+                this.servGlobal.presentToast('Cuenta por cobrar registrado');
+              });
+            }
+            // for (const itemVenta of this.venta.listaItemsDeVenta) {
+            //   this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+            // }
+            // this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
             this.resetFormPago();
             this.cantidadBolsa = 0;
             this.bolsa = false;
+            this.porCobrar = false;
             this.tipoPago = 'efectivo';
             this.confirmarVentaServ.resetService();
             this.router.navigate(['/punto-venta']);
             this.generarComprobante();
+            // Actualizar RESERVA O FIADO COMO PAGADO
+            if (this.venta.extra) {
+              this.dataApi.actualizarPagoReservaFiado(this.sede, this.venta.extra.id, true).then(() => {
+                this.servGlobal.presentToast('Se actualizo el estado', {position: 'middle'});
+              });
+            }
             console.log('guardado', data);
             this.loading.dismiss();
             this.servGlobal.presentToast('Venta exitosa', {color: 'success'});
@@ -308,6 +356,13 @@ export class ConfirmarVentaPage implements OnInit {
       this.cantidadBolsa = 0;
     }
     this.ponerMontoExactoYCalularVuelto();
+  }
+
+  changePorCobrar() {
+    console.log('PorCobrar ', this.porCobrar);
+    if (this.porCobrar === true) {
+      this.servGlobal.presentToast('Venta pendiente de cobro');
+    }
   }
 
   seleccionTipoPago(tipo: string) {

@@ -55,7 +55,7 @@
       </ion-col>
       <ion-col size-lg="3">
         <ion-item lines="none">
-          <ion-button color="danger" (click)="generarComprobante(venta, 'anular')" [disabled]="venta.estadoVenta == 'anulado'">
+          <ion-button color="danger" (click)="confirmarAnular(venta, 'anular')" [disabled]="venta.estadoVenta == 'anulado'">
             <ion-label>Anular</ion-label>
           </ion-button>
           <ion-button (click)="generarComprobante(venta, 'copia')" color="success">

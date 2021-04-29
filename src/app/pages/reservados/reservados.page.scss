@@ -1,3 +1,18 @@
+ion-grid {
+    padding: 0px;
+    ion-row {
+        padding: 0px;
+        ion-col {
+            padding: 0px;
+            ion-card {
+                ion-card-title {
+                    font-size: 20px;
+                }
+            }
+        }
+    }
+}
+
 .sinDatos {
     height: 80%;
     display: flex;

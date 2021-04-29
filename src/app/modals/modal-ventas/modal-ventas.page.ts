@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { ModalController, AlertController } from '@ionic/angular';
 import { DbDataService } from '../../services/db-data.service';
 import { StorageService } from '../../services/storage.service';
 import { formatDate, DatePipe } from '@angular/common';
@@ -38,6 +38,7 @@ export class ModalVentasPage implements OnInit {
     private modalCtrl: ModalController,
     private dataApi: DataBaseService,
     private storage: StorageService,
+    private alertController: AlertController
   ) {}
 
   ngOnInit() {
@@ -124,6 +125,33 @@ export class ModalVentasPage implements OnInit {
         return productos;
       }
     });
+  }
+
+  async confirmarAnular(venta: VentaInterface, typoAccion: string) {
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'Confirme',
+      message: 'Esta seguro de <strong>Anular venta</strong>?',
+      mode: 'ios',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'Aceptar',
+          handler: () => {
+            console.log('Confirm Okay');
+            this.generarComprobante(venta, typoAccion);
+          }
+        }
+      ]
+    });
+
+    await alert.present();
   }
 
   anularVenta(ventaSelect: VentaInterface){

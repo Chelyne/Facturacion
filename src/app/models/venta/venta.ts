@@ -18,6 +18,7 @@ export interface VentaInterface {
     cdrStatus?: string; // ? NOTE: Este item esta en el cdr ya no se usa
     cdr?: CDRInterface;
     bolsa?: boolean;
+    porCobrar?: boolean;
     cantidadBolsa?: number;
     tipoPago?: string;
     totalPagarVenta?: number; /** importe obtenido en la venta */
@@ -30,6 +31,7 @@ export interface VentaInterface {
     // cdrAnulado?: CDRInterface;
     // fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
     cdrAnulado?: CDRAnuladoInteface;
+    extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
 }
 
 export interface CDRAnuladoInteface {
