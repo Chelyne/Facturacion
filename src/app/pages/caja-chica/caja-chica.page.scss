@@ -87,3 +87,29 @@
         }
     }
 }
+
+.sinDatos {
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    .textoSindatos {
+        text-align: center;
+        padding: 10%;
+        margin: 10%;
+        border-radius: 10px;
+        font-weight: bold;
+        .icono {
+            zoom: 4;
+        }
+    }
+}
+
+.cargando {
+    height: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}

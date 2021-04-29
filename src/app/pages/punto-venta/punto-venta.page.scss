@@ -118,11 +118,20 @@ ion-card:hover {
           height: 100%;
           // margin: 5%;
           text-align: center;
-          img{
-            height: 70px;
+          .imagenProducto {
+            height: 100px;
             width: 100%;
-            object-fit: contain;
-            object-position: center center;
+            img{
+              height: 100%;
+              width: 100%;
+              object-fit: contain;
+              object-position: center center;
+            }
+            ion-badge {
+              position: absolute;
+              border-bottom-left-radius: 0px;
+              border-top-right-radius: 0px;
+            }
           }
           ion-card-title{
             font-weight: bold;

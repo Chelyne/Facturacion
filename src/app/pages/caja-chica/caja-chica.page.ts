@@ -53,6 +53,7 @@ export class CajaChicaPage implements OnInit {
   apilados = [];
 
   loading;
+  sinDatos: boolean;
   constructor(
     private dataApi: DataBaseService,
     private globalSrv: GlobalService,
@@ -75,8 +76,13 @@ export class CajaChicaPage implements OnInit {
   listaCajaChicaSede(sede: string){
     this.dataApi.obtenerListaCajaChica(sede).subscribe(data => {
       console.log(data);
-      this.listaCajaChica = data;
-      this.convertirFecha(this.listaCajaChica);
+      if (data.length) {
+        this.listaCajaChica = data;
+        this.convertirFecha(this.listaCajaChica);
+        this.sinDatos = false;
+      } else {
+        this.sinDatos = true;
+      }
     });
   }
 

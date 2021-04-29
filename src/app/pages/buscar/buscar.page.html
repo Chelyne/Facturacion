@@ -13,11 +13,11 @@
                                 <ion-col size="12 " size-xs="12 " size-sm="12" size-md="12" size-lg="8">
                                     <ion-item lines="none">
                                         <ion-label color="primary" position="stacked">Tipo de Comprobante</ion-label>
-                                        <ion-select class="custom-options" interface="popover"
+                                        <ion-select class="custom-options" [interfaceOptions]="{cssClass: 'ionSelects'}" interface="popover"
                                             formControlName="tipoComprobante" placeholder="Comprobantes"
                                             cancelText="Cancelar" okText="Aceptar" mode="ios">
-                                            <ion-select-option value="factura">FACTURA</ion-select-option>
-                                            <ion-select-option value="boleta">BOLETA </ion-select-option>
+                                            <ion-select-option value="factura">Factura</ion-select-option>
+                                            <ion-select-option value="boleta">Boleta</ion-select-option>
                                         </ion-select>
                                     </ion-item>
                                     <div class="alertDanger"
