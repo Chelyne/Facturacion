@@ -7,7 +7,7 @@
     <ion-title class="ion-text-center" *ngIf="this.storage.datosAdmi">
       <img class="logoApp" src="{{logo}}"> 
     </ion-title>
-    <ion-buttons slot="end" *ngIf="this.storage.datosAdmi && this.storage.datosAdmi.sede">
+    <ion-buttons slot="end" *ngIf="this.storage.datosAdmi">
       <ion-button>
         <ion-label color="primary">{{this.storage.datosAdmi.sede}}</ion-label>
       </ion-button>
@@ -28,22 +28,18 @@
       </ion-col>
     </ion-row>
   </ion-grid>
-  <!-- <ion-button expand="block" (click)="subirDatos()">
-    <ion-label color="light">SUBIR</ion-label>
-  </ion-button> -->
+  <!-- <ion-button expand="block" (click)="subirDatos()"> <ion-label color="light">SUBIR</ion-label> </ion-button> -->
   <!-- <ion-button color="danger" expand="block" (click)="consultFallos()">
     <ion-label color="light">fallos</ion-label>
   </ion-button> -->
   <!-- <ion-button (click)="obtenerListaVentas()">Lista</ion-button> -->
   <!-- <ion-button (click)="getProductos()">Get all</ion-button>
   <ion-button (click)="pasarBarraCodigo()">Pasar</ion-button> -->
-  <!--
-  <ion-button (click)="getProductos()">Get all</ion-button>
-  <ion-button (click)="pasarBarraCodigo()">Pasar</ion-button>
-  <ion-button (click)="getAll()" expand="block" fill="clear" shape="round">
-    Obtener Productos
-  </ion-button> -->
-  <!-- <ion-button (click)="SUBIRARRAY()" expand="block" fill="clear" shape="round">
-    Actualizar Nombre Array
-  </ion-button> -->
+  
+  <!-- <ion-button (click)="getProductos()">Get all</ion-button> -->
+  <!-- <ion-button (click)="pasarBarraCodigo()">Pasar</ion-button> -->
+  <!-- <ion-button (click)="getAll()" expand="block" fill="clear" shape="round">Obtener Productos</ion-button> -->
+  <!-- <ion-button (click)="ActualizarSede()" expand="block" fill="clear" shape="round">SEDE</ion-button> -->
+  <!-- <ion-button (click)="ActualizarUrlProductos()" expand="block" fill="clear" shape="round">CTUALIZAR URL DE PRODUCTOS</ion-button> -->
+  <!-- <ion-button (click)="SUBIRARRAY()" expand="block" fill="clear" shape="round"> Actualizar Nombre Array </ion-button> -->
 </ion-content>

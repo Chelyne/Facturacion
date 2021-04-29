@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-import { TestPagePageRoutingModule } from './test-page-routing.module';
+import { ReservadosPageRoutingModule } from './reservados-routing.module';
 
-import { TestPagePage } from './test-page.page';
+import { ReservadosPage } from './reservados.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    TestPagePageRoutingModule
+    ReservadosPageRoutingModule
   ],
-  declarations: [TestPagePage]
+  declarations: [ReservadosPage]
 })
-export class TestPagePageModule {}
+export class ReservadosPageModule {}

@@ -86,9 +86,11 @@ export class BuscarPage implements OnInit {
     if (this.buscarForm.valid){
       if (this.serie === 'F001' || this.serie === 'B001' ){
         this.sede = 'andahuaylas';
-      }else if (this.serie === 'F002' || this.serie === 'B002' ){
-        this.sede = 'abancay';
-      }else{
+      }
+      // else if (this.serie === 'F002' || this.serie === 'B002' ){
+      //   this.sede = 'abancay';
+      // }
+      else{
         this.sede = ' ';
         console.log('no existe sede');
       }

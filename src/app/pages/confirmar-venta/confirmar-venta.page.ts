@@ -13,7 +13,7 @@ import { ContadorDeSerieInterface } from '../../models/serie';
 import { redondeoDecimal } from '../../global/funciones-globales';
 import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
 import { MontoALetras } from 'src/app/global/monto-a-letra';
-import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
+import { GENERAL_CONFIG } from '../../../config/generalConfig';
 import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 
@@ -77,6 +77,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.comprobarSerieComprobante();
     this.generandoPago = false;
     this.venta = this.confirmarVentaServ.getVentaService();
+    console.log(this.venta);
     if (isNullOrUndefined(this.venta)) {
       this.router.navigate(['/punto-venta']);
     } else {
@@ -238,48 +239,52 @@ export class ConfirmarVentaPage implements OnInit {
   }
 
   async generarPago(){
-    this.generandoPago = true;
-    await this.presentLoading('Generando Venta');
-    this.venta.tipoComprobante = this.tipoComprobante;
-    this.venta.serieComprobante = this.serieComprobante;
-    this.venta.vendedor = this.storage.datosAdmi;
-    this.venta.bolsa = this.bolsa;
-    this.venta.cantidadBolsa = this.cantidadBolsa;
-    this.venta.tipoPago = this.tipoPago;
-    this.venta.montoNeto = this.importeNeto;
-    this.venta.descuentoVenta = this.importeDescuento;
-    this.venta.totalPagarVenta = this.importeTotal;
-    this.venta.igv = this.igvImporteBase;
-    this.venta.montoBase = this.importeBase;
-    this.venta.estadoVenta = 'registrado';
-    this.venta.cantidadBolsa = this.cantidadBolsa;
-    this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
-    this.venta.montoPagado = this.montoEntrante;
-    console.log('Se generó el pago');
-    this.obtenerCorrelacionComprobante().then((numero: ContadorDeSerieInterface[]) => {
-        this.venta.numeroComprobante = (numero[0].correlacion + 1).toString();
-        const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'en');
-        this.generarQR(this.RUC +  '|'  + '03' +  '|' + this.serieComprobante +  '|' + this.venta.numeroComprobante +  '|' +
-        this.venta.totalPagarVenta +  '|' + fecha +  '|' + this.venta.cliente.numDoc);
-        this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
-          for (const itemVenta of this.venta.listaItemsDeVenta) {
-            this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
-          }
-          this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
-          this.resetFormPago();
-          this.cantidadBolsa = 0;
-          this.bolsa = false;
-          this.tipoPago = 'efectivo';
-          this.confirmarVentaServ.resetService();
-          this.router.navigate(['/punto-venta']);
-          this.generarComprobante();
-          console.log('guardado', data);
-          this.loading.dismiss();
-          this.servGlobal.presentToast('Venta exitosa', {color: 'success'});
-        });
-    }).catch(error => {
-      this.servGlobal.presentToast('Ocurrió un error al obetener la correlacion: ' + error, {color: 'danger'});
-    });
+    if (this.importeTotal > 0) {
+      this.generandoPago = true;
+      await this.presentLoading('Generando Venta');
+      this.venta.tipoComprobante = this.tipoComprobante;
+      this.venta.serieComprobante = this.serieComprobante;
+      this.venta.vendedor = this.storage.datosAdmi;
+      this.venta.bolsa = this.bolsa;
+      this.venta.cantidadBolsa = this.cantidadBolsa;
+      this.venta.tipoPago = this.tipoPago;
+      this.venta.montoNeto = this.importeNeto;
+      this.venta.descuentoVenta = this.importeDescuento;
+      this.venta.totalPagarVenta = this.importeTotal;
+      this.venta.igv = this.igvImporteBase;
+      this.venta.montoBase = this.importeBase;
+      this.venta.estadoVenta = 'registrado';
+      this.venta.cantidadBolsa = this.cantidadBolsa;
+      this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
+      this.venta.montoPagado = this.montoEntrante;
+      console.log('Se generó el pago');
+      this.obtenerCorrelacionComprobante().then((numero: ContadorDeSerieInterface[]) => {
+          this.venta.numeroComprobante = (numero[0].correlacion + 1).toString();
+          const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+          this.generarQR(this.RUC +  '|'  + '03' +  '|' + this.serieComprobante +  '|' + this.venta.numeroComprobante +  '|' +
+          this.venta.totalPagarVenta +  '|' + fecha +  '|' + this.venta.cliente.numDoc);
+          this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
+            for (const itemVenta of this.venta.listaItemsDeVenta) {
+              this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+            }
+            this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
+            this.resetFormPago();
+            this.cantidadBolsa = 0;
+            this.bolsa = false;
+            this.tipoPago = 'efectivo';
+            this.confirmarVentaServ.resetService();
+            this.router.navigate(['/punto-venta']);
+            this.generarComprobante();
+            console.log('guardado', data);
+            this.loading.dismiss();
+            this.servGlobal.presentToast('Venta exitosa', {color: 'success'});
+          });
+      }).catch(error => {
+        this.servGlobal.presentToast('Ocurrió un error al obetener la correlacion: ' + error, {color: 'danger'});
+      });
+    } else {
+      this.servGlobal.presentToast('El TOTAL tiene que ser mayor a s/. 0.00', {color: 'danger'});
+    }
   }
 
   async presentLoading(mensaje: string) {
@@ -335,13 +340,14 @@ export class ConfirmarVentaPage implements OnInit {
         let index = 41;
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 7 + 30 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-        doc.setFontSize(6);
         doc.setFont('helvetica');
+        doc.setFontSize(5.4);
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
 
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.setFontSize(6);
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].direccion.telefono, 22.5, 19, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
 
         doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
         doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
@@ -416,7 +422,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
         index = index + 30;
         doc.setFontSize(4);
-        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
@@ -449,13 +455,14 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:no-shadowed-variable
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-        doc.setFontSize(6);
         doc.setFont('helvetica');
+        doc.setFontSize(5.4);
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
         // COMPROBAR DATOS DE LA EMPRESA POR SEDE
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.setFontSize(6);
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].direccion.telefono, 22.5, 19, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
         doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
         doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
         // tslint:disable-next-line:max-line-length
@@ -543,7 +550,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
         index = index + 25;
         doc.setFontSize(4);
-        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
@@ -577,12 +584,13 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:no-shadowed-variable
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 20 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
-        doc.setFontSize(6);
         doc.setFont('helvetica');
+        doc.setFontSize(5.4);
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.setFontSize(6);
         doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].direccion.telefono, 22.5, 19, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
         doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
         doc.text('Nota de Venta electrónica', 22.5, 25, {align: 'center'});
         // tslint:disable-next-line:max-line-length
@@ -672,10 +680,10 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text('RECLAME SU COMPROBANTE', 22.5, index + 19, {align: 'center'});
         doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
         index = index + 20;
-        doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-        doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-        doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-        doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+        // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
+        // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
+        // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
+        // doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
 
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
@@ -707,7 +715,12 @@ export class ConfirmarVentaPage implements OnInit {
   }
 
   convertirMayuscula(letra: string) {
-    return letra.charAt(0).toUpperCase() + letra.slice(1);
+    const textoAreaDividido = letra.split(' ');
+    let letraCompleta = '';
+    for (const iterator of textoAreaDividido) {
+      letraCompleta = letraCompleta + iterator.charAt(0).toUpperCase() + iterator.slice(1) + ' ';
+    }
+    return letraCompleta;
   }
 
   calcularIGVincluido(montoTotalPagar: number){

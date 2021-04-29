@@ -18,8 +18,10 @@ import { ModalVentasPage } from '../../modals/modal-ventas/modal-ventas.page';
 import { BuscadorService } from 'src/app/services/buscador.service';
 import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
-import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
+import { GENERAL_CONFIG } from '../../../config/generalConfig';
 import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/modal-ingresos-egresos.page';
+import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
+import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @Component({
   selector: 'app-punto-venta',
@@ -31,7 +33,7 @@ export class PuntoVentaPage implements OnInit {
   sede = this.storage.datosAdmi.sede;
 
   @ViewChild('search', {static: false}) search: any;
-  productos: ProductoInterface[];
+  productos: ProductoInterface[] = null;
   buscando: boolean;
 
   sinResultados: string;
@@ -159,26 +161,48 @@ export class PuntoVentaPage implements OnInit {
 
   AgregarItemDeVenta(prodItem: ProductoInterface){
 
-    let producExist = false;
-    const idProdItem: string = prodItem.id;
+    if (prodItem.variantes) {
+      this.presentPopoverVariantes(prodItem);
+    } else {
+      let producExist = false;
+      const idProdItem: string = prodItem.id;
 
-    if (this.listaItemsDeVenta.length > 0) {
-      for (const item of this.listaItemsDeVenta) {
-        if (idProdItem === item.idProducto){
-            producExist = true;
-            item.cantidad += 1;
-            item.totalxprod = item.cantidad * item.producto.precio;
-            break;
+      if (this.listaItemsDeVenta.length > 0) {
+        for (const item of this.listaItemsDeVenta) {
+          if (idProdItem === item.idProducto){
+              producExist = true;
+              item.cantidad += 1;
+              item.totalxprod = item.cantidad * item.producto.precio;
+              break;
+          }
         }
       }
-    }
 
-    if (!producExist){
-      this.listaItemsDeVenta.unshift( this.CrearItemDeVenta(prodItem));
-    }
+      if (!producExist){
+        this.listaItemsDeVenta.unshift( this.CrearItemDeVenta(prodItem));
+      }
 
-    this.calcularTotalaPagar();
-    this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
+      this.calcularTotalaPagar();
+      this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
+    }
+  }
+
+  async presentPopoverVariantes(prodItem: ProductoInterface) {
+    const popover = await this.popoverController.create({
+      component: PopoverVariantesComponent,
+      cssClass: 'my-custom-class',
+      componentProps: {
+        producto: prodItem
+      },
+      // event: ev,
+      translucent: true
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    if (data) {
+      console.log('VAriante seleccionado', data);
+    }
   }
 
   CrearItemDeVenta(prodItem: ProductoInterface): ItemDeVentaInterface{
@@ -254,6 +278,44 @@ export class PuntoVentaPage implements OnInit {
     // console.log(totalxpagar);
 
     this.importeTotalPagar = totalxpagar;
+  }
+
+  // ......................................
+  // RESERVAR Y FIAR FUNCIONALIDAD GATTOP
+
+  // RESERVAR
+  reservarFiar(accion: string){
+    if (this.cliente) {
+      if (this.hayProductosVentaCero()) {
+        this.servGlobal.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
+      } else {
+        this.listaDeVentas.push(this.CrearItemDeVentas());
+        console.log(this.listaDeVentas);
+        this.modalReservaFiado(accion);
+      }
+    } else {
+      this.servGlobal.presentToast('Selecione un cliente', {color: 'danger'});
+    }
+  }
+
+  async modalReservaFiado(accion: string){
+    const modal =  await this.modalCtlr.create({
+      component: ModalReservaFiadoPage,
+      componentProps: {
+        dataModal: {
+          evento: accion,
+          cliente: this.cliente,
+          productos: this.listaItemsDeVenta
+        }
+      }
+    });
+    await modal.present();
+    const {data} = await modal.onWillDismiss();
+    if (data && data.data === true) {
+      this.listaItemsDeVenta = [];
+      this.cliente = null;
+      this.importeTotalPagar = 0;
+    }
   }
 
   // ......................................
@@ -346,7 +408,7 @@ export class PuntoVentaPage implements OnInit {
     }
   }
 
-  buscador(ev){
+  async buscador(ev){
     this.buscando = true;
 
     const target = ev.detail.value;
@@ -355,6 +417,15 @@ export class PuntoVentaPage implements OnInit {
       this.buscadorService.Buscar(target).then( data => {
         if (data.length){
           this.productos = data;
+
+          /** si todo es buscado por codigo de barra agregar */
+          if (this.productos){
+            if (this.productos.length === 1 && this.buscadorService.isFullStringoOrNamber(target) === 'allNumber' && target.length >= 5 ){
+              console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
+              this.AgregarItemDeVenta(this.productos[0]);
+              this.focusLimpio();
+            }
+          }
         } else {
           this.productos = null;
           this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
@@ -365,14 +436,24 @@ export class PuntoVentaPage implements OnInit {
       this.productos = null;
       this.buscando = null;
     }
+
   }
+
+  // agregarProductoAListaDeVenta(){
+  //   if (this.productos){
+  //     if (this.productos.length === 1 && this.buscadorService.isFullStringoOrNamber(target)){
+  //       console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
+  //       this.AgregarItemDeVenta(this.productos[0]);
+  //     }
+  //   }
+  // }
 
   // limpia el buscador
   limpiarBuscador() {
     this.buscando = null;
   }
 
-  focusLimpio(event) {
+  focusLimpio() {
     this.limpiarBuscador();
     this.productos = null;
     this.search.value = null;

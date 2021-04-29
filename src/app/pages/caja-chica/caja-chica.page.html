@@ -5,123 +5,245 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Caja Chica</ion-title>
-    <ion-item lines="none" slot="end">
-      <ion-button *ngIf="rolDatosAdmi === 'Administrador'" (click)="ReportePDFDiaIngresoEgreso()" color="primary">
-        <ion-icon slot="start" name="albums-outline"></ion-icon>
-        R. Ingreso/Egreso
+    <!-- <ion-item lines="none" slot="end">
+      <ion-button (click)="ReporteVendedorDiaIngresoEgreso()" color="primary">
+        <ion-icon color="light" slot="start" name="albums-outline"></ion-icon>
+        <ion-label color="light">R.Ingr {{nombreVendedor}}</ion-label>
       </ion-button>
-      <ion-button *ngIf="rolDatosAdmi === 'Administrador'" (click)="ReporteVentaGeneralDia($event)" color="primary">
-        <ion-icon slot="start" name="albums-outline"></ion-icon>
-        Reporte General
-        <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+      <ion-button (click)="ReportePDFDiaIngresoEgreso()" color="primary">
+        <ion-icon color="light" slot="start" name="albums-outline"></ion-icon>
+        <ion-label color="light">R. Ingreso/Egreso</ion-label>
+      </ion-button>
+      <ion-button (click)="ReporteVentaGeneralDia($event)" color="primary">
+        <ion-icon color="light" slot="start" name="albums-outline"></ion-icon>
+        <ion-label color="light">Reporte General</ion-label>
+        <ion-icon color="light" slot="end" name="chevron-down-outline"></ion-icon>
       </ion-button>
       <ion-button (click)="modalAperturaCajaChica('abrir',null)" color="primary">
-        <ion-icon slot="start" name="cart"></ion-icon>
-        Apertura Caja Chica
+        <ion-icon color="light" slot="start" name="cart"></ion-icon>
+        <ion-label color="light">Apertura Caja Chica</ion-label>
       </ion-button>
-    </ion-item>
+    </ion-item> -->
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-card>
+  <ion-grid class="gridReportes">
+    <ion-row>
+      <ion-col size-lg="2.4" size-md="4" size-sm="6" size-xs="12">
+        <ion-card class="reportes" mode="ios">
+          <ion-card-content>
+            <ion-icon name="file-tray-full-outline"></ion-icon><br>
+            <ion-label>R. Caja de {{nombreVendedor | titlecase}}</ion-label>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size-lg="2.4" size-md="4" size-sm="6" size-xs="12">
+        <ion-card (click)="ReporteVendedorDiaIngresoEgreso()" class="reportes" mode="ios">
+          <ion-card-content>
+            <ion-icon name="albums-outline"></ion-icon><br>
+            <ion-label>R. I/E de {{nombreVendedor | titlecase}}</ion-label>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size-lg="2.4" size-md="4" size-sm="6" size-xs="12">
+        <ion-card (click)="ReportePDFDiaIngresoEgreso()" class="reportes" mode="ios">
+          <ion-card-content>
+            <ion-icon name="reader-outline"></ion-icon><br>
+            <ion-label>R. I/E General</ion-label>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size-lg="2.4" size-md="4" size-sm="6" size-xs="12">
+        <ion-card (click)="ReporteVentaGeneralDia($event)" class="reportes" mode="ios">
+          <ion-card-content>
+            <ion-icon name="receipt-outline"></ion-icon><br>
+            <ion-label>Reporte General</ion-label>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size-lg="2.4" size-md="4" size-sm="6" size-xs="12">
+        <ion-card (click)="modalAperturaCajaChica('abrir',null)" class="reportes" mode="ios">
+          <ion-card-content>
+            <ion-icon name="cart-outline"></ion-icon><br>
+            <ion-label>Aperturar caja chica</ion-label>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-item-divider lines="none">
+    <ion-title>Listado de cajas</ion-title>
+  </ion-item-divider>
+  <ion-grid class="gridCajas">
+    <ion-row>
+      <ion-col size-lg="6" *ngFor="let item of listaCajaChica">
+        <ion-card mode="ios" class="cardCaja">
+          <ion-grid>
+            <ion-row>
+              <ion-col class="colImg" size-lg="3.5">
+                <ion-badge [color]="item.estado === 'Aperturado' ? 'success': 'danger'">{{item.estado | titlecase}}</ion-badge>
+                <img (click)="ReporteProductosVendedorDia(item, 'pdf')" src="https://image.freepik.com/vector-gratis/ilustracion-icono-dibujos-animados-cajero-masculino-concepto-icono-profesion-personas_138676-2123.jpg" alt="">
+              </ion-col>
+              <ion-col>
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked" color="primary">Saldo Inicial</ion-label>
+                      <ion-input readonly>S/. {{item.saldoInicial.toFixed(2)}}</ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked" color="primary">Saldo Final</ion-label>
+                      <ion-input readonly>S/. {{item.saldoFinal.toFixed(2)}}</ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked" color="primary">F. Apertura</ion-label>
+                      <ion-input readonly>{{item.FechaApertura}}</ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked" color="primary">F. Cierre</ion-label>
+                      <ion-input readonly>{{item.FechaCierre}}</ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size-lg="3.5">
+                <ion-item lines="none">
+                  <ion-label position="stacked" color="primary">Vendedor</ion-label>
+                  <ion-input readonly>{{item.nombreVendedor | titlecase}}</ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col size-lg="8.5">
+                <ion-item lines="none">
+                  <ion-label position="stacked" color="primary">Acciones</ion-label>
+                  <ion-input>
+                    <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="primary"
+                      (click)="ReportePuntoVenta(item)">
+                      Reporte
+                    </ion-button>
+                    <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="primary"
+                      (click)="ReporteProductos($event,item)">
+                      <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+                      R. productos
+                    </ion-button>
+                    <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="success"
+                      (click)="ReporteIngresoMetPagoVendedor(item)">
+                      R. Ingreso
+                    </ion-button>
+                    <ion-button *ngIf="rolDatosAdmi === 'Administrador' && item.estado==='Aperturado'" size="small"
+                      class="botones" color="danger" (click)="confirmarBorrarCaja(item.id)">
+                      Eliminar
+                    </ion-button>
+                    <ion-button *ngIf="item.estado==='Aperturado' && item.dniVendedor === dniAdmi" size="small" class="botones" color="warning"
+                      (click)="confirmarCerrarCaja(item)">
+                      Cerrar Caja
+                    </ion-button>
+                    <ion-button *ngIf=" rolDatosAdmi === 'Administrador' && item.estado==='Aperturado'" size="small"
+                      class="botones" color="primary" (click)="modalAperturaCajaChica('editar',item)">
+                      Editar
+                    </ion-button>
+                  </ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <!-- <ion-card>
     <ion-card-header color="primary">
       <ion-card-title>Listado de caja</ion-card-title>
     </ion-card-header>
-    <ion-card-content>
-      <ion-item lines="none">
-        <ion-item style="width: 50%;" lines="none">
-          <ion-label>Filtrar por</ion-label>
-          <ion-select value="ingresos" mode="ios">
-            <ion-select-option value="ingresos">Ingresos</ion-select-option>
-            <ion-select-option value="ecgresos">Egresos</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-searchbar style="width: 40%;" slot="end" placeholder="Buscar" inputmode="text" debounce="1000"
-          animated="true" mode="ios"></ion-searchbar>
-      </ion-item>
-      <ion-grid fixed>
-        <ion-row class="header">
-          <ion-col size="0.3">
-            <ion-label color="light">#</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label color="light">Vendedor</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label color="light">Apertura</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label color="light">Cierre</ion-label>
-          </ion-col>
-          <ion-col size="1">
-            <ion-label color="light">Saldo Inicial</ion-label>
-          </ion-col>
-          <ion-col size="1">
-            <ion-label color="light">Saldo Final</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label color="light">Estado</ion-label>
-          </ion-col>
-          <ion-col size="3.7">
-            <ion-label color="light">Acciones</ion-label>
-          </ion-col>
-        </ion-row>
-        <ion-row style="text-align: center;" *ngFor="let item of listaCajaChica; let i=index ">
-          <ion-col size="0.3">
-            <ion-label>{{i+1}}</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label>{{item.nombreVendedor}}</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label>{{item.FechaApertura}}</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label>{{item.FechaCierre}}</ion-label>
-          </ion-col>
-          <ion-col size="1">
-            <ion-label>{{item.saldoInicial}}</ion-label>
-          </ion-col>
-          <ion-col size="1">
-            <ion-label>{{item.saldoFinal}}</ion-label>
-          </ion-col>
-          <ion-col size="1.5">
-            <ion-label>{{item.estado}}</ion-label>
-          </ion-col>
-          <ion-col size="3.7">
-            <ion-label>
-              <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="primary"
-                (click)="ReportePuntoVenta(item)">
-                Reporte
-              </ion-button>
-              <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="primary"
-                (click)="ReporteProductos($event,item)">
-                <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
-                R. productos
-              </ion-button>
-              <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="success  "
-                (click)="ReporteIngresoMetPagoVendedor(item)">
-                R. Ingreso
-              </ion-button>
-              <ion-button *ngIf="rolDatosAdmi === 'Administrador' && item.estado==='Aperturado'" size="small"
-                class="botones" color="danger" (click)="confirmarBorrarCaja(item.id)">
-                Eliminar
-              </ion-button>
-              <ion-button *ngIf="item.estado==='Aperturado'" size="small" class="botones" color="warning"
-                (click)="confirmarCerrarCaja(item)">
-                Cerrar Caja
-              </ion-button>
-              <ion-button *ngIf=" rolDatosAdmi === 'Administrador' && item.estado==='Aperturado'" size="small"
-                class="botones" color="primary" (click)="modalAperturaCajaChica('editar',item)">
-                Editar
-              </ion-button>
-            </ion-label>
-
-          </ion-col>
-
-        </ion-row>
-      </ion-grid>
-    </ion-card-content>
-  </ion-card>
+    <ion-grid>
+      <ion-row class="header">
+        <ion-col size="0.3">
+          <ion-label color="light">#</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label color="light">Vendedor</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label color="light">Apertura</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label color="light">Cierre</ion-label>
+        </ion-col>
+        <ion-col size="1">
+          <ion-label color="light">Saldo Inicial</ion-label>
+        </ion-col>
+        <ion-col size="1">
+          <ion-label color="light">Saldo Final</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label color="light">Estado</ion-label>
+        </ion-col>
+        <ion-col size="3.7">
+          <ion-label color="light">Acciones</ion-label>
+        </ion-col>
+      </ion-row>
+      <ion-row style="text-align: center;" *ngFor="let item of listaCajaChica; let i=index ">
+        <ion-col size="0.3">
+          <ion-label>{{i+1}}</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label>{{item.nombreVendedor | titlecase}}</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label>{{item.FechaApertura}}</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label>{{item.FechaCierre}}</ion-label>
+        </ion-col>
+        <ion-col size="1">
+          <ion-label>{{item.saldoInicial}}</ion-label>
+        </ion-col>
+        <ion-col size="1">
+          <ion-label>{{item.saldoFinal}}</ion-label>
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-label>{{item.estado}}</ion-label>
+        </ion-col>
+        <ion-col size="3.7">
+          <ion-label>
+            <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="primary"
+              (click)="ReportePuntoVenta(item)">
+              Reporte
+            </ion-button>
+            <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="primary"
+              (click)="ReporteProductos($event,item)">
+              <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+              R. productos
+            </ion-button>
+            <ion-button *ngIf="item.estado==='Cerrado'" size="small" class="botones" color="success"
+              (click)="ReporteIngresoMetPagoVendedor(item)">
+              R. Ingreso
+            </ion-button>
+            <ion-button *ngIf="rolDatosAdmi === 'Administrador' && item.estado==='Aperturado'" size="small"
+              class="botones" color="danger" (click)="confirmarBorrarCaja(item.id)">
+              Eliminar
+            </ion-button>
+            <ion-button *ngIf="item.estado==='Aperturado' && item.dniVendedor === dniAdmi" size="small" class="botones" color="warning"
+              (click)="confirmarCerrarCaja(item)">
+              Cerrar Caja
+            </ion-button>
+            <ion-button *ngIf=" rolDatosAdmi === 'Administrador' && item.estado==='Aperturado'" size="small"
+              class="botones" color="primary" (click)="modalAperturaCajaChica('editar',item)">
+              Editar
+            </ion-button>
+          </ion-label>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card> -->
 </ion-content>
