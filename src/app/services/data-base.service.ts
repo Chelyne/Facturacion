@@ -271,6 +271,18 @@ export class DataBaseService {
     });
   }
 
+  guardarReservaFiado(newData: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados').ref.add(newData).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
+
 
   // ----------------------------------------------------------- */
   // ----------------------------------------------------------- */
@@ -739,6 +751,21 @@ export class DataBaseService {
       console.log('no se pudo obtener serie', err);
       throw String('fail');
     });
+  }
+
+  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
   }
   // ----------------------------------------------------------- */
 
