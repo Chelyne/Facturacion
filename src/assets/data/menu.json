@@ -51,6 +51,16 @@
                 "icon": "document-text-outline",
                 "name": "Lista de ventas",
                 "redirecTo": "/lista-de-ventas"
+            },
+            {
+                "icon": "bag-handle-outline",
+                "name": "Ventas Reservadas",
+                "redirecTo": "/reservados"
+            },
+            {
+                "icon": "wallet-outline",
+                "name": "Ventas Fiadas",
+                "redirecTo": "/fiados"
             }
         ]
     },
@@ -85,7 +95,11 @@
     {
         "icon": "stats-chart-outline",
         "name": "Reportes",
-        "sub": [
+        "sub": [{
+                "icon": "receipt-outline",
+                "name": "Compras",
+                "redirecTo": "#"
+            },
             {
                 "icon": "receipt-outline",
                 "name": "Ventas",

@@ -18,9 +18,8 @@ import { ModalVentasPage } from '../../modals/modal-ventas/modal-ventas.page';
 import { BuscadorService } from 'src/app/services/buscador.service';
 import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
-import { GENERAL_CONFIG } from '../../../config/generalConfig';
+import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
 import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/modal-ingresos-egresos.page';
-import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @Component({
@@ -33,7 +32,7 @@ export class PuntoVentaPage implements OnInit {
   sede = this.storage.datosAdmi.sede;
 
   @ViewChild('search', {static: false}) search: any;
-  productos: ProductoInterface[] = null;
+  productos: ProductoInterface[];
   buscando: boolean;
 
   sinResultados: string;
@@ -160,48 +159,34 @@ export class PuntoVentaPage implements OnInit {
   }
 
   AgregarItemDeVenta(prodItem: ProductoInterface){
-
-    if (prodItem.variantes) {
-      this.presentPopoverVariantes(prodItem);
-    } else {
+    if (prodItem.cantStock > 0) {
       let producExist = false;
       const idProdItem: string = prodItem.id;
-
       if (this.listaItemsDeVenta.length > 0) {
         for (const item of this.listaItemsDeVenta) {
           if (idProdItem === item.idProducto){
+            if (item.cantidad < item.producto.cantStock) {
+              console.log(prodItem, item);
               producExist = true;
               item.cantidad += 1;
               item.totalxprod = item.cantidad * item.producto.precio;
+              this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
               break;
+            } else {
+              producExist = true;
+              this.servGlobal.presentToast('No tenemos más en stock', {color: 'danger', duracion: 500, position: 'top'});
+              break;
+            }
           }
         }
       }
-
       if (!producExist){
         this.listaItemsDeVenta.unshift( this.CrearItemDeVenta(prodItem));
+        this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
       }
-
       this.calcularTotalaPagar();
-      this.servGlobal.presentToast('Agregado a lista de venta', {icon: 'cart-outline', duracion: 500, position: 'top'});
-    }
-  }
-
-  async presentPopoverVariantes(prodItem: ProductoInterface) {
-    const popover = await this.popoverController.create({
-      component: PopoverVariantesComponent,
-      cssClass: 'my-custom-class',
-      componentProps: {
-        producto: prodItem
-      },
-      // event: ev,
-      translucent: true
-    });
-    await popover.present();
-
-    const { data } = await popover.onWillDismiss();
-    if (data) {
-      console.log('VAriante seleccionado', data);
+    } else {
+      this.servGlobal.presentToast('No puedes vender productos con stock 0', {color: 'danger'});
     }
   }
 
@@ -318,9 +303,7 @@ export class PuntoVentaPage implements OnInit {
     }
   }
 
-  // ......................................
   // nuevas funcionalidades
-
   AgregaraListaDeEspera(){
     // poner la venta en la lista de espera
     // anadir el array de itemsDeVenta a listaDeVentas
@@ -408,7 +391,7 @@ export class PuntoVentaPage implements OnInit {
     }
   }
 
-  async buscador(ev){
+  buscador(ev){
     this.buscando = true;
 
     const target = ev.detail.value;
@@ -417,15 +400,6 @@ export class PuntoVentaPage implements OnInit {
       this.buscadorService.Buscar(target).then( data => {
         if (data.length){
           this.productos = data;
-
-          /** si todo es buscado por codigo de barra agregar */
-          if (this.productos){
-            if (this.productos.length === 1 && this.buscadorService.isFullStringoOrNamber(target) === 'allNumber' && target.length >= 5 ){
-              console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
-              this.AgregarItemDeVenta(this.productos[0]);
-              this.focusLimpio();
-            }
-          }
         } else {
           this.productos = null;
           this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
@@ -436,24 +410,14 @@ export class PuntoVentaPage implements OnInit {
       this.productos = null;
       this.buscando = null;
     }
-
   }
-
-  // agregarProductoAListaDeVenta(){
-  //   if (this.productos){
-  //     if (this.productos.length === 1 && this.buscadorService.isFullStringoOrNamber(target)){
-  //       console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
-  //       this.AgregarItemDeVenta(this.productos[0]);
-  //     }
-  //   }
-  // }
 
   // limpia el buscador
   limpiarBuscador() {
     this.buscando = null;
   }
 
-  focusLimpio() {
+  focusLimpio(event) {
     this.limpiarBuscador();
     this.productos = null;
     this.search.value = null;

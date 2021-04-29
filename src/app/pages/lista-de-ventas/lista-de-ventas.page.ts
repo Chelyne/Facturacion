@@ -7,8 +7,6 @@ import { LoadingController, MenuController, ToastController } from '@ionic/angul
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from '../../global/global.service';
 import { ProductoInterface } from '../../models/ProductoInterface';
-import * as FileSaver from 'file-saver';
-import {CalcularPorcentaje} from 'src/app/global/funciones-globales';
 
 @Component({
   selector: 'app-lista-de-ventas',
@@ -31,19 +29,7 @@ export class ListaDeVentasPage implements OnInit {
   buscando;
 
   loading;
-  enviroment = '';
 
-  totalBoletas = 0;
-  totalFacturas = 0;
-  totalAnulados = 0;
-
-  totalAceptados = 0;
-  totalRechazados = 0;
-  notasCDR = [];
-  notasCDRAnulado = [];
-
-  // beta o produccion
-  activo = false;
   constructor(
     private dataApi: DataBaseService,
     private storage: StorageService,
@@ -54,13 +40,14 @@ export class ListaDeVentasPage implements OnInit {
     private servGlobal: GlobalService
   ) {
     this.ventasForm = this.createFormGroup();
-    this.setEnviroment();
    }
 
   ngOnInit() {
     this.menuCtrl.enable(true);
     // this.ObtenerVentas();
   }
+
+
 
   createFormGroup() {
     return new FormGroup({
@@ -87,85 +74,22 @@ export class ListaDeVentasPage implements OnInit {
     // console.log(this.ventasForm.value.fechadeventa);
     this.fechaventaDDMMYYYY = this.ventasForm.value.fechadeventa;
     console.log(this.fechaventaDDMMYYYY, this.fechaventaYYYYMMDD);
-    this.dataApi.obtenerVentasPorDiaBoletaFacturaObs(this.sede, this.ventasForm.value.fechadeventa).subscribe(data => {
+    this.dataApi.obtenerVentasPorDiaObs(this.sede, this.ventasForm.value.fechadeventa).subscribe(data => {
       if (data.length > 0) {
         this.listaDeVentas = data;
         console.log(this.listaDeVentas);
-        // this.obtenerListaProductosDeVenta(this.listaDeVentas).then( data => console.log(data))
 
         this.sinDatos = false;
         this.buscando = false;
-
-        this.generarTotales(this.listaDeVentas);
       } else {
-        this.listaDeVentas = [];
         this.sinDatos = true;
         this.buscando = false;
-
-        this.totalBoletas = 0;
-        this.totalFacturas = 0;
-        this.totalAnulados = 0;
-
-        this.totalAceptados = 0;
-        this.totalRechazados = 0;
-        this.notasCDR = [];
-        this.notasCDRAnulado = [];
       }
     });
 
     // console.log('hola', this.sedes);
     // console.log('ventas', this.fechaventas);
     // console.log('listaventas', this.listaDeVentas);
-  }
-
-  generarTotales(ventas: VentaInterface[]) {
-    this.totalBoletas = 0;
-    this.totalFacturas = 0;
-    this.totalAnulados = 0;
-
-    this.totalAceptados = 0;
-    this.totalRechazados = 0;
-    this.notasCDR = [];
-    this.notasCDRAnulado = [];
-    if (ventas && ventas.length) {
-      ventas.forEach(venta => {
-        if (venta.tipoComprobante === 'boleta') {
-          this.totalBoletas++;
-        }
-        if (venta.tipoComprobante === 'factura') {
-          this.totalFacturas++;
-        }
-        if (venta.estadoVenta === 'anulado') {
-          this.totalAnulados++;
-        }
-
-        if (venta.cdr && venta.cdr.sunatResponse.success) {
-          this.totalAceptados++;
-        }
-
-        if (venta.cdr && !venta.cdr.sunatResponse.success) {
-          this.totalRechazados++;
-        }
-
-        // tslint:disable-next-line:max-line-length
-        if (venta.cdr && !venta.cdr.sunatResponse.error && venta.cdr.sunatResponse.cdrResponse.notes && venta.cdr.sunatResponse.cdrResponse.notes.length) {
-          const data = {
-            boleta: venta.cdr.sunatResponse.cdrResponse.id,
-            // notas: venta.cdr.sunatResponse.cdrResponse.notes
-          };
-          this.notasCDR.push(data);
-        }
-
-        // tslint:disable-next-line:max-line-length
-        if (venta.cdrAnulado && !venta.cdr.sunatResponse.error && venta.cdrAnulado.cdr.sunatResponse.cdrResponse.notes && venta.cdrAnulado.cdr.sunatResponse.cdrResponse.notes.length) {
-          const data = {
-            boleta: venta.cdrAnulado.cdr.sunatResponse.cdrResponse.id,
-            // notas: venta.cdrAnulado.cdr.sunatResponse.cdrResponse.notes
-          };
-          this.notasCDRAnulado.push(data);
-        }
-      });
-    }
   }
 /* -------------------------------------------------------------------------- */
 /*                           obtener lista de ventas                          */
@@ -224,28 +148,22 @@ export class ListaDeVentasPage implements OnInit {
   }
 
   async enviarComprobantesDelDia() {
-    let maximo = 0;
-    let index = 0;
-
     /**
      * @PASO1 :Enviar boletas y factura a SUNAT
      */
     const lista = [...this.listaDeVentas];
-    maximo = lista.length;
 
     if (lista.length) {
 
       await this.presentLoading('Enviando comprobantes, Por favor espere...');
 
-
       for (const venta of lista) {
-        index += 1;
+
         console.log('VENTA_A_SER_ENVIADA', venta);
 
         let response: any;
 
         if ((venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura') && !venta.cdr) {
-          CalcularPorcentaje(index, maximo);
 
           response = await this.apiPeru.enviarASunatAdaptador(venta).catch( err => err);
 
@@ -265,16 +183,11 @@ export class ListaDeVentasPage implements OnInit {
        * @PASO2 :Enviar notas de credito
        */
       const lista2 = [...this.listaDeVentas];
-      maximo = lista.length;
-      index = 0;
 
       for (const venta of lista2) {
-        index += 1;
-
         let response: any;
         if (venta.estadoVenta === 'anulado' && venta.cdr && venta.cdr.sunatResponse.success) {
           if (!venta.cdrAnulado){
-            CalcularPorcentaje(index, maximo);
             response = await this.apiPeru.enviarNotaDeCreditoAdaptador(venta);
           }
         } else {
@@ -304,25 +217,6 @@ export class ListaDeVentasPage implements OnInit {
 
   }
 
-  async setEnviroment(){
-    this.enviroment = await this.apiPeru.obtenerEnviroment().then((env) => env).catch(() => ('INVALID_ENVIROMENT'));
-    if (this.enviroment === 'beta') {
-      this.activo = false;
-    } else if (this.enviroment === 'produccion') {
-      this.activo = true;
-    }
-  }
-
-  async cambiarBetaProduccion(){
-    this.enviroment = null;
-    this.enviroment = await this.apiPeru.toggleEnviromentEmpresa().then((env) => env).catch(() => ('INVALID_ENVIROMENT'));
-    if (this.enviroment === 'beta') {
-      this.activo = false;
-    } else if (this.enviroment === 'produccion') {
-      this.activo = true;
-    }
-  }
-
   // async obtenerListaVentas() {
   //   const dia =  formatDate(new Date(), 'dd-MM-yyyy', 'en');
   //   console.log(dia);
@@ -334,18 +228,6 @@ export class ListaDeVentasPage implements OnInit {
   //   });
   //   return promesa;
   // }
-
-  formatearNotaCredito() {
-    const lista = [...this.listaDeVentas];
-    this.apiPeru.formatearVentas(lista);
-  }
-
-  enviarNotaCredito(venta: VentaInterface) {
-    this.apiPeru.enviarNotaDeCreditoAdaptador(venta).then(details => {
-      console.log(details);
-      this.servGlobal.presentToast('Nota de credito enviado, detalles: ' + details, {color: 'success'});
-    });
-  }
 
   async presentToast(mensaje: string, colors?: string, icono?: string) {
     const toast = await this.toastController.create({
@@ -368,35 +250,5 @@ export class ListaDeVentasPage implements OnInit {
   enviarResumenDiario(){
     console.log(this.fechaventas);
     this.apiPeru.formatearResumenDiario(this.listaDeVentas, this.fechaventaYYYYMMDD);
-  }
-
-  async descargarZIP(venta: VentaInterface) {
-    await this.presentLoading('Descargando...');
-    const binaryString = window.atob(venta.cdr.sunatResponse.cdrZip);
-    const binaryLen = binaryString.length;
-    const ab = new ArrayBuffer(binaryLen);
-    const ia = new Uint8Array(ab);
-    for (let i = 0; i < binaryLen; i++) {
-      ia[i] = binaryString.charCodeAt(i);
-    }
-    // tslint:disable-next-line:prefer-const
-    let bb: any = new Blob([ab]);
-    bb.lastModifiedDate = new Date();
-    bb.name = 'archive.zip';
-    // bb.type = 'zip';
-    // return bb;
-    this.loading.dismiss();
-    FileSaver.saveAs(bb, venta.serieComprobante + '-' + venta.numeroComprobante + '.zip');
-  }
-
-  async descargarXML(venta: VentaInterface) {
-    await this.presentLoading('Descargando...');
-    const fileToExport = new Blob([venta.cdr.xml], {type: 'text/xml'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(fileToExport);
-    a.target = '_blank';
-    a.download = venta.serieComprobante + '-' + venta.numeroComprobante + '.xml';
-    this.loading.dismiss();
-    a.click();
   }
 }

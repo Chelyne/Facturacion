@@ -33,7 +33,7 @@
     <ion-grid>
       <ion-row>
         <ion-col size="8">
-          <ion-searchbar (ionFocus)="focusLimpio()" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
+          <ion-searchbar (ionFocus)="focusLimpio($event)" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
             #search placeholder="Buscar producto" inputmode="text" debounce="800"></ion-searchbar>
         </ion-col>
         <ion-col size="4">
@@ -80,6 +80,12 @@
                   <ion-badge>
                     <ion-label color="light">{{prod.subCategoria | titlecase}}</ion-label>
                   </ion-badge>
+                  <ion-badge color="secondary">
+                    <ion-label color="light">{{prod.codigo | titlecase}}</ion-label>
+                  </ion-badge>
+                  <ion-badge color="medium">
+                    <ion-label color="light">Stock: {{prod.cantStock}}</ion-label>
+                  </ion-badge>
                 </ion-col>
                 <ion-col size-xs="4" class="ion-text-center" style="border-left: solid 1px grey;">
                   <ion-label style="font-size: 3vh;"><span style="font-size: 15px;">S/.</span>{{prod.precio | number:
@@ -107,7 +113,7 @@
           </div>
           <ion-grid class="categorias">
             <ion-row>
-              <ion-col size-lg="6" size-md="6" size-sm="6" size-xs="6" *ngFor="let categoria of categorias">
+              <ion-col size-lg="3" size-md="3" size-sm="6" size-xs="6" *ngFor="let categoria of categorias">
                 <ion-card (click)="listaProductosCategoria(categoria.categoria)">
                   <img *ngIf="categoria.img" [src]="categoria.img" alt="">
                   <img *ngIf="!categoria.img" src="../../../assets/img/categoria_default.png" alt="">
@@ -141,6 +147,12 @@
                 <ion-card mode="ios" (click)="AgregarItemDeVenta(producto)">
                   <img *ngIf="producto.img" src="{{producto.img}}" alt="">
                   <img *ngIf="!producto.img" src="../../../assets/img/producto_default.png" alt="">
+                  <ion-badge color="secondary">
+                    <ion-label color="light">{{producto.codigo | titlecase}}</ion-label>
+                  </ion-badge>
+                  <ion-badge color="medium">
+                    <ion-label color="light">Stock: {{producto.cantStock}}</ion-label>
+                  </ion-badge>
                   <ion-card-title>{{producto.nombre | titlecase}}
                   </ion-card-title>
                   <ion-card-subtitle>{{producto.cantidad}} {{producto.medida}}</ion-card-subtitle>
@@ -156,10 +168,10 @@
         <ion-header class="ion-no-border">
           <ion-toolbar color="light">
             <ion-buttons slot="start">
-              <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="AgregaraListaDeEspera()" color="secondary">
+              <ion-button title="Congelar venta para despues" [disabled]="listaItemsDeVenta.length===0" (click)="AgregaraListaDeEspera()" color="secondary">
                 <ion-icon slot="icon-only" name="snow-outline"></ion-icon>
               </ion-button>
-              <ion-button (click)="modalCongelados()" color="danger">
+              <ion-button title="Descongelar venta" (click)="modalCongelados()" color="danger">
                 <ion-icon slot="icon-only" name="flame-outline"></ion-icon>
               </ion-button>
             </ion-buttons>
@@ -168,9 +180,14 @@
                 <ion-icon slot="icon-only" name="bag-handle-outline"></ion-icon>
               </ion-button>
             </ion-buttons>
+            <ion-buttons slot="end">
+              <ion-button title="FIAR productos de la lista de venta" [disabled]="listaItemsDeVenta.length===0" (click)="reservarFiar('fiar')" color="tertiary">
+                <ion-icon slot="icon-only" name="wallet-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
             <hr slot="end" class="separadorExtra">
             <ion-buttons slot="end">
-              <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="QuitarListaDeVenta()" color="danger">
+              <ion-button title="Quitar todos los items de la lista" [disabled]="listaItemsDeVenta.length===0" (click)="QuitarListaDeVenta()" color="danger">
                 <ion-icon slot="icon-only" name="trash-bin"></ion-icon>
               </ion-button>
             </ion-buttons>

@@ -14,8 +14,6 @@ import * as FileSaver from 'file-saver';
 import { timer } from 'rxjs';
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
-import { GenerarComprobanteService } from '../../services/generar-comprobante.service';
-import { formatearDateTime } from '../../global/funciones-globales';
 
 @Component({
   selector: 'app-reporte-ventas',
@@ -29,9 +27,6 @@ export class ReporteVentasPage implements OnInit {
 
   contador = 0;
   contadorXML = 0;
-  mesActual;
-  meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-  fechaActual;
   constructor(
                private dataApi: DataBaseService,
                private globalSrv: GlobalService,
@@ -39,16 +34,13 @@ export class ReporteVentasPage implements OnInit {
                private menuCtrl: MenuController,
                private popoverCtrl: PopoverController,
                private storage: StorageService,
-               private reportesservice: ReportesService,
-               private comprobanteSrv: GenerarComprobanteService,
+               private reportesservice: ReportesService
               ) {
                 this.ventasDiaForm = this.createFormGroup();
               }
 
   ngOnInit() {
     this.menuCtrl.enable(true);
-    this.mesActual = this.meses[moment().month()];
-    this.fechaActual = formatearDateTime('YYYY-MM-DD');
     // this.ObtenerVentas();
   }
 
@@ -60,7 +52,7 @@ export class ReporteVentasPage implements OnInit {
 
   ObtenerVentasDia(ev: any) {
     if (isNullOrUndefined(this.ventasDiaForm.value.fechadeventa)) {
-      this.globalSrv.presentToast('Ingrese Fecha', {color: 'warning', position: 'bottom'});
+      this.globalSrv.presentToast('Ingrese Fecha', {color: 'warning', position: 'top'});
 
     }else {
       this.ventasDiaForm.value.fechadeventa = this.ventasDiaForm.value.fechadeventa.split('-').reverse().join('-');
@@ -97,7 +89,7 @@ export class ReporteVentasPage implements OnInit {
       sus.unsubscribe();
       console.log(data);
       if (data.length === 0){
-        this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'bottom'});
+        this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
       }else{
         for (const datos of data) {
           const formato: any = {
@@ -108,6 +100,7 @@ export class ReporteVentasPage implements OnInit {
             Stock: datos.cantStock ? datos.cantStock  : null,
             Categoria: datos.subCategoria ? datos.subCategoria : null,
             'precio de Compra': datos.precioCompra ? datos.precioCompra : null,
+            'precio de Venta': datos.precio ? datos.precio : null,
             Estado: null
           };
           dataExcel.push(formato);
@@ -139,7 +132,7 @@ export class ReporteVentasPage implements OnInit {
         }
         if (contador === 31) {
         if (!this.arrayMes.length) {
-          this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'bottom'});
+          this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
 
         } else {
           // tslint:disable-next-line:no-shadowed-variable
@@ -164,47 +157,6 @@ export class ReporteVentasPage implements OnInit {
                 }
               });
             }
-          }
-        }
-        }
-      });
-    }
-  }
-
-  async ObtenerVentasMesAnioDescargarComprobantes(mes: number, anio: number) {
-    console.log(mes, anio);
-    this.arrayMes = [];
-    let formato: string;
-    for (let contador = 1 ; contador <= 31; contador++) {
-      formato = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
-      await this.dataApi.obtenerVentasPorDia(this.sede.toLocaleLowerCase(), formato).then(async (res: any) => {
-        if (res.length === 0) {
-          console.log('no hay datos de dia', contador );
-        }else {
-          console.log('datos de dia', contador );
-          this.arrayMes = [...this.arrayMes, ...res];
-        }
-        if (contador === 31) {
-        if (!this.arrayMes.length) {
-          this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'bottom'});
-
-        } else {
-          // tslint:disable-next-line:no-shadowed-variable
-          let contadorarray = 0;
-          let ContadorBoletas = 0;
-
-          for (const venta of this.arrayMes) {
-            contadorarray++;
-            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura') {
-              ContadorBoletas++ ;
-              await this.comprobanteSrv.generarComprobante(venta);
-            }
-            if (contadorarray === this.arrayMes.length) {
-              console.log(this.arrayMes);
-              console.log('BOLEEETAS: ', ContadorBoletas);
-              this.globalSrv.presentToast('se descarganron todos los comprobantes' + ContadorBoletas);
-
-              }
           }
         }
         }
@@ -242,7 +194,7 @@ export class ReporteVentasPage implements OnInit {
     let dataExcel = [];
     if (data.length === 0) {
       console.log('toast de no hay datos');
-      this.globalSrv.presentToast('No existe datos del mes ', {color: 'danger', position: 'bottom'});
+      this.globalSrv.presentToast('No existe datos del mes ', {color: 'danger', position: 'top'});
     }else {
       let contador = 0;
       console.log('datos', data);

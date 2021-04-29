@@ -1,4 +1,3 @@
-import { VariantesInterface } from './variantes';
 export interface ProductoInterface {
     id?: string;
     img?: string;
@@ -18,7 +17,6 @@ export interface ProductoInterface {
     marca?: string;
     codigo?: string;
     codigoBarra?: string;
-    fechaRegistro?: string|{seconds?: number, nanoseconds?: number }|Date;
+    fechaTimeRegistro?: string|{seconds?: number, nanoseconds?: number }|Date;
     fechaDeVencimiento?: string|{seconds?: number, nanoseconds?: number }|Date;
-    variantes?: VariantesInterface[];
 }

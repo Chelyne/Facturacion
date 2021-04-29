@@ -9,7 +9,7 @@ import * as moment from 'moment';
 import jsPDF from 'jspdf';
 import { NgxQrcodeElementTypes, NgxQrcodeErrorCorrectionLevels, QrcodeComponent } from '@techiediaries/ngx-qrcode';
 import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
-import { GENERAL_CONFIG } from '../../../config/generalConfig';
+import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
 import { DataBaseService } from '../../services/data-base.service';
 import { formatearDateTime } from '../../global/funciones-globales';
 
@@ -103,12 +103,7 @@ export class ModalVentasPage implements OnInit {
   }
 
   convertirMayuscula(letra: string) {
-    const textoAreaDividido = letra.split(' ');
-    let letraCompleta = '';
-    for (const iterator of textoAreaDividido) {
-      letraCompleta = letraCompleta + iterator.charAt(0).toUpperCase() + iterator.slice(1) + ' ';
-    }
-    return letraCompleta;
+    return letra.charAt(0).toUpperCase() + letra.slice(1);
   }
 
   calcularIGVincluido(montoTotalPagar: number){
@@ -184,13 +179,12 @@ export class ModalVentasPage implements OnInit {
           let index = 39;
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 7 + 30 + 14]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+          doc.setFontSize(6);
           doc.setFont('helvetica');
-          doc.setFontSize(5.4);
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
           doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-          doc.setFontSize(6);
           doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].direccion.telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -248,7 +242,7 @@ export class ModalVentasPage implements OnInit {
           doc.text(this.generarmensaje(typoAccion, venta.estadoVenta), 22.5, index + 2, {align: 'center'});
           index = index + 2;
           doc.setFontSize(4);
-          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.com\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.tooby.com\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           // doc.save('tiket' + '.pdf');
           doc.autoPrint();
@@ -283,13 +277,12 @@ export class ModalVentasPage implements OnInit {
           // tslint:disable-next-line:no-shadowed-variable
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+          doc.setFontSize(6);
           doc.setFont('helvetica');
-          doc.setFontSize(5.4);
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
           doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-          doc.setFontSize(6);
           doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].direccion.telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -352,7 +345,7 @@ export class ModalVentasPage implements OnInit {
           doc.text(this.generarmensaje(typoAccion, venta.estadoVenta), 22.5, index + 2, {align: 'center'});
           index = index + 2;
           doc.setFontSize(4);
-          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.com\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.tooby.com\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           // doc.save('tiket' + '.pdf');
           doc.autoPrint();
@@ -385,13 +378,12 @@ export class ModalVentasPage implements OnInit {
           // tslint:disable-next-line:no-shadowed-variable
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 9 + 24 + 12]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+          doc.setFontSize(6);
           doc.setFont('helvetica');
-          doc.setFontSize(5.4);
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
           doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-          doc.setFontSize(6);
           doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].direccion.telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Nota de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -461,8 +453,8 @@ export class ModalVentasPage implements OnInit {
           doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 19, {align: 'center'}); // 13
           doc.text('DOCUMENTO NO VALIDO PARA SUNAT', 22.5, index + 21, {align: 'center'});
           doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
-          doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
-          index = index + 24;
+          // doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
+          // index = index + 24;
           // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
           // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
           // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});

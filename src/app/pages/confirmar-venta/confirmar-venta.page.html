@@ -71,7 +71,8 @@
       <ion-col class="detallesVenta" size="12" size-lg="7" size-md="7" size-sm="12" size-xs="12">
         <ion-grid>
           <ion-row>
-            <ion-col size="5">
+            <!-- ACTIVAR DESPUES -->
+            <!-- <ion-col size="5">
               <ion-item *ngIf="venta" lines="none">
                 <ion-button  *ngIf="tipoComprobante!=='factura'" fill="outline" (click)="SeleccionarComprobante('factura')">
                   <ion-label color="primary">Factura</ion-label>
@@ -85,14 +86,15 @@
                 <ion-button *ngIf="tipoComprobante==='boleta'" (click)="SeleccionarComprobante('boleta')">
                   <ion-label color="light">Boleta</ion-label>
                 </ion-button>
-                <!-- <ion-button color="light" *ngIf="tipoComprobante!=='n. venta'" fill="outline" (click)="SeleccionarComprobante('n. venta')">
-                  <ion-label color="light">N. Venta</ion-label>
-                </ion-button>
-                <ion-button color="light" *ngIf="tipoComprobante==='n. venta'" (click)="SeleccionarComprobante('n. venta')">
-                  <ion-label color="light">N. Venta</ion-label>
-                </ion-button> -->
               </ion-item>
-            </ion-col>
+            </ion-col> -->
+                              <!-- QUITDO PRA ESCONDER -->
+                              <!-- <ion-button color="light" *ngIf="tipoComprobante!=='n. venta'" fill="outline" (click)="SeleccionarComprobante('n. venta')">
+                                <ion-label color="light">N. Venta</ion-label>
+                              </ion-button>
+                              <ion-button color="light" *ngIf="tipoComprobante==='n. venta'" (click)="SeleccionarComprobante('n. venta')">
+                                <ion-label color="light">N. Venta</ion-label>
+                              </ion-button> -->
             <!-- <ion-col size="2" >
               <ion-item lines="none" class="boton-superior" (click)="SeleccionarComprobante('FACTURA')" [color]="tipoComprobante=='FACTURA'?'primary':''">
                 <ion-label>FACTURA</ion-label>
@@ -113,7 +115,14 @@
                 <ion-label>{{serieComprobante}}</ion-label>
               </ion-item>
             </ion-col>
-            <ion-col size="2">
+            <ion-col *ngIf="venta && venta.extra && venta.extra.adelanto">
+              <ion-item lines="none">
+                <ion-badge>
+                  <ion-label color="light">Adelanto: s/. {{(venta && venta.extra.adelanto) ? venta.extra.adelanto.toFixed() : ''}}</ion-label>
+                </ion-badge>
+              </ion-item>
+            </ion-col>
+            <!-- <ion-col size="2">
               <ion-item lines="none">
                 <ion-buttons>
                   <ion-button  class="notaVenta" fill="clear" [disabled]="generandoPago"  (click)="finalizarNotaVenta()">
@@ -121,7 +130,7 @@
                   </ion-button>
                 </ion-buttons>
               </ion-item>
-            </ion-col>
+            </ion-col> -->
             <ion-col size="3" >
               <ion-item lines="none" >
                 <ion-back-button text="Regresar" color="primary" defaultHref="punto-venta"></ion-back-button>
@@ -187,7 +196,7 @@
         <ion-card style="text-align:center" >
           <ion-item lines="none" color="light">
             <ion-label>Total con Descuento</ion-label>
-            <ion-card-title slot="end">S/. {{importeTotal| number: '1.2'}}</ion-card-title>
+            <ion-card-title slot="end">S/. {{importeTotal | number: '1.2'}}</ion-card-title>
           </ion-item>
           <ion-grid>
             <ion-row class="ion-justify-content-center ion-align-items-center">
@@ -275,12 +284,24 @@
 
         <ion-card style="text-align:center" >
           <ion-grid>
-            <ion-row class="ion-justify-content-center ion-align-items-center">
+            <ion-row *ngIf="venta && venta.extra" class="ion-justify-content-center ion-align-items-center">
+              <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
+                <ion-card-subtitle color="primary">Adelanto</ion-card-subtitle>
+                <ion-card-title *ngIf="vuelto>=0">S/. {{(venta.extra.adelanto) | number: '1.2'}}</ion-card-title>
+                <ion-card-title *ngIf="0>vuelto" style="color:red"> Falta {{vuelto}}</ion-card-title>
+              </ion-col>
+              <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
+                <ion-card-subtitle color="primary">Falta Pagar</ion-card-subtitle>
+                <ion-card-title *ngIf="vuelto>=0">S/. {{(importeNeto - venta.extra.adelanto) | number: '1.2'}}</ion-card-title>
+                <ion-card-title *ngIf="0>vuelto" style="color:red"> Falta {{vuelto}}</ion-card-title>
+              </ion-col>
+            </ion-row>
+            <ion-row *ngIf="venta && !venta.extra" class="ion-justify-content-center ion-align-items-center">
               <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
                 <form [formGroup]="formPago">
                   <ion-card-subtitle color="primary">Ingrese Monto</ion-card-subtitle>
                   <ion-card-title>
-                    <ion-input [disabled]="tipoPago==='tarjeta'" type="text" formControlName="montoIngreso" placeholder="00.00" (keyup)="calcularVuelto()"></ion-input>
+                    <ion-input [readonly]="venta && venta.extra && venta.extra.adelanto" [disabled]="tipoPago==='tarjeta'" type="text" formControlName="montoIngreso" placeholder="00.00" (keyup)="calcularVuelto()"></ion-input>
                   </ion-card-title>
                   <div class="alertDanger" *ngIf="montoIngreso.invalid && (montoIngreso.dirty || montoIngreso.touched)">
                     <div class="mensajeError" *ngIf="montoIngreso.errors.required">
@@ -298,7 +319,7 @@
                 <ion-card-title *ngIf="0>vuelto" style="color:red"> Falta {{vuelto}}</ion-card-title>
               </ion-col>
             </ion-row>
-            <ion-row class='row-buttons'>
+            <ion-row class='row-buttons' *ngIf="venta && !venta.extra">
               <ion-col size="12">
                 <ion-item lines="none">
                   <!-- <ion-content> -->
@@ -375,7 +396,7 @@
                 </ion-button>
               </ion-col>
               <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
-                <ion-button [disabled]="generandoPago" expand="block" color="primary" [disabled]="0>vuelto" (click)="generarPago()">
+                <ion-button [disabled]="generandoPago" expand="block" color="success" [disabled]="0>vuelto" (click)="finalizarNotaVenta()">
                   <ion-label color="light">Confirmar venta</ion-label>
                 </ion-button>
               </ion-col>

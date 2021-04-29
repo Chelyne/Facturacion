@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { fromEvent } from 'rxjs';
 import { ItemDeVentaInterface } from 'src/app/models/venta/item-de-venta';
+import { GlobalService } from '../../global/global.service';
 
 @Component({
   selector: 'app-producto-venta',
@@ -26,7 +27,7 @@ export class ProductoVentaComponent implements OnInit {
 
 
 
-  constructor() {
+  constructor(private servGlobal: GlobalService) {
     // this.formVenta = this.createFormVenta();
     // console.log("se creo el modulo venta");
   }
@@ -102,16 +103,31 @@ export class ProductoVentaComponent implements OnInit {
   // }
 
   cambioCantidad(){
-    this.itemDeVenta.cantidad = this.formVenta.value.cantidad ? parseInt(this.formVenta.value.cantidad, 10) : 0;
-    this.itemDeVenta.montoNeto = this.itemDeVenta.cantidad * this.itemDeVenta.producto.precio;
-    // this.itemDeVenta.porcentajeDescuento = this.formVenta.value.porcentaje ? parseFloat(this.formVenta.value.porcentaje) : 0;
-    this.itemDeVenta.descuentoProducto = this.calcularPorcentaje(this.itemDeVenta.montoNeto, this.itemDeVenta.porcentajeDescuento);
-    this.itemDeVenta.totalxprod = this.itemDeVenta.montoNeto - this.itemDeVenta.descuentoProducto;
+    if (this.formVenta.value.cantidad <= this.itemDeVenta.producto.cantStock) {
+      this.itemDeVenta.cantidad = this.formVenta.value.cantidad ? parseInt(this.formVenta.value.cantidad, 10) : 0;
+      this.itemDeVenta.montoNeto = this.itemDeVenta.cantidad * this.itemDeVenta.producto.precio;
+      // this.itemDeVenta.porcentajeDescuento = this.formVenta.value.porcentaje ? parseFloat(this.formVenta.value.porcentaje) : 0;
+      this.itemDeVenta.descuentoProducto = this.calcularPorcentaje(this.itemDeVenta.montoNeto, this.itemDeVenta.porcentajeDescuento);
+      this.itemDeVenta.totalxprod = this.itemDeVenta.montoNeto - this.itemDeVenta.descuentoProducto;
 
-    this.emitirCambioDePropiedades();
-    // setTimeout( () =>  this.emitirCambioDePropiedades()
-    // , 500);
-    console.log('cambioCantidad', this.itemDeVenta);
+      this.emitirCambioDePropiedades();
+      // setTimeout( () =>  this.emitirCambioDePropiedades()
+      // , 500);
+      console.log('cambioCantidad', this.itemDeVenta);
+    } else {
+      this.formVenta.setControl('cantidad', new FormControl(this.itemDeVenta.producto.cantStock, [Validators.required, Validators.pattern('[0-9]+')]));
+      this.itemDeVenta.cantidad = this.itemDeVenta.producto.cantStock;
+      this.itemDeVenta.montoNeto = this.itemDeVenta.cantidad * this.itemDeVenta.producto.precio;
+      // this.itemDeVenta.porcentajeDescuento = this.formVenta.value.porcentaje ? parseFloat(this.formVenta.value.porcentaje) : 0;
+      this.itemDeVenta.descuentoProducto = this.calcularPorcentaje(this.itemDeVenta.montoNeto, this.itemDeVenta.porcentajeDescuento);
+      this.itemDeVenta.totalxprod = this.itemDeVenta.montoNeto - this.itemDeVenta.descuentoProducto;
+
+      this.emitirCambioDePropiedades();
+      // setTimeout( () =>  this.emitirCambioDePropiedades()
+      // , 500);
+      console.log('cambioCantidad', this.itemDeVenta);
+      this.servGlobal.presentToast('No hay más en stock', {color: 'danger', position: 'top'});
+    }
   }
 
   cambioPorcentaje(){

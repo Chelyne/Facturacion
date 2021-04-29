@@ -5,13 +5,7 @@ import { AngularFireStorage } from '@angular/fire/storage';
 import { DatePipe } from '@angular/common';
 import { isNullOrUndefined } from 'util';
 
-import { GlobalService } from '../../global/global.service';
-import { VariantesInterface } from '../../models/variantes';
-import { ProductoInterface } from '../../models/ProductoInterface';
-import { MEDIDAS } from 'src/config/medidasConfig';
-import { DataBaseService } from '../../services/data-base.service';
-import { StorageService } from '../../services/storage.service';
-import { CategoriaInterface } from '../../models/CategoriaInterface';
+import { MEDIDAS } from 'src/app/configs/medidasConfig';
 
 
 @Component({
@@ -21,12 +15,9 @@ import { CategoriaInterface } from '../../models/CategoriaInterface';
   providers: [DatePipe]
 })
 export class EditarProductoPage implements OnInit {
-  sede = this.storage.datosAdmi.sede;
   medidas = MEDIDAS;
 
-  @Input() dataProducto: ProductoInterface;
-  listaDeVariantes: VariantesInterface[] = [];
-  listaDeCategorias: CategoriaInterface[] = [{categoria: 'escritorios'}];
+  @Input()dataProducto;
 
   // ----------------
   processing: boolean;
@@ -44,37 +35,11 @@ export class EditarProductoPage implements OnInit {
     private modalCtrl: ModalController,
     private datePipe: DatePipe,
     private firebaseStorage: AngularFireStorage,
-    private loadingController: LoadingController,
-    private globalservice: GlobalService,
-    private dataApi: DataBaseService,
-    private storage: StorageService
-  ) {
-  }
+    private loadingController: LoadingController
+  ) {}
 
   ngOnInit() {
-    this.listaDeCategorias.push({categoria: this.dataProducto.subCategoria});
     this.updateForm = this.createFormGroup();
-    console.log(this.dataProducto);
-    if (this.dataProducto.variantes && this.dataProducto.variantes.length) {
-      this.listaDeVariantes = [...this.dataProducto.variantes];
-    } else {
-      this.listaDeVariantes = [];
-    }
-  }
-
-  ionViewWillEnter() {
-    this.ObtenerCategorias();
-  }
-
-  // obtener lista de categorias
-  ObtenerCategorias(){
-    this.dataApi.obtenerListaCategorias(this.sede).subscribe(data => {
-      if (data.length) {
-        this.listaDeCategorias = data;
-      } else {
-        this.globalservice.presentToast('Por favor agregue un categoria para agregar productos');
-      }
-    });
   }
 
     // --------------------------
@@ -225,22 +190,18 @@ export class EditarProductoPage implements OnInit {
     }
     if (this.updateForm.valid) {
       this.updateForm.value.nombre = this.updateForm.value.nombre.toLowerCase();
-      const productoUpdate: ProductoInterface = this.updateForm.value;
-      if (this.listaDeVariantes.length) {
-        productoUpdate.variantes = this.listaDeVariantes;
-      }
       if (this.image) {
         this.presentLoading();
         this.uploadImages(this.image).then (url => {
-          productoUpdate.img = url;
+          this.updateForm.value.img = url;
           this.modalCtrl.dismiss({
-            producto: productoUpdate
+            producto: this.updateForm.value
           });
           this.loading.dismiss();
         });
       } else {
         this.modalCtrl.dismiss({
-          producto: productoUpdate
+          producto: this.updateForm.value
         });
       }
     } else {
@@ -267,32 +228,6 @@ export class EditarProductoPage implements OnInit {
         reject(err);
       });
     });
-  }
-
-  agregarVariante(medida, factor, precio) {
-    console.log(medida);
-    if (!medida.value || !factor.value || !precio.value) {
-      this.globalservice.presentToast('Completa todos los campos', {position: 'middle'});
-    } else {
-      const item = {
-        medida: medida.value,
-        factor: factor.value,
-        precio: precio.value
-      };
-      medida.value = '';
-      factor.value = '';
-      precio.value = '';
-      medida.setFocus();
-      console.log(item);
-      this.listaDeVariantes.push(item);
-    }
-  }
-
-  quitarVariante(item) {
-    const i = this.listaDeVariantes.indexOf( item );
-    if ( i !== -1 ) {
-      this.listaDeVariantes.splice( i, 1 );
-    }
   }
 
   cerrarModal() {

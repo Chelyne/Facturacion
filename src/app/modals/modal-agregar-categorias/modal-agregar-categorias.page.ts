@@ -144,10 +144,12 @@ export class ModalAgregarCategoriasPage implements OnInit {
   createFormGroup() {
     return new FormGroup({
       categoria: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(45)]),
+      letraCategoria: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(3)]),
     });
   }
 
   get categoria() {return this.categoriaForm.get('categoria'); }
+  get letraCategoria() {return this.categoriaForm.get('letraCategoria'); }
 
 
   async guardarCategoria(){

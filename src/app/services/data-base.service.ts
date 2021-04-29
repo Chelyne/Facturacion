@@ -10,10 +10,6 @@ import { formatDate } from '@angular/common';
 import { ProveedorInterface } from '../models/proveedor';
 import { AdmiInterface } from '../models/AdmiInterface';
 import { formatearDateTime } from '../global/funciones-globales';
-import { EmpresaInterface } from 'src/app/models/api-peru/empresa';
-import { CDRInterface } from 'src/app/models/api-peru/cdr-interface';
-import { ContadorDeSerieInterface } from 'src/app/models/serie';
-import { ItemDeVentaInterface } from '../models/venta/item-de-venta';
 
 @Injectable({
   providedIn: 'root'
@@ -23,10 +19,23 @@ export class DataBaseService {
   constructor(private afs: AngularFirestore) { }
 
   // ----------------------------------------------------------- */
-  //                          ANCHOR GUARDAR                            */
+  //                          GUARDAR                            */
   // ----------------------------------------------------------- */
+  guardarReservaFiado(newData: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados').ref.add(newData).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
+
   guardarCategoria(newCategoria: CategoriaInterface, sede: string) {
     const sede1 =  sede.toLocaleLowerCase();
+    newCategoria.correlacionCategoria = 0;
     return this.afs.collection('sedes').doc(sede1).collection('categorias').ref.add(newCategoria).then(data => {
       if (data.id) {
         return data.id;
@@ -51,23 +60,17 @@ export class DataBaseService {
     });
   }
 
-  async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string, correlacionActual: number) {
+  async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string, categoria: CategoriaInterface) {
     const correlacion = parseInt(newProducto.codigo, 10);
     const arrayNombre = newProducto.nombre.toLowerCase().split(' ');
     newProducto.arrayNombre = arrayNombre;
     console.log('GYARDAR: ', newProducto);
     this.guardarProducto(newProducto, sede).then(async (idProducto) => {
       if (idProducto) {
-        if (correlacionActual === correlacion ){
-          // Incrementa la correlacion
-          const resp = await this.incrementarCorrelacion(correlacionActual + 1, sede.toLocaleLowerCase());
-          if (resp === 'exito'){
-            return 'exito';
-          }else {
-            return String('no se pudo incrementar la correlacion');
-          }
+        if (newProducto.codigo === (categoria.letraCategoria + (categoria.correlacionCategoria + 1))) {
+          await this.incrementarCorrelacion(categoria.correlacionCategoria + 1, sede.toLocaleLowerCase(), categoria.id).then(res => res);
         }
-        return String('fail');
+        throw String('fail');
       }
     });
   }
@@ -126,34 +129,8 @@ export class DataBaseService {
     return promesa;
   }
 
-  guardarVentaPorId(sede: string, fecha: string, venta: VentaInterface){
-    if (!venta.idVenta){
-      throw String('Venta vacia');
-    }
-
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas')
-    .doc(fecha).collection('ventasDia')
-    .doc(venta.idVenta).set({...venta})
-    .then(() => 'exito').catch(err => {
-      throw String ('fail');
-    });
-  }
-
-  guardarProductosDeVentaPorId(sede: string, productoDeVena: {id: string, productos: ItemDeVentaInterface[]}) {
-
-    if (!productoDeVena.id) {
-      throw String('producto D eVenta No tiene id');
-    }
-
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productosVenta')
-      .doc(productoDeVena.id).set({ productos: productoDeVena.productos })
-      .then(() => 'exito').catch(err => {
-          throw String('fail');
-      });
-  }
-
-  // CAJA CHICA
-  guardarCajaChica(newcajaChica) {
+   // CAJA CHICA
+   guardarCajaChica(newcajaChica) {
     return this.afs.collection('CajaChica').ref.add(newcajaChica).then(data => {
       if (data.id) {
         return data.id;
@@ -183,6 +160,7 @@ export class DataBaseService {
   }
   // ------------------------------LIBIO----------------------------- */
 
+  // TODO: HACIENDO ESTO
   guardarCompra(newCompra: CompraInterface, sede: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras').ref.add(newCompra)
     .then(data => {
@@ -215,83 +193,29 @@ export class DataBaseService {
       throw String('fail');
     });
   }
-
-  async guardarDatosEmpresa(empresa: EmpresaInterface) {
-    return this.afs.collection('empresa').doc('datosEmpresa').update(empresa)
-    .then( () => 'exito' )
-    .catch(  error => {
-      console.log('Los datos no se guardaron correctamente', error);
-      throw String('fail');
-    });
-  }
-
-  guardarCDR(idVenta: string, fechaEmision: any, sede: string, cdrVenta: CDRInterface){
-
-    const fecha = formatearDateTime('DD-MM-YYYY', fechaEmision);
-
-    if (fecha === 'INVALID_DATA_TIME'){
-      throw String('La fecha de emision no es valida');
-    }
-
-    return  this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-    .collection('ventasDia').doc(idVenta).ref.update({cdr: cdrVenta})
-    .then(() => 'exito').catch(err => {
-      console.log('Error al guardar CDR', err);
-      throw String('fail');
-    });
-
-  }
-
-  async guardarCDRAnulado(
-    idVenta: string,
-    fechaEmision: any,
-    sede: string,
-    cdrAnulacion: CDRInterface,
-    fechaAnulacion: string,
-    DatosSerie: {serie: string, correlacion: number}
-  ){
-
-    const fecha = formatearDateTime('DD-MM-YYYY', fechaEmision);
-
-    if (fecha === 'INVALID_DATA_TIME'){
-      throw String('La fecha de emision no es valida');
-    }
-
-    const obj = {
-      cdr: cdrAnulacion,
-      fechaDeAnulacion: fechaEmision,
-      serie: DatosSerie.serie,
-      correlacion: DatosSerie.correlacion
-    };
-
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-    .collection('ventasDia').doc(idVenta).ref.update({cdrAnulado: obj})
-    .then(() => 'exito').catch(err => {
-      throw String('fail');
-    });
-  }
-
-  guardarReservaFiado(newData: any, sede: string) {
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados').ref.add(newData).then(data => {
-      if (data.id) {
-        return data.id;
-      } else {
-        return '';
-      }
-    }).catch(err => {
-      throw String('fail');
-    });
-  }
-
-
   // ----------------------------------------------------------- */
   // ----------------------------------------------------------- */
 
 
 
   // ----------------------------------------------------------- */
-  //                          ANCHOR OBTENER                            */
+  //                          OBTENER                            */
   // ----------------------------------------------------------- */
+  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
   obtenerListaCategorias(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede1).collection('categorias', ref => ref.orderBy('categoria', 'asc'))
@@ -355,6 +279,23 @@ export class DataBaseService {
     }));
   }
 
+  obtenerListaProductosStock(sede: string) {
+    const sede1 = sede.toLocaleLowerCase();
+    return this.afs.collection('sedes').doc(sede1).collection('productos', ref => ref.orderBy('cantStock', 'asc').limit(100))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: ProductoInterface[] = [];
+
+      changes.map(action => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+
+      return datos;
+    }));
+  }
+
   obtenerListaProductosTodos(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede1).collection('productos', ref => ref.orderBy('fechaRegistro', 'desc'))
@@ -376,6 +317,7 @@ export class DataBaseService {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
     .collection('productos').doc(idProducto).ref.get()
     .then((doc: any) => {
+      console.log(doc);
       if (doc.exists) {
         return {id: doc.id, ...doc.data()};
       } else {
@@ -467,21 +409,6 @@ export class DataBaseService {
       throw String ('fail');
     });
   }
-  // INGRESO Y EGRESO
-  obtenerIngresoEgresoDiaVendedor(sede: string, fecha: string, dniVendedor: string) {
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
-    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.where('dniVendedor', '==', dniVendedor).get()
-    .then((querySnapshot) => {
-      const datos: any[] = [];
-      querySnapshot.forEach((doc) => {
-        datos.push( {...doc.data(), id: doc.id});
-      });
-      return datos;
-    }).catch(err => {
-      console.log('no se pudo obtener los ingresos', err);
-      throw String ('fail');
-    });
-  }
   // -----------------------CELINE------------------------------------ */
 
   obtenerListaProductosSinLIMITE(sede: string) {
@@ -535,60 +462,26 @@ export class DataBaseService {
     }
 
     // REPORTES
-    obtenerVentasPorDia(sede: string, fecha: string) {
-      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-      .collection('ventasDia').ref.get()
-      .then((querySnapshot) => {
-        const datos: any [] = [];
-        querySnapshot.forEach((doc) => {
-          // console.log(doc.id, ' => ', doc.data());
-          datos.push({...doc.data(), id: doc.id});
-        });
-        return datos;
-      }).catch(err => {
-        console.log('no se pudo obtener las ventas', err);
-        throw String ('fail');
+  obtenerVentasPorDia(sede: string, fecha: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
+    .collection('ventasDia').ref.get()
+    .then((querySnapshot) => {
+      const datos: any [] = [];
+      querySnapshot.forEach((doc) => {
+        // console.log(doc.id, ' => ', doc.data());
+        datos.push({...doc.data(), id: doc.id});
       });
-    }
-
-    obtenerVentasPorId(sede: string, fecha: string, idVenta: string) {
-      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-      .collection('ventasDia').doc(idVenta).ref.get()
-      .then((doc: any) => {
-        if (doc.exists) {
-          return {idVenta: doc.id, ...doc.data()};
-        } else {
-          // console.log('No such document!');
-          return {};
-        }
-      }).catch(err => {
-        console.log('Error al obtener items de Venta: ', err);
-        throw String('fail');
-      });
-    }
-
-    // OBTENER LISTA DE VENTAS
-    obtenerVentasPorDiaObs(sede: string, fachaventas: string) {
-      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fachaventas)
-      .collection('ventasDia', ref => ref.orderBy('fechaEmision', 'desc'))
-      .snapshotChanges().pipe(map(changes => {
-        const datos: VentaInterface[] = [];
-
-        changes.map((action: any) => {
-          datos.push({
-            idVenta: action.payload.doc.id,
-            ...action.payload.doc.data() as VentaInterface
-          });
-        });
-
-        return datos;
-      }));
-    }
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las ventas', err);
+      throw String ('fail');
+    });
+  }
 
   // OBTENER LISTA DE VENTAS
-  obtenerVentasPorDiaBoletaFacturaObs(sede: string, fachaventas: string) {
+  obtenerVentasPorDiaObs(sede: string, fachaventas: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fachaventas)
-    .collection('ventasDia', ref => ref.where('tipoComprobante', '<', 'n. venta'))
+    .collection('ventasDia', ref => ref.orderBy('fechaEmision', 'desc'))
     .snapshotChanges().pipe(map(changes => {
       const datos: VentaInterface[] = [];
 
@@ -619,18 +512,18 @@ export class DataBaseService {
 
     // COMPROBANTES
     obtenerComprobante(sede: string, fachaventas: string, numero: string, serie: string) {
-      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fachaventas).collection('ventasDia').
-      ref.where('numeroComprobante', '==', numero).where('serieComprobante', '==', serie)
-      .get().then((querySnapshot) => {
-        const datos: VentaInterface [] = [];
-        querySnapshot.forEach((doc) => {
-          datos.push( {...doc.data(), idVenta: doc.id});
-        });
-        return datos;
-      }).catch(err => {
-        console.log('no se pudo obtener las ventas', err);
-        throw String ('fail');
+     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fachaventas).collection('ventasDia').
+     ref.where('numeroComprobante', '==', numero).where('serieComprobante', '==', serie)
+     .get().then((querySnapshot) => {
+      const datos: VentaInterface [] = [];
+      querySnapshot.forEach((doc) => {
+        datos.push( {...doc.data(), idVenta: doc.id});
       });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las ventas', err);
+      throw String ('fail');
+    });
     }
   // ------------------------LIBIO----------------------------------- */
   obtenerProveedores() {
@@ -714,68 +607,17 @@ export class DataBaseService {
       }
     }));
   }
-
-  obtenerListaProductosStock(sede: string) {
-    const sede1 = sede.toLocaleLowerCase();
-    return this.afs.collection('sedes').doc(sede1).collection('productos', ref => ref.orderBy('cantStock', 'asc').limit(100))
-    .snapshotChanges().pipe(map(changes => {
-      const datos: ProductoInterface[] = [];
-
-      changes.map(action => {
-        datos.push({
-          id: action.payload.doc.id,
-          ...action.payload.doc.data()
-        });
-      });
-
-      return datos;
-    }));
-  }
   // ----------------------------------------------------------- */
-
-  obtenerEmpresa(){
-    return this.afs.collection('empresa').doc('datosEmpresa').valueChanges();
-  }
-
-  obtenerCorrelacionPorTypoComprobante(typoDocumento: string, sede: string) {
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
-    .collection('serie').ref.where('tipoComprobante', '==', typoDocumento).limit(1).get()
-    .then((querySnapshot) => {
-      let serie: ContadorDeSerieInterface = {};
-      querySnapshot.forEach((doc) => {
-        serie = {...doc.data()};
-        serie.id = doc.id;
-      });
-      return serie;
-    }).catch(err => {
-      console.log('no se pudo obtener serie', err);
-      throw String('fail');
-    });
-  }
-
-  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
-    ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
-    .snapshotChanges().pipe(map(changes => {
-      const datos: any[] = [];
-      changes.map((action: any) => {
-        datos.push({
-          id: action.payload.doc.id,
-          ...action.payload.doc.data()
-        });
-      });
-      return datos;
-    }));
-  }
   // ----------------------------------------------------------- */
 
 
 
   // ----------------------------------------------------------- */
-  //                          ANCHOR ACTUALIZAR                         */
+  //                          ACTUALIZAR                         */
   // ----------------------------------------------------------- */
-  incrementarCorrelacion(newCorrelacion: number, sede: string){
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).ref.update({correlacionProducto: newCorrelacion})
+  incrementarCorrelacion(newCorrelacion: number, sede: string, idCategoria: string){
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('categorias').doc(idCategoria)
+    .ref.update({correlacionCategoria: newCorrelacion})
     .then(() => 'exito').catch(err => {
       console.log('error', err);
       throw String('fail');
@@ -792,11 +634,6 @@ export class DataBaseService {
         if (!producto.cantStock){
           return 0;
         }
-
-        if (typeof producto.cantStock === 'string'){
-          return  parseInt(producto.cantStock, 10);
-        }
-
         return producto.cantStock;
       }).catch( err => {
         console.log('llego a este error', err);
@@ -833,11 +670,6 @@ export class DataBaseService {
       if (!producto.cantStock){
         return 0;
       }
-
-      if (typeof producto.cantStock === 'string'){
-        return  parseInt(producto.cantStock, 10);
-      }
-
       return producto.cantStock;
     }).catch( err => {
       console.log(err);
@@ -865,8 +697,8 @@ export class DataBaseService {
   }
 
   actualizarProducto(productoObtenido: ProductoInterface) {
-    console.log('obtenido: ', productoObtenido);
-    const producto: ProductoInterface = {
+    const arrayNombre1 = productoObtenido.nombre.toLocaleLowerCase().split(' ');
+    const producto = {
       img: productoObtenido.img ? productoObtenido.img : null,
       nombre: productoObtenido.nombre,
       arrayNombre: productoObtenido.nombre.toLowerCase().split(' '),
@@ -876,18 +708,22 @@ export class DataBaseService {
       codigo: productoObtenido.codigo,
       codigoBarra: productoObtenido.codigoBarra,
       precio: productoObtenido.precio,
-      categoria: productoObtenido.categoria,
       cantStock: productoObtenido.cantStock,
       fechaDeVencimiento: productoObtenido.fechaDeVencimiento,
-      descripcionProducto: productoObtenido.descripcionProducto,
+      descripcionProducto: productoObtenido.descripcionProducto
     };
-
-    if (productoObtenido.variantes) {
-      producto.variantes = productoObtenido.variantes;
-    }
     console.log(producto);
     return this.afs.collection('sedes').doc(productoObtenido.sede.toLocaleLowerCase()).collection('productos')
     .doc(productoObtenido.id).ref.update(producto)
+    .then(() => 'exito').catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
+  // ACTUALIZAR PRECIO DE COMPRA
+  actualizarPrecioCompraProducto(idProducto: string, sede: string, precioDeCompra: number) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos')
+    .doc(idProducto).ref.update({precioCompra: precioDeCompra})
     .then(() => 'exito').catch(err => {
       console.log('error', err);
       throw String('fail');
@@ -943,8 +779,16 @@ export class DataBaseService {
     .catch(err => {
       throw String('fail');
     });
-
   }
+
+  // ACTUALIZAR Reserva Fiado a PAGADO
+  actualizarPagoReservaFiado(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+}
   // -------------------------------LIBIO---------------------------- */
   async actualizarCompra(idCompra: string, datosCompra: CompraInterface, sede: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras').doc(idCompra).ref
@@ -995,41 +839,15 @@ export class DataBaseService {
       throw String('fail');
     });
   }
-
-  actualizarSede(sede1: string, id: string) {
-    return this.afs.collection('sedes').doc(sede1).collection('productos').doc(id).update({sede: sede1}).then(() => 'exito')
-    .catch(err => {
-      throw String('fail');
-    });
-  }
-
-  incrementarCorrelacionTypoDocumento(idSerie: string, sede: string, correlacionActual: number) {
-
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('serie')
-    .doc(idSerie).ref.update({correlacion: correlacionActual})
-    .then(() => 'exito')
-    .catch(err => {
-      throw String('fail');
-    });
-
-  }
   // FIN FUNCIONES QUE NO SE USAN MUCHO
   // ----------------------------------------------------------- */
   // ----------------------------------------------------------- */
 
-  // ACTUALIZAR PRECIO DE COMPRA
-  actualizarPrecioCompraProducto(idProducto: string, sede: string, precioDeCompra: number) {
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos')
-    .doc(idProducto).ref.update({precioCompra: precioDeCompra})
-    .then(() => 'exito').catch(err => {
-      console.log('error', err);
-      throw String('fail');
-    });
-  }
+
 
 
   // ----------------------------------------------------------- */
-  //                         ANCHOR ELIMINAR                           */
+  //                          ELIMINAR                           */
   // ----------------------------------------------------------- */
   eliminarCategoria(idCategoria: string, sede: string) {
     const sede1 = sede.toLocaleLowerCase();

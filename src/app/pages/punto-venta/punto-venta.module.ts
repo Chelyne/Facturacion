@@ -11,7 +11,6 @@ import { ProductoVentaComponent } from 'src/app/components/producto-venta/produc
 import { PoppoverClientesComponent } from '../../components/poppover-clientes/poppover-clientes.component';
 import { PipesModule } from '../../pipes/pipes.module';
 import { NgxQRCodeModule } from '@techiediaries/ngx-qrcode';
-import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
 
 @NgModule({
   imports: [
@@ -23,6 +22,6 @@ import { PopoverVariantesComponent } from '../../components/popover-variantes/po
     NgxQRCodeModule,
     ReactiveFormsModule
   ],
-  declarations: [PuntoVentaPage, ProductoVentaComponent, PoppoverClientesComponent, PopoverVariantesComponent]
+  declarations: [PuntoVentaPage, ProductoVentaComponent, PoppoverClientesComponent]
 })
 export class PuntoVentaPageModule {}
