@@ -6,11 +6,13 @@ import { CajaChicaInterface } from '../../models/CajaChica';
 import { isNullOrUndefined } from 'util';
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-abrir-cerrar-caja',
   templateUrl: './abrir-cerrar-caja.page.html',
   styleUrls: ['./abrir-cerrar-caja.page.scss'],
+  providers: [DatePipe]
 })
 export class AbrirCerrarCajaPage implements OnInit {
   @Input() modo: string;
@@ -26,6 +28,7 @@ export class AbrirCerrarCajaPage implements OnInit {
               private globalSrv: GlobalService,
               private modalCrl: ModalController,
               private storage: StorageService,
+              private datePipe: DatePipe,
               private loadingController: LoadingController
               ) {
                 this.abrirCajaChicaForm = this.guardarCajaChicaFormGroup();
@@ -77,7 +80,8 @@ export class AbrirCerrarCajaPage implements OnInit {
       saldoFinal: 0,
       FechaApertura: new Date(),
       estado: 'Aperturado',
-      sede: this.sede
+      sede: this.sede,
+      FechaConsulta: this.datePipe.transform( new Date() , 'dd-MM-yyyy')
     };
     console.log('datos a guardar', cajaApertura);
     this.dataApi.validarCajaChicaVendedor('Aperturado', this.abrirCajaChicaForm.value.dniUsuario).then(async snapshot => {

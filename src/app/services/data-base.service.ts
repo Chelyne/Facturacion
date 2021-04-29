@@ -483,6 +483,19 @@ export class DataBaseService {
       throw String ('fail');
     });
   }
+  obtenerCajasChicasDia(sede: string, fecha: string) {
+    return this.afs.collection('CajaChica').ref.where('FechaConsulta', '==' , fecha).where('sede', '==' , sede).get()
+    .then((querySnapshot) => {
+      const datos: any[] = [];
+      querySnapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las cajas chicas', err);
+      throw String ('fail');
+    });
+  }
   // INGRESO Y EGRESO
   obtenerIngresoEgresoDiaVendedor(sede: string, fecha: string, dniVendedor: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
@@ -518,7 +531,8 @@ export class DataBaseService {
   }
     // CAJA CHICA
     obtenerListaCajaChica(sede: string) {
-      return this.afs.collection('CajaChica', ref => ref.where('sede', '==', sede ).orderBy('FechaApertura', 'desc').limit(10) )
+      return this.afs.collection('CajaChica', ref =>
+      ref.where('sede', '==', sede ).orderBy('FechaApertura', 'desc').limit(10) )
       .snapshotChanges().pipe(map(changes => {
         const datos: any[] = [];
 
