@@ -55,6 +55,7 @@ export class ConfirmarVentaPage implements OnInit {
 
   bolsa = false;
   porCobrar = false;
+  canjeComprobante = false;
   cantidadBolsa = 0;
 
   loading;
@@ -212,6 +213,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.resetFormPago();
     this.bolsa = false;
     this.porCobrar = false;
+    this.canjeComprobante = false;
     this.router.navigate(['/punto-venta']);
   }
 
@@ -251,6 +253,7 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.vendedor = this.storage.datosAdmi;
       this.venta.bolsa = this.bolsa;
       this.venta.porCobrar = this.porCobrar;
+      this.venta.canjeComprobante = this.canjeComprobante;
       this.venta.cantidadBolsa = this.cantidadBolsa;
       this.venta.tipoPago = this.tipoPago;
       this.venta.montoNeto = this.importeNeto;
@@ -313,6 +316,7 @@ export class ConfirmarVentaPage implements OnInit {
             this.cantidadBolsa = 0;
             this.bolsa = false;
             this.porCobrar = false;
+            this.canjeComprobante = false;
             this.tipoPago = 'efectivo';
             this.confirmarVentaServ.resetService();
             this.router.navigate(['/punto-venta']);

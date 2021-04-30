@@ -15,6 +15,8 @@ export class CobrarPage implements OnInit {
   listaPorCobrar = [];
   sinDatos: boolean;
   loading;
+
+  totalCuentasCobrar = 0;
   constructor(
     private storage: StorageService,
     private dataApi: DataBaseService,
@@ -30,6 +32,7 @@ export class CobrarPage implements OnInit {
   }
 
   consultaPorCobrar() {
+    this.totalCuentasCobrar = 0;
     this.dataApi.obtenerListaPorCobrar(this.sede).subscribe(datos => {
       console.log(datos);
       if (datos.length) {
@@ -45,6 +48,7 @@ export class CobrarPage implements OnInit {
   formatearFechas() {
     this.listaPorCobrar.forEach(element => {
       element.fechaVenta = formatearDateTime('DD/MM/YYYY HH:mm', element.fecha);
+      this.totalCuentasCobrar += element.monto;
     });
   }
 

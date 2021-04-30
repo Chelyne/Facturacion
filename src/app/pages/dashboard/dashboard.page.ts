@@ -68,7 +68,33 @@ export class DashboardPage implements OnInit {
 
   generarDashboardFecha(event: any) {
     const fecha = event.detail.value.split('-').reverse().join('-');
-    if (fecha !== this.fechaConsulta) {
+    // if (fecha !== this.fechaConsulta) {
+    //   this.sinDatos = null;
+    //   // TOTAL POR COMPROBANTE
+    //   this.totalBoleta = 0;
+    //   this.totalFactura = 0;
+    //   this.totalNotaVenta = 0;
+
+    //   // TOTAL INGRESO EGRESO
+    //   this.totalIngreso = 0;
+    //   this.totalEgreso = 0;
+    // }
+    this.sinDatos = null;
+    // TOTAL POR COMPROBANTE
+    this.totalBoleta = 0;
+    this.totalFactura = 0;
+    this.totalNotaVenta = 0;
+    // TOTAL INGRESO EGRESO
+    this.totalIngreso = 0;
+    this.totalEgreso = 0;
+    console.log(fecha);
+    this.fechaConsulta = fecha;
+    this.consultaVentas();
+    this.consultaIngresosEgresos();
+  }
+
+  cambioPeriodo(event: any) {
+    if (event.detail.value === 'hoy' && this.fechaConsulta !== formatDate(new Date(), 'dd-MM-yyyy', 'es')) {
       this.sinDatos = null;
       // TOTAL POR COMPROBANTE
       this.totalBoleta = 0;
@@ -78,24 +104,6 @@ export class DashboardPage implements OnInit {
       // TOTAL INGRESO EGRESO
       this.totalIngreso = 0;
       this.totalEgreso = 0;
-    }
-    console.log(fecha);
-    this.fechaConsulta = fecha;
-    this.consultaVentas();
-    this.consultaIngresosEgresos();
-  }
-
-  cambioPeriodo(event: any) {
-    // TOTAL POR COMPROBANTE
-    this.totalBoleta = 0;
-    this.totalFactura = 0;
-    this.totalNotaVenta = 0;
-
-    // TOTAL INGRESO EGRESO
-    this.totalIngreso = 0;
-    this.totalEgreso = 0;
-    if (event.detail.value === 'hoy' && this.fechaConsulta !== formatDate(new Date(), 'dd-MM-yyyy', 'es')) {
-      this.sinDatos = null;
       console.log('volvemos a hoy');
       this.fechaConsulta  = formatDate(new Date(), 'dd-MM-yyyy', 'es');
       this.generarDashboard();

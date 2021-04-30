@@ -24,6 +24,14 @@
           <ion-label color="primary" position="stacked">Adelanto</ion-label>
           <ion-input [readonly]="dataModal.readonly" [(ngModel)]="adelanto" name="adelanto" type="number" placeholder="S/. 0.00"></ion-input>
         </ion-item>
+        <ion-item *ngIf="!dataModal.readonly ||  dataModal.descripcion">
+          <ion-label color="primary" position="stacked">Descripción</ion-label>
+          <ion-textarea [readonly]="dataModal.readonly" [(ngModel)]="descripcion" name="descripcion" placeholder="Descripcion..."></ion-textarea>
+        </ion-item>
+        <ion-item *ngIf="!dataModal.readonly ||  dataModal.fechaEntrega">
+          <ion-label color="primary" position="stacked">Fecha de entrega</ion-label>
+          <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaEntrega" name="fechaEntrega" type="date" placeholder="Fecha"></ion-input>
+        </ion-item>
         <ion-item-divider lines='none'>
           <ion-label color="primary">Productos</ion-label>
           <ion-badge slot="end">
