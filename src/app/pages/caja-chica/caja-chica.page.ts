@@ -458,7 +458,7 @@ export class CajaChicaPage implements OnInit {
             datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
             datos.tipo ? datos.tipo.toUpperCase() : null,
             datos.detalles ? datos.detalles.toUpperCase() : null,
-            datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
+            datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
           ];
           this.datosFormatoIngresoEgresoVend.push(formato);
           console.log(this.IngresosVend, this.EgresosVend);
@@ -525,6 +525,8 @@ export class CajaChicaPage implements OnInit {
               for (const producto of productoVenta) {
                 console.log(producto.nombre, venta.porCobrar);
                 producto.producto.nombre = venta.porCobrar ? producto.producto.nombre + ' * (por cobrar)' : producto.producto.nombre;
+                // tslint:disable-next-line:max-line-length
+                producto.producto.nombre = venta.canjeComprobante ? producto.producto.nombre + ' * (comprobante Canjeado)' : producto.producto.nombre;
                 produtosformteados.push({
                   serieComprobante: venta.serieComprobante + '-'   + venta.numeroComprobante, ... producto
                 });
@@ -663,7 +665,7 @@ export class CajaChicaPage implements OnInit {
               datos.producto.nombre.toUpperCase() || null,
               datos.cantidad || null,
               datos.serieComprobante || null,
-              datos.totalxprod || null,
+              datos.totalxprod.toFixed(2) || null,
             ];
             this.datosReporteIngresoPagoVendedorDia.push(formato);
           });
@@ -681,7 +683,7 @@ export class CajaChicaPage implements OnInit {
                       datos.detalles ? datos.detalles.toUpperCase() : null,
                       1,
                       datos.tipo ? datos.tipo.toUpperCase() : null,
-                      datos.monto ? parseFloat(datos.monto) : null,
+                      datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
                   ];
                   this.datosReporteIngresoPagoVendedorDia.push(formato1);
                 }
@@ -696,7 +698,7 @@ export class CajaChicaPage implements OnInit {
                     datos.detalles ? datos.detalles.toUpperCase() : null,
                     1,
                     datos.tipo ? datos.tipo.toUpperCase() : null,
-                    datos.monto ? parseFloat(datos.monto) : null,
+                    datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
                 ];
                   this.datosReporteIngresoPagoVendedorDia.push(formato1);
                 }
@@ -716,19 +718,19 @@ export class CajaChicaPage implements OnInit {
           if (!isNullOrUndefined(ventas)) {
             for (const item of ventas) {
               console.log('VV:', item);
-              if (item.estadoVenta === 'anulado' && !item.porCobrar){
+              if (item.estadoVenta === 'anulado' && !item.porCobrar && !item.canjeComprobante){
                 totalAnulados += item.totalPagarVenta;
               }else {
-                if (!item.porCobrar) {
+                if (!item.porCobrar && !item.canjeComprobante) {
                   totalVentas += item.totalPagarVenta;
                 }
-                if (item.tipoPago === 'efectivo' && !item.porCobrar) {
+                if (item.tipoPago === 'efectivo' && !item.porCobrar && !item.canjeComprobante) {
                   totalEfectivo += item.totalPagarVenta;
                 }
-                if (item.tipoPago === 'tarjeta' && !item.porCobrar) {
+                if (item.tipoPago === 'tarjeta' && !item.porCobrar && !item.canjeComprobante) {
                   totalETarjeta += item.totalPagarVenta;
                 }
-                if (item.descuentoVenta && !item.porCobrar) {
+                if (item.descuentoVenta && !item.porCobrar && !item.canjeComprobante) {
                   descuento += item.descuentoVenta;
                 }
               }

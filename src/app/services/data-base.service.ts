@@ -325,7 +325,7 @@ export class DataBaseService {
 
   // CLIENTES
   obtenerListaDeClientes() {
-    return this.afs.collection('clientes')
+    return this.afs.collection('clientes', ref => ref.orderBy('fechaRegistro', 'desc'))
     .snapshotChanges().pipe(map(changes => {
     const datos: ClienteInterface[] = [];
     changes.map((action: any) => {

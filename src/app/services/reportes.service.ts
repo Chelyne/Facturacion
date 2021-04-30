@@ -86,36 +86,37 @@ export class ReportesService {
         doc.text( 'Total Tarjeta: ' + totalETarjeta.toFixed(2) , 180, 130);
         } else {
           for (const item of data) {
-            if (item.estadoVenta === 'anulado' && !item.porCobrar){
+            if (item.estadoVenta === 'anulado' && !item.porCobrar && !item.canjeComprobante){
               totalAnulados += item.totalPagarVenta;
             }else {
-              if (!item.porCobrar) {
+              if (!item.porCobrar && !item.canjeComprobante) {
                 totalVentas += item.totalPagarVenta;
-              }else {
+              }
+              if (item.porCobrar) {
                 totalPorCobrar += item.totalPagarVenta;
               }
-              if (item.tipoPago === 'efectivo' && !item.porCobrar) {
+              if (item.tipoPago === 'efectivo' && !item.porCobrar && !item.canjeComprobante) {
                 totalEfectivo += item.totalPagarVenta;
               }
-              if (item.tipoPago === 'tarjeta' && !item.porCobrar) {
+              if (item.tipoPago === 'tarjeta' && !item.porCobrar && !item.canjeComprobante) {
                 totalETarjeta += item.totalPagarVenta;
               }
             }
             if (item.tipoComprobante === 'boleta'){
               numBoletas++;
-              if (item.estadoVenta !== 'anulado' && !item.porCobrar){
+              if (item.estadoVenta !== 'anulado' && !item.porCobrar && !item.canjeComprobante){
                 totalBoletas += item.totalPagarVenta;
               }
             }
             if (item.tipoComprobante === 'factura'){
               numFacturas++;
-              if (item.estadoVenta !== 'anulado' && !item.porCobrar){
+              if (item.estadoVenta !== 'anulado' && !item.porCobrar && !item.canjeComprobante){
                 totalFacturas += item.totalPagarVenta;
               }
             }
             if (item.tipoComprobante === 'n. venta'){
               numNotas++;
-              if (item.estadoVenta !== 'anulado' && !item.porCobrar){
+              if (item.estadoVenta !== 'anulado' && !item.porCobrar && !item.canjeComprobante){
                 totalNotas += item.totalPagarVenta;
               }
             }
@@ -147,7 +148,7 @@ export class ReportesService {
           startY: index,
           theme: 'striped',
         });
-        index = index + (this.datosFormatoCajaChica.length * 27) ;
+        index = index + (this.datosFormatoCajaChica.length * 27 ) ;
       }
       if (this.datosFormatoIngresoEgreso.length){
         console.log('indexxx', index );
@@ -157,7 +158,7 @@ export class ReportesService {
           startY: index,
           theme: 'grid',
         });
-        index = index + (this.datosFormatoIngresoEgreso.length * 23) ;
+        index = index + (this.datosFormatoIngresoEgreso.length * 40) ;
 
       }
       if ( this.datosReporteVentaGeneral.length){
@@ -199,8 +200,9 @@ export class ReportesService {
            datos.fechaEmision ? this.datePipe.transform(new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm')), 'short') : null,
            datos.cliente.nombre.toUpperCase() || null,
            datos.cliente.numDoc || null,
-           this.convertirMayuscula(datos.estadoVenta),
-           this.convertirMayuscula(datos.tipoPago) + (datos.porCobrar ? ' - Por Cobrar' : ''),
+           // tslint:disable-next-line:max-line-length
+           this.convertirMayuscula(datos.estadoVenta) + (datos.porCobrar ? ' - Por Cobrar' : '') + (datos.canjeComprobante ? ' - Por Canje' : ''),
+           this.convertirMayuscula(datos.tipoPago),
            redondeoDecimal( datos.totalPagarVenta, 2).toFixed(2)
           ];
           this.datosReporteVentaGeneral.push(formato);
@@ -609,7 +611,7 @@ export class ReportesService {
             datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
             datos.tipo ? datos.tipo.toUpperCase() : null,
             datos.detalles ? datos.detalles.toUpperCase() : null,
-            datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
+            datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
           ];
           this.datosFormatoIngresoEgreso.push(formato);
           console.log(this.Ingresos, this.Egresos);
@@ -640,7 +642,7 @@ export class ReportesService {
             datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
             datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
             datos.estado ? datos.estado.toUpperCase() : null,
-            datos.saldoInicial ? datos.saldoInicial.toFixed(2) : null,
+            datos.saldoInicial ? datos.saldoInicial.toFixed(2) : '0.00',
             datos.saldoFinal ? datos.saldoFinal.toFixed(2) : null,
           ];
           this.datosFormatoCajaChica.push(formato);
@@ -680,7 +682,7 @@ export class ReportesService {
             datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
             datos.tipo ? datos.tipo.toUpperCase() : null,
             datos.detalles ? datos.detalles.toUpperCase() : null,
-            datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
+            datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
           ];
           this.datosFormatoIngresoEgresoVend.push(formato);
           console.log(this.IngresosVend, this.EgresosVend);

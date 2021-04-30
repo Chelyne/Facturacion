@@ -112,7 +112,8 @@ export class AbrirCerrarCajaPage implements OnInit {
 
   guardarCajaChicaFormGroup() {
     return new FormGroup({
-      montoInicial: new FormControl(isNullOrUndefined(this.datosCaja) ? '' : this.datosCaja.saldoInicial , [Validators.required]),
+      // tslint:disable-next-line:max-line-length
+      montoInicial: new FormControl(isNullOrUndefined(this.datosCaja) ? '' : this.datosCaja.saldoInicial , [Validators.required, Validators.min(0)]),
     });
   }
 
@@ -143,7 +144,7 @@ export class AbrirCerrarCajaPage implements OnInit {
 
   createFormGroupCajaChicaEdit() {
     return new FormGroup({
-      montoInicialEdit: new FormControl(this.datosCaja ? this.datosCaja.saldoInicial : '', [Validators.required]),
+      montoInicialEdit: new FormControl(this.datosCaja ? this.datosCaja.saldoInicial : '', [Validators.required, Validators.min(0)]),
       dniUsuarioEdit: new FormControl(  this.datosCaja ? this.datosCaja.dniVendedor : '', [Validators.required]),
     });
   }
