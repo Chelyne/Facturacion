@@ -230,7 +230,7 @@
                   {{(venta.cdr.sunatResponse.success) ? 'Aceptado' : 'Rechazado' | titlecase}}</ion-input>
                 <ion-badge slot="end" color="danger" *ngIf="venta.estadoVenta==='anulado'">{{venta.estadoVenta | titlecase}}</ion-badge>
               </ion-item>
-              <ion-item *ngIf="venta.tipoComprobante !== 'n. venta'">
+              <!-- <ion-item *ngIf="venta.tipoComprobante !== 'n. venta'">
                 <ion-icon slot="start" name="extension-puzzle-outline" color="primary"></ion-icon>
                 <ion-button *ngIf="!venta.cdr && venta.estadoVenta !== 'anulado'" color="danger">
                   <ion-label>Anular</ion-label>
@@ -249,7 +249,7 @@
                 </ion-button><ion-button *ngIf="venta.cdr" color="warning" (click)="descargarXML(venta)">
                   <ion-label>XML</ion-label>
                 </ion-button>
-              </ion-item>
+              </ion-item> -->
             </ion-col>
           </ion-row>
         </ion-grid>

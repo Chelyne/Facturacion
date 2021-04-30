@@ -12,7 +12,7 @@
   <ion-grid>
     <ion-row>
       <ion-col>
-        <ion-card>
+        <ion-card mode="ios">
           <ion-card-content>
             <ion-item lines="none">
               <ion-button size="small" slot="end" fill="outline" (click)="abrirModalNuevoCategoria()">
@@ -43,18 +43,17 @@
     <ion-row>
       <ion-col size-lg="3" size-md="3" size-sm="6" size-xs="6"
         *ngFor="let cat of listaDeCategorias | buscarCategoria:textoBuscar">
-        <ion-card class="categoria">
+        <ion-card mode="ios" class="categoria">
           <img (click)="irListaProductos(cat.categoria)" *ngIf="cat.img" src="{{cat.img}}" alt="">
           <img (click)="irListaProductos(cat.categoria)" *ngIf="!cat.img" src="../../../assets/img/categoria_default.png"
             alt="">
-          <ion-item>
-            <ion-label>{{cat.categoria | titlecase}}</ion-label>
-            <ion-buttons slot="end">
-              <ion-button (click)="alertEliminarCategoria(cat)">
-                <ion-icon color="danger" slot="icon-only" name="trash-outline"></ion-icon>
-              </ion-button>
-            </ion-buttons>
+          <ion-item color="light" lines="none">
+            <ion-label class="ion-text-wrap">{{cat.categoria | titlecase}}</ion-label>
           </ion-item>
+          <ion-button size="small" expand="block" fill="clear" color="danger" (click)="alertEliminarCategoria(cat)">
+            <ion-icon name="trash-outline"></ion-icon> &nbsp;
+            <ion-label>Eliminar</ion-label>
+          </ion-button>
         </ion-card>
       </ion-col>
     </ion-row>
