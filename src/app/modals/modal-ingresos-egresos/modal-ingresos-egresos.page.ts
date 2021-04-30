@@ -36,7 +36,7 @@ export class ModalIngresosEgresosPage implements OnInit {
 
   createFormIngresoEgreso() {
     return new FormGroup({
-      monto: new FormControl('', [Validators.required,  Validators.pattern('[0-9]*[\.]?[0-9]+$')]),
+      monto: new FormControl('', [Validators.required,  Validators.pattern('[0-9]*[\.]?[0-9]+$'), Validators.min(1)]),
       detalles: new FormControl('', [Validators.required]),
       tipo: new FormControl('')
     });
