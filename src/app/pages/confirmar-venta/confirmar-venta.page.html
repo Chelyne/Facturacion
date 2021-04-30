@@ -1,3 +1,6 @@
+<div [ngClass]="{'mensaje': canjeComprobante, 'mensajeOculto': !canjeComprobante}">
+  <ion-label color="light">* El comprobante se emitirá como canje de una proforma o nota de venta</ion-label>
+</div>
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
@@ -8,7 +11,6 @@
 </ion-header>
 
 <ion-content>
-
   <ion-grid class="gridGeneral">
     <ion-row>
       <ion-col size="12" size-lg="5" size-md="5" size-sm="12" size-xs="12">
@@ -350,12 +352,19 @@
           </ion-grid>
         </ion-card>
 
+        <ion-card>
+          <ion-item lines="none">
+            <ion-checkbox [disabled]="porCobrar" color="primary" [(ngModel)]="canjeComprobante" slot="start"></ion-checkbox>
+            <ion-icon slot="end" color="primary" name="receipt-outline"></ion-icon>
+            <ion-label>Generar como canje de proforma</ion-label>
+          </ion-item>
+        </ion-card>
         <ion-card style="cursor: pointer;">
           <ion-grid>
             <ion-row>
               <ion-col>
                 <ion-item lines="none">
-                  <ion-checkbox color="success" (ionChange)="changePorCobrar()" [(ngModel)]="porCobrar" slot="start"></ion-checkbox>
+                  <ion-checkbox [disabled]="canjeComprobante" color="success" (ionChange)="changePorCobrar()" [(ngModel)]="porCobrar" slot="start"></ion-checkbox>
                   <ion-icon slot="end" color="success" name="cash-outline"></ion-icon>
                   <ion-label>Agregar como cuenta por cobrar</ion-label>
                 </ion-item>
@@ -366,7 +375,7 @@
                 </ion-item> -->
                 <!-- <ion-toggle (ionChange)="changeBolsa()" [(ngModel)]="bolsa" slot="end" color="primary"></ion-toggle> -->
               </ion-col>
-              <ion-col *ngIf="bolsa" size="5">
+              <!-- <ion-col *ngIf="bolsa" size="5">
                 <ion-item lines="none">
                   <ion-buttons>
                     <ion-button (click)="quitarBolsa()">
@@ -378,7 +387,7 @@
                     </ion-button>
                   </ion-buttons>
                 </ion-item>
-              </ion-col>
+              </ion-col> -->
             </ion-row>
           </ion-grid>
         </ion-card>

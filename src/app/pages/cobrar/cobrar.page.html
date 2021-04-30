@@ -5,6 +5,9 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Cuentas Por Cobrar</ion-title>
+    <ion-item class="total" color="primary" lines="none" slot="end" *ngIf="totalCuentasCobrar">
+      <ion-label color="light">S/. {{totalCuentasCobrar.toFixed(2)}}</ion-label>
+    </ion-item>
   </ion-toolbar>
 </ion-header>
 

@@ -19,6 +19,7 @@ export interface VentaInterface {
     cdr?: CDRInterface;
     bolsa?: boolean;
     porCobrar?: boolean;
+    canjeComprobante?: boolean;
     cantidadBolsa?: number;
     tipoPago?: string;
     totalPagarVenta?: number; /** importe obtenido en la venta */

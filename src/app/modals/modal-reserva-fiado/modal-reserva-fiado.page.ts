@@ -20,10 +20,14 @@ export class ModalReservaFiadoPage implements OnInit {
     cliente: ClienteInterface,
     productos: ItemDeVentaInterface[],
     adelanto?: number,
+    descripcion?: string,
+    fechaEntrega?: Date,
     readonly?: boolean
   };
 
   adelanto = 0;
+  descripcion: string;
+  fechaEntrega: Date;
   totalGeneral = 0;
   loading;
   constructor(private modalCtrl: ModalController,
@@ -38,6 +42,8 @@ export class ModalReservaFiadoPage implements OnInit {
     this.calcularTotalGeneral();
     if (this.dataModal.readonly) {
       this.adelanto = this.dataModal.adelanto;
+      this.descripcion = this.dataModal.descripcion;
+      this.fechaEntrega = this.dataModal.fechaEntrega;
     }
   }
 
@@ -63,13 +69,19 @@ export class ModalReservaFiadoPage implements OnInit {
 
   async guardarDatos() {
     await this.presentLoading('Guardando...');
-    const data = {
+    const data: any = {
       evento: this.dataModal.evento,
       adelanto: this.adelanto,
       cliente: this.dataModal.cliente,
       productos: this.dataModal.productos,
       fecha: new Date(),
     };
+    if (this.descripcion) {
+      data.descripcion = this.descripcion;
+    }
+    if (this.fechaEntrega) {
+      data.fechaEntrega = this.fechaEntrega;
+    }
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {
         const ingresoEgreso = {

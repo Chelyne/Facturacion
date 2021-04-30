@@ -410,7 +410,7 @@ export class PuntoVentaPage implements OnInit {
 
   async buscador(ev){
     this.buscando = true;
-
+    console.log('buscamos ', this.buscando);
     const target = ev.detail.value;
 
     if (target.length) {

@@ -107,6 +107,7 @@ export class DataBaseService {
           fechaEmision: new Date(),
           bolsa: venta.bolsa,
           porCobrar: venta.porCobrar,
+          canjeComprobante: venta.canjeComprobante,
           cantidadBolsa: venta.cantidadBolsa,
           tipoPago: venta.tipoPago,
           estadoVenta: venta.estadoVenta,
@@ -182,6 +183,22 @@ export class DataBaseService {
         throw String('fail');
       });
   }
+
+  // INGRESO Y EGRESO
+  guardarIngresoEgresoFecha(ingresoEgreso: any, sede: string, fecha: string) {
+    // const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'es');
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.add(ingresoEgreso)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
 
    // POR COBRAR
    guardarPorCobrar(datos: any, sede: string) {
@@ -1086,6 +1103,15 @@ export class DataBaseService {
     .doc(idProducto).ref.update({precioCompra: precioDeCompra})
     .then(() => 'exito').catch(err => {
       console.log('error', err);
+      throw String('fail');
+    });
+  }
+
+  // ACTUALIZAR ESTADO RESERVA
+  actualizarEstadoReserva(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({anulado: estado}).then(() => 'exito')
+    .catch(err => {
       throw String('fail');
     });
   }
