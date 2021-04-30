@@ -33,6 +33,7 @@ export interface VentaInterface {
     // fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
     cdrAnulado?: CDRAnuladoInteface;
     extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
+    canjeComprobante?: boolean;
 }
 
 export interface CDRAnuladoInteface {

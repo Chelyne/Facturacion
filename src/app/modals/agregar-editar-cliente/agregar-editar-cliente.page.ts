@@ -44,7 +44,8 @@ export class AgregarEditarClientePage implements OnInit {
       numDoc: new FormControl('', [Validators.required, Validators.minLength(8), Validators.maxLength(11)]),
       celular: new FormControl('', [Validators.minLength(9), Validators.maxLength(9)]),
       direccion: new FormControl('', [Validators.minLength(3)]),
-      email: new FormControl('', [Validators.minLength(3), Validators.pattern('^[_a-z0-9]+(\.[_a-z0-9]+)*@[a-z0-9-]+(\.[_a-z0-9]+)*\.([a-z]{2,4})$')])
+      email: new FormControl('', [Validators.minLength(3), Validators.pattern('^[_a-z0-9]+(\.[_a-z0-9]+)*@[a-z0-9-]+(\.[_a-z0-9]+)*\.([a-z]{2,4})$')]),
+      fechaRegistro: new FormControl(new Date())
     });
   }
 
