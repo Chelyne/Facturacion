@@ -52,6 +52,7 @@ export class ReportesService {
       doc.text( this.RUC, 64, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte:', 300, 55);
+      doc.text( 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 70);
       doc.text( dia, 355, 55);
       let totalVentas = 0;
       let totalAnulados = 0;
@@ -432,6 +433,7 @@ export class ReportesService {
       doc.text( this.RUC, 64, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte:', 300, 55);
+      doc.text( 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 70);
       doc.text( dia, 355, 55);
       if (isNullOrUndefined(data)) {
         doc.text( 'No se encontraron registros.', 40, 115);
