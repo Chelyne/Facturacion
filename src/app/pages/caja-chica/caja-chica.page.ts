@@ -553,12 +553,14 @@ export class CajaChicaPage implements OnInit {
         doc.text( datosCaja.FechaApertura, 267, 80);
         doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
         doc.text( 'Ingresos: ' + datosIngresos.ingresos.toFixed(2), 40, 110);
-        doc.text( 'Egresos: ' + datosIngresos.egresos.toFixed(2), 180, 110);
+        doc.text( 'Egresos: ' + datosIngresos.egresos.toFixed(2), 185, 110);
 
         if (isNullOrUndefined(productos)) {
           this.totalEnCaja = datosCaja.saldoInicial + (datosIngresos.ingresos - datosIngresos.egresos ) - totalETarjeta;
           doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
-          doc.text( 'Cierre Caja: ' + this.totalEnCaja, 180, 100);
+          doc.text( 'Cierre Caja: ' + this.totalEnCaja, 185, 100);
+          doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) ,
+               300, 120);
           if (datosIngresos.formateadoIngresosCaja.length) {
             doc.autoTable({
               head: [['#', 'Descripción', 'cantidad', 'Tipo', 'Monto']],

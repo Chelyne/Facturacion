@@ -473,7 +473,8 @@ export class ReportesService {
             theme: 'grid',
           });
         }
-      doc.save('reporteIngresoEgreso ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
+      window.open(doc.output('bloburl').toString(), '_blank');
+      // doc.save('reporteIngresoEgreso ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
     });
   }
 
