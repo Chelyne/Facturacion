@@ -279,7 +279,8 @@ export class ConfirmarVentaPage implements OnInit {
                 tipo: 'egreso',
                 idReservaFiado: this.venta.extra.id,
                 dniVendedor: this.dniVendedor,
-                nombreVendedor: this.nombreVendedor
+                nombreVendedor: this.nombreVendedor,
+                idCajaChica: this.venta.idCajaChica
               };
               this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
                 this.servGlobal.presentToast('Adelanto guardado como egreso');

@@ -117,8 +117,8 @@ export class DataBaseService {
           totalPagarVenta: venta.totalPagarVenta,
           igv: venta.igv,
           montoBase: venta.montoBase,
-          montoPagado: venta.montoPagado
-
+          montoPagado: venta.montoPagado,
+          idCajaChica: venta.idCajaChica
         };
         // tslint:disable-next-line:max-line-length
         this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(id).collection('ventasDia').add(dataVenta).then(ventas => {
@@ -366,11 +366,19 @@ export class DataBaseService {
     console.log('obteniedno caja de: ', dni, ' con el estado ABIERTO: ', estadoCaja);
     return this.afs.collection('CajaChica').ref.where( 'dniVendedor', '==', dni).where('estado', '==', estadoCaja)
     .get().then( snapshot => {
-      if (snapshot.empty) {
-        return false;
-      } else {
-        return true;
-      }
+      // if (snapshot.empty) {
+      //   return false;
+      // } else {
+      //   return true;
+      // }
+      const datos: any[] = [];
+      snapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener caja chica', err);
+      throw String ('fail');
     });
   }
 
@@ -398,6 +406,21 @@ export class DataBaseService {
   obtenerIngresoEgresoDia(sede: string, fecha: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
     .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.get()
+    .then((querySnapshot) => {
+      const datos: any[] = [];
+      querySnapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener los ingresos', err);
+      throw String ('fail');
+    });
+  }
+   // INGRESO Y EGRESO
+   obtenerIngresoEgresoDiaCaja(sede: string, fecha: string, idCaja: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.where('idCajaChica', '==', idCaja).get()
     .then((querySnapshot) => {
       const datos: any[] = [];
       querySnapshot.forEach((doc) => {
@@ -495,10 +518,23 @@ export class DataBaseService {
       return datos;
     }));
   }
-
-    obtenerVentaPorDiaVendedor(sede: string, dia: string, dniVendedor: string) {
+  // VENTAS POR DIA CON DNI DEL VENDEDOR
+    // obtenerVentaPorDiaVendedor(sede: string, dia: string, dniVendedor: string) {
+    //   return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(dia).collection('ventasDia')
+    //   .ref.where('vendedor.dni', '==', dniVendedor).get().then((querySnapshot) => {
+    //     const datos: VentaInterface [] = [];
+    //     querySnapshot.forEach((doc) => {
+    //       datos.push( {...doc.data(), idVenta: doc.id});
+    //     });
+    //     return datos;
+    //   }).catch(err => {
+    //     console.log('no se pudo obtener las ventas', err);
+    //     throw String ('fail');
+    //   });
+    // }
+    obtenerVentaPorDiaCajaChica(sede: string, dia: string, idCaja: string) {
       return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(dia).collection('ventasDia')
-      .ref.where('vendedor.dni', '==', dniVendedor).get().then((querySnapshot) => {
+      .ref.where('idCajaChica', '==', idCaja).get().then((querySnapshot) => {
         const datos: VentaInterface [] = [];
         querySnapshot.forEach((doc) => {
           datos.push( {...doc.data(), idVenta: doc.id});

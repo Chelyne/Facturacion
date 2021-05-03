@@ -30,5 +30,6 @@ export interface VentaInterface {
     cdrAnulado?: CDRInterface;
     fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
     extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
+    idCajaChica?: string;
 }
 

@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { ReservadosPageRoutingModule } from './reservados-routing.module';
 
 import { ReservadosPage } from './reservados.page';
+import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { ReservadosPage } from './reservados.page';
     IonicModule,
     ReservadosPageRoutingModule
   ],
-  declarations: [ReservadosPage]
+  declarations: [ReservadosPage, ModalReservaFiadoPage]
 })
 export class ReservadosPageModule {}

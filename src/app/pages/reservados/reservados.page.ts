@@ -7,6 +7,8 @@ import { formatearDateTime } from '../../global/funciones-globales';
 import { ConfirmarVentaService } from '../../services/confirmar-venta.service';
 import { Router } from '@angular/router';
 import { VentaInterface } from '../../models/venta/venta';
+import { CajaChicaInterface } from '../../models/CajaChica';
+import { GlobalService } from '../../global/global.service';
 
 @Component({
   selector: 'app-reservados',
@@ -17,17 +19,32 @@ export class ReservadosPage implements OnInit {
   sede =  this.storage.datosAdmi.sede.toLocaleLowerCase();
   listaReservas = [];
   sinDatos;
+  cajaChica = false;
+  datosCaja: CajaChicaInterface;
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
               private storage: StorageService,
               private modalCtlr: ModalController,
               private confirmarVentaServ: ConfirmarVentaService,
-              private router: Router) {
+              private router: Router,
+              private servGlobal: GlobalService) {
     this.menuCtrl.enable(true);
    }
 
   ngOnInit() {
     this.consultaReservados();
+  }
+
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA Chica, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
   }
 
   consultaReservados() {
@@ -82,13 +99,18 @@ export class ReservadosPage implements OnInit {
         adelanto: item.adelanto,
         id: item.id,
         evento: 'reservar'
-      }
+      },
+      idCajaChica: this.datosCaja.id
     };
   }
 
   irPagar(item: any) {
-    this.confirmarVentaServ.setVenta(this.CrearItemDeVentas(item));
-    this.router.navigate(['/confirmar-venta']);
+    if (this.cajaChica) {
+      this.confirmarVentaServ.setVenta(this.CrearItemDeVentas(item));
+      this.router.navigate(['/confirmar-venta']);
+    } else {
+      this.servGlobal.presentToast('Aperture su caja chica para realizar el pago.');
+    }
   }
 
 }

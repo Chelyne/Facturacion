@@ -21,6 +21,7 @@ import { DataBaseService } from '../../services/data-base.service';
 import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
 import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/modal-ingresos-egresos.page';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
+import { CajaChicaInterface } from '../../models/CajaChica';
 
 @Component({
   selector: 'app-punto-venta',
@@ -69,6 +70,7 @@ export class PuntoVentaPage implements OnInit {
   listaDeProductos: ProductoInterface[];
   productoItem: ProductoInterface;
   cajaChica = false;
+  datosCaja: CajaChicaInterface;
 
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
@@ -112,9 +114,10 @@ export class PuntoVentaPage implements OnInit {
 
   ionViewDidEnter() {
     this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
-      console.log('CAJA, ', data);
-      if (data) {
+      console.log('CAJA Chica, ', data);
+      if (data && data.length) {
         this.cajaChica = true;
+        this.datosCaja = data[0];
       } else {
         this.cajaChica = false;
       }
@@ -290,7 +293,8 @@ export class PuntoVentaPage implements OnInit {
         dataModal: {
           evento: accion,
           cliente: this.cliente,
-          productos: this.listaItemsDeVenta
+          productos: this.listaItemsDeVenta,
+          idCajaChica: this.datosCaja.id
         }
       }
     });
@@ -326,6 +330,7 @@ export class PuntoVentaPage implements OnInit {
       listaItemsDeVenta: this.listaItemsDeVenta,
       idVenta: this.CrearVentaId(),
       montoNeto: this.importeTotalPagar,
+      idCajaChica: this.datosCaja.id
       // totalPagarVenta: this.importeTotalPagar // Descuento 0;
     };
   }
@@ -521,15 +526,19 @@ export class PuntoVentaPage implements OnInit {
 
   // MODAL INGRESOS EGRESOS
   modalIngresoEgreso(accion: string){
-    console.log(accion);
-    if (accion === 'Ingreso') {
-      this.dataModal.evento = 'ingreso';
-    } else if (accion === 'Egreso') {
-      this.dataModal.evento = 'egreso';
-    } else{
-      console.log('La funcion no es valida');
+    if (this.cajaChica){
+      console.log(accion);
+      if (accion === 'Ingreso') {
+        this.dataModal.evento = 'ingreso';
+      } else if (accion === 'Egreso') {
+        this.dataModal.evento = 'egreso';
+      } else{
+        console.log('La funcion no es valida');
+      }
+      this.abrirModalIngresosEgresos();
+    } else {
+      this.servGlobal.presentToast('Aperture su Caja Chica', {color: 'warning', position: 'top'} );
     }
-    this.abrirModalIngresosEgresos();
   }
 
   async abrirModalIngresosEgresos(){

@@ -20,6 +20,7 @@ export class ModalIngresosEgresosPage implements OnInit {
   };
   dniVendedor = this.storage.datosAdmi.dni;
   nombreVendedor = this.storage.datosAdmi.nombre;
+  idCajaChica;
   loading;
   constructor(
     private modalCtlr: ModalController,
@@ -34,6 +35,20 @@ export class ModalIngresosEgresosPage implements OnInit {
 
   ngOnInit() {
   }
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data.length) {
+        this. idCajaChica = data[0].id;
+        // this.cajaChica = true;
+        console.log('true', this.idCajaChica);
+      } else {
+        // this.cajaChica = false;
+          console.log('false');
+      }
+    });
+  }
+
 
   createFormIngresoEgreso() {
     return new FormGroup({
@@ -67,7 +82,8 @@ export class ModalIngresosEgresosPage implements OnInit {
       detalles: this.ingresoEgresoForm.value.detalles,
       tipo: this.ingresoEgresoForm.value.tipo,
       dniVendedor: this.dniVendedor,
-      nombreVendedor: this.nombreVendedor
+      nombreVendedor: this.nombreVendedor,
+      idCajaChica: this.idCajaChica
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       const monto: number = parseFloat(this.ingresoEgresoForm.value.monto);
@@ -85,7 +101,8 @@ export class ModalIngresosEgresosPage implements OnInit {
       detalles: this.ingresoEgresoForm.value.detalles,
       tipo: this.ingresoEgresoForm.value.tipo,
       dniVendedor: this.dniVendedor,
-      nombreVendedor: this.nombreVendedor
+      nombreVendedor: this.nombreVendedor,
+      idCajaChica: this.idCajaChica
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       const monto: number = parseFloat(this.ingresoEgresoForm.value.monto);

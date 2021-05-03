@@ -20,7 +20,8 @@ export class ModalReservaFiadoPage implements OnInit {
     cliente: ClienteInterface,
     productos: ItemDeVentaInterface[],
     adelanto?: number,
-    readonly?: boolean
+    readonly?: boolean,
+    idCajaChica?: string;
   };
 
   adelanto = 0;
@@ -78,7 +79,8 @@ export class ModalReservaFiadoPage implements OnInit {
           tipo: 'ingreso',
           idReservaFiado: id,
           dniVendedor: this.dniVendedor,
-          nombreVendedor: this.nombreVendedor
+          nombreVendedor: this.nombreVendedor,
+          idCajaChica: this.dataModal.idCajaChica
         };
         if (data.adelanto > 0) {
           this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
