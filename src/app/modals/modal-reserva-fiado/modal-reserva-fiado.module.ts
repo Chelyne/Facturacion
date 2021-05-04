@@ -15,6 +15,6 @@ import { ModalReservaFiadoPage } from './modal-reserva-fiado.page';
     IonicModule,
     ModalReservaFiadoPageRoutingModule
   ],
-  declarations: [ModalReservaFiadoPage]
+  // declarations: [ModalReservaFiadoPage]
 })
 export class ModalReservaFiadoPageModule {}
