@@ -158,7 +158,7 @@ export class ReportesService {
           startY: index,
           theme: 'grid',
         });
-        index = index + (this.datosFormatoIngresoEgreso.length * 40) ;
+        index = index + (this.datosFormatoIngresoEgreso.length * 27) ;
 
       }
       if ( this.datosReporteVentaGeneral.length){

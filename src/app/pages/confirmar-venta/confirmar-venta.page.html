@@ -7,6 +7,10 @@
       <ion-back-button color="primary" defaultHref="punto-venta"></ion-back-button>
     </ion-buttons>
     <ion-title color="primary">Confirmar Venta</ion-title>
+    <ion-item lines="none" slot="end" *ngIf="tipoComprobante !== 'n. venta'">
+      <!-- <ion-label position="stacked" color="primary">Fecha de emision</ion-label> -->
+      <ion-input [(ngModel)]="fechaEmision" min="{{fechaMinimo}}" max="{{fechaMaximo}}" type="date" id="start" name="trip-start"></ion-input>
+    </ion-item>
   </ion-toolbar>
 </ion-header>
 

@@ -10,7 +10,7 @@ import jsPDF from 'jspdf';
 import { formatDate } from '@angular/common';
 import { NgxQrcodeElementTypes, NgxQrcodeErrorCorrectionLevels, QrcodeComponent } from '@techiediaries/ngx-qrcode';
 import { ContadorDeSerieInterface } from '../../models/serie';
-import { redondeoDecimal } from '../../global/funciones-globales';
+import { redondeoDecimal, formatearDateTime } from '../../global/funciones-globales';
 import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
 import { MontoALetras } from 'src/app/global/monto-a-letra';
 import { GENERAL_CONFIG } from '../../../config/generalConfig';
@@ -63,7 +63,9 @@ export class ConfirmarVentaPage implements OnInit {
   correctionLevel = NgxQrcodeErrorCorrectionLevels.HIGH;
   valueQR;
   @ViewChild('qr') qr: QrcodeComponent;
-
+  fechaEmision = formatearDateTime('YYYY-MM-DD');
+  fechaMaximo = formatearDateTime('YYYY-MM-DD');
+  fechaMinimo = formatearDateTime('YYYY-MM-DD', this.restarDias(2));
   generandoPago: boolean;
   constructor(
     private confirmarVentaServ: ConfirmarVentaService,
@@ -75,6 +77,7 @@ export class ConfirmarVentaPage implements OnInit {
     private servGlobal: GlobalService
   ) {
     this.formPago = this.createFormPago();
+    console.log(this.fechaMinimo);
   }
 
   ionViewWillEnter() {
@@ -100,6 +103,12 @@ export class ConfirmarVentaPage implements OnInit {
       this.ActualizarMontoEntrante(this.importeTotal);
       this.calcularVuelto();
     }
+  }
+
+  restarDias(dias){
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() - dias);
+    return fecha;
   }
 
   comprobarSerieComprobante() {
@@ -264,6 +273,14 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.estadoVenta = 'registrado';
       this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
       this.venta.montoPagado = this.montoEntrante;
+      if (this.tipoComprobante !== 'n. venta') {
+        console.log('FF', this.fechaEmision);
+        // const fechaForm = this.fechaEmision.split('-').join('/') + ' ' + formatearDateTime('HH:MM:SS');
+        const fechaE = new Date(formatearDateTime('YYYY-MM-DD HH:MM:SS', this.fechaEmision));
+        console.log(fechaE);
+        this.venta.fechaEmision = this.fechaEmision !== formatearDateTime('YYYY-MM-DD') ? fechaE : null;
+        console.log(this.fechaEmision);
+      }
       console.log('Se generó el pago');
       this.obtenerCorrelacionComprobante().then((numero: ContadorDeSerieInterface[]) => {
           this.venta.numeroComprobante = (numero[0].correlacion + 1).toString();
@@ -442,7 +459,7 @@ export class ConfirmarVentaPage implements OnInit {
           doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 35, {align: 'center'});
           }
         // tslint:disable-next-line:max-line-length
-        doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 39, {align: 'center'});
+        doc.text('Fecha: ' + (this.venta.fechaEmision ? formatearDateTime('DD/MM/YYYY', this.venta.fechaEmision) : formatDate(new Date(), 'dd/MM/yyyy', 'en')) + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 39, {align: 'center'});
         doc.setFontSize(5);
 
         for (const c of this.venta.listaItemsDeVenta) {
@@ -556,7 +573,7 @@ export class ConfirmarVentaPage implements OnInit {
           doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 35, {align: 'center'});
           }
         // tslint:disable-next-line:max-line-length
-        doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 39, {align: 'center'});
+        doc.text('Fecha: ' + (this.venta.fechaEmision ? formatearDateTime('DD/MM/YYYY', this.venta.fechaEmision) : formatDate(new Date(), 'dd/MM/yyyy', 'en')) + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 39, {align: 'center'});
         doc.setFontSize(5);
 
         for (const c of this.venta.listaItemsDeVenta) {

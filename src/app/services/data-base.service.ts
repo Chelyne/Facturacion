@@ -104,7 +104,7 @@ export class DataBaseService {
           tipoComprobante: venta.tipoComprobante,
           serieComprobante: venta.serieComprobante,
           numeroComprobante: venta.numeroComprobante,
-          fechaEmision: new Date(),
+          fechaEmision: venta.fechaEmision ? venta.fechaEmision : new Date(),
           bolsa: venta.bolsa,
           porCobrar: venta.porCobrar,
           canjeComprobante: venta.canjeComprobante,
@@ -117,7 +117,6 @@ export class DataBaseService {
           igv: venta.igv,
           montoBase: venta.montoBase,
           montoPagado: venta.montoPagado
-
         };
         // tslint:disable-next-line:max-line-length
         this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(id).collection('ventasDia').add(dataVenta).then(ventas => {
