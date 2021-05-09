@@ -20,6 +20,7 @@ export class ReservadosPage implements OnInit {
   listaReservas = [];
   sinDatos;
   loading;
+  cajaChica = false;
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
               private storage: StorageService,
@@ -35,6 +36,17 @@ export class ReservadosPage implements OnInit {
 
   ngOnInit() {
     this.consultaReservados();
+  }
+
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data) {
+        this.cajaChica = true;
+      } else {
+        this.cajaChica = false;
+      }
+    });
   }
 
   consultaReservados() {
@@ -111,8 +123,12 @@ export class ReservadosPage implements OnInit {
   }
 
   irPagar(item: any) {
-    this.confirmarVentaServ.setVenta(this.CrearItemDeVentas(item));
-    this.router.navigate(['/confirmar-venta']);
+    if (this.cajaChica) {
+      this.confirmarVentaServ.setVenta(this.CrearItemDeVentas(item));
+      this.router.navigate(['/confirmar-venta']);
+    } else {
+      this.servGlobal.presentToast('Aperture su caja para realizar el pago', {position: 'top'});
+    }
   }
 
   async confirmeAnular(item: any) {
