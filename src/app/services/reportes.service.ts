@@ -155,7 +155,7 @@ export class ReportesService {
         doc.autoTable({
           head: [['#', 'Vendedor', 'Dni', 'Tipo', 'Detalles', 'Monto']],
           body: this.datosFormatoIngresoEgreso,
-          startY: index,
+          startY: false,
           theme: 'grid',
         });
         index = index + (this.datosFormatoIngresoEgreso.length * 27) ;
@@ -165,7 +165,7 @@ export class ReportesService {
         doc.autoTable({
           head: [['#', 'Vend.', 'Tipo Doc.', 'Num Doc.', 'Fecha emisión', 'Cliente' , 'N. Doc.', 'Estado', 'M pago', 'Total']],
           body: this.datosReporteVentaGeneral,
-          startY: index,
+          startY: false,
           theme: 'grid',
         });
         // index = index + (this.datosReporteVentaGeneral.length * 37) ;

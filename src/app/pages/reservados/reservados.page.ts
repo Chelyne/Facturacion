@@ -177,6 +177,9 @@ export class ReservadosPage implements OnInit {
       nombreVendedor: this.storage.datosAdmi.nombre
     };
     console.log(item.fechaSinFormato, ingresoEgreso);
+    item.fechaSinFormato =  formatearDateTime('DD-MM-YYYY');
+    console.log(item.fechaSinFormato);
+
     this.dataApi.guardarIngresoEgresoFecha(ingresoEgreso, this.sede, item.fechaSinFormato).then(() => {
       this.dataApi.actualizarEstadoReserva(this.sede, item.id, true).then(() => {
         this.servGlobal.presentToast('Reserva anulada');
