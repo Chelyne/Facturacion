@@ -42,9 +42,9 @@ export class CajaChicaPage implements OnInit {
   fechaActualFormateado = formatDate(new Date(), 'dd-MM-yyyy', 'en');
 
   listaCajaChica;
-  IngresosVend = 0;
-  EgresosVend = 0;
-  datosFormatoIngresoEgresoVend = [];
+  // IngresosVend = 0;
+  // EgresosVend = 0;
+  // datosFormatoIngresoEgresoVend = [];
 
   datosReportePuntoVentaVendedor = [];
   datosReporteIngresoPagoVendedorDia = [];
@@ -244,31 +244,31 @@ export class CajaChicaPage implements OnInit {
       doc.rect(30, 50, 387, 80); // empty square
       doc.setFontSize(12);
 
-      doc.text( 'Empresa:', 40, 60);
-      doc.text( 'RUC:', 40, 70);
-      doc.text( 'Vendedor:', 40, 80);
-      doc.text( 'Estado de Caja:', 40, 90);
+      doc.text( 'Empresa: ' + this.nombreEmpresa, 40, 60);
+      doc.text( 'RUC:' + this.RUC, 40, 70);
+      doc.text( 'Vendedor: ' + datosCaja.nombreVendedor.toUpperCase(), 40, 80);
+      doc.text( 'Estado de Caja: ' + datosCaja.estado, 40, 90);
       doc.text( 'Montos de operación:', 40, 100);
       doc.text( 'Apertura Caja:' + 'S./ ' + datosCaja.saldoInicial.toFixed(2), 40, 110);
       doc.text( 'Cierre Caja:' + 'S./ ' + datosCaja.saldoFinal.toFixed(2), 40, 120);
 
-      doc.setFontSize(11);
-      doc.text( this.nombreEmpresa, 75, 60);
-      doc.text( this.RUC, 64, 70);
-      doc.text( datosCaja.nombreVendedor.toUpperCase(), 81, 80);
-      doc.text( datosCaja.estado, 98, 90);
+      // doc.setFontSize(11);
+      // doc.text( this.nombreEmpresa, 75, 60);
+      // doc.text( this.RUC, 64, 70);
+      // doc.text( datosCaja.nombreVendedor.toUpperCase(), 81, 80);
+      // doc.text( datosCaja.estado, 98, 90);
 
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + datosCaja.FechaConsulta, 320, 60);
-      doc.text( 'Establecimiento:', 185, 70);
-      doc.text( 'Fecha y hora apertura:', 185, 80);
-      doc.text( 'Fecha y hora cierre:', 185, 90);
+      doc.text( 'Establecimiento: ' + this.convertirMayuscula(datosCaja.sede), 185, 70);
+      doc.text( 'Fecha y hora apertura: ' + datosCaja.FechaApertura, 185, 80);
+      doc.text( 'Fecha y hora cierre: ' + datosCaja.FechaCierre, 185, 90);
       doc.text( 'TOTAL VENTAS: ' + 'S./ ' + (this.totalGeneral).toFixed(2), 185, 110);
 
       doc.setFontSize(11);
-      doc.text(datosCaja.sede, 247, 70);
-      doc.text( datosCaja.FechaApertura, 267, 80);
-      doc.text( datosCaja.FechaCierre, 258, 90);
+      // doc.text(datosCaja.sede, 247, 70);
+      // doc.text( datosCaja.FechaApertura, 267, 80);
+      // doc.text( datosCaja.FechaCierre, 258, 90);
       const metodoPago = [
         [1, 'Efectivo', this.totalEfectivo.toFixed(2)],
         [2, 'Tarjeta de credito o debito', this.totalTargeta.toFixed(2)],
@@ -415,57 +415,71 @@ export class CajaChicaPage implements OnInit {
       // doc.save('reporteIngresos' + datosCaja.FechaConsulta + '.pdf');
       });
   }
-  consultaIngresoEgreso(dia) {
-    // this.Ingresos = 0;
-    // this.Egresos = 0;
-    return this.dataApi.obtenerIngresoEgresoDia(this.sede.toLowerCase(), dia).then( snapshot => {
-      console.log('snapshot', snapshot);
-      if (snapshot.length === 0) {
-        // this.Ingresos = 0;
-        // this.Egresos = 0;
-        return null;
-      } else {
-        return snapshot;
-      }
-    });
+  // consultaIngresoEgreso(dia) {
+  //   // this.Ingresos = 0;
+  //   // this.Egresos = 0;
+  //   return this.dataApi.obtenerIngresoEgresoDia(this.sede.toLowerCase(), dia).then( snapshot => {
+  //     console.log('snapshot', snapshot);
+  //     if (snapshot.length === 0) {
+  //       // this.Ingresos = 0;
+  //       // this.Egresos = 0;
+  //       return null;
+  //     } else {
+  //       return snapshot;
+  //     }
+  //   });
 
-  }
+  // }
   consultaIngresoEgresoVendedor(dia, dniVendedor) {
-    this.IngresosVend = 0;
-    this.EgresosVend = 0;
+    // this.IngresosVend = 0;
+    // this.EgresosVend = 0;
+    let ingreso = 0;
+    let egreso = 0;
+    // tslint:disable-next-line:prefer-const
+    let formatoEgresosVentasCaja = [];
     return this.dataApi.obtenerIngresoEgresoDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor).then( snapshot => {
       console.log('snapshot', snapshot);
       if (snapshot.length === 0) {
-        this.IngresosVend = 0;
-        this.EgresosVend = 0;
-        this.datosFormatoIngresoEgresoVend = [];
-        return null;
+        // this.IngresosVend = 0;
+        // this.EgresosVend = 0;
+        // this.datosFormatoIngresoEgresoVend = [];
+        // return null;
+        const juntos = {
+          ingresos: 0,
+          egresos: 0,
+          formatoIngresosVentasCaja: []
+        };
+        return juntos;
       } else {
-        this.datosFormatoIngresoEgresoVend = [];
+        // this.datosFormatoIngresoEgresoVend = [];
         let contador = 0;
         for (const datos of snapshot) {
           if (datos.tipo === 'ingreso'){
-            this.IngresosVend += parseFloat(datos.monto);
-            console.log(parseFloat(datos.monto));
-          }
-          if (datos.tipo === 'egreso'){
-            this.EgresosVend += parseFloat(datos.monto);
+            ingreso += parseFloat(datos.monto);
+            } else if (datos.tipo === 'egreso') {
+            egreso += parseFloat(datos.monto);
           }
           contador++;
-          let formato: any;
-          formato = [
+          let formato1: any;
+          formato1 = [
             contador,
-            datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
-            datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
+            datos.detalles.toUpperCase() ,
+            1,
             datos.tipo ? datos.tipo.toUpperCase() : null,
-            datos.detalles ? datos.detalles.toUpperCase() : null,
-            datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
+            datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
           ];
-          this.datosFormatoIngresoEgresoVend.push(formato);
-          console.log(this.IngresosVend, this.EgresosVend);
+          formatoEgresosVentasCaja.push(formato1);
+
         }
-        console.log(this.IngresosVend, this.EgresosVend);
-        return snapshot;
+        const juntos = {
+          ingresos: ingreso,
+          egresos: egreso,
+          formatoIngresosVentasCaja: formatoEgresosVentasCaja
+        };
+        console.log('juntos', juntos);
+        return juntos;
+        // console.log(this.IngresosVend, this.EgresosVend);
+        // return snapshot;
       }
     });
 
@@ -548,10 +562,10 @@ export class CajaChicaPage implements OnInit {
 
   async crearArchivoExportar(datosCaja: CajaChicaInterface, formato: string, productos: any, ventas: any) {
     if (formato === 'pdf') {
-      await this.consultaIngresoEgresoVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor).then(ingresos => {
+      await this.consultaIngresoEgresoVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor).then(datosIngresos => {
       console.log('formato pdf');
-      let ingreso = 0;
-      let egreso = 0;
+      // let ingreso = 0;
+      // let egreso = 0;
       let totalVentas = 0;
       let totalAnulados = 0;
       let descuento = 0;
@@ -560,99 +574,48 @@ export class CajaChicaPage implements OnInit {
       const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
       doc.setFontSize(16);
       doc.setFont('bold');
-      doc.text('Resúmen de ingresos por métodos de pago : ' + datosCaja.nombreVendedor.toUpperCase(), 100, 30);
+      doc.text('Resúmen de ingresos por métodos de pago : ' + this.convertirMayuscula(datosCaja.nombreVendedor), 100, 30);
       doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
       doc.setLineWidth(0.5);
       doc.line(100, 35, 305, 35);
       doc.rect(30, 50, 387, 80); // empty square
       doc.setFontSize(12);
-      doc.text( 'Empresa:', 40, 60);
-      doc.text( 'RUC:', 40, 70);
-      doc.text( 'Vendedor:', 40, 80);
-      doc.text( 'Estado de Caja:', 40, 90);
+      doc.text( 'Empresa: ' + this.nombreEmpresa, 40, 60);
+      doc.text( 'RUC: ' + this.RUC, 40, 70);
+      doc.text( 'Vendedor: ' + datosCaja.nombreVendedor, 40, 80);
+      doc.text( 'Estado de Caja: ' + datosCaja.estado, 40, 90);
       doc.setFontSize(11);
       // doc.setFont('default');
-      doc.text( this.nombreEmpresa, 75, 60);
-      doc.text( this.RUC, 64, 70);
-      doc.text( datosCaja.nombreVendedor, 81, 80);
-      doc.text( datosCaja.estado, 98, 90);
+      // doc.text( this.nombreEmpresa, 75, 60);
+      // doc.text( this.RUC, 64, 70);
+      // doc.text( datosCaja.nombreVendedor, 81, 80);
+      // doc.text( datosCaja.estado, 98, 90);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + datosCaja.FechaConsulta, 320, 60);
-      doc.text( 'Establecimiento:', 185, 70);
-      doc.text( 'Fecha y hora apertura:', 185, 80);
-      doc.text( 'Fecha y hora cierre:', 185, 90);
+      doc.text( 'Establecimiento: ' + this.convertirMayuscula(datosCaja.sede), 185, 70);
+      doc.text( 'Fecha y hora apertura: ' + datosCaja.FechaApertura, 185, 80);
+      doc.text( 'Fecha y hora cierre: ' + datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 185, 90);
       doc.setFontSize(11);
-      doc.text( datosCaja.sede, 247, 70);
-      doc.text( datosCaja.FechaApertura, 267, 80);
-      doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
+      // doc.text( datosCaja.sede, 247, 70);
+      // doc.text( datosCaja.FechaApertura, 267, 80);
+      // doc.text( datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 258, 90);
+      doc.text( 'Ingresos: ' + datosIngresos.ingresos.toFixed(2), 40, 110);
+      doc.text( 'Egresos: ' + datosIngresos.egresos.toFixed(2), 180, 110);
       if (isNullOrUndefined(productos)) {
-        // this.datosReporteIngresoPagoVendedorDia = [];
-        this.totalEnCaja = datosCaja.saldoInicial + (this.IngresosVend - this.EgresosVend );
-        doc.text( 'Ingresos: ' + this.IngresosVend.toFixed(2), 40, 110);
-        doc.text( 'Egresos: ' + this.EgresosVend.toFixed(2), 180, 110);
-        doc.text( 'Cierre Caja: ' + this.totalEnCaja, 180, 100);
+        this.totalEnCaja = datosCaja.saldoInicial + (datosIngresos.ingresos - datosIngresos.egresos ) - totalETarjeta;
         doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
-        if (!isNullOrUndefined(ingresos)) {
-          console.log('entra cuando hay ingresos y no hay productos');
-          // let contador = 0;
-          // ingresos.forEach(datos => {
-          //   console.log('.......', datos.dniVendedor, datosCaja.dniVendedor);
-          //   if (datos.tipo === 'ingreso'){
-          //     // if (datos.dniVendedor === datosCaja.dniVendedor){
-          //       ingreso += parseFloat(datos.monto);
-          //       contador++ ;
-          //       let formato1: any;
-          //       formato1 = [
-          //         contador,
-          //         datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
-          //         datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
-          //         datos.tipo ? datos.tipo.toUpperCase() : null,
-          //         datos.detalles ? datos.detalles.toUpperCase() : null,
-          //         datos.monto ? parseFloat(datos.monto) : null,
-          //       ];
-          //       this.datosReporteIngresoPagoVendedorDia.push(formato1);
-          //     // }
-          //   }
-          //   else if (datos.tipo === 'egreso') {
-          //     // if (datos.dniVendedor === datosCaja.dniVendedor){
-          //       egreso += parseFloat(datos.monto);
-          //       contador++ ;
-          //       let formato1: any;
-          //       formato1 = [
-          //         contador,
-          //         datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
-          //         datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
-          //         datos.tipo ? datos.tipo.toUpperCase() : null,
-          //         datos.detalles ? datos.detalles.toUpperCase() : null,
-          //         datos.monto ? parseFloat(datos.monto) : null,
-          //       ];
-          //       this.datosReporteIngresoPagoVendedorDia.push(formato1);
-          //     // }
-          //   }
-          //   this.totalEnCaja = datosCaja.saldoInicial + (ingreso - egreso );
-          //   // tslint:disable-next-line:no-shadowed-variable
-          // });
-          if (this.datosFormatoIngresoEgresoVend.length) {
-            doc.autoTable({
-              head: [['#', 'Vendedor', 'Dni', 'Tipo', 'Detalles', 'Monto']],
-              body: this.datosFormatoIngresoEgresoVend,
-              startY: 140,
-              theme: 'grid',
-            });
-          }
-
-        }else {
-          console.log('entra cuando no hay ingresos y no hay productos');
-
-          doc.setFontSize(13);
-          doc.text( 'No se encontraron registros de Productos, Ingresos y Egresos.', 35, 145);
-          // ingreso = 0;
-          // egreso = 0;
-          // doc.text( 'Ingresos: ' + ingreso.toFixed(2), 40, 110);
-          // doc.text( 'Egresos: ' + egreso.toFixed(2), 180, 110);
-          // doc.text( 'Cierre Caja: ' + datosCaja.saldoFinal.toFixed(2), 180, 100);
-          // doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
-          // console.log('no hay ingresos');
+        doc.text( 'Cierre Caja: ' + this.totalEnCaja, 185, 100);
+        doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) ,
+             300, 120);
+        if (datosIngresos.formatoIngresosVentasCaja.length) {
+          doc.autoTable({
+            head: [['#', 'Descripción', 'cantidad', 'Tipo', 'Monto']],
+            body: datosIngresos.formatoIngresosVentasCaja,
+            startY: 140,
+            theme: 'grid',
+          });
+        }else{
+          doc.text( 'No se encontraron registros de Productos, Ingresos y Egresos.', 35, 125);
         }
       } else {
           let contador = 0;
@@ -670,52 +633,53 @@ export class CajaChicaPage implements OnInit {
             ];
             this.datosReporteIngresoPagoVendedorDia.push(formato);
           });
-          if (!isNullOrUndefined(ingresos)) {
-            console.log('entra cuando hay ingresos y hay productos');
-            ingresos.forEach(datos => {
-              console.log('.......', datos.dniVendedor, datosCaja.dniVendedor);
-              if (datos.tipo === 'ingreso'){
-                if (datos.dniVendedor === datosCaja.dniVendedor){
-                  ingreso += parseFloat(datos.monto);
-                  contador++ ;
-                  let formato1: any;
-                  formato1 = [
-                      contador,
-                      datos.detalles ? datos.detalles.toUpperCase() : null,
-                      1,
-                      datos.tipo ? datos.tipo.toUpperCase() : null,
-                      datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
-                  ];
-                  this.datosReporteIngresoPagoVendedorDia.push(formato1);
-                }
-              }
-              else if (datos.tipo === 'egreso') {
-                if (datos.dniVendedor === datosCaja.dniVendedor){
-                  egreso += parseFloat(datos.monto);
-                  contador++ ;
-                  let formato1: any;
-                  formato1 = [
-                    contador,
-                    datos.detalles ? datos.detalles.toUpperCase() : null,
-                    1,
-                    datos.tipo ? datos.tipo.toUpperCase() : null,
-                    datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
-                ];
-                  this.datosReporteIngresoPagoVendedorDia.push(formato1);
-                }
-              }
-            });
-            // doc.autoTable({
-            //   head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
-            //   body: this.datosReporteIngresoPagoVendedorDia,
-            //   startY: 140,
-            //   theme: 'grid',
-            // });
-          }else {
-            ingreso = 0;
-            egreso = 0;
-            console.log('no hay ingresos y hay productos');
-          }
+          const array3 = this.datosReporteIngresoPagoVendedorDia.concat(datosIngresos.formatoIngresosVentasCaja);
+          // if (!isNullOrUndefined(ingresos)) {
+          //   console.log('entra cuando hay ingresos y hay productos');
+          //   ingresos.forEach(datos => {
+          //     console.log('.......', datos.dniVendedor, datosCaja.dniVendedor);
+          //     if (datos.tipo === 'ingreso'){
+          //       if (datos.dniVendedor === datosCaja.dniVendedor){
+          //         ingreso += parseFloat(datos.monto);
+          //         contador++ ;
+          //         let formato1: any;
+          //         formato1 = [
+          //             contador,
+          //             datos.detalles ? datos.detalles.toUpperCase() : null,
+          //             1,
+          //             datos.tipo ? datos.tipo.toUpperCase() : null,
+          //             datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
+          //         ];
+          //         this.datosReporteIngresoPagoVendedorDia.push(formato1);
+          //       }
+          //     }
+          //     else if (datos.tipo === 'egreso') {
+          //       if (datos.dniVendedor === datosCaja.dniVendedor){
+          //         egreso += parseFloat(datos.monto);
+          //         contador++ ;
+          //         let formato1: any;
+          //         formato1 = [
+          //           contador,
+          //           datos.detalles ? datos.detalles.toUpperCase() : null,
+          //           1,
+          //           datos.tipo ? datos.tipo.toUpperCase() : null,
+          //           datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
+          //       ];
+          //         this.datosReporteIngresoPagoVendedorDia.push(formato1);
+          //       }
+          //     }
+          //   });
+          //   // doc.autoTable({
+          //   //   head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
+          //   //   body: this.datosReporteIngresoPagoVendedorDia,
+          //   //   startY: 140,
+          //   //   theme: 'grid',
+          //   // });
+          // }else {
+          //   ingreso = 0;
+          //   egreso = 0;
+          //   console.log('no hay ingresos y hay productos');
+          // }
           if (!isNullOrUndefined(ventas)) {
             for (const item of ventas) {
               console.log('VV:', item);
@@ -740,8 +704,6 @@ export class CajaChicaPage implements OnInit {
             doc.text( 'Total Venta: ' + totalVentas.toFixed(2), 40, 100);
             doc.text( 'Total Anulados: ' + totalAnulados.toFixed(2), 180, 100);
             doc.text( 'Saldo Inicial: ' + datosCaja.saldoInicial.toFixed(2), 300, 100);
-            doc.text( 'Ingresos: ' + ingreso.toFixed(2), 40, 110);
-            doc.text( 'Egresos: ' + egreso.toFixed(2), 180, 110);
             doc.text( 'Descuento: ' + descuento.toFixed(2) , 300, 110);
 
             // doc.text( 'N° Notas de Venta: ', 300, 85);
@@ -750,8 +712,8 @@ export class CajaChicaPage implements OnInit {
             // doc.text( 'Total N. Venta: ' + totalNotas.toFixed(2), 300, 100);
             doc.text( 'Total Efectivo: ' + totalEfectivo.toFixed(2) , 40, 120);
             doc.text( 'Total Tarjeta: ' + totalETarjeta.toFixed(2) , 180, 120);
-            console.log(ingreso, egreso );
-            this.totalEnCaja = datosCaja.saldoInicial + totalVentas + (ingreso - egreso ) - totalETarjeta;
+            console.log(datosIngresos.ingresos, datosIngresos.egresos );
+            this.totalEnCaja = datosCaja.saldoInicial + totalVentas + (datosIngresos.ingresos - datosIngresos.egresos ) - totalETarjeta;
             doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) ,
              300, 120);
           }
@@ -759,7 +721,7 @@ export class CajaChicaPage implements OnInit {
 
           doc.autoTable({
             head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
-            body: this.datosReporteIngresoPagoVendedorDia,
+            body: array3,
             startY: 140,
             theme: 'grid',
           });
