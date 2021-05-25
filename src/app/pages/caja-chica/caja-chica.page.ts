@@ -604,7 +604,7 @@ export class CajaChicaPage implements OnInit {
       if (isNullOrUndefined(productos)) {
         this.totalEnCaja = datosCaja.saldoInicial + (datosIngresos.ingresos - datosIngresos.egresos ) - totalETarjeta;
         doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
-        doc.text( 'Cierre Caja: ' + this.totalEnCaja, 185, 100);
+        doc.text( 'Cierre Caja: ' + (this.totalEnCaja).toFixed(2), 185, 100);
         doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) ,
              300, 120);
         if (datosIngresos.formatoIngresosVentasCaja.length) {
