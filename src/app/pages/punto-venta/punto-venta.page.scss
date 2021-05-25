@@ -243,7 +243,6 @@ ion-card:hover {
 
 .cardBuscador{
   padding: 5px;
-  // height: 100px;
   ion-row {
     padding: 0px;
       .colImg{
@@ -265,7 +264,7 @@ ion-card:hover {
         padding-left: 5px;
         display: table-cell;
         vertical-align: middle;
-        border-right: solid 1.5px var(--ion-color-primary);;
+        border-right: solid 1.5px var(--ion-color-primary);
       }
   }
 }
