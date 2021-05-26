@@ -594,7 +594,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'Fecha reporte: ' + datosCaja.FechaConsulta, 320, 60);
       doc.text( 'Establecimiento: ' + this.convertirMayuscula(datosCaja.sede), 185, 70);
       doc.text( 'Fecha y hora apertura: ' + datosCaja.FechaApertura, 185, 80);
-      doc.text( 'Fecha y hora cierre: ' + datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado', 185, 90);
+      doc.text( 'Fecha y hora cierre: ' + (datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado'), 185, 90);
       doc.setFontSize(11);
       // doc.text( datosCaja.sede, 247, 70);
       // doc.text( datosCaja.FechaApertura, 267, 80);
