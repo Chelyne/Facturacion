@@ -136,8 +136,7 @@ export class ReportesService {
           // tslint:disable-next-line:max-line-length
           doc.text( 'TOTAL GENERAL: ' + (totalVentas + this.totalCajasChicas + this.Ingresos - this.Egresos - totalETarjeta).toFixed(2) , 300, 145);
         }
-      let index = 165;
-
+      const index = 165;
       if (! this.datosFormatoCajaChica.length && !this.datosFormatoIngresoEgreso.length && !this.datosReporteVentaGeneral.length) {
         doc.text( 'No se encontraron registros.', 40, 165);
       }
@@ -148,17 +147,15 @@ export class ReportesService {
           startY: index,
           theme: 'striped',
         });
-        index = index + (this.datosFormatoCajaChica.length * 27 ) ;
       }
       if (this.datosFormatoIngresoEgreso.length){
-        console.log('indexxx', index );
+        // console.log('indexxx', index );
         doc.autoTable({
           head: [['#', 'Vendedor', 'Dni', 'Tipo', 'Detalles', 'Monto']],
           body: this.datosFormatoIngresoEgreso,
           startY: false,
           theme: 'grid',
         });
-        index = index + (this.datosFormatoIngresoEgreso.length * 27) ;
 
       }
       if ( this.datosReporteVentaGeneral.length){
