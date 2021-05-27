@@ -1,14 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { MenuController, ModalController, AlertController, LoadingController } from '@ionic/angular';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MenuController, ModalController, AlertController, LoadingController, IonSlides } from '@ionic/angular';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 import { formatearDateTime } from '../../global/funciones-globales';
 import { ConfirmarVentaService } from '../../services/confirmar-venta.service';
 import { Router } from '@angular/router';
-import { VentaInterface } from '../../models/venta/venta';
 import { GlobalService } from '../../global/global.service';
-import * as moment from 'moment';
 
 @Component({
   selector: 'app-reservados',
@@ -17,10 +15,19 @@ import * as moment from 'moment';
 })
 export class ReservadosPage implements OnInit {
   sede =  this.storage.datosAdmi.sede.toLocaleLowerCase();
+  @ViewChild('sliderRef')slider: IonSlides;
   listaReservas = [];
+  listaPagados = [];
+  listaPendientes = [];
+  listaAnulados = [];
   sinDatos;
+  sinPagados: boolean;
+  sinPendientes: boolean;
+  sinAnulados: boolean;
   loading;
   cajaChica = false;
+  valorSegment = 'pendientes';
+  NroSlide = 0;
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
               private storage: StorageService,
@@ -49,33 +56,99 @@ export class ReservadosPage implements OnInit {
     });
   }
 
-  consultaReservados() {
-    this.dataApi.obtenerReservasFiados(this.sede, 'reservar').subscribe(datos => {
-      console.log(datos);
-      if (datos.length) {
-        this.listaReservas = datos;
-        this.formatearFechas();
-        this.sinDatos = false;
+  segmentChanged(event) {
+    this.valorSegment = event.detail.value;
+    switch (this.valorSegment) {
+      case 'pendientes': this.NroSlide = 0; break;
+      case 'pagados': this.NroSlide = 1; break;
+      case 'anulados': this.NroSlide = 2; break;
+      default:
+        break;
+    }
+    this.slider.slideTo(this.NroSlide);
+  }
+
+  getNumSlide(slider) {
+    slider.getActiveIndex().then(numero => {
+      this.NroSlide = numero;
+      switch (this.NroSlide) {
+        case 0:
+          this.valorSegment = 'pendientes'; break;
+        case 1:
+          this.valorSegment = 'pagados'; break;
+        case 2:
+          this.valorSegment = 'anulados'; break;
+        default:
+          break;
+      }
+    });
+    document.getElementById(this.valorSegment).scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+      inline: 'center'
+    });
+  }
+
+  async consultaReservados() {
+    // this.dataApi.obtenerReservasFiados(this.sede, 'reservar').subscribe(datos => {
+    //   console.log(datos);
+    //   if (datos.length) {
+    //     this.listaReservas = datos;
+    //     this.formatearFechas();
+    //     this.sinDatos = false;
+    //   } else {
+    //     this.sinDatos = true;
+    //   }
+    // });
+
+    await this.dataApi.obtenerReservasPagadosPendientes(this.sede, 'reservar', true).subscribe(data => {
+      console.log(data);
+      if (data.length) {
+        this.listaPagados = data;
+        this.formatearFechas(this.listaPagados);
+        this.sinPagados = false;
       } else {
-        this.sinDatos = true;
+        this.sinPagados = true;
+      }
+    });
+
+    await this.dataApi.obtenerReservasPagadosPendientes(this.sede, 'reservar', false).subscribe(data => {
+      console.log(data);
+      if (data.length) {
+        this.listaPendientes = data;
+        this.formatearFechas(this.listaPendientes);
+        this.sinPendientes = false;
+      } else {
+        this.sinPendientes = true;
+      }
+    });
+
+    await this.dataApi.obtenerReservasAnulados(this.sede, 'reservar').subscribe(data => {
+      console.log('anulados', data);
+      if (data.length) {
+        this.listaAnulados = data;
+        this.formatearFechas(this.listaAnulados);
+        this.sinAnulados = false;
+      } else {
+        this.sinAnulados = true;
       }
     });
   }
 
-  formatearFechas() {
-    this.listaReservas.forEach(element => {
+  formatearFechas(lista: any[]) {
+    lista.forEach(element => {
       element.fechaSinFormato = formatearDateTime('DD-MM-YYYY', element.fecha);
       element.fecha = formatearDateTime('DD/MM/YYYY HH:mm', element.fecha);
       const fechaActual = new Date(formatearDateTime('YYYY-MM-DD')).getTime();
       const fecha = new Date(formatearDateTime('YYYY-MM-DD', element.fechaEntrega)).getTime();
-      console.log(fecha, fechaActual);
+      // console.log(fecha, fechaActual);
       const diff = fecha - fechaActual;
       element.diasRestantes = diff / (1000 * 60 * 60 * 24);
       if (element.diasRestantes > 3) {
         element.color = 'success';
       } else if (element.diasRestantes > 1 && element.diasRestantes <= 3) {
         element.color = 'warning';
-      } else if (element.diasRestantes === 1) {
+      } else if (element.diasRestantes <= 1) {
         element.color = 'danger';
       } else {
         element.color = 'light';

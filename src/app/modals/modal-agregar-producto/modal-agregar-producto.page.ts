@@ -214,7 +214,12 @@ export class ModalAgregarProductoPage implements OnInit {
       categoria: new FormControl(),
       subCategoria: new FormControl(this.listaDeCategorias[0].categoria, [Validators.required]),
       descripcionProducto: new FormControl(),
-      variantes: new FormControl()
+      variantes: new FormControl(),
+      caracteristicas: new FormGroup({
+        largo: new FormControl(),
+        altura: new FormControl(),
+        profundidad: new FormControl(),
+      })
     });
   }
 
@@ -243,6 +248,10 @@ export class ModalAgregarProductoPage implements OnInit {
         this.productoForm.setControl('variantes', new FormControl(this.listaDeVariantes));
       } else {
         this.productoForm.removeControl('variantes');
+      }
+
+      if (!this.productoForm.value.caracteristicas) {
+        this.productoForm.removeControl('caracteristicas');
       }
       this.productoForm.value.nombre = this.productoForm.value.nombre.toLowerCase();
       this.productoForm.value.categoria = 'petshop'; // SOLO TOOBY

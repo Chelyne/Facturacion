@@ -206,7 +206,6 @@ export class ModalVentasPage implements OnInit {
       console.log(tipoComprobante);
       console.log(venta);
       const qr = this.getImage();
-      console.log(qr);
       switch (tipoComprobante) {
         case 'boleta': {
           let index = 39;
@@ -307,7 +306,7 @@ export class ModalVentasPage implements OnInit {
         case'factura': {
           console.log('es una facura');
           // tslint:disable-next-line:no-shadowed-variable
-          let index = 39;
+          let index = 45;
           // tslint:disable-next-line:no-shadowed-variable
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
@@ -322,13 +321,66 @@ export class ModalVentasPage implements OnInit {
           doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
           doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
-          doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
-          doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
-          doc.text( this.convertirMayuscula(venta.cliente.nombre), 22.5, 35, {align: 'center'});
+          doc.text(this.convertirMayuscula(venta.cliente.tipoDoc) + ': ' + + venta.cliente.numDoc , 2, 31, {align: 'left'});
+          doc.text('Cliente:', 2, 33, {align: 'left'});
+          if (venta.cliente.nombre.length  >= 40){
+            const prue = venta.cliente.nombre.split(' ');
+            let contador = 0;
+            let count = 0;
+            let restante = '';
+            let primero = '';
+            for (const iterator of prue) {
+              count++;
+              contador = contador + iterator.length + 1;
+              if (contador >= 40) {
+                restante = restante + ' ' + iterator;
+              }else {
+                if (count === 1) {
+                primero =  iterator;
+                }
+                else{
+                primero = primero + ' ' + iterator;
+                }
+              }
+              console.log(count);
+            }
+            doc.text(this.convertirMayuscula(primero), 2, 35, {align: 'left'});
+            doc.text(this.convertirMayuscula(restante), 2, 37, {align: 'left'});
+            console.log('1' + primero, '2' + restante);
+            }else {
+            doc.text((this.convertirMayuscula(venta.cliente.nombre)), 2, 35, {align: 'left'});
+            }
+          doc.text('Direccion:', 2, 37, {align: 'left'});
+          if (venta.cliente.direccion && venta.cliente.direccion.length  >= 40){
+            const prue = venta.cliente.direccion.split(' ');
+            let contador = 0;
+            let count = 0;
+            let restante = '';
+            let primero = '';
+            for (const iterator of prue) {
+              count++;
+              contador = contador + iterator.length + 1;
+              if (contador >= 40) {
+                restante = restante + ' ' + iterator;
+              }else {
+                if (count === 1) {
+                primero =  iterator;
+                }
+                else{
+                primero = primero + ' ' + iterator;
+                }
+              }
+              console.log(count);
+            }
+            doc.text(this.convertirMayuscula(primero), 2, 39, {align: 'left'});
+            doc.text(this.convertirMayuscula(restante), 2, 41, {align: 'left'});
+            console.log('1' + primero, '2' + restante);
+            }else {
+              doc.text((this.convertirMayuscula(venta.cliente.direccion)), 2, 39, {align: 'left'});
+            }
           // tslint:disable-next-line:max-line-length
-          doc.text('Fecha: ' + formatearDateTime('DD/MM/YYYY', venta.fechaEmision) + '  ' + 'Hora: ' + formatearDateTime('HH:mm a', venta.fechaEmision), 22.5, 37, {align: 'center'});
+          doc.text('Fecha: ' + formatearDateTime('DD/MM/YYYY', venta.fechaEmision) + '  ' + 'Hora: ' + formatearDateTime('HH:mm a', venta.fechaEmision), 22.5, 43, {align: 'center'});
           doc.setFontSize(5);
-
           for (const c of venta.listaItemsDeVenta) {
             doc.text( '__________________________________________', 22.5, index, {align: 'center'});
             index = index + 3;

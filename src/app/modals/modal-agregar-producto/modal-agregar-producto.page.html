@@ -214,6 +214,30 @@
           </ion-buttons>
         </ion-item-divider>
         <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <div formGroupName="caracteristicas">
+          <ion-row>
+              <ion-col>
+                <ion-item class="caracteristicas" lines="none">
+                  <ion-label color="primary" position="floating">Largo</ion-label>
+                  <ion-input maxLength="35" formControlName="largo" name="largo" class="marca" placeholder="Largo"></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item class="caracteristicas" lines="none">
+                  <ion-label color="primary" position="floating">Altura</ion-label>
+                  <ion-input maxLength="35" formControlName="altura" name="altura" class="marca" placeholder="Altura"></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item class="caracteristicas" lines="none">
+                  <ion-label color="primary" position="floating">Profundidad</ion-label>
+                  <ion-input maxLength="35" formControlName="profundidad" name="profundidad" class="marca" placeholder="Profundidad"></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </div>
+        </ion-col>
+        <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
           <ion-item lines="none">
             <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
             <ion-input maxLength="35" formControlName="marca" class="marca" placeholder="Ingrese marca del producto">

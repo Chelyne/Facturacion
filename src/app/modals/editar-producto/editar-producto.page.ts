@@ -206,6 +206,11 @@ export class EditarProductoPage implements OnInit {
       sede: new FormControl(this.dataProducto.sede),
       categoria: new FormControl(this.dataProducto.subCategoria, [Validators.required]),
       descripcionProducto: new FormControl(this.dataProducto.descripcionProducto),
+      caracteristicas: new FormGroup({
+        largo: new FormControl( this.dataProducto.caracteristicas ? this.dataProducto.caracteristicas.largo : ''),
+        altura: new FormControl(this.dataProducto.caracteristicas ? this.dataProducto.caracteristicas.altura : ''),
+        profundidad: new FormControl(this.dataProducto.caracteristicas ? this.dataProducto.caracteristicas.profundidad : ''),
+      })
     });
   }
 
@@ -228,6 +233,9 @@ export class EditarProductoPage implements OnInit {
       const productoUpdate: ProductoInterface = this.updateForm.value;
       if (this.listaDeVariantes.length) {
         productoUpdate.variantes = this.listaDeVariantes;
+      }
+      if (!this.updateForm.value.caracteristicas) {
+        this.updateForm.removeControl('caracteristicas');
       }
       if (this.image) {
         this.presentLoading();

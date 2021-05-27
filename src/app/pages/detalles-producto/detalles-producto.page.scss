@@ -1,5 +1,8 @@
 *{
-    font-family: Sniglet;
+    font-family: Nunito;
+    ion-label {
+        font-family: Nunito;
+    }
 }
 .datos {
     .fotoProducto {
@@ -43,7 +46,7 @@
         // border-top: solid 2px var(--ion-color-light);
         ion-item {
             ion-label {
-                font-family: Sniglet;
+                font-family: Nunito;
             }
         }
         .cantidad {

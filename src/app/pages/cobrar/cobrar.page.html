@@ -9,10 +9,91 @@
       <ion-label color="light">S/. {{totalCuentasCobrar.toFixed(2)}}</ion-label>
     </ion-item>
   </ion-toolbar>
+  <ion-toolbar color="light">
+    <ion-segment color="primary" (ionChange)="segmentChanged($event)" [(ngModel)]="valorSegment">
+      <ion-segment-button value="pendientes" id="pendientes">
+        <ion-icon name="hourglass-outline"></ion-icon>
+        <ion-label>Pendientes</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pagados" id="pagados">
+        <ion-icon name="cash-outline"></ion-icon>
+        <ion-label>Pagados</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <ion-grid>
+  <ion-slides #sliderRef (ionSlideWillChange)="getNumSlide(sliderRef)" [options]="sliderConfig2">
+    <ion-slide>
+        <div class="sinDatos" *ngIf="sinDatosPendiente===true">
+    <div class="textoSindatos">
+      <ion-icon class="icono" name="cash-outline" color="medium"></ion-icon> <br><br>
+      <ion-label color="medium">No existe ninguna cuenta por cobrar pendiente</ion-label> <br> <br>
+    </div>
+  </div>
+  <div class="cargando" *ngIf="(sinDatosPendiente===null || sinDatosPendiente===undefined)">
+    <div class="textoCargando">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+  </div>
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaPorCobrarPendiente">
+            <ion-card mode="ios">
+              <ion-badge [color]="item.color">
+                <ion-label>{{item.diasRestantes}} Dias</ion-label>
+              </ion-badge>
+              <ion-card-content>
+                <ion-card-title>{{item.cliente.nombre | titlecase}}</ion-card-title>
+                <ion-card-subtitle>{{item.fechaVenta}}</ion-card-subtitle>
+              </ion-card-content>
+              <ion-item lines="none" color="light">
+                <ion-label>S/. {{item.monto.toFixed(2)}}</ion-label>
+                <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
+                <ion-button *ngIf="!item.pagado" (click)="presentAlertConfirmCobro(item)" color="success" slot="end" expand="block">
+                  <ion-label color="light">Realizar cobro</ion-label>
+                </ion-button>
+              </ion-item>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+    <ion-slide>
+        <div class="sinDatos" *ngIf="sinDatosPagado===true">
+    <div class="textoSindatos">
+      <ion-icon class="icono" name="cash-outline" color="medium"></ion-icon> <br><br>
+      <ion-label color="medium">No existe ninguna cuenta por cobrar pagado</ion-label> <br> <br>
+    </div>
+  </div>
+  <div class="cargando" *ngIf="(sinDatosPagado===null || sinDatosPagado===undefined)">
+    <div class="textoCargando">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+  </div>
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaPorCobrarPagado">
+            <ion-card mode="ios">
+              <ion-card-content>
+                <ion-card-title>{{item.cliente.nombre | titlecase}}</ion-card-title>
+                <ion-card-subtitle>{{item.fechaVenta}}</ion-card-subtitle>
+              </ion-card-content>
+              <ion-item lines="none" color="light">
+                <ion-label>S/. {{item.monto.toFixed(2)}}</ion-label>
+                <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
+                <ion-button *ngIf="!item.pagado" (click)="presentAlertConfirmCobro(item)" color="success" slot="end" expand="block">
+                  <ion-label color="light">Realizar cobro</ion-label>
+                </ion-button>
+              </ion-item>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+  </ion-slides>
+  <!-- <ion-grid>
     <ion-row>
       <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaPorCobrar">
         <ion-card mode="ios">
@@ -22,9 +103,6 @@
           </ion-card-content>
           <ion-item lines="none" color="light">
             <ion-label>S/. {{item.monto.toFixed(2)}}</ion-label>
-            <!-- <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
-              <ion-label>Ver Detalles</ion-label>
-            </ion-button> -->
             <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
             <ion-button *ngIf="!item.pagado" (click)="presentAlertConfirmCobro(item)" color="success" slot="end" expand="block">
               <ion-label color="light">Realizar cobro</ion-label>
@@ -33,16 +111,5 @@
         </ion-card>
       </ion-col>
     </ion-row>
-  </ion-grid>
-  <div class="sinDatos" *ngIf="sinDatos===true">
-    <div class="textoSindatos">
-      <ion-icon class="icono" name="cash-outline" color="medium"></ion-icon> <br><br>
-      <ion-label color="medium">No existe ninguna cuenta por cobrar</ion-label> <br> <br>
-    </div>
-  </div>
-  <div class="cargando" *ngIf="(sinDatos===null || sinDatos===undefined)">
-    <div class="textoCargando">
-      <ion-spinner name="crescent" color="primary"></ion-spinner>
-    </div>
-  </div>
+  </ion-grid> -->
 </ion-content>

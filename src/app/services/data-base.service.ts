@@ -814,9 +814,24 @@ export class DataBaseService {
     });
   }
 
-  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+  // obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+  //   return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+  //   ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
+  //   .snapshotChanges().pipe(map(changes => {
+  //     const datos: any[] = [];
+  //     changes.map((action: any) => {
+  //       datos.push({
+  //         id: action.payload.doc.id,
+  //         ...action.payload.doc.data()
+  //       });
+  //     });
+  //     return datos;
+  //   }));
+  // }
+
+  obtenerReservasPagadosPendientes(sede: string, tipo: 'reservar', estado: boolean) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
-    ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).orderBy('fecha', 'desc').limit(22))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {
@@ -829,9 +844,38 @@ export class DataBaseService {
     }));
   }
 
-  obtenerListaPorCobrar(sede: string) {
+  obtenerReservasAnulados(sede: string, tipo: 'reservar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(10))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
+  // obtenerListaPorCobrar(sede: string) {
+  //   return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('porCobrar', ref =>
+  //   ref.orderBy('fechaVenta', 'desc').limit(30))
+  //   .snapshotChanges().pipe(map(changes => {
+  //     const datos: any[] = [];
+  //     changes.map((action: any) => {
+  //       datos.push({
+  //         id: action.payload.doc.id,
+  //         ...action.payload.doc.data()
+  //       });
+  //     });
+  //     return datos;
+  //   }));
+  // }
+  obtenerListaPorCobrarPagadoPendiente(sede: string, estado: boolean) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('porCobrar', ref =>
-    ref.orderBy('fechaVenta', 'desc').limit(30))
+    ref.where('pagado', '==', estado).orderBy('fechaVenta', 'desc').limit(25))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {
@@ -957,6 +1001,11 @@ export class DataBaseService {
       fechaDeVencimiento: productoObtenido.fechaDeVencimiento,
       descripcionProducto: productoObtenido.descripcionProducto,
     };
+
+    if (productoObtenido.caracteristicas) {
+      console.log(producto, productoObtenido.caracteristicas);
+      producto.caracteristicas = productoObtenido.caracteristicas;
+    }
 
     if (productoObtenido.variantes) {
       producto.variantes = productoObtenido.variantes;
