@@ -15,6 +15,6 @@ import { ModalImagenPage } from './modal-imagen.page';
     IonicModule,
     ModalImagenPageRoutingModule
   ],
-  declarations: [ModalImagenPage]
+  declarations: []
 })
 export class ModalImagenPageModule {}

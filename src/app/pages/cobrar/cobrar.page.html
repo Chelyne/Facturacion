@@ -24,7 +24,7 @@
 </ion-header>
 
 <ion-content>
-  <ion-slides #sliderRef (ionSlideWillChange)="getNumSlide(sliderRef)" [options]="sliderConfig2">
+  <ion-slides #sliderRef (ionSlideWillChange)="getNumSlide(sliderRef)">
     <ion-slide>
         <div class="sinDatos" *ngIf="sinDatosPendiente===true">
     <div class="textoSindatos">
