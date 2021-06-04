@@ -29,7 +29,7 @@ export class BoletasFacturasService {
   //   const imageData = canvas.toDataURL('image/jpeg').toString();
   //   return imageData;
   //   }
-    generarComprobante(venta ) {
+  async generarComprobante(venta ) {
     venta.horaEmision = new Date(moment.unix(venta.fechaEmision.seconds).format('D MMM YYYY H:mm'));
     venta.fechaEmision = new Date(moment.unix(venta.fechaEmision.seconds).format('D MMM YYYY H:mm'));
     venta.fechaEmision = formatDate(venta.fechaEmision, 'dd/MM/yyyy', 'en');
@@ -37,7 +37,8 @@ export class BoletasFacturasService {
     // const qr = this.getImage();
     // console.log(qr);
 
-    this.obtenerProductosVenta(venta.idListaProductos, venta.vendedor.sede.toLocaleLowerCase()).then((datos: ItemDeVentaInterface[]) => {
+    // tslint:disable-next-line:max-line-length
+    await this.obtenerProductosVenta(venta.idListaProductos, venta.vendedor.sede.toLocaleLowerCase()).then((datos: ItemDeVentaInterface[]) => {
       console.log(venta);
       venta.listaItemsDeVenta =  datos;
       switch (venta.tipoComprobante) {
@@ -132,6 +133,10 @@ export class BoletasFacturasService {
 
           // doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
           index = index + 30;
+          if (venta.estadoVenta === 'anulado'){
+            doc.text('===== COMPROBANTE ANULADO  =====', 22.5, index + 2, {align: 'center'});
+            index = index + 2;
+          }
           doc.setFontSize(4);
           doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
@@ -242,12 +247,17 @@ export class BoletasFacturasService {
           doc.text('Forma de Pago: ' + this.convertirMayuscula(venta.tipoPago) , 2, index + 9, {align: 'left'});
           // doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
           index = index + 25;
+          if (venta.estadoVenta === 'anulado'){
+            doc.text('===== COMPROBANTE ANULADO  =====', 22.5, index + 2, {align: 'center'});
+            index = index + 2;
+          }
           doc.setFontSize(4);
           doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           // doc.save('tiket' + '.pdf');
-          doc.autoPrint();
-          window.open(doc.output('bloburl').toString(), '_blank');
+          // doc.autoPrint();
+          // window.open(doc.output('bloburl').toString(), '_blank');
+          doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
           // doc.output('dataurlnewwindow');
           break;
         }
