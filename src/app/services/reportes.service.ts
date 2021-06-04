@@ -181,9 +181,9 @@ export class ReportesService {
       // doc.save('reporte General Ventas ' + dia + '.pdf');
     });
   }
-  consultaVentaReporteGeneral(dia: any) {
-    this.consultaIngresoEgreso(dia);
-    this.consultaCajasDia(dia);
+  async consultaVentaReporteGeneral(dia: any) {
+    await this.consultaIngresoEgreso(dia);
+    await this.consultaCajasDia(dia);
     let productosArray;
     return this.dataApi.obtenerVentasPorDia(this.sede.toLowerCase(), dia).then( snapshot => {
       console.log('snapshot', snapshot);
