@@ -41,7 +41,7 @@ export class ReportesService {
               private storage: StorageService
   ) {}
   ReporteVentaDiaGeneralPDF(dia) {
-    this.consultaVentaReporteGeneral(dia).then( (data: any) => {
+    return this.consultaVentaReporteGeneral(dia).then( (data: any) => {
       console.log('datos', data);
       const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
       doc.setFontSize(16);
@@ -149,20 +149,30 @@ export class ReportesService {
         });
       }
       if (this.datosFormatoIngresoEgreso.length){
-        // console.log('indexxx', index );
+        console.log('datos Caja', this.datosFormatoCajaChica );
+        let comprobar = false;
+        if (!this.datosFormatoCajaChica.length){
+          comprobar = true;
+          console.log('no existe');
+        }
         doc.autoTable({
           head: [['#', 'Vendedor', 'Dni', 'Tipo', 'Detalles', 'Monto']],
           body: this.datosFormatoIngresoEgreso,
-          startY: false,
+          startY: comprobar === true ? index : false,
           theme: 'grid',
         });
 
       }
       if ( this.datosReporteVentaGeneral.length){
+        let comprobar = false;
+        if (!this.datosFormatoCajaChica.length && !this.datosFormatoIngresoEgreso.length){
+          comprobar = true;
+          console.log('no existe');
+        }
         doc.autoTable({
           head: [['#', 'Vend.', 'Tipo Doc.', 'Num Doc.', 'Fecha emisión', 'Cliente' , 'N. Doc.', 'Estado', 'M pago', 'Total']],
           body: this.datosReporteVentaGeneral,
-          startY: false,
+          startY: comprobar === true ? index : false,
           theme: 'grid',
         });
         // index = index + (this.datosReporteVentaGeneral.length * 37) ;
@@ -171,9 +181,9 @@ export class ReportesService {
       // doc.save('reporte General Ventas ' + dia + '.pdf');
     });
   }
-  consultaVentaReporteGeneral(dia: any) {
-    this.consultaIngresoEgreso(dia);
-    this.consultaCajasDia(dia);
+  async consultaVentaReporteGeneral(dia: any) {
+    await this.consultaIngresoEgreso(dia);
+    await this.consultaCajasDia(dia);
     let productosArray;
     return this.dataApi.obtenerVentasPorDia(this.sede.toLowerCase(), dia).then( snapshot => {
       console.log('snapshot', snapshot);
@@ -210,7 +220,7 @@ export class ReportesService {
   }
 
   ReporteTiket(dia: any) {
-    this.listaVendedoresDatos(dia).then((data: any) => {
+    return this.listaVendedoresDatos(dia).then((data: any) => {
       console.log('lista de vendedores', data);
       let index = 0;
 

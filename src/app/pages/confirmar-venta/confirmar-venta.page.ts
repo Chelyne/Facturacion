@@ -528,24 +528,27 @@ export class ConfirmarVentaPage implements OnInit {
       case'factura': {
         console.log('es una facura');
         // tslint:disable-next-line:no-shadowed-variable
-        let index = 45;
+        let index = 0;
+        let numerador = 12;
         // tslint:disable-next-line:no-shadowed-variable
-        const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
+        const doc = new jsPDF( 'p', 'mm', [45, 47  + (this.venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
         doc.setFont('helvetica');
         doc.setFontSize(5.4);
-        doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+        doc.text(this.nombreEmpresa, 22.5, numerador, {align: 'center'});
         // COMPROBAR DATOS DE LA EMPRESA POR SEDE
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, numerador + 2, {align: 'center'});
         doc.setFontSize(6);
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-        doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-        doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, numerador + 4, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, numerador + 7, {align: 'center'});
+        doc.text('Ruc: ' + this.RUC, 22.5, numerador + 9, {align: 'center'});
+        doc.text('Factura de Venta electrónica', 22.5, numerador + 13, {align: 'center'});
         // tslint:disable-next-line:max-line-length
-        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
-        doc.text(this.convertirMayuscula(this.venta.cliente.tipoDoc) + ': ' + this.venta.cliente.numDoc , 2, 31, {align: 'left'});
-        doc.text('Cliente:', 2, 33, {align: 'left'});
+        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, numerador + 15, {align: 'center'});
+        // tslint:disable-next-line:max-line-length
+        doc.text(this.convertirMayuscula(this.venta.cliente.tipoDoc) + ': ' + this.venta.cliente.numDoc , 2, numerador + 19, {align: 'left'});
+        doc.text('Cliente:', 2, numerador + 21, {align: 'left'});
+        numerador = numerador + 21;
         if (this.venta.cliente.nombre.length  >= 40){
           const prue = this.venta.cliente.nombre.split(' ');
           let contador = 0;
@@ -567,13 +570,14 @@ export class ConfirmarVentaPage implements OnInit {
             }
             console.log(count);
           }
-          doc.text(this.convertirMayuscula(primero), 2, 35, {align: 'left'});
-          doc.text(this.convertirMayuscula(restante), 2, 37, {align: 'left'});
+          doc.text(this.convertirMayuscula(primero), 2, numerador + 2, {align: 'left'});
+          doc.text(this.convertirMayuscula(restante), 2, numerador + 4, {align: 'left'});
           console.log('1' + primero, '2' + restante);
+          numerador = numerador + 4;
           }else {
-          doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 2, 35, {align: 'left'});
+          doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 2, numerador + 2, {align: 'left'});
+          numerador = numerador + 2;
           }
-        doc.text('Direccion:', 2, 37, {align: 'left'});
         if (this.venta.cliente.direccion && this.venta.cliente.direccion.length  >= 40){
           const prue = this.venta.cliente.direccion.split(' ');
           let contador = 0;
@@ -595,15 +599,20 @@ export class ConfirmarVentaPage implements OnInit {
             }
             console.log(count);
           }
-          doc.text(this.convertirMayuscula(primero), 2, 39, {align: 'left'});
-          doc.text(this.convertirMayuscula(restante), 2, 41, {align: 'left'});
+          doc.text('Direccion:', 2, numerador + 2, {align: 'left'});
+          doc.text(this.convertirMayuscula(primero), 2, numerador + 4, {align: 'left'});
+          doc.text(this.convertirMayuscula(restante), 2, numerador + 6, {align: 'left'});
           console.log('1' + primero, '2' + restante);
-          }else {
-            doc.text((this.convertirMayuscula(this.venta.cliente.direccion)), 2, 39, {align: 'left'});
+          numerador = numerador + 6;
+          }else if (this.venta.cliente.direccion) {
+            doc.text('Direccion:', 2, numerador + 2, {align: 'left'});
+            doc.text((this.convertirMayuscula(this.venta.cliente.direccion)), 2, numerador + 4, {align: 'left'});
+            numerador = numerador + 4;
           }
         // tslint:disable-next-line:max-line-length
-        doc.text('Fecha: ' + (this.venta.fechaEmision ? formatearDateTime('DD/MM/YYYY', this.venta.fechaEmision) : formatDate(new Date(), 'dd/MM/yyyy', 'en')) + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 43, {align: 'center'});
+        doc.text('Fecha: ' + (this.venta.fechaEmision ? formatearDateTime('DD/MM/YYYY', this.venta.fechaEmision) : formatDate(new Date(), 'dd/MM/yyyy', 'en')) + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, numerador + 3, {align: 'center'});
         doc.setFontSize(5);
+        index = numerador + 5;
 
         for (const c of this.venta.listaItemsDeVenta) {
           doc.text( '__________________________________________', 22.5, index, {align: 'center'});
