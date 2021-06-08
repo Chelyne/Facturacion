@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { MenuController, ModalController } from '@ionic/angular';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonSlides, MenuController, ModalController } from '@ionic/angular';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
@@ -17,10 +17,17 @@ import { GlobalService } from '../../global/global.service';
 })
 export class ReservadosPage implements OnInit {
   sede =  this.storage.datosAdmi.sede.toLocaleLowerCase();
-  listaReservas = [];
-  sinDatos;
+  listaReservasPagados = [];
+  listaReservasPendientes = [];
+  sinDatosPagados: boolean;
+  sinDatosPendientes: boolean;
   cajaChica = false;
   datosCaja: CajaChicaInterface;
+
+  @ViewChild('sliderRef')slider: IonSlides;
+
+  valorSegment = 'pendientes';
+  NroSlide = 0;
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
               private storage: StorageService,
@@ -32,7 +39,7 @@ export class ReservadosPage implements OnInit {
    }
 
   ngOnInit() {
-    this.consultaReservados();
+    this.consultaReservadosPendientesPagados();
   }
 
   ionViewDidEnter() {
@@ -47,21 +54,62 @@ export class ReservadosPage implements OnInit {
     });
   }
 
-  consultaReservados() {
-    this.dataApi.obtenerReservasFiados(this.sede, 'reservar').subscribe(datos => {
-      console.log(datos);
+  segmentChanged(event) {
+    this.valorSegment = event.detail.value;
+    switch (this.valorSegment) {
+      case 'pendientes': this.NroSlide = 0; break;
+      case 'pagados': this.NroSlide = 1; break;
+      default:
+        break;
+    }
+    this.slider.slideTo(this.NroSlide);
+  }
+
+  getNumSlide(slider) {
+    slider.getActiveIndex().then(numero => {
+      this.NroSlide = numero;
+      switch (this.NroSlide) {
+        case 0:
+          this.valorSegment = 'pendientes'; break;
+        case 1:
+          this.valorSegment = 'pagados'; break;
+        default:
+          break;
+      }
+    });
+    document.getElementById(this.valorSegment).scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+      inline: 'center'
+    });
+  }
+
+  consultaReservadosPendientesPagados() {
+    this.dataApi.obtenerReservasFiados(this.sede, 'reservar', true).subscribe(datos => {
+      console.log( 'pagados: ', datos);
       if (datos.length) {
-        this.listaReservas = datos;
-        this.formatearFechas();
-        this.sinDatos = false;
+        this.listaReservasPagados = datos;
+        this.formatearFechas(this.listaReservasPagados);
+        this.sinDatosPagados = false;
       } else {
-        this.sinDatos = true;
+        this.sinDatosPagados = true;
+      }
+    });
+
+    this.dataApi.obtenerReservasFiados(this.sede, 'reservar', false).subscribe(datos => {
+      console.log( 'pendientes: ', datos);
+      if (datos.length) {
+        this.listaReservasPendientes = datos;
+        this.formatearFechas(this.listaReservasPendientes);
+        this.sinDatosPendientes = false;
+      } else {
+        this.sinDatosPendientes = true;
       }
     });
   }
 
-  formatearFechas() {
-    this.listaReservas.forEach(element => {
+  formatearFechas(lista: any[]) {
+    lista.forEach(element => {
       element.fecha = formatearDateTime('DD/MM/YYYY HH:mm', element.fecha);
     });
   }
@@ -75,7 +123,10 @@ export class ReservadosPage implements OnInit {
           cliente: datos.cliente,
           productos: datos.productos,
           adelanto: datos.adelanto,
-          readonly: true
+          readonly: true,
+          listaAdelantos: datos.listaAdelantos,
+          idReservaFiado: datos.id,
+          idCajaChica: this.datosCaja ? this.datosCaja.id : null,
         }
       }
     });
@@ -109,7 +160,7 @@ export class ReservadosPage implements OnInit {
       this.confirmarVentaServ.setVenta(this.CrearItemDeVentas(item));
       this.router.navigate(['/confirmar-venta']);
     } else {
-      this.servGlobal.presentToast('Aperture su caja chica para realizar el pago.');
+      this.servGlobal.presentToast('Aperture su caja chica para realizar el pago.', {color: 'danger'});
     }
   }
 

@@ -277,9 +277,13 @@ export class PuntoVentaPage implements OnInit {
       if (this.hayProductosVentaCero()) {
         this.servGlobal.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
       } else {
-        this.listaDeVentas.push(this.CrearItemDeVentas());
-        console.log(this.listaDeVentas);
-        this.modalReservaFiado(accion);
+        if (this.cajaChica) {
+          console.log(this.listaDeVentas);
+          this.modalReservaFiado(accion);
+          this.listaDeVentas.push(this.CrearItemDeVentas());
+        } else {
+          this.servGlobal.presentToast('Por favor aperture su caja chica', {color: 'danger'});
+        }
       }
     } else {
       this.servGlobal.presentToast('Selecione un cliente', {color: 'danger'});

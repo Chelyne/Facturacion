@@ -201,9 +201,9 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
   //                          OBTENER                            */
   // ----------------------------------------------------------- */
-  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+  obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar', pagado: boolean) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
-    ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
+    ref.where('evento', '==', tipo).where('pagado', '==', pagado).orderBy('fecha', 'desc').limit(25))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {
@@ -824,7 +824,16 @@ export class DataBaseService {
     .catch(err => {
       throw String('fail');
     });
-}
+  }
+
+  // ACTUALIZAR Reserva Fiado Agregar nuevo adelanto
+  actualizarPagoReservaFiadoAdelanto(sede: string, id: string, adelanto1: number, listaAdelantos1: any[]) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({adelanto: adelanto1, listaAdelantos: listaAdelantos1}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
   // -------------------------------LIBIO---------------------------- */
   async actualizarCompra(idCompra: string, datosCompra: CompraInterface, sede: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras').doc(idCompra).ref

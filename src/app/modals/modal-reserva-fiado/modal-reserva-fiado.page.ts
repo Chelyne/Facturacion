@@ -5,6 +5,7 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
 
 @Component({
   selector: 'app-modal-reserva-fiado',
@@ -22,9 +23,12 @@ export class ModalReservaFiadoPage implements OnInit {
     adelanto?: number,
     readonly?: boolean,
     idCajaChica?: string;
+    listaAdelantos?: any[],
+    idReservaFiado?: string
   };
 
   adelanto = 0;
+  nuevoAdelanto = 0;
   totalGeneral = 0;
   loading;
   constructor(private modalCtrl: ModalController,
@@ -40,6 +44,15 @@ export class ModalReservaFiadoPage implements OnInit {
     if (this.dataModal.readonly) {
       this.adelanto = this.dataModal.adelanto;
     }
+    if (this.dataModal.listaAdelantos && this.dataModal.listaAdelantos.length) {
+      this.formatearFechas();
+    }
+  }
+
+  formatearFechas() {
+    this.dataModal.listaAdelantos.forEach(element => {
+      element.fecha = formatearDateTime('DD/MM/YYYY HH:mm', element.fecha);
+    });
   }
 
   calcularTotalGeneral() {
@@ -67,9 +80,11 @@ export class ModalReservaFiadoPage implements OnInit {
     const data = {
       evento: this.dataModal.evento,
       adelanto: this.adelanto,
+      listaAdelantos: [{monto: this.adelanto, fecha: new Date()}],
       cliente: this.dataModal.cliente,
       productos: this.dataModal.productos,
       fecha: new Date(),
+      pagado: false
     };
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {
@@ -139,5 +154,69 @@ export class ModalReservaFiadoPage implements OnInit {
       ]
     });
     await alert.present();
+  }
+
+
+  async addAdelanto() {
+    if (!this.dataModal.idCajaChica) {
+      return this.servGlobal.presentToast('Por favor aperture su caja chica', {color: 'danger'});
+    }
+    if (this.nuevoAdelanto && this.nuevoAdelanto > 0) {
+      if ((this.dataModal.adelanto + this.nuevoAdelanto) > this.totalGeneral) {
+        this.servGlobal.presentToast('No puedese agregar un monto mayor al total', {color: 'danger'});
+      } else {
+        const alert = await this.alertController.create({
+          cssClass: 'my-custom-class',
+          header: 'Confirme',
+          message: 'Esta seguro de agregar <strong>S/. ' + this.nuevoAdelanto + '</strong> al adelanto inicial?',
+          mode: 'ios',
+          buttons: [
+            {
+              text: 'Cancelar',
+              role: 'cancel',
+              cssClass: 'secondary',
+              handler: (blah) => {
+                console.log('Confirm Cancel: blah');
+              }
+            }, {
+              text: 'Agregar',
+              handler: async () => {
+                console.log('Confirm Okay');
+                this.presentLoading('Agregando nuevo adelanto...');
+                const adelanto: number = this.dataModal.adelanto + this.nuevoAdelanto;
+                this.dataModal.listaAdelantos.push({monto: this.nuevoAdelanto, fecha: new Date()});
+                // tslint:disable-next-line:max-line-length
+                await this.dataApi.actualizarPagoReservaFiadoAdelanto(this.sede, this.dataModal.idReservaFiado, adelanto, this.dataModal.listaAdelantos)
+                .then(async res => {
+                  console.log('RES', res);
+                  if (res === 'exito') {
+                    this.servGlobal.presentToast('Se agrego el nuevo adelanto');
+                    const ingresoEgreso = {
+                      monto: this.nuevoAdelanto,
+                      detalles: 'NUEVO ADELANTO' + ' de ' + ' productos para ' + this.dataModal.cliente.nombre,
+                      tipo: 'ingreso',
+                      idReservaFiado: this.dataModal.idReservaFiado,
+                      dniVendedor: this.dniVendedor,
+                      nombreVendedor: this.nombreVendedor,
+                      idCajaChica: this.dataModal.idCajaChica
+                    };
+                    await this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
+                      this.servGlobal.presentToast('Adelanto guardado como ingreso');
+                    });
+                    this.cerrarModal();
+                  } else {
+                    this.servGlobal.presentToast('No se pudo agregar el nuevo adelanto', {color: 'danger'});
+                  }
+                });
+                this.loading.dismiss();
+              }
+            }
+          ]
+        });
+        await alert.present();
+      }
+    } else {
+      this.servGlobal.presentToast('Agregue un monto para agregar nuevo adelanto');
+    }
   }
 }

@@ -1,5 +1,6 @@
 .sinDatos {
     height: 80%;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -17,7 +18,9 @@
 }
 
 .cargando {
+    margin: 5%;
     height: 80%;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
