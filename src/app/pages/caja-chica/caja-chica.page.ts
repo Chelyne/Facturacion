@@ -384,7 +384,7 @@ export class CajaChicaPage implements OnInit {
         const juntos = {
           ingresos: 0,
           egresos: 0,
-          formateadoIngresosCaja: null,
+          formateadoIngresosCaja: formatoEgresosCaja,
         };
         return juntos;
       } else {
@@ -401,6 +401,7 @@ export class CajaChicaPage implements OnInit {
           formato1 = [
             contador,
             this.convertirMayuscula(datos.detalles),
+            1,
             datos.tipo ? this.convertirMayuscula(datos.tipo) : null,
             datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
           ];
@@ -588,7 +589,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
         formato = [
           contador,
           this.convertirMayuscula(datos.producto.nombre) || null,
-          (datos.cantidad || null) + '- ' + (datos.medida ? datos.medida : (datos.producto.medida || null) ) ,
+          datos.cantidad || null ,
           datos.serieComprobante || null,
           datos.totalxprod.toFixed(2) || null,
         ];
@@ -663,7 +664,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
       if (isNullOrUndefined(DatosFormateados.FormatoProductos)) {
         if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
           doc.autoTable({
-            head: [['#', 'Descripción', 'Tipo', 'Monto']],
+            head: [['#', 'Descripción', 'cantidad', 'Tipo', 'Monto']],
             body: datosIngresos.formateadoIngresosCaja,
             startY: 140,
             theme: 'grid',
@@ -673,22 +674,22 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
           doc.text( 'No se encontraron registros de Productos, Ingresos y Egresos.', 35, 140);
         }
       } else {
-          // const arrayJuntos =  DatosFormateados.FormatoProductos.add
+          const arrayJuntos =  DatosFormateados.FormatoProductos.concat(datosIngresos.formateadoIngresosCaja);
           doc.autoTable({
             head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
-            body: DatosFormateados.FormatoProductos,
+            body: arrayJuntos,
             startY: 140,
             theme: 'grid',
           });
-          if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
-            console.log('hay datos');
-            doc.autoTable({
-              head: [['#', 'Descripción', 'Tipo', 'Monto']],
-              body: datosIngresos.formateadoIngresosCaja,
-              startY: false,
-              theme: 'grid',
-            });
-          }
+          // if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
+          //   console.log('hay datos');
+          //   doc.autoTable({
+          //     head: [['#', 'Descripción', 'Tipo', 'Monto']],
+          //     body: datosIngresos.formateadoIngresosCaja,
+          //     startY: false,
+          //     theme: 'grid',
+          //   });
+          // }
         }
       this.loading.dismiss();
       window.open(doc.output('bloburl').toString(), '_blank');
