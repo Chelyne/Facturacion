@@ -38,6 +38,7 @@ export class CajaChicaPage implements OnInit {
   LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
+  fechaActualFormateado = formatDate(new Date(), 'dd-MM-yyyy', 'en');
 
   listaCajaChica;
   nombreVendedor: string;
@@ -190,7 +191,6 @@ export class CajaChicaPage implements OnInit {
     const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
     this.reportesservice.ReportePDFDiaIngresoEgreso(dia).then(() => {this.loading.dismiss(); });
   }
-
   async ReporteVentaGeneralDia(ev: any){
     const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
     const popover = await this.popoverCtrl.create({
@@ -310,7 +310,7 @@ export class CajaChicaPage implements OnInit {
               contador,
               'Venta',
               doc.tipoComprobante.toUpperCase() || null,
-              doc.serieComprobante + '-' + this.digitosFaltantes('0', (8 - doc.numeroComprobante.length)) + doc.numeroComprobante,
+              doc.serieComprobante + '-' + doc.numeroComprobante,
               doc.fechaEmision ? this.datePipe.transform(new Date(moment.unix(doc.fechaEmision.seconds)
                                                                   .format('D MMM YYYY H:mm')), 'short') : null,
               doc.cliente.nombre.toUpperCase() || null,
@@ -324,7 +324,7 @@ export class CajaChicaPage implements OnInit {
               doc.fechaEmision ? this.datePipe.transform(new Date(moment.unix(doc.fechaEmision.seconds)
                                                                   .format('D MMM YYYY H:mm')), 'short') : null,
               doc.tipoComprobante.toUpperCase() || null,
-              doc.serieComprobante + '-' + this.digitosFaltantes('0', (8 - doc.numeroComprobante.length)) + doc.numeroComprobante,
+              doc.serieComprobante + '-'  + doc.numeroComprobante,
               doc.tipoPago ? doc.tipoPago.toUpperCase() : null,
               'PEN',
               1,
@@ -501,8 +501,7 @@ export class CajaChicaPage implements OnInit {
               const produtosformteados: any[] = [];
               for (const producto of productoVenta) {
                 produtosformteados.push({
-                  serieComprobante: venta.serieComprobante + '-' +
-                  this.digitosFaltantes('0', (8 - venta.numeroComprobante.length))  + venta.numeroComprobante, ... producto
+                  serieComprobante: venta.serieComprobante + '-'  + venta.numeroComprobante, ... producto
                 });
               }
               productosArray = [...productosArray, ... produtosformteados];
@@ -779,14 +778,96 @@ export class CajaChicaPage implements OnInit {
         }
       }
   }
+  // ------------INICIO REPORTE TARJETAS------------
+  ventasTarjeta(fechaFormateada) {
+    let formatoListaVentasTarjeta = [];
+    let sumaTotal = 0;
+    return this.dataApi.obtenerVentasDiaTarjeta(this.sede, fechaFormateada).then(ventas => {
+      console.log('ventas por tarjeta', ventas);
+      if (ventas.length === 0){
+          formatoListaVentasTarjeta = [];
+          sumaTotal = 0;
+          return { suma: sumaTotal, ventasTarjeta: formatoListaVentasTarjeta};
+      }
+      else{
+        let contador = 0;
+        ventas.forEach(datos => {
+          contador++ ;
+          if (datos.estadoVenta !== 'anulado'){
+            sumaTotal += datos.totalPagarVenta;
+          }
+          let formato: any;
+          formato = [
+            contador,
+           datos.vendedor.nombre.toUpperCase() || null,
+           datos.tipoComprobante.toUpperCase() || null,
+           datos.serieComprobante + '-' + datos.numeroComprobante,
+           // tslint:disable-next-line:max-line-length
+           datos.fechaEmision ? this.datePipe.transform(new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm')), 'short') : null,
+           datos.cliente.nombre.toUpperCase() || null,
+           datos.cliente.numDoc || null,
+           // tslint:disable-next-line:max-line-length
+           this.convertirMayuscula(datos.estadoVenta) ,
+           this.convertirMayuscula(datos.tipoPago),
+           redondeoDecimal( datos.totalPagarVenta, 2).toFixed(2)
+          ];
+          formatoListaVentasTarjeta.push(formato);
+          });
+        return { suma: sumaTotal, ventasTarjeta: formatoListaVentasTarjeta};
+      }
 
-  digitosFaltantes(caracter: string, num: number) {
-    let final = '';
-    for ( let i = 0; i < num; i++) {
-      final = final + caracter;
-    }
-    return final;
+    }).catch(err => console.log(err));
   }
+  async GenerarPDFReporteVentasTarjeta(fechaFormateada) {
+    await this.presentLoading('Generando Reporte...');
+    this.ventasTarjeta(fechaFormateada).then((VentasFormateada: any) => {
+      const ListaVentasTarjeta = VentasFormateada.ventasTarjeta;
+      const sumaTotal = VentasFormateada.suma;
+      console.log('Ventas Formateadas' + VentasFormateada.ventasTarjeta + VentasFormateada.suma);
+      const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
+      doc.setFontSize(16);
+      doc.setFont('bold');
+      doc.text('Resúmen General de Ventas por Tarjeta : ', 100, 30);
+      doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
+      doc.setLineWidth(0.5);
+      doc.line(100, 35, 305, 35);
+      doc.rect(30, 50, 387, 45); // empty square
+      doc.setFontSize(12);
+      doc.text( 'Empresa: ' + this.nombreEmpresa, 40, 60);
+      doc.text( 'RUC: ' + this.RUC, 40, 70);
+      doc.text( 'SEDE: ' + this.sede, 40, 80);
+      doc.text( 'Fecha reporte: ' + fechaFormateada, 300, 60);
+      doc.text( 'TOTAL VENTAS: ' + sumaTotal.toFixed(2) , 300, 80);
+      if ( ListaVentasTarjeta.length){
+        doc.autoTable({
+          head: [['#', 'Vend.', 'Tipo Doc.', 'Num Doc.', 'Fecha emisión', 'Cliente' , 'N. Doc.', 'Estado', 'M pago', 'Total']],
+          body: ListaVentasTarjeta,
+          startY: 110,
+          theme: 'grid',
+        });
+      }
+      else {
+        doc.text( 'No se encontraron registros.', 40, 110);
+      }
+      this.loading.dismiss();
+      window.open(doc.output('bloburl').toString(), '_blank');
+
+    });
+  }
+  ReporteVendedorDiaIngresoEgreso(){
+    const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+    this.reportesservice.ReportePDFDiaIngresoEgresoVendedor(dia, this.dniAdmi, this.storage.datosAdmi.nombre);
+  }
+  convertirMayuscula(letra: string) {
+    const textoAreaDividido = letra.split(' ');
+    let letraCompleta = '';
+    for (const iterator of textoAreaDividido) {
+      letraCompleta = letraCompleta + iterator.charAt(0).toUpperCase() + iterator.slice(1) + ' ';
+    }
+    return letraCompleta;
+  }
+
+
 
 
 
