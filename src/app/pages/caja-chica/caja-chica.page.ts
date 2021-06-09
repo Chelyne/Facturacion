@@ -40,6 +40,7 @@ export class CajaChicaPage implements OnInit {
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
 
   listaCajaChica;
+  nombreVendedor: string;
 
   datosReportePuntoVentaVendedor = [];
   datosReporteIngresoPagoVendedorDia = [];
@@ -52,6 +53,7 @@ export class CajaChicaPage implements OnInit {
   apilados = [];
 
   loading;
+  sinDatos: boolean;
   constructor(
     private dataApi: DataBaseService,
     private globalSrv: GlobalService,
@@ -65,6 +67,7 @@ export class CajaChicaPage implements OnInit {
     private modalController: ModalController,
     private loadingController: LoadingController) {
       this.listaCajaChicaSede(this.sede);
+      this.nombreVendedor = this.storage.datosAdmi.nombre;
     }
 
   ngOnInit() {
@@ -72,9 +75,13 @@ export class CajaChicaPage implements OnInit {
   }
   listaCajaChicaSede(sede: string){
     this.dataApi.obtenerListaCajaChica(sede).subscribe(data => {
-      console.log(data);
-      this.listaCajaChica = data;
-      this.convertirFecha(this.listaCajaChica);
+      if (data.length) {
+        this.listaCajaChica = data;
+        this.convertirFecha(this.listaCajaChica);
+        this.sinDatos = false;
+      } else {
+        this.sinDatos = true;
+      }
     });
   }
 

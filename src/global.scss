@@ -78,7 +78,7 @@
   }
 
   .ionSelects  .popover-content::-webkit-scrollbar-thumb {
-    background: rgb(89, 202, 255);
+    background: var(--ion-color-primary);
     border-radius: 10px;
   }
 

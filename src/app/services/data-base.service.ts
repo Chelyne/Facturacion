@@ -644,6 +644,22 @@ export class DataBaseService {
     }));
   }
   // ----------------------------------------------------------- */
+  obtenerVentasBoletasFacturasPorDia(sede: string, fecha: string) {
+    // .where('tipoComprobante', '<', 'n. venta')
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
+    .collection('ventasDia').ref.get()
+    .then((querySnapshot) => {
+      const datos: any [] = [];
+      querySnapshot.forEach((doc) => {
+        // console.log(doc.id, ' => ', doc.data());
+        datos.push({...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las ventas', err);
+      throw String ('fail');
+    });
+  }
   // ----------------------------------------------------------- */
 
 
@@ -745,7 +761,6 @@ export class DataBaseService {
       codigoBarra: productoObtenido.codigoBarra,
       precio: productoObtenido.precio,
       cantStock: productoObtenido.cantStock,
-      fechaDeVencimiento: productoObtenido.fechaDeVencimiento,
       descripcionProducto: productoObtenido.descripcionProducto
     };
     console.log(producto);

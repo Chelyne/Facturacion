@@ -14,6 +14,7 @@ import * as FileSaver from 'file-saver';
 import { timer } from 'rxjs';
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
 
 @Component({
   selector: 'app-reporte-ventas',
@@ -27,6 +28,10 @@ export class ReporteVentasPage implements OnInit {
 
   contador = 0;
   contadorXML = 0;
+
+  mesActual;
+  meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  fechaActual;
   constructor(
                private dataApi: DataBaseService,
                private globalSrv: GlobalService,
@@ -41,6 +46,8 @@ export class ReporteVentasPage implements OnInit {
 
   ngOnInit() {
     this.menuCtrl.enable(true);
+    this.mesActual = this.meses[moment().month()];
+    this.fechaActual = formatearDateTime('YYYY-MM-DD');
     // this.ObtenerVentas();
   }
 
@@ -83,9 +90,10 @@ export class ReporteVentasPage implements OnInit {
     }
   }
 
-  ReporteProoductosSede(){
+  async ReporteProoductosSede(){
     const dataExcel = [];
-    const sus = this.dataApi.obtenerListaProductosSinLIMITE(this.storage.datosAdmi.sede).subscribe((data: any) => {
+    const loading = await this.globalSrv.presentLoading('Generando excel...');
+    const sus = await this.dataApi.obtenerListaProductosSinLIMITE(this.storage.datosAdmi.sede).subscribe(async (data: any) => {
       sus.unsubscribe();
       console.log(data);
       if (data.length === 0){
@@ -105,17 +113,20 @@ export class ReporteVentasPage implements OnInit {
           };
           dataExcel.push(formato);
         }
-        this.excelService.exportAsExcelFile(dataExcel, 'ReporteProductos' + this.sede);
+        await this.excelService.exportAsExcelFile(dataExcel, 'ReporteProductos' + this.sede);
 
       }
     });
+    loading.dismiss();
   }
 
-  ObtenerVentasMes(){
+  async ObtenerVentasMes(){
     const d = new Date();
     const mes = d.getMonth() + 1;
     const anio = d.getFullYear();
-    this.ObtenerVentasMesAnio(mes, anio);
+    const loading = await this.globalSrv.presentLoading('Generando reporte...', {duracion: 30000});
+    await this.ObtenerVentasMesAnio(mes, anio);
+    loading.dismiss();
   }
 
   async ObtenerVentasMesAnio(mes: number, anio: number) {
@@ -123,40 +134,50 @@ export class ReporteVentasPage implements OnInit {
     let formato: string;
     for (let contador = 1 ; contador <= 31; contador++) {
       formato = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
-      await this.dataApi.obtenerVentasPorDia(this.sede.toLocaleLowerCase(), formato).then(async (res: any) => {
+      await this.dataApi.obtenerVentasBoletasFacturasPorDia(this.sede.toLocaleLowerCase(), formato).then(async (res: any) => {
         if (res.length === 0) {
           console.log('no hay datos de dia', contador );
         }else {
           console.log('datos de dia', contador );
-          this.arrayMes = [...this.arrayMes, ...res];
+          console.log('datos ', res );
+          for (const venta of res) {
+            // if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura' || venta.tipoComprobante === 'n. venta'){
+              // this.arrayMes = [...this.arrayMes, ...res];
+              this.arrayMes = [...this.arrayMes, venta];
+
+              // }
+          }
         }
         if (contador === 31) {
+        console.log('boletas y facturas ', this.arrayMes);
         if (!this.arrayMes.length) {
           this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
 
         } else {
           // tslint:disable-next-line:no-shadowed-variable
           let contador = 0;
+          console.log('total ', this.arrayMes);
+
 
           for (const venta of this.arrayMes) {
             contador++;
-            if (venta.tipoComprobante !== 'n. venta') {
-              await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
-                let  nombres = '';
-                console.log('producto venta', productoVenta);
-                for (const item2 of productoVenta) {
-                  // if (item2.subCategoria === 'cortes' || item2.subCategoria === 'servicio') {
-                    nombres = nombres + item2.producto.nombre.toUpperCase() + ', ';
-                    venta.productos = nombres;
-                    console.log('item:' ,  item2.producto.nombre);
-                  // }
-                }
-                if (contador === this.arrayMes.length) {
-                console.log(this.arrayMes);
-                this.exelVentas(this.arrayMes, mes, anio);
-                }
-              });
-            }
+            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
+              let  nombres = '';
+              console.log('producto venta', productoVenta);
+              for (const item2 of productoVenta) {
+                // if (item2.subCategoria === 'cortes' || item2.subCategoria === 'servicio') {
+                  nombres = nombres + item2.producto.nombre.toUpperCase()  + '( s/. ' + (item2.totalxprod ) + ')' + ', ';
+                  venta.productos = nombres;
+                  console.log('item:' ,  item2.producto.nombre + '(' + item2.producto.precio  + ')');
+
+                // }
+              }
+              if (contador === this.arrayMes.length) {
+              console.log(this.arrayMes);
+              this.exelVentas(this.arrayMes, mes, anio);
+
+              }
+            });
           }
         }
         }
@@ -170,6 +191,7 @@ export class ReporteVentasPage implements OnInit {
       component: PopoverMesesComponent,
       event: ev,
       translucent: true,
+      cssClass: 'ionSelects',
       mode: 'ios',
       componentProps: {
         mes: true
@@ -200,29 +222,29 @@ export class ReporteVentasPage implements OnInit {
       console.log('datos', data);
       for (const datos of data) {
         contador++;
-        if (datos.tipoComprobante !== 'n. venta') {
-          const FechaConsulta = new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm'));
-          const formato: any = {
-            'Nombre/Razon social': datos.cliente.nombre.toUpperCase(),
-            'Tipo Doc': datos.cliente.tipoDoc.toUpperCase(),
-            'DNI/RUC': datos.cliente.numDoc,
-            'Tipo Comprobante': datos.tipoComprobante.toUpperCase(),
-            // tslint:disable-next-line:max-line-length
-            'Serie Comprobante': datos.serieComprobante,
-            // tslint:disable-next-line:max-line-length
-            'Num. Comprobante': datos.numeroComprobante,
-            // tslint:disable-next-line:max-line-length
-            'Serie con Numero': datos.serieComprobante + '-' + this.digitosFaltantes('0', (8 - datos.numeroComprobante.length)) + datos.numeroComprobante,
-            'Monto Pagado': datos.totalPagarVenta,
-            'Metodo Pago': datos.tipoPago.toUpperCase(),
-            'Fecha Emision': formatDate(FechaConsulta, 'dd-MM-yyyy', 'en'),
-            'Cant. bolsa': datos.cantidadBolsa,
-            'Sede: ': datos.vendedor.sede,
-            'Estado Comprobante': datos.estadoVenta,
-            'Producto/Servicio': datos.productos,
-          };
-          dataExcel.push(formato);
-        }
+        // if (datos.tipoComprobante !== 'n. venta') {
+        const FechaConsulta = new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm'));
+        const formato: any = {
+          'Nombre/Razon social': datos.cliente.nombre.toUpperCase(),
+          'Tipo Doc': datos.cliente.tipoDoc.toUpperCase(),
+          'DNI/RUC': datos.cliente.numDoc,
+          'Tipo Comprobante': datos.tipoComprobante.toUpperCase(),
+          // tslint:disable-next-line:max-line-length
+          'Serie Comprobante': datos.serieComprobante,
+          // tslint:disable-next-line:max-line-length
+          'Num. Comprobante': datos.numeroComprobante,
+          // tslint:disable-next-line:max-line-length
+          'Serie con Numero': datos.serieComprobante + '-' + this.digitosFaltantes('0', (8 - datos.numeroComprobante.length)) + datos.numeroComprobante,
+          'Monto Pagado': datos.totalPagarVenta,
+          'Metodo Pago': datos.tipoPago.toUpperCase(),
+          'Fecha Emision': formatDate(FechaConsulta, 'dd-MM-yyyy', 'en'),
+          'Cant. bolsa': datos.cantidadBolsa,
+          'Sede: ': datos.vendedor.sede,
+          'Estado Comprobante': datos.estadoVenta,
+          'Producto/Servicio': datos.productos,
+        };
+        dataExcel.push(formato);
+        // }
         if (contador === data.length){
           this.excelService.exportAsExcelFile(dataExcel, 'ReporteVentas ' + mes + '-' + anio);
         }
