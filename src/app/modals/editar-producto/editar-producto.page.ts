@@ -308,6 +308,7 @@ export class EditarProductoPage implements OnInit {
       codigo: new FormControl(this.dataProducto.codigo, [Validators.minLength(1), Validators.maxLength(20)]),
       codigoBarra: new FormControl(this.dataProducto.codigoBarra, [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl(this.dataProducto.precio, [Validators.required]),
+      precioCompra: new FormControl(this.dataProducto.precioCompra, [Validators.min(0)]),
       cantStock: new FormControl(this.dataProducto.cantStock, [ Validators.min(0)]),
       fechaDeVencimiento: new FormControl(this.dataProducto.fechaDeVencimiento),
       img: new FormControl(this.dataProducto.img),
@@ -325,6 +326,7 @@ export class EditarProductoPage implements OnInit {
   get codigo() {return this.updateForm.get('codigo'); }
   get codigoBarra() {return this.updateForm.get('codigoBarra'); }
   get precio() {return this.updateForm.get('precio'); }
+  get precioCompra() {return this.updateForm.get('precioCompra'); }
   get cantStock() {return this.updateForm.get('cantStock'); }
   get fechaDeVencimiento() {return this.updateForm.get('fechaDeVencimiento'); }
   get subCategoria() {return this.updateForm.get('subCategoria'); }
@@ -431,6 +433,7 @@ export class EditarProductoPage implements OnInit {
       nombre: refProdForm.nombre.toLowerCase(),
       cantidad: parseFloat(refProdForm.cantidad),
       precio: parseFloat(refProdForm.precio),
+      precioCompra: parseFloat(refProdForm.precioCompra) || 0,
       sede: this.dataProducto.sede,
       medida: refProdForm.medida.toLowerCase(),
       cantStock: parseFloat(refProdForm.cantStock) || 0,

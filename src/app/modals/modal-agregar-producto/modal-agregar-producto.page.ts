@@ -235,6 +235,7 @@ export class ModalAgregarProductoPage implements OnInit {
       codigo: new FormControl('', [Validators.minLength(1), Validators.maxLength(20)]),
       codigoBarra: new FormControl('', [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl('', [Validators.required]),
+      precioCompra: new FormControl('', [Validators.min(0)]),
       cantStock: new FormControl('', [Validators.min(0)]),
       fechaDeVencimiento: new FormControl(),
       img: new FormControl(''),
@@ -254,6 +255,7 @@ export class ModalAgregarProductoPage implements OnInit {
   get codigo() {return this.productoForm.get('codigo'); }
   get codigoBarra() {return this.productoForm.get('codigoBarra'); }
   get precio() {return this.productoForm.get('precio'); }
+  get precioCompra() {return this.productoForm.get('precioCompra'); }
   get cantStock() {return this.productoForm.get('cantStock'); }
   get fechaDeVencimiento() {return this.productoForm.get('fechaDeVencimiento'); }
 
@@ -468,6 +470,9 @@ export class ModalAgregarProductoPage implements OnInit {
       codigoBarra: refProdForm.codigoBarra,
       fechaRegistro: new Date(),
     };
+    if (refProdForm.precioCompra) {
+      producto.precioCompra = parseFloat(refProdForm.precioCompra) || 0;
+    }
 
     return producto;
   }
