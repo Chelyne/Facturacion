@@ -3,10 +3,6 @@ form {
         padding: 0px;
         ion-row {
             padding: 0px;
-            ion-col {
-                // padding: 0px;
-
-            }
         }
     }
     .imagenes {
@@ -105,6 +101,26 @@ form {
 
 .mensajeError {
     background-color: rgba(248, 50, 50, 0.616);
+    border-radius: 5px;
+    position: relative;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 13px;
+    // padding: 5px;
+    text-align: center;
+}
+
+.alertWarning {
+    color: white;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    z-index: 999;
+    margin: 0 auto;
+}
+
+.mensajeWarning {
+    background-color: var(--ion-color-warning);;
     border-radius: 5px;
     position: relative;
     margin-left: 10px;

@@ -117,6 +117,16 @@
                 <ion-input formControlName="cantStock" type="number" placeholder="Ingrese la cantidad de Stock" (keypress)="decimalOnlyValidation($event)">
                 </ion-input>
               </ion-item>
+              <div class="alertDanger" *ngIf="cantStock.invalid && (cantStock.dirty || cantStock.touched)">
+                <div class="mensajeError" *ngIf="cantStock.errors.min">
+                  Stock no puede ser negativo
+                </div>
+              </div>
+              <div class="alertWarning" *ngIf="cantStock.value===0">
+                <div class="mensajeWarning">
+                  El producto se mostrará como agotado
+                </div>
+              </div>
             </ion-col>
           </ion-row>
           <ion-row>
@@ -162,20 +172,29 @@
               </ion-button>
             </ion-buttons>
           </ion-item-divider>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
-            <ion-item lines="none">
-              <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
-              <ion-input maxLength="35" type="text" formControlName="marca" placeholder="Ingrese marca del producto" ></ion-input>
-            </ion-item>
-            <div class="alertDanger" *ngIf="marca.invalid && (marca.dirty || marca.touched)">
-              <div class="mensajeError" *ngIf="marca.errors.minlength">
-                El marca debe tener al menos 3 caracteres.
-              </div>
-              <div class="mensajeError" *ngIf="marca.errors.maxlength">
-                El marca debe tener máximo 35 caracteres.
-              </div>
+          <ion-item lines="none">
+            <ion-label color="primary" position="floating">Precio de compra</ion-label>
+            <ion-input formControlName="precioCompra" type="number" placeholder="Precio de compra" (keypress)="decimalOnlyValidation($event)">
+            </ion-input>
+          </ion-item>
+          <div class="alertDanger" *ngIf="precioCompra.invalid && (precioCompra.dirty || precioCompra.touched)">
+            <div class="mensajeError" *ngIf="precioCompra.errors.min">
+              Precio de compra no puede ser negativo
             </div>
-          </ion-col>
+          </div>
+          <br>
+          <ion-item lines="none">
+            <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
+            <ion-input maxLength="35" type="text" formControlName="marca" placeholder="Ingrese marca del producto" ></ion-input>
+          </ion-item>
+          <div class="alertDanger" *ngIf="marca.invalid && (marca.dirty || marca.touched)">
+            <div class="mensajeError" *ngIf="marca.errors.minlength">
+              El marca debe tener al menos 3 caracteres.
+            </div>
+            <div class="mensajeError" *ngIf="marca.errors.maxlength">
+              El marca debe tener máximo 35 caracteres.
+            </div>
+          </div>
         </ion-col>
         <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
           <ion-item-divider>Descripcion del producto
@@ -185,12 +204,10 @@
             </ion-button>
           </ion-buttons>
         </ion-item-divider>
-        <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
-          <ion-item lines="none">
-            <ion-label color="primary" position="stacked">Descripción</ion-label>
-            <ion-textarea rows="5" cols="20" formControlName="descripcionProducto"></ion-textarea>
-          </ion-item>
-        </ion-col>
+        <ion-item lines="none">
+          <ion-label color="primary" position="stacked">Descripción</ion-label>
+          <ion-textarea rows="5" cols="20" formControlName="descripcionProducto"></ion-textarea>
+        </ion-item>
         </ion-col>
       </ion-row>
       <ion-row>

@@ -17,6 +17,7 @@ export class ListaDeProveedoresPage implements OnInit {
 
   modalEvento: string;
   modalDataProveedor: ProveedorInterface;
+  sinDatos: boolean;
 
   constructor(
     private dataApi: DataBaseService,
@@ -34,7 +35,12 @@ export class ListaDeProveedoresPage implements OnInit {
 
   ObtenerProveedores(){
     this.dataApi.obtenerProveedores().subscribe(data => {
-      this.listaDeProveedores = data;
+      if (data.length) {
+        this.listaDeProveedores = data;
+        this.sinDatos = false;
+      } else {
+        this.sinDatos = true;
+      }
     });
   }
 

@@ -9,103 +9,172 @@
 </ion-header>
 
 <ion-content>
-    <form [formGroup]="ventasForm">
+    <ion-card mode="ios">
+        <ion-card-content>
+          <ion-item lines="none">
+            <ion-label color="primary">Lista de ventas</ion-label>
+            <ion-item slot="end" lines="none">
+              <ion-label>Selecciona la fecha</ion-label>
+              <!-- <ion-input (ionChange)="ObtenerVentas()" type="date" formatDate="dd-MM-yyyy" slot="end" [(ngModel)]="fechaActual"></ion-input> -->
+              <ion-input class="inputFecha" (ionChange)="ObtenerVentas($event)" slot="end" type="date" [(ngModel)]="fechaConsulta" formatDate="dd-mm-yyyy" value="{{fechaConsulta}}"></ion-input>
+            </ion-item>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+      <!-- <form [formGroup]="ventasForm">
+        <ion-card mode="ios" *ngIf="listaDeVentas.length > 0">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-item lines="none" color="light">
+                  <ion-icon color="secondary" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
+                  <ion-label>Total Boletas</ion-label>
+                  <ion-badge color="secondary">{{totalBoletas}}</ion-badge>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item lines="none" color="light">
+                  <ion-icon color="secondary" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
+                  <ion-label>Total Facturas</ion-label>
+                  <ion-badge color="secondary">{{totalFacturas}}</ion-badge>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item lines="none" color="light">
+                  <ion-icon color="danger" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
+                  <ion-label>Total Anulados</ion-label>
+                  <ion-badge color="danger">{{totalAnulados}}</ion-badge>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item>
+                  <ion-icon color="success" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
+                  <ion-label>Aceptados</ion-label>
+                  <ion-badge color="success">{{totalAceptados}}</ion-badge>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item>
+                  <ion-icon color="danger" name="close-circle-sharp"></ion-icon> &nbsp;&nbsp;
+                  <ion-label>Rechazados</ion-label>
+                  <ion-badge color="danger">{{totalRechazados}}</ion-badge>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item>
+                  <ion-icon color="warning" name="alert-circle-sharp"></ion-icon> &nbsp;&nbsp;
+                  <ion-label title="{{notasCDR | json}}">Notas CDR</ion-label>
+                  <ion-badge color="warning">{{notasCDR.length}}</ion-badge>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item>
+                  <ion-icon color="danger" name="alert-circle-outline"></ion-icon> &nbsp;&nbsp;
+                  <ion-label title="{{notasCDRAnulado | json}}" color="danger">Notas CDR ANULADO</ion-label>
+                  <ion-badge color="warning">{{notasCDRAnulado.length}}</ion-badge>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card>
+      </form> -->
+      <div class="sinDatos" *ngIf="sinDatos===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="book-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe ningun comprobante registrado</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="buscando">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+      <div class="contentVentas" *ngIf="!buscando">
+        <ion-card mode="ios" *ngFor="let venta of listaDeVentas; index as i">
+          <ion-badge class="posicion">
+            <ion-label color="light">Posicion {{i}}</ion-label>
+          </ion-badge>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-item>
+                  <ion-icon slot="start" name="people-outline" color="primary"></ion-icon>
+                  <ion-label color="primary" position="stacked">Cliente</ion-label>
+                  <ion-input readonly>{{venta.cliente.nombre | titlecase}}</ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-icon slot="start" name="card-outline" color="primary"></ion-icon>
+                  <ion-label color="primary" position="stacked">{{venta.cliente.tipoDoc | uppercase}}</ion-label>
+                  <ion-input readonly>{{venta.cliente.numDoc}}</ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item>
+                  <ion-icon slot="start" name="reader-outline" color="primary"></ion-icon>
+                  <ion-label color="primary" position="stacked">{{venta.tipoComprobante | uppercase}}</ion-label>
+                  <ion-input readonly>{{venta.serieComprobante}} {{venta.numeroComprobante}}</ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+                  <ion-label color="primary" position="stacked">Vendedor</ion-label>
+                  <ion-input readonly>{{venta.vendedor.nombre | titlecase}} {{venta.vendedor.apellidos | titlecase}}
+                  </ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item>
+                  <ion-icon slot="start" name="flag-outline" color="primary"></ion-icon>
+                  <ion-label color="primary" position="stacked">Estado</ion-label>
+                  <ion-input *ngIf="!venta.cdr" readonly>{{venta.estadoVenta | titlecase}}</ion-input>
+                  <ion-input *ngIf="venta.cdr" [color]="venta.cdr.sunatResponse.success ? 'success' : 'danger'" readonly>
+                    {{(venta.cdr.sunatResponse.success) ? 'Aceptado' : 'Rechazado' | titlecase}}</ion-input>
+                  <ion-badge slot="end" color="danger" *ngIf="venta.estadoVenta==='anulado'">{{venta.estadoVenta | titlecase}}</ion-badge>
+                </ion-item>
+                <ion-item *ngIf="venta.tipoComprobante !== 'n. venta'">
+                  <ion-icon slot="start" name="extension-puzzle-outline" color="primary"></ion-icon>
+                  <ion-label color="primary" position="stacked">Acciones</ion-label>
+                  <ion-input readonly>
+                    <!-- <ion-button *ngIf="!venta.cdr && venta.estadoVenta !== 'anulado'" color="danger">
+                      Anular
+                    </ion-button>
+                    <ion-button (click)="enviarNotaCredito(venta)" *ngIf="venta.cdr && venta.estadoVenta==='anulado' && !venta.cdrAnulado" color="danger">
+                      Enviar N.Credito
+                    </ion-button>
+                    <ion-button *ngIf="venta.cdr && !venta.cdr.sunatResponse.success" (click)="enviarUnComprobante(venta)" color="warning">
+                      Reenviar
+                    </ion-button>
+                    <ion-button *ngIf="!venta.cdr" color="success" (click)="enviarUnComprobante(venta)">
+                      Enviar
+                    </ion-button> -->
+                    <ion-button *ngIf="venta.cdr" color="tertiary" (click)="descargarZIP(venta)">
+                      ZIP
+                    </ion-button><ion-button *ngIf="venta.cdr" color="warning" (click)="descargarXML(venta)">
+                      XML
+                    </ion-button>
+                  </ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card>
+      </div>
+
+
+    <!-- <form [formGroup]="ventasForm">
         <ion-item>
             <ion-label>Selecciona la fecha</ion-label>
-            <!-- <ion-input (ionChange)="ObtenerVentas()" type="date" formatDate="dd-MM-yyyy" slot="end" [(ngModel)]="fechaActual"></ion-input> -->
             <ion-input slot="end" type="date" formControlName="fechadeventa" formatDate="dd-mm-yyyy" value="1994-12-1"></ion-input>
             <ion-button slot="end" (click)="ObtenerVentas()">
                 <ion-label color="light">Consultar</ion-label>
             </ion-button>
         </ion-item>
-
-        <!-- <ion-item *ngIf="listaDeVentas.length > 0">
-            <ion-button slot="end" (click)="enviarComprobantesDelDia()">
-                <ion-label color="light">Enviar todos los comprobantes</ion-label>
-            </ion-button>
-        </ion-item> -->
-        <!-- <ion-grid>
-            <ion-row>
-                <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="3">
-
-                </ion-col>
-                <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="6">
-                    <ion-item lines="none">
-                        <ion-label position="stacked">Seleccione dia de venta:</ion-label>
-                        <ion-input readonly type="date" formControlName="fechadeventa" formatDate="dd-mm-yyyy" value="1994-12-1"></ion-input>
-                    </ion-item>
-                </ion-col>
-                <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="3">
-
-                </ion-col>
-            </ion-row>
-
-
-
-            <ion-row>
-                <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="3">
-
-                </ion-col>
-                <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="6">
-                    <ion-button color="primary" (click)="NoEnviados()">No enviados</ion-button>
-                    <ion-button color="danger">Rechazados</ion-button>
-                    <ion-button color="warning">Observados</ion-button>
-                    <ion-button color="success">Exitosos</ion-button>
-                </ion-col>
-                <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="3">
-
-                </ion-col>
-            </ion-row>
-
-
-            <ion-row>
-                <ion-col>
-                    <ion-card>
-                        <ion-list>
-                            <ion-item>
-                                <ion-label>
-                                    Lista de no enviados
-                                </ion-label> -->
-                                <!-- (click)="EnviarComprobante()" -->
-                                <!-- <ion-button slot="end" >Enviar</ion-button>
-
-                            </ion-item>
-                            <ion-list-header>
-                            </ion-list-header>
-                            <ion-item *ngFor="let venta of listaDeVentas">
-                                <ion-label>
-                                    <ion-grid>
-                                        <ion-row>
-                                            <ion-col>
-                                                <h2><b>Nombre: </b>{{venta.cliente.nombre | titlecase}}</h2>
-                                                <h3><b>Vendedor: </b>{{venta.vendedor.nombre | titlecase}}</h3>
-                                                <h3><b>{{venta.tipoComprobante}}: </b>{{venta.serieComprobante}} - 00000001</h3>
-                                            </ion-col>
-                                            <ion-col style=" display: flex; justify-content: center; align-content: center; align-items: center;">
-                                                <h1><b>Pago total: </b>S/. {{venta.totalPagarVenta}}</h1>
-                                            </ion-col>
-                                        </ion-row>
-                                    </ion-grid>
-                                </ion-label>
-                                <ion-buttons slot="end">
-                                    <ion-button (click)="enviarUnComprobante(venta)">
-                                        <ion-icon slot="icon-only" color="primary" name="reload-outline"></ion-icon>
-                                    </ion-button>
-                                </ion-buttons>
-                            </ion-item>
-                        </ion-list>
-                    </ion-card>
-                </ion-col>
-            </ion-row>
-        </ion-grid> -->
     </form>
     <div class="sinDatos" *ngIf="sinDatos===true">
         <div class="textoSindatos">
           <ion-icon class="icono" name="book-outline" color="medium"></ion-icon> <br><br>
           <ion-label color="medium">No existe ningun comprobante registrado</ion-label> <br> <br>
-          <!-- <ion-button [routerLink]="[ '/home']" fill="outline" shape="round">Seguir comprando
-            <ion-icon name="chevron-forward-outline"></ion-icon>
-          </ion-button> -->
         </div>
       </div>
       <div class="cargando" *ngIf="buscando">
@@ -151,7 +220,6 @@
                             </ion-item>
                             <ion-item>
                                 <ion-icon slot="start" name="extension-puzzle-outline" color="primary"></ion-icon>
-                                <!-- <ion-label color="primary" position="stacked">Acciones</ion-label> -->
                                 <ion-button color="danger">
                                     <ion-label>Anular</ion-label>
                                 </ion-button>
@@ -167,7 +235,7 @@
                 </ion-grid>
             </ion-card>
         </ion-list>
-    </div>
+    </div> -->
 
     <!-- Boton crear resumen diario -->
     <!-- <ion-button (click)="enviarResumenDiario()">

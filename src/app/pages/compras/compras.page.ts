@@ -629,15 +629,15 @@ export class ComprasPage implements OnInit {
     });
     await modal.present();
 
-    const { data } =  await modal.onWillDismiss();
-    if (data) {
-      this.dataApi.actualizarProducto(data.producto).then(() => {
-        this.globalService.presentToast('Producto se actualizó correctamente', {color: 'success'});
-      }).catch(() => {
-        this.globalService.presentToast('Producto no se actualizó', {color: 'danger'});
+    // const { data } =  await modal.onWillDismiss();
+    // if (data) {
+    //   this.dataApi.actualizarProducto(data.producto).then(() => {
+    //     this.globalService.presentToast('Producto se actualizó correctamente', {color: 'success'});
+    //   }).catch(() => {
+    //     this.globalService.presentToast('Producto no se actualizó', {color: 'danger'});
 
-      });
-    }
+    //   });
+    // }
   }
 
   /* -------------------------------------------------------------------------- */

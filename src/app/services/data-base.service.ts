@@ -790,6 +790,7 @@ export class DataBaseService {
       codigo: productoObtenido.codigo,
       codigoBarra: productoObtenido.codigoBarra,
       precio: productoObtenido.precio,
+      precioCompra: productoObtenido.precioCompra,
       cantStock: productoObtenido.cantStock,
       descripcionProducto: productoObtenido.descripcionProducto
     };

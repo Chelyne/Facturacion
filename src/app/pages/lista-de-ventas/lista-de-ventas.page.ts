@@ -7,6 +7,7 @@ import { LoadingController, MenuController, ToastController } from '@ionic/angul
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from '../../global/global.service';
 import { ProductoInterface } from '../../models/ProductoInterface';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
 
 @Component({
   selector: 'app-lista-de-ventas',
@@ -23,13 +24,21 @@ export class ListaDeVentasPage implements OnInit {
   fechaventaDDMMYYYY = '02-01-2021';
   fechaventaYYYYMMDD = '2021-01-02';
 
+  totalBoletas = 0;
+  totalFacturas = 0;
+  totalAnulados = 0;
+
+  totalAceptados = 0;
+  totalRechazados = 0;
+  notasCDR = [];
+  notasCDRAnulado = [];
 
   ventasForm: FormGroup;
   sinDatos;
   buscando;
 
   loading;
-
+  fechaConsulta = formatearDateTime('YYYY-MM-DD');
   constructor(
     private dataApi: DataBaseService,
     private storage: StorageService,
@@ -45,6 +54,12 @@ export class ListaDeVentasPage implements OnInit {
   ngOnInit() {
     this.menuCtrl.enable(true);
     // this.ObtenerVentas();
+    const event = {
+      detail: {
+        value:  this.fechaConsulta
+      }
+    };
+    this.ObtenerVentas(event);
   }
 
 
@@ -55,42 +70,90 @@ export class ListaDeVentasPage implements OnInit {
     });
   }
 
-  NoEnviados(){
-
-    this.ObtenerVentas();
-
-  }
-
 /* -------------------------------------------------------------------------- */
 /*                           obtener lista de ventas                          */
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 
-  ObtenerVentas(){
+  ObtenerVentas(event: any){
     this.buscando = true;
-    // const fecha = this.ventasForm.value.fechadeventa;
-    this.fechaventaYYYYMMDD = this.ventasForm.value.fechadeventa;
-    this.ventasForm.value.fechadeventa = this.ventasForm.value.fechadeventa.split('-').reverse().join('-');
-    // console.log(this.ventasForm.value.fechadeventa);
-    this.fechaventaDDMMYYYY = this.ventasForm.value.fechadeventa;
-    console.log(this.fechaventaDDMMYYYY, this.fechaventaYYYYMMDD);
-    this.dataApi.obtenerVentasPorDiaObs(this.sede, this.ventasForm.value.fechadeventa).subscribe(data => {
+    const fecha = event.detail.value.split('-').reverse().join('-');
+    this.dataApi.obtenerVentasPorDiaObs(this.sede, fecha).subscribe(data => {
       if (data.length > 0) {
         this.listaDeVentas = data;
         console.log(this.listaDeVentas);
-
         this.sinDatos = false;
         this.buscando = false;
+
+        // this.generarTotales(this.listaDeVentas);
       } else {
+        this.listaDeVentas = [];
         this.sinDatos = true;
         this.buscando = false;
+
+        this.totalBoletas = 0;
+        this.totalFacturas = 0;
+        this.totalAnulados = 0;
+
+        this.totalAceptados = 0;
+        this.totalRechazados = 0;
+        this.notasCDR = [];
+        this.notasCDRAnulado = [];
       }
     });
-
-    // console.log('hola', this.sedes);
-    // console.log('ventas', this.fechaventas);
-    // console.log('listaventas', this.listaDeVentas);
   }
+
+  // generarTotales(ventas: VentaInterface[]) {
+  //   this.totalBoletas = 0;
+  //   this.totalFacturas = 0;
+  //   this.totalAnulados = 0;
+
+  //   this.totalAceptados = 0;
+  //   this.totalRechazados = 0;
+  //   this.notasCDR = [];
+  //   this.notasCDRAnulado = [];
+  //   if (ventas && ventas.length) {
+  //     ventas.forEach(venta => {
+  //       if (venta.tipoComprobante === 'boleta') {
+  //         this.totalBoletas++;
+  //       }
+  //       if (venta.tipoComprobante === 'factura') {
+  //         this.totalFacturas++;
+  //       }
+  //       if (venta.estadoVenta === 'anulado') {
+  //         this.totalAnulados++;
+  //       }
+
+  //       if (venta.cdr && venta.cdr.sunatResponse.success) {
+  //         this.totalAceptados++;
+  //       }
+
+  //       if (venta.cdr && !venta.cdr.sunatResponse.success) {
+  //         this.totalRechazados++;
+  //       }
+
+  //       // tslint:disable-next-line:max-line-length
+  // tslint:disable-next-line:max-line-length
+  //       if (venta.cdr && !venta.cdr.sunatResponse.error && venta.cdr.sunatResponse.cdrResponse.notes && venta.cdr.sunatResponse.cdrResponse.notes.length) {
+  //         const data = {
+  //           boleta: venta.cdr.sunatResponse.cdrResponse.id,
+  //           // notas: venta.cdr.sunatResponse.cdrResponse.notes
+  //         };
+  //         this.notasCDR.push(data);
+  //       }
+
+  //       // tslint:disable-next-line:max-line-length
+  // tslint:disable-next-line:max-line-length
+  //       if (venta.cdrAnulado && !venta.cdr.sunatResponse.error && venta.cdrAnulado.cdr.sunatResponse.cdrResponse && venta.cdrAnulado.cdr.sunatResponse.cdrResponse.notes && venta.cdrAnulado.cdr.sunatResponse.cdrResponse.notes.length) {
+  //         const data = {
+  //           boleta: venta.cdrAnulado.cdr.sunatResponse.cdrResponse.id,
+  //           // notas: venta.cdrAnulado.cdr.sunatResponse.cdrResponse.notes
+  //         };
+  //         this.notasCDRAnulado.push(data);
+  //       }
+  //     });
+  //   }
+  // }
 /* -------------------------------------------------------------------------- */
 /*                           obtener lista de ventas                          */
 /* -------------------------------------------------------------------------- */
