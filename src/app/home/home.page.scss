@@ -23,11 +23,15 @@ ion-grid {
             font-size: 2.4vh;
           }
           img{
-            height: 11.5vh;
+            height: 15.5vh;
             object-fit: cover;
             zoom: 1.11;
           }
         }
+      }
+      ion-card:hover {
+        background: var(--ion-color-light);
+        transform: scale(1.02);
       }
     }
   }
