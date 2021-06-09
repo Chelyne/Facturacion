@@ -12,7 +12,7 @@ import { PoppoverEditarComponent } from '../../components/poppover-editar/poppov
 import { isNullOrUndefined } from 'util';
 import { CajaChicaInterface } from '../../models/CajaChica';
 import { jsPDF } from 'jspdf';
-import { redondeoDecimal } from 'src/app/global/funciones-globales';
+import { redondeoDecimal, formatearDateTime } from 'src/app/global/funciones-globales';
 import { ReportesService } from '../../services/reportes.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
@@ -91,10 +91,10 @@ export class CajaChicaPage implements OnInit {
       element.FechaConsulta = new Date(moment.unix(element.FechaApertura.seconds).format('D MMM YYYY H:mm'));
       element.FechaConsulta = formatDate(element.FechaConsulta, 'dd-MM-yyyy', 'en');
       element.FechaApertura = new Date(moment.unix(element.FechaApertura.seconds).format('D MMM YYYY H:mm'));
-      element.FechaApertura = this.datePipe.transform(element.FechaApertura, 'short');
+      element.FechaApertura = this.datePipe.transform(element.FechaApertura, 'dd/MM/yyyy HH:mm aa');
       if (element.FechaCierre ) {
         element.FechaCierre = new Date(moment.unix(element.FechaCierre.seconds).format('D MMM YYYY H:mm'));
-        element.FechaCierre = this.datePipe.transform(element.FechaCierre, 'short');
+        element.FechaCierre = this.datePipe.transform(element.FechaCierre, 'dd/MM/yyyy HH:mm aa');
       }
     });
   }
@@ -103,7 +103,6 @@ export class CajaChicaPage implements OnInit {
     if (modoCaja === 'cerrar'){
       await this.ReporteProductosVendedorDia( datos, 'pdf');
       datos.saldoFinal = this.totalEnCaja;
-      this.loading.dismiss();
     }
     const modal = await this.modalController.create({
       component: AbrirCerrarCajaPage,
@@ -155,7 +154,7 @@ export class CajaChicaPage implements OnInit {
     this.loading = await this.loadingController.create({
       cssClass: 'my-custom-class',
       message: mensaje,
-      duration: 10000
+      duration: 90000
     });
     await this.loading.present();
   }
@@ -176,8 +175,7 @@ export class CajaChicaPage implements OnInit {
           }
         }, {
           text: 'Aceptar',
-          handler: () => {
-            this.presentLoading('Cerrando caja...');
+          handler: async () => {
             this.modalAperturaCajaChica('cerrar', dataCaja);
           }
         }
@@ -448,7 +446,7 @@ export class CajaChicaPage implements OnInit {
     });
 
   }
-
+// REPORTE DE PRODUCTOS CAJA CHICA
   async ReporteProductos(ev: any, item: CajaChicaInterface) {
     const popover = await this.popoverCtrl.create({
       component: PoppoverEditarComponent,
@@ -474,11 +472,139 @@ export class CajaChicaPage implements OnInit {
   async ReporteProductosVendedorDia(datosCaja: CajaChicaInterface, formato: string) {
     await this.presentLoading('Generando reporte...');
     console.log('datos caja', datosCaja );
-    await this.ConsultaRepProductosVendedorDia(datosCaja.FechaConsulta, datosCaja.id, formato, datosCaja)
-    .then( async listaProductos => {
-      console.log('datos obtenidos', listaProductos);
-      await this.crearArchivoExportar(datosCaja, formato, listaProductos.productos, listaProductos.listaDeVentas);
-    });
+    const diaInicio = parseInt(datosCaja.FechaApertura.split('/', 1)[0], 10);
+    const mesInicio = datosCaja.FechaApertura.split('/', 2)[1];
+    const anioInicio = (datosCaja.FechaApertura.split('/', 3)[2]).split(' ', 1)[0];
+    let diaFinal;
+    let mesFinal;
+    let anioFinal;
+    if (datosCaja.FechaCierre) {
+      diaFinal = parseInt(datosCaja.FechaCierre.split('/', 1)[0], 10);
+      mesFinal = datosCaja.FechaCierre.split('/', 2)[1];
+      anioFinal = (datosCaja.FechaCierre.split('/', 3)[2]).split(' ', 1)[0];
+    } else {
+      diaFinal = parseInt(formatearDateTime('DD/MM/YYYY').split('/', 1)[0], 10);
+      mesFinal = formatearDateTime('DD/MM/YYYY').split('/', 2)[1];
+      anioFinal = (formatearDateTime('DD/MM/YYYY').split('/', 3)[2]);
+    }
+    console.log('INCIIO: ', diaInicio, mesInicio, anioInicio);
+    console.log('FINAL: ', diaFinal, mesFinal, anioFinal);
+    if (parseInt(anioFinal, 10)  > parseInt(anioInicio, 10)) {
+      if (parseInt(mesInicio, 10) === 12 && parseInt(mesFinal, 10) === 1) {
+        let listaFinalProductos = [];
+        let listaFinalVentas = [];
+        let ingresos1 = 0;
+        let egresos1 = 0;
+        let formateadoIngresosCaja1 = [];
+        for (let index = diaInicio; index <= 31; index++) {
+          // tslint:disable-next-line:max-line-length
+          const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + mesInicio + '-' + anioInicio;
+          console.log('Consultar: ', newFechaConsulta.toString());
+          const dataIngresos = await this.consultaIngresoEgresoCajaChica(newFechaConsulta, datosCaja.id);
+          const listaProductos = await this.ConsultaRepProductosVendedorDia(newFechaConsulta.toString(), datosCaja.id, formato, datosCaja);
+          console.log('tenemos: ', listaProductos);
+          listaFinalProductos = listaFinalProductos.concat(listaProductos.productos);
+          listaFinalVentas = listaFinalVentas.concat(listaProductos.listaDeVentas);
+
+          // ingresos egresos
+          ingresos1 += dataIngresos.ingresos;
+          egresos1 += dataIngresos.egresos;
+          formateadoIngresosCaja1 = formateadoIngresosCaja1.concat(dataIngresos.formateadoIngresosCaja);
+        }
+        for (let index = 1; index <= diaFinal; index++) {
+          // tslint:disable-next-line:max-line-length
+          const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + mesFinal + '-' + anioFinal;
+          console.log('Consultar: ', newFechaConsulta.toString());
+          const dataIngresos = await this.consultaIngresoEgresoCajaChica(newFechaConsulta, datosCaja.id);
+          const listaProductos = await this.ConsultaRepProductosVendedorDia(newFechaConsulta.toString(), datosCaja.id, formato, datosCaja);
+          console.log('tenemos: ', listaProductos);
+          listaFinalProductos = listaFinalProductos.concat(listaProductos.productos);
+          listaFinalVentas = listaFinalVentas.concat(listaProductos.listaDeVentas);
+
+          // ingresos egresos
+          ingresos1 += dataIngresos.ingresos;
+          egresos1 += dataIngresos.egresos;
+          formateadoIngresosCaja1 = formateadoIngresosCaja1.concat(dataIngresos.formateadoIngresosCaja);
+        }
+        console.log(listaFinalProductos, listaFinalVentas);
+        // tslint:disable-next-line:max-line-length
+        await this.crearArchivoExportar(datosCaja, formato, listaFinalProductos, listaFinalVentas, {ingresos: ingresos1, egresos: egresos1, formateadoIngresosCaja: formateadoIngresosCaja1});
+      } else {
+        this.globalSrv.presentToast('Ya no puedes sacar un reporte por el tiempo prolongado', {color: 'danger'});
+      }
+    } else if (parseInt(anioFinal, 10)  === parseInt(anioInicio, 10)) {
+      if (parseInt(mesFinal, 10)  > parseInt(mesInicio, 10)) {
+        let listaFinalProductos = [];
+        let listaFinalVentas = [];
+        let ingresos1 = 0;
+        let egresos1 = 0;
+        let formateadoIngresosCaja1 = [];
+        for (let index = diaInicio; index <= 31; index++) {
+          // tslint:disable-next-line:max-line-length
+          const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + mesInicio + '-' + anioInicio;
+          console.log('Consultar: ', newFechaConsulta.toString());
+          const dataIngresos = await this.consultaIngresoEgresoCajaChica(newFechaConsulta, datosCaja.id);
+          const listaProductos = await this.ConsultaRepProductosVendedorDia(newFechaConsulta.toString(), datosCaja.id, formato, datosCaja);
+          console.log('tenemos: ', listaProductos);
+          listaFinalProductos = listaFinalProductos.concat(listaProductos.productos);
+          listaFinalVentas = listaFinalVentas.concat(listaProductos.listaDeVentas);
+
+          // ingresos egresos
+          ingresos1 += dataIngresos.ingresos;
+          egresos1 += dataIngresos.egresos;
+          formateadoIngresosCaja1 = formateadoIngresosCaja1.concat(dataIngresos.formateadoIngresosCaja);
+        }
+        for (let index = 1; index <= diaFinal; index++) {
+          // tslint:disable-next-line:max-line-length
+          const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + mesFinal + '-' + anioFinal;
+          console.log('Consultar: ', newFechaConsulta.toString());
+          const dataIngresos = await this.consultaIngresoEgresoCajaChica(newFechaConsulta, datosCaja.id);
+          const listaProductos = await this.ConsultaRepProductosVendedorDia(newFechaConsulta.toString(), datosCaja.id, formato, datosCaja);
+          console.log('tenemos: ', listaProductos);
+          listaFinalProductos = listaFinalProductos.concat(listaProductos.productos);
+          listaFinalVentas = listaFinalVentas.concat(listaProductos.listaDeVentas);
+
+          // ingresos egresos
+          ingresos1 += dataIngresos.ingresos;
+          egresos1 += dataIngresos.egresos;
+          formateadoIngresosCaja1 = formateadoIngresosCaja1.concat(dataIngresos.formateadoIngresosCaja);
+        }
+        console.log(listaFinalProductos, listaFinalVentas);
+        // tslint:disable-next-line:max-line-length
+        await this.crearArchivoExportar(datosCaja, formato, listaFinalProductos, listaFinalVentas, {ingresos: ingresos1, egresos: egresos1, formateadoIngresosCaja: formateadoIngresosCaja1});
+      } else if (parseInt(mesFinal, 10)  === parseInt(mesInicio, 10)) {
+        let listaFinalProductos = [];
+        let listaFinalVentas = [];
+        let ingresos1 = 0;
+        let egresos1 = 0;
+        let formateadoIngresosCaja1 = [];
+        for (let index = diaInicio; index <= diaFinal; index++) {
+          // tslint:disable-next-line:max-line-length
+          const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + mesInicio + '-' + anioInicio;
+          console.log('Consultar: ', newFechaConsulta.toString());
+          const dataIngresos = await this.consultaIngresoEgresoCajaChica(newFechaConsulta, datosCaja.id);
+          const listaProductos = await this.ConsultaRepProductosVendedorDia(newFechaConsulta.toString(), datosCaja.id, formato, datosCaja);
+          console.log('tenemos: ', listaProductos);
+          listaFinalProductos = listaFinalProductos.concat(listaProductos.productos);
+          listaFinalVentas = listaFinalVentas.concat(listaProductos.listaDeVentas);
+
+          // ingresos egresos
+          ingresos1 += dataIngresos.ingresos;
+          egresos1 += dataIngresos.egresos;
+          formateadoIngresosCaja1 = formateadoIngresosCaja1.concat(dataIngresos.formateadoIngresosCaja);
+        }
+        console.log(listaFinalProductos, listaFinalVentas);
+        // tslint:disable-next-line:max-line-length
+        await this.crearArchivoExportar(datosCaja, formato, listaFinalProductos, listaFinalVentas, {ingresos: ingresos1, egresos: egresos1, formateadoIngresosCaja: formateadoIngresosCaja1});
+      }
+    }
+    this.loading.dismiss();
+    console.log(diaInicio, ' - ', diaFinal);
+    // await this.ConsultaRepProductosVendedorDia(datosCaja.FechaConsulta, datosCaja.id, formato, datosCaja)
+    // .then( async listaProductos => {
+    //   console.log('datos obtenidos', listaProductos);
+    //   await this.crearArchivoExportar(datosCaja, formato, listaProductos.productos, listaProductos.listaDeVentas);
+    // });
   }
 
   async ConsultaRepProductosVendedorDia(dia: string, idCajaChica: string, extencionDoc: string, datosCaja: CajaChicaInterface) {
@@ -486,11 +612,11 @@ export class CajaChicaPage implements OnInit {
     return await  this.dataApi.obtenerVentaPorDiaCajaChica(this.sede.toLowerCase(), dia, idCajaChica)
     .then( async (listaVentas: VentaInterface[]) => {
       if (!listaVentas.length) {
-        productosArray = null;
+        productosArray = [];
         // this.crearArchivoExportar(datosCaja, extencionDoc, null, null); // no hay productos
         const juntos = {
           productos: productosArray,
-          listaDeVentas: null
+          listaDeVentas: []
         };
         return (juntos);
 
@@ -518,9 +644,9 @@ export class CajaChicaPage implements OnInit {
 
   }
 
-  async crearArchivoExportar(datosCaja: CajaChicaInterface, formato: string, productos: any, ventas: any) {
+  async crearArchivoExportar(datosCaja: CajaChicaInterface, formato: string, productos: any, ventas: any, datosIngresos: any) {
       if (formato === 'pdf') {
-        await this.consultaIngresoEgresoCajaChica(datosCaja.FechaConsulta, datosCaja.id).then(datosIngresos => {
+        if (datosIngresos) {
         console.log('formato pdf');
         // let ingreso = 0;
         // let egreso = 0;
@@ -561,7 +687,7 @@ export class CajaChicaPage implements OnInit {
         doc.text( 'Ingresos: ' + datosIngresos.ingresos.toFixed(2), 40, 110);
         doc.text( 'Egresos: ' + datosIngresos.egresos.toFixed(2), 185, 110);
 
-        if (isNullOrUndefined(productos)) {
+        if (!productos.length) {
           this.totalEnCaja = datosCaja.saldoInicial + (datosIngresos.ingresos - datosIngresos.egresos ) - totalETarjeta;
           doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
           doc.text( 'Cierre Caja: ' + this.totalEnCaja, 185, 100);
@@ -700,7 +826,7 @@ export class CajaChicaPage implements OnInit {
             //   egreso = 0;
             //   console.log('no hay ingresos');
             // }
-            if (!isNullOrUndefined(ventas)) {
+            if (ventas.length) {
               for (const item of ventas) {
                 if (item.estadoVenta === 'anulado'){
                   totalAnulados += item.totalPagarVenta;
@@ -744,14 +870,13 @@ export class CajaChicaPage implements OnInit {
               theme: 'grid',
             });
           }
-        this.loading.dismiss();
         window.open(doc.output('bloburl').toString(), '_blank');
-      });
+      }
         // doc.save('reporteProductos' + datosCaja.FechaConsulta + '.pdf');
       }
       if (formato === 'excel') {
         const dataExcel = [];
-        this.loading.dismiss();
+        // this.loading.dismiss();
         if (!isNullOrUndefined(productos)) {
           console.log(productos);
           let contador = 0;
