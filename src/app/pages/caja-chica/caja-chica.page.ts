@@ -46,6 +46,7 @@ export class CajaChicaPage implements OnInit {
 
   ingresoCaja = 0;
   egresoCaja = 0;
+  formatoEgresosCaja = [];
 
   contadorConsultaProdcutos = 0;
   apilados = [];
@@ -279,6 +280,14 @@ export class CajaChicaPage implements OnInit {
           startY: false,
           theme: 'grid',
         });
+        if (this.formatoEgresosCaja.length){
+          doc.autoTable({
+            head: [['#', 'Descripción', 'Comprobante', 'Monto']],
+            body: this.formatoEgresosCaja,
+            startY: false,
+            theme: 'grid',
+          });
+        }
       }
       window.open(doc.output('bloburl').toString(), '_blank');
       // doc.save('reporte Punto de Venta ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
@@ -336,7 +345,7 @@ export class CajaChicaPage implements OnInit {
               doc.cliente.numDoc || null,
               this.convertirMayuscula(doc.estadoVenta) || null,
               this.convertirMayuscula(doc.tipoPago) || null,
-             redondeoDecimal( doc.totalPagarVenta, 2).toFixed(2)
+              redondeoDecimal( (doc.totalSinAdelanto ? doc.totalSinAdelanto : doc.totalPagarVenta), 2).toFixed(2)
             ];
           }else if ( tipo === 'ventasMetodoPago'){
             formato = [
@@ -349,7 +358,7 @@ export class CajaChicaPage implements OnInit {
               doc.tipoPago ? this.convertirMayuscula(doc.tipoPago ) : null,
               this.convertirMayuscula(doc.estadoVenta) || null,
               'PEN',
-              redondeoDecimal( doc.totalPagarVenta, 2).toFixed(2)
+              redondeoDecimal( (doc.totalSinAdelanto ? doc.totalSinAdelanto : doc.totalPagarVenta), 2).toFixed(2)
 
             ];
 
@@ -373,6 +382,7 @@ export class CajaChicaPage implements OnInit {
     let egreso = 0;
     this.ingresoCaja = 0;
     this.egresoCaja = 0;
+    this.formatoEgresosCaja = [];
     // tslint:disable-next-line:prefer-const
     let formatoEgresosCaja = [];
     // tslint:disable-next-line:prefer-const
@@ -381,6 +391,7 @@ export class CajaChicaPage implements OnInit {
       if (snapshot.length === 0) {
         this.ingresoCaja = 0;
         this.egresoCaja = 0;
+        this.formatoEgresosCaja = [];
         const juntos = {
           ingresos: 0,
           egresos: 0,
@@ -398,23 +409,25 @@ export class CajaChicaPage implements OnInit {
             } else if (datos.tipo === 'egreso') {
             egreso += parseFloat(datos.monto);
           }
+          // if (!datos.noMostrar){
           formato1 = [
             contador,
             this.convertirMayuscula(datos.detalles),
-            1,
             datos.tipo ? this.convertirMayuscula(datos.tipo) : null,
             datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
           ];
           formatoEgresosCaja.push(formato1);
+          // }
         });
         this.ingresoCaja = ingreso;
         this.egresoCaja = egreso;
+        this.formatoEgresosCaja = formatoEgresosCaja;
         const juntos = {
           ingresos: ingreso,
           egresos: egreso,
           formateadoIngresosCaja: formatoEgresosCaja,
         };
-        console.log('juntos', juntos);
+        // console.log('juntos', juntos);
         return juntos;
       }
     });
@@ -469,6 +482,15 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
         startY: false,
         theme: 'grid',
       });
+      if (this.formatoEgresosCaja.length){
+        doc.autoTable({
+          head: [['#', 'Descripción', 'Comprobante', 'Monto']],
+          body: this.formatoEgresosCaja,
+          startY: false,
+          theme: 'grid',
+        });
+
+      }
       }
     window.open(doc.output('bloburl').toString(), '_blank');
 
@@ -664,7 +686,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
       if (isNullOrUndefined(DatosFormateados.FormatoProductos)) {
         if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
           doc.autoTable({
-            head: [['#', 'Descripción', 'cantidad', 'Tipo', 'Monto']],
+            head: [['#', 'Descripción', 'Tipo', 'Monto']],
             body: datosIngresos.formateadoIngresosCaja,
             startY: 140,
             theme: 'grid',
@@ -674,22 +696,22 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
           doc.text( 'No se encontraron registros de Productos, Ingresos y Egresos.', 35, 140);
         }
       } else {
-          const arrayJuntos =  DatosFormateados.FormatoProductos.concat(datosIngresos.formateadoIngresosCaja);
+          // const arrayJuntos =  DatosFormateados.FormatoProductos.concat(datosIngresos.formateadoIngresosCaja);
           doc.autoTable({
             head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
-            body: arrayJuntos,
+            body: DatosFormateados.FormatoProductos,
             startY: 140,
             theme: 'grid',
           });
-          // if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
-          //   console.log('hay datos');
-          //   doc.autoTable({
-          //     head: [['#', 'Descripción', 'Tipo', 'Monto']],
-          //     body: datosIngresos.formateadoIngresosCaja,
-          //     startY: false,
-          //     theme: 'grid',
-          //   });
-          // }
+          if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
+            console.log('hay datos');
+            doc.autoTable({
+              head: [['#', 'Descripción', 'Tipo', 'Monto']],
+              body: datosIngresos.formateadoIngresosCaja,
+              startY: false,
+              theme: 'grid',
+            });
+          }
         }
       this.loading.dismiss();
       window.open(doc.output('bloburl').toString(), '_blank');
