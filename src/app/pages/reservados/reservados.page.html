@@ -48,6 +48,9 @@
               <ion-badge  *ngIf="item.anulado" color="danger">
                 <ion-label>Anulado</ion-label>
               </ion-badge>
+              <ion-badge class="vendedor" *ngIf="item.nombreVendedor" color="primary">
+                <ion-label>{{item.nombreVendedor | titlecase}}</ion-label>
+              </ion-badge>
               <ion-card-content>
                 <ion-card-title class="ion-text-left">{{item.cliente.nombre | titlecase}}</ion-card-title>
               </ion-card-content>
@@ -56,7 +59,7 @@
                 <ion-card-subtitle slot="end" color="primary">F. Entrega: {{item.fechaEntrega}}</ion-card-subtitle>
               </ion-item>
               <ion-item lines="none" color="light">
-                <ion-label>S/. {{item.adelanto.toFixed(2)}}</ion-label>
+                <ion-label><b>Adelanto:</b> S/. {{item.adelanto.toFixed(2)}}</ion-label>
                 <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
                   <ion-label>Ver Detalles</ion-label>
                 </ion-button>

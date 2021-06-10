@@ -114,6 +114,7 @@ export class DataBaseService {
           montoNeto: venta.montoNeto,
           descuentoVenta: venta.descuentoVenta,
           totalPagarVenta: venta.totalPagarVenta,
+          totalSinAdelanto: venta.totalSinAdelanto ? venta.totalSinAdelanto : null,
           igv: venta.igv,
           montoBase: venta.montoBase,
           montoPagado: venta.montoPagado
