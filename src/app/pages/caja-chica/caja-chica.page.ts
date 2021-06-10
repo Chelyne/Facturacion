@@ -44,12 +44,8 @@ export class CajaChicaPage implements OnInit {
   listaCajaChica;
   totalEnCaja = 0;
 
-  ingresoCaja = 0;
-  egresoCaja = 0;
-  formatoEgresosCaja = [];
-
-  contadorConsultaProdcutos = 0;
-  apilados = [];
+  // contadorConsultaProdcutos = 0;
+  // apilados = [];
 
   loading;
   sinDatos: boolean;
@@ -231,7 +227,7 @@ export class CajaChicaPage implements OnInit {
 
       doc.setFontSize(18);
       // doc.setFont('bold');
-      doc.text('Reporte Punto de Venta ' + this.convertirMayuscula(datosCaja.nombreVendedor), 120, 30);
+      doc.text('Reporte Punto de Venta: ' + this.convertirMayuscula(datosCaja.nombreVendedor), 120, 30);
       doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
       doc.setLineWidth(0.5);
       doc.line(110, 35, 320, 35);
@@ -249,19 +245,21 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'MONTOS DE OPERACIÓN:', 40, 105);
       doc.text( 'Apertura Caja: '  + datosCaja.saldoInicial.toFixed(2), 40, 120);
       doc.text( 'Cierre Caja:   ' + datosCaja.saldoFinal.toFixed(2), 40, 130);
-      doc.text( 'Ingresos: ' + (this.ingresoCaja ).toFixed(2), 185, 120);
-      doc.text( 'Egresos: ' + (this.egresoCaja ).toFixed(2), 185, 130);
+      doc.text( 'Ingresos: ' + (data.DatosIngresosEgresos.ingresos  ).toFixed(2), 185, 120);
+      doc.text( 'Egresos: ' + (data.DatosIngresosEgresos.egresos ).toFixed(2), 185, 130);
       doc.text( 'Anulados: ' + (data.totalAnulado ).toFixed(2), 300, 120);
       doc.text( 'Total Ventas: ' + 'S./ ' + (data.totalGeneral).toFixed(2), 300, 130);
       doc.setFont('bolditalic', 'bold');
-      doc.text( 'TOTAL SIN SALDO INICIAL: ' + 'S./ ' + (data.totalEfectivo + this.ingresoCaja - this.egresoCaja).toFixed(2), 40, 145);
       // tslint:disable-next-line:max-line-length
-      this.totalEnCaja = datosCaja.saldoInicial + data.totalGeneral - data.totalTargeta + this.ingresoCaja - this.egresoCaja;
+      doc.text( 'TOTAL SIN SALDO INICIAL: ' + 'S./ ' + (data.totalEfectivo + data.DatosIngresosEgresos.ingresos  - data.DatosIngresosEgresos.egresos).toFixed(2), 40, 145);
+      // tslint:disable-next-line:max-line-length
+      this.totalEnCaja = datosCaja.saldoInicial + data.totalGeneral - data.totalTargeta + data.DatosIngresosEgresos.ingresos  - data.DatosIngresosEgresos.egresos;
       doc.text( 'TOTAL CAJA: ' + 'S./ ' + (this.totalEnCaja ).toFixed(2), 275, 145);
 
       const metodoPago = [
         ['Efectivo', data.totalEfectivo.toFixed(2)],
         ['Tarjeta de credito o debito', data.totalTargeta.toFixed(2)],
+        ['Total Anulados', (data.totalAnulado ).toFixed(2)],
         ['Total Ventas', data.totalGeneral.toFixed(2)],
       ];
       doc.autoTable({
@@ -280,10 +278,10 @@ export class CajaChicaPage implements OnInit {
           startY: false,
           theme: 'grid',
         });
-        if (this.formatoEgresosCaja.length){
+        if (!isNullOrUndefined(data.DatosIngresosEgresos.formateadoIngresosCaja)){
           doc.autoTable({
             head: [['#', 'Descripción', 'Comprobante', 'Monto']],
-            body: this.formatoEgresosCaja,
+            body: data.DatosIngresosEgresos.formateadoIngresosCaja,
             startY: false,
             theme: 'grid',
           });
@@ -300,7 +298,9 @@ export class CajaChicaPage implements OnInit {
     let totalTargeta1 = 0;
     let totalGeneral1 = 0;
     let totalAnulado1 = 0;
-    await this.consultaIngresoEgresoCajaChica(dia, dniVendedor);
+    // let totalVentasSinAdelanto1 = 0;
+    const DatosIngresosEgresos1 = await this.consultaIngresoEgresoCajaChica(dia, dniVendedor);
+    console.log('============> DATOS INGRESOS EGRESOS', DatosIngresosEgresos1);
     return this.dataApi.obtenerVentaPorDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor).then( (snapshot: any) => {
       if (snapshot.length === 0) {
         const juntos = {
@@ -308,7 +308,9 @@ export class CajaChicaPage implements OnInit {
           totalEfectivo: totalEfectivo1,
           totalTargeta: totalTargeta1,
           totalGeneral: totalGeneral1,
-          totalAnulado: totalAnulado1
+          totalAnulado: totalAnulado1,
+          DatosIngresosEgresos: DatosIngresosEgresos1
+          // totalVentasSinAdelanto: totalVentasSinAdelanto1
         };
         return (juntos);
       } else {
@@ -322,6 +324,9 @@ export class CajaChicaPage implements OnInit {
           }else {
             if ( !doc.porCobrar && !doc.canjeComprobante) {
               totalGeneral1 =  totalGeneral1 + doc.totalPagarVenta  ;
+              // if (doc.totalSinAdelanto){
+              //   totalVentasSinAdelanto1 = totalVentasSinAdelanto1 + doc.totalPagarVenta;
+              // }
             }
 
             if (doc.tipoPago === 'efectivo' && !doc.porCobrar && !doc.canjeComprobante) {
@@ -370,7 +375,9 @@ export class CajaChicaPage implements OnInit {
           totalEfectivo: totalEfectivo1,
           totalTargeta: totalTargeta1,
           totalGeneral: totalGeneral1,
-          totalAnulado: totalAnulado1
+          totalAnulado: totalAnulado1,
+          DatosIngresosEgresos: DatosIngresosEgresos1
+          // totalVentasSinAdelanto: totalVentasSinAdelanto1
         };
         return juntos;
       }
@@ -380,21 +387,19 @@ export class CajaChicaPage implements OnInit {
     console.log('INGRESOS EGRESOS', dia);
     let ingreso = 0;
     let egreso = 0;
-    this.ingresoCaja = 0;
-    this.egresoCaja = 0;
-    this.formatoEgresosCaja = [];
+    let ingresoMostrar1 = 0;
+    let egresoMostrar1 = 0;
     // tslint:disable-next-line:prefer-const
     let formatoEgresosCaja = [];
     // tslint:disable-next-line:prefer-const
     return this.dataApi.obtenerIngresoEgresoDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor).then( (snapshot: any) => {
       console.log('datos ingresos', snapshot);
       if (snapshot.length === 0) {
-        this.ingresoCaja = 0;
-        this.egresoCaja = 0;
-        this.formatoEgresosCaja = [];
         const juntos = {
           ingresos: 0,
           egresos: 0,
+          ingresoMostrar: 0,
+          egresoMostrar: 0,
           formateadoIngresosCaja: null,
         };
         return juntos;
@@ -406,8 +411,14 @@ export class CajaChicaPage implements OnInit {
           contador ++;
           if (datos.tipo === 'ingreso'){
             ingreso += parseFloat(datos.monto);
+            if (!datos.noMostrar){
+              ingresoMostrar1 += parseFloat(datos.monto);
+            }
             } else if (datos.tipo === 'egreso') {
             egreso += parseFloat(datos.monto);
+            if (!datos.noMostrar){
+              egresoMostrar1 += parseFloat(datos.monto);
+            }
           }
           // if (!datos.noMostrar){
           formato1 = [
@@ -419,12 +430,11 @@ export class CajaChicaPage implements OnInit {
           formatoEgresosCaja.push(formato1);
           // }
         });
-        this.ingresoCaja = ingreso;
-        this.egresoCaja = egreso;
-        this.formatoEgresosCaja = formatoEgresosCaja;
         const juntos = {
           ingresos: ingreso,
           egresos: egreso,
+          ingresoMostrar: ingresoMostrar1,
+          egresoMostrar: egresoMostrar1,
           formateadoIngresosCaja: formatoEgresosCaja,
         };
         // console.log('juntos', juntos);
@@ -457,15 +467,17 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
     doc.text( 'Fecha y hora cierre: ' + datosCaja.FechaCierre , 185, 90);
     doc.setFont('bolditalic', 'bold');
     // tslint:disable-next-line:max-line-length
-    doc.text( 'Total Caja: ' + (data.totalGeneral + datosCaja.saldoInicial + this.ingresoCaja - this.egresoCaja - data.totalTargeta).toFixed(2), 320, 90);
+    doc.text( 'Total Caja: ' + (data.totalGeneral + datosCaja.saldoInicial + data.DatosIngresosEgresos.ingresos - data.DatosIngresosEgresos.egresos  - data.totalTargeta).toFixed(2), 320, 90);
     const metodoPago = [
       [1, 'Efectivo', data.totalEfectivo.toFixed(2)],
       [2, 'Tarjeta de credito o debito', data.totalTargeta.toFixed(2)],
       [3, 'Total Anulados', data.totalAnulado.toFixed(2)],
-      [4, 'Ingresos', this.ingresoCaja.toFixed(2)],
-      [5, 'Egresos', this.egresoCaja.toFixed(2)],
+      [4, 'Ingresos', data.DatosIngresosEgresos.ingresos.toFixed(2)],
+      [5, 'Egresos', data.DatosIngresosEgresos.egresos.toFixed(2)],
       [6, 'Saldo Inicial Caja', datosCaja.saldoInicial.toFixed(2)],
-      [7, 'TOTAL CAJA', (data.totalGeneral + datosCaja.saldoInicial + this.ingresoCaja - this.egresoCaja - data.totalTargeta).toFixed(2)],
+      [7, 'TOTAL CAJA',
+      // tslint:disable-next-line:max-line-length
+      (data.totalGeneral + datosCaja.saldoInicial + data.DatosIngresosEgresos.ingresos  - data.DatosIngresosEgresos.egresos  - data.totalTargeta).toFixed(2)],
     ];
     doc.autoTable({
       head: [['#', 'Descripción', 'suma']],
@@ -482,10 +494,10 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
         startY: false,
         theme: 'grid',
       });
-      if (this.formatoEgresosCaja.length){
+      if (!isNullOrUndefined(data.DatosIngresosEgresos.formateadoIngresosCaja) ){
         doc.autoTable({
           head: [['#', 'Descripción', 'Comprobante', 'Monto']],
-          body: this.formatoEgresosCaja,
+          body: data.DatosIngresosEgresos.formateadoIngresosCaja,
           startY: false,
           theme: 'grid',
         });

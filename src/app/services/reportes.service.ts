@@ -28,9 +28,9 @@ export class ReportesService {
   Egresos = 0;
   totalCajasChicas = 0;
   datosFormatoCajaChica = [];
-  IngresosVend = 0;
-  EgresosVend = 0;
-  datosFormatoIngresoEgresoVend = [];
+  // IngresosVend = 0;
+  // EgresosVend = 0;
+  // datosFormatoIngresoEgresoVend = [];
   datosReporteVentaGeneral = [];
   datosFormatoIngresoEgreso = [];
 
@@ -40,6 +40,224 @@ export class ReportesService {
               private datePipe: DatePipe,
               private storage: StorageService
   ) {}
+  // ------------INICIO REPORTE GENERAL------------
+  ReporteVentaDiaGeneralPDF2(dia) {
+    return this.consultaVentaReporteGeneral2(dia).then( (data: any) => {
+      console.log('datos Generales', data);
+      const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
+      doc.setFontSize(16);
+      doc.setFont('bold');
+      doc.text('Reporte General de ventas POS', 120, 30);
+      doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
+      doc.setLineWidth(0.5);
+      doc.line(120, 35, 290, 35);
+      doc.rect(30, 40, 387, 115); // empty square
+      doc.setFontSize(12);
+      doc.text( 'Empresa: ' + this.nombreEmpresa + ' ,' + this.sede, 40, 55);
+      doc.text( 'RUC: ' + this.RUC, 40, 70);
+      doc.text( 'Fecha reporte: ' + dia, 300, 55);
+      doc.text( 'Ingresos: ' + this.Ingresos.toFixed(2) , 40, 130);
+      doc.text( 'Egresos: ' + this.Egresos.toFixed(2) , 180, 130);
+      doc.text( 'TOTAL CAJA: ' + (data.totalVentas + this.Ingresos - this.Egresos - data.totalTarjeta).toFixed(2) , 300, 145);
+      doc.text( 'Total Venta: ' + data.totalVentas.toFixed(2), 40, 115);
+      doc.text( 'Total Anulados: ' + data.totalAnulados.toFixed(2), 180, 115);
+      doc.text( 'N° Facturas: ' + data.numFacturas, 40, 85);
+      doc.text( 'N° Boletas: ' + data.numBoletas, 180, 85);
+      doc.text( 'N° Notas de Venta: ' + data.numNotas, 300, 85);
+      doc.text( 'Total Facturas: ' + data.totalFacturas.toFixed(2), 40, 100);
+      doc.text( 'Total Boletas: ' + data.totalBoletas.toFixed(2), 180, 100);
+      doc.text( 'Total N. Venta: ' + data.totalNotas.toFixed(2), 300, 100);
+      doc.text( 'Total Efectivo: ' + data.totalEfectivo.toFixed(2) , 40, 145);
+      doc.text( 'Total Tarjeta: ' + data.totalTarjeta.toFixed(2) , 180, 145);
+      if (isNullOrUndefined(data.formatoVentasGeneral)) {
+      doc.text( 'No se encontraron registros.', 40, 165);
+      } else {
+        doc.autoTable({
+          head: [['#', 'Vend.', 'Tipo Doc.', 'Documento', 'Fecha emisión', 'Cliente' , 'N. Doc.', 'Estado', 'M pago', 'Total']],
+          body: data.formatoVentasGeneral,
+          startY: 165,
+          theme: 'grid',
+        });
+      }
+      window.open(doc.output('bloburl').toString(), '_blank');
+      // doc.save('reporte General Ventas ' + dia + '.pdf');
+    });
+  }
+  // ------------FIN REPORTE GENERAL------------
+  // ------------INICIO REPORTE GENERAL PDF TICKED FORMATEO-----------
+  consultaVentaReporteGeneral2(dia: any) {
+    this.consultaIngresoEgreso(dia);
+    // ............ Inicio DATOS generales
+    // tslint:disable-next-line:prefer-const
+    let datosReporteVentaGeneral = [];
+
+    let totalVentas1 = 0;
+    let totalAnulados1 = 0;
+    let numBoletas1 = 0;
+    let numFacturas1 = 0;
+    let numNotas1 = 0;
+    let totalBoletas1 = 0;
+    let totalFacturas1 = 0;
+    let totalNotas1 = 0;
+    let totalEfectivo1 = 0;
+    let totalETarjeta1 = 0;
+    // ............Fin DATOS generales
+
+    let boletasAnuladas1 = 0;
+    let facturasAnuladas1 = 0;
+    let notasAnuladas1 = 0;
+    let boletasAnuladasAnuladas1 = 0;
+    let facturasAnuladasAnuladas1 = 0;
+    let notasAnuladasAnuladas1 = 0;
+
+    const arrayDni  = [];
+    const vendedores = [];
+    const arrayVendDatos = [];
+    return this.dataApi.obtenerVentasPorDia(this.sede.toLowerCase(), dia).then( snapshot => {
+      console.log('snapshot', snapshot);
+      if (snapshot.length === 0) {
+        const juntos = {
+          totalVentas: totalVentas1,
+          totalAnulados:  totalAnulados1,
+          numBoletas : numBoletas1,
+          numFacturas : numFacturas1,
+          numNotas :  numNotas1,
+          totalBoletas : totalBoletas1,
+          totalFacturas : totalFacturas1,
+          totalNotas : totalNotas1,
+          totalEfectivo : totalEfectivo1,
+          totalTarjeta : totalETarjeta1,
+          formatoVentasGeneral : null,
+          // ..........................
+          formatoVentasTiked: null,
+
+          boletasAnuladas: boletasAnuladas1,
+          facturasAnuladas: facturasAnuladas1,
+          notasAnuladas: notasAnuladas1,
+          numBoletasAnuladas : boletasAnuladasAnuladas1,
+          numFacturasAnuladas : facturasAnuladasAnuladas1,
+          numNotasAnuladas :  notasAnuladasAnuladas1,
+
+        };
+        return(juntos);
+      } else {
+        let contador = 0;
+        for (const datos of snapshot) {
+          contador++;
+          let formato: any;
+          formato = [
+            contador,
+            this.convertirMayuscula(datos.vendedor.nombre) || null,
+            this.convertirMayuscula(datos.tipoComprobante) || null,
+            datos.serieComprobante + '-' + datos.numeroComprobante,
+            // tslint:disable-next-line:max-line-length
+            datos.fechaEmision ? this.datePipe.transform(new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm')), 'short') : null,
+            this.convertirMayuscula(datos.cliente.nombre) || null,
+            datos.cliente.numDoc || null,
+            this.convertirMayuscula(datos.estadoVenta),
+            this.convertirMayuscula(datos.tipoPago),
+            redondeoDecimal( datos.totalPagarVenta, 2).toFixed(2)
+          ];
+          datosReporteVentaGeneral.push(formato);
+
+          if (datos.estadoVenta === 'anulado'){
+            totalAnulados1 += datos.totalPagarVenta;
+            if (datos.tipoComprobante === 'boleta'){
+              boletasAnuladasAnuladas1++;
+              boletasAnuladas1 = datos.totalPagarVenta;
+            }
+            if (datos.tipoComprobante === 'factura'){
+              facturasAnuladasAnuladas1++;
+              facturasAnuladas1 = datos.totalPagarVenta;
+            }
+            if (datos.tipoComprobante === 'n. venta'){
+              notasAnuladasAnuladas1++;
+              notasAnuladas1 = datos.totalPagarVenta;
+            }
+          }else {
+            totalVentas1 += datos.totalPagarVenta;
+            if (datos.tipoPago === 'efectivo') {
+              totalEfectivo1 += datos.totalPagarVenta;
+            }
+            if (datos.tipoPago === 'tarjeta') {
+              totalETarjeta1 += datos.totalPagarVenta;
+            }
+          }
+          if (datos.tipoComprobante === 'boleta'){
+            numBoletas1++;
+            if (datos.estadoVenta !== 'anulado'){
+              totalBoletas1 += datos.totalPagarVenta;
+            }
+          }
+          if (datos.tipoComprobante === 'factura'){
+            numFacturas1++;
+            if (datos.estadoVenta !== 'anulado'){
+              totalFacturas1 += datos.totalPagarVenta;
+            }
+          }
+          if (datos.tipoComprobante === 'n. venta'){
+            numNotas1++;
+            if (datos.estadoVenta !== 'anulado'){
+              totalNotas1 += datos.totalPagarVenta;
+            }
+          }
+          const dni = datos.vendedor.dni;
+          if (typeof(vendedores[dni]) === 'undefined') {
+            console.log('no existe aun', vendedores[dni], snapshot);
+            vendedores[dni] = {
+              montoFinal: 0,
+              nombreVendedor: datos.vendedor.nombre,
+              totalVentas: 0
+            };
+            arrayDni.push(dni);
+            if (datos.estadoVenta !== 'anulado') {
+              vendedores[dni].totalVentas++;
+              vendedores[dni].montoFinal += redondeoDecimal( datos.totalPagarVenta, 2);
+            }
+
+          }
+          else {
+            console.log('ya existe solo apila');
+            if (datos.estadoVenta !== 'anulado') {
+              vendedores[dni].totalVentas++;
+              vendedores[dni].montoFinal += redondeoDecimal( datos.totalPagarVenta, 2);
+            }
+
+          }
+        }
+        for (const dni of arrayDni) {
+          arrayVendDatos.push(vendedores[dni]);
+        }
+        console.log('datos Vendedor', arrayVendDatos[0]);
+        if (contador === snapshot.length) {
+          const juntos = {
+            totalVentas: totalVentas1,
+            totalAnulados:  totalAnulados1,
+            numBoletas : numBoletas1,
+            numFacturas : numFacturas1,
+            numNotas :  numNotas1,
+            totalBoletas : totalBoletas1,
+            totalFacturas : totalFacturas1,
+            totalNotas : totalNotas1,
+            totalEfectivo : totalEfectivo1,
+            totalTarjeta : totalETarjeta1,
+            formatoVentasGeneral: datosReporteVentaGeneral,
+            formatoVentasTiked: arrayVendDatos,
+
+            boletasAnuladas: boletasAnuladas1,
+            facturasAnuladas: facturasAnuladas1,
+            notasAnuladas: notasAnuladas1,
+            numBoletasAnuladas : boletasAnuladasAnuladas1,
+            numFacturasAnuladas : facturasAnuladasAnuladas1,
+            numNotasAnuladas :  notasAnuladasAnuladas1,
+
+          };
+          return(juntos);
+        }
+      }
+    });
+  }
+  // ------------FIN REPORTE GENERAL PDF TICKED FORMATEO-----------
   ReporteVentaDiaGeneralPDF(dia) {
     return this.consultaVentaReporteGeneral(dia).then( (data: any) => {
       console.log('datos', data);
@@ -463,7 +681,7 @@ export class ReportesService {
       }
     });
   }
-
+  //....................... INICIO REPORTE GENERAL DE INGRESOS Y EGRESOS
   ReportePDFDiaIngresoEgreso(dia: any){
     console.log('dia', dia);
     this.consultaIngresoEgreso(dia).then((data: any) => {
@@ -483,41 +701,15 @@ export class ReportesService {
       doc.text( this.RUC, 64, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + dia, 300, 70);
-      doc.text( 'Ingresos: ' + this.Ingresos.toFixed(2)  , 40, 85);
-      doc.text( 'Egresos: ' + this.Egresos.toFixed(2) , 180, 85);
+      doc.text( 'Ingresos: ' + data.ingresos.toFixed(2)  , 40, 85);
+      doc.text( 'Egresos: ' + data.egresos.toFixed(2) , 180, 85);
       // doc.text( dia, 355, 55);
-      if (isNullOrUndefined(data)) {
+      if (isNullOrUndefined(data.formateadoIngresosGeneral) || !data.formateadoIngresosGeneral.length) {
         doc.text( 'No se encontraron registros.', 40, 115);
         } else {
-          // let ingreso = 0;
-          // let egreso = 0;
-          // let contador = 0;
-          // // tslint:disable-next-line:prefer-const
-          // let datosEgresoIngreso = [];
-          // for (const item of data) {
-          //   contador++;
-          //   if (item.tipo === 'ingreso'){
-          //     ingreso += Number(item.monto);
-          //     console.log(Number(item.monto));
-          //   }
-          //   if (item.tipo === 'egreso'){
-          //     egreso += Number(item.monto);
-          //   }
-          //   let formato: any;
-          //   formato = [
-          //     contador,
-          //     item.dniVendedor ? item.dniVendedor : null,
-          //     item.nombreVendedor ? item.nombreVendedor : null,
-          //     item.tipo.toUpperCase(),
-          //     item.detalles.toUpperCase(),
-          //     item.monto
-          //   ];
-          //   datosEgresoIngreso.push(formato);
-
-          // }
           doc.autoTable({
             head: [['#', 'Dni', 'Nombre', 'Tipo', 'Detalles', 'Monto']],
-            body: this.datosFormatoIngresoEgreso,
+            body: data.formateadoIngresosGeneral,
             startY: 115 ,
             theme: 'grid',
           });
@@ -526,6 +718,79 @@ export class ReportesService {
       // doc.save('reporteIngresoEgreso ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
     });
   }
+  consultaIngresoEgreso(dia) {
+    this.Ingresos = 0;
+    this.Egresos = 0;
+    let Ingresos = 0;
+    let Egresos = 0;
+    let ingresoMostrar1 = 0;
+    let egresoMostrar1 = 0;
+    let datosFormatoIngresoEgreso = [];
+    return this.dataApi.obtenerIngresoEgresoDia(this.sede.toLowerCase(), dia).then( snapshot => {
+      console.log('snapshot', snapshot);
+      if (snapshot.length === 0) {
+        this.Ingresos = 0;
+        this.Egresos = 0;
+        this.datosFormatoIngresoEgreso = [];
+        const juntos = {
+          ingresos: 0,
+          egresos: 0,
+          ingresoMostrar: 0,
+          egresoMostrar: 0,
+          formateadoIngresosGeneral: null,
+        };
+        return juntos;
+        // return null;
+      } else {
+        this.datosFormatoIngresoEgreso = [];
+        datosFormatoIngresoEgreso = [];
+        let contador = 0;
+        for (const datos of snapshot) {
+          if (datos.tipo === 'ingreso'){
+            this.Ingresos += parseFloat(datos.monto);
+            Ingresos += parseFloat(datos.monto);
+            // console.log(parseFloat(datos.monto));
+            if (!datos.noMostrar){
+              ingresoMostrar1 += parseFloat(datos.monto);
+            }
+          }
+          if (datos.tipo === 'egreso'){
+            this.Egresos += parseFloat(datos.monto);
+            Egresos += parseFloat(datos.monto);
+            if (!datos.noMostrar){
+              egresoMostrar1 += parseFloat(datos.monto);
+            }
+          }
+          contador++;
+          let formato: any;
+          formato = [
+            contador,
+            datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
+            datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
+            datos.tipo ? datos.tipo.toUpperCase() : null,
+            datos.detalles ? datos.detalles.toUpperCase() : null,
+            datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
+          ];
+          this.datosFormatoIngresoEgreso.push(formato);
+          datosFormatoIngresoEgreso.push(formato);
+          console.log(this.Ingresos, this.Egresos);
+
+        }
+        const juntos = {
+          ingresos: Ingresos,
+          egresos: Egresos,
+          ingresoMostrar: ingresoMostrar1,
+          egresoMostrar: egresoMostrar1,
+          formateadoIngresosGeneral: datosFormatoIngresoEgreso,
+        };
+        return juntos;
+        // return snapshot;
+      }
+    });
+
+  }
+  //....................... FIN REPORTE GENERAL DE INGRESOS Y EGRESOS
+  //....................... INICIO REPORTE VENDEDOR DE INGRESOS Y EGRESOS
   ReportePDFDiaIngresoEgresoVendedor(dia: any, dniVendedor, nombreVendedor){
     this.consultaIngresoEgresoVendedor(dia, dniVendedor).then((data: any) => {
       console.log('datos', data);
@@ -540,46 +805,16 @@ export class ReportesService {
       doc.setFontSize(12);
       doc.text( 'Empresa: ' + this.nombreEmpresa + ' - ' + this.sede.toUpperCase(), 40, 55);
       doc.text( 'RUC: ' + this.RUC, 40, 70);
-      // doc.text( this.nombreEmpresa + ' - ' + this.sede.toUpperCase(), 75, 55);
-      // doc.text( this.RUC, 64, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + dia, 300, 70);
-      doc.text( 'Ingresos: ' + this.IngresosVend.toFixed(2)  , 40, 85);
-      doc.text( 'Egresos: ' + this.EgresosVend.toFixed(2) , 180, 85);
-      // doc.text( dia, 355, 55);
-      if (isNullOrUndefined(data)) {
+      doc.text( 'Ingresos: ' + data.ingresoMostrar.toFixed(2)  , 40, 85);
+      doc.text( 'Egresos: ' +  data.egresoMostrar.toFixed(2) , 180, 85);
+      if (isNullOrUndefined(data.formatoMostrarIngresosEgresos) || !data.formatoMostrarIngresosEgresos.length) {
         doc.text( 'No se encontraron registros.', 40, 115);
         } else {
-          // let ingreso = 0;
-          // let egreso = 0;
-          // let contador = 0;
-          // // tslint:disable-next-line:prefer-const
-          // let datosEgresoIngreso = [];
-          // for (const item of data) {
-          //   contador++;
-          //   if (item.tipo === 'ingreso'){
-          //     ingreso += Number(item.monto);
-          //     console.log(Number(item.monto));
-          //   }
-          //   if (item.tipo === 'egreso'){
-          //     egreso += Number(item.monto);
-          //   }
-          //   let formato: any;
-          //   formato = [
-          //     contador,
-          //     item.dniVendedor ? item.dniVendedor : null,
-          //     item.nombreVendedor ? item.nombreVendedor : null,
-          //     item.tipo.toUpperCase(),
-          //     item.detalles.toUpperCase(),
-          //     item.monto
-          //   ];
-          //   datosEgresoIngreso.push(formato);
-
-          // }
-
           doc.autoTable({
             head: [['#', 'Dni', 'Nombre', 'Tipo', 'Detalles', 'Monto']],
-            body: this.datosFormatoIngresoEgresoVend,
+            body: data.formatoMostrarIngresosEgresos,
             startY: 115 ,
             theme: 'grid',
           });
@@ -588,29 +823,57 @@ export class ReportesService {
       // doc.save('reporteIngresoEgreso ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
     });
   }
-
-  consultaIngresoEgreso(dia) {
-    this.Ingresos = 0;
-    this.Egresos = 0;
-    return this.dataApi.obtenerIngresoEgresoDia(this.sede.toLowerCase(), dia).then( snapshot => {
+  consultaIngresoEgresoVendedor(dia, dniVendedor) {
+    let ingresoMostrar1 = 0;
+    let egresoMostrar1 = 0;
+    let IngresosVend = 0;
+    let EgresosVend = 0;
+    // tslint:disable-next-line:prefer-const
+    let datosFormatoIngresoEgresoVend = [];
+    let datosFormatoMostrar = [];
+    return this.dataApi.obtenerIngresoEgresoDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor).then( snapshot => {
       console.log('snapshot', snapshot);
       if (snapshot.length === 0) {
-        this.Ingresos = 0;
-        this.Egresos = 0;
-        this.datosFormatoIngresoEgreso = [];
-        return null;
+        const juntos = {
+          ingresos: 0,
+          egresos: 0,
+          ingresoMostrar: 0,
+          egresoMostrar: 0,
+          formateadoIngresosCaja: null,
+          formatoMostrarIngresosEgresos: null
+        };
+        return juntos;
       } else {
-        this.datosFormatoIngresoEgreso = [];
+        datosFormatoIngresoEgresoVend = [];
+        datosFormatoMostrar = [];
         let contador = 0;
         for (const datos of snapshot) {
+          contador++;
           if (datos.tipo === 'ingreso'){
-            this.Ingresos += parseFloat(datos.monto);
-            console.log(parseFloat(datos.monto));
+            IngresosVend += parseFloat(datos.monto);
+            if (!datos.noMostrar){
+              ingresoMostrar1 += parseFloat(datos.monto);
+            }
           }
           if (datos.tipo === 'egreso'){
-            this.Egresos += parseFloat(datos.monto);
+            EgresosVend += parseFloat(datos.monto);
+            if (!datos.noMostrar){
+              egresoMostrar1 += parseFloat(datos.monto);
+            }
           }
-          contador++;
+          if(!datos.noMostrar){
+            let formato1: any;
+            formato1 = [
+              contador,
+              datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
+              datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
+              datos.tipo ? datos.tipo.toUpperCase() : null,
+              datos.detalles ? datos.detalles.toUpperCase() : null,
+              datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
+            ];
+            datosFormatoMostrar.push(formato1);
+
+          }
           let formato: any;
           formato = [
             contador,
@@ -620,15 +883,24 @@ export class ReportesService {
             datos.detalles ? datos.detalles.toUpperCase() : null,
             datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
           ];
-          this.datosFormatoIngresoEgreso.push(formato);
-          console.log(this.Ingresos, this.Egresos);
-
+          datosFormatoIngresoEgresoVend.push(formato);
         }
-        return snapshot;
+        const juntos = {
+          ingresos: IngresosVend,
+          egresos:  EgresosVend,
+          ingresoMostrar: ingresoMostrar1,
+          egresoMostrar: egresoMostrar1,
+          formateadoIngresosCaja: datosFormatoIngresoEgresoVend,
+          formatoMostrarIngresosEgresos:datosFormatoMostrar
+        };
+
+        return juntos;
       }
     });
 
   }
+  //....................... FIN REPORTE VENDEDOR DE INGRESOS Y EGRESOS
+  
   consultaCajasDia(dia) {
     this.totalCajasChicas = 0;
     this.datosFormatoCajaChica = [];
@@ -661,60 +933,13 @@ export class ReportesService {
     });
 
   }
-  consultaIngresoEgresoVendedor(dia, dniVendedor) {
-    this.IngresosVend = 0;
-    this.EgresosVend = 0;
-    return this.dataApi.obtenerIngresoEgresoDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor).then( snapshot => {
-      console.log('snapshot', snapshot);
-      if (snapshot.length === 0) {
-        this.IngresosVend = 0;
-        this.EgresosVend = 0;
-        return null;
-      } else {
-        this.datosFormatoIngresoEgresoVend = [];
-        let contador = 0;
-        for (const datos of snapshot) {
-          if (datos.tipo === 'ingreso'){
-            this.IngresosVend += parseFloat(datos.monto);
-            console.log(parseFloat(datos.monto));
-          }
-          if (datos.tipo === 'egreso'){
-            this.EgresosVend += parseFloat(datos.monto);
-          }
-          contador++;
-          let formato: any;
-          formato = [
-            contador,
-            datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
-            datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
-            datos.tipo ? datos.tipo.toUpperCase() : null,
-            datos.detalles ? datos.detalles.toUpperCase() : null,
-            datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
-          ];
-          this.datosFormatoIngresoEgresoVend.push(formato);
-          console.log(this.IngresosVend, this.EgresosVend);
-        }
-        console.log(this.IngresosVend, this.EgresosVend);
-        return snapshot;
-      }
-    });
-
-  }
-
-  convertirMayuscula(letra: string) {
+    convertirMayuscula(letra: string) {
     const textoAreaDividido = letra.split(' ');
     let letraCompleta = '';
     for (const iterator of textoAreaDividido) {
       letraCompleta = letraCompleta + iterator.charAt(0).toUpperCase() + iterator.slice(1) + ' ';
     }
     return letraCompleta;
-  }
-  digitosFaltantes(caracter: string, num: number) {
-    let final = '';
-    for ( let i = 0; i < num; i++) {
-      final = final + caracter;
-    }
-    return final;
   }
 
 }
