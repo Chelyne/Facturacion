@@ -23,6 +23,7 @@ export interface VentaInterface {
     cantidadBolsa?: number;
     tipoPago?: string;
     totalPagarVenta?: number; /** importe obtenido en la venta */
+    totalSinAdelanto?: number; /** cundo pagan una venta reservada */
     descuentoVenta?: number; /** diferencia MontoNeto - totalPagarVenta */
     montoNeto?: number; /** Sumatoria de totales de items de venta */
     igv?: number; /** totalPagarVenta - montoBase */

@@ -281,6 +281,9 @@ export class ConfirmarVentaPage implements OnInit {
         this.venta.fechaEmision = this.fechaEmision !== formatearDateTime('YYYY-MM-DD') ? fechaE : null;
         console.log(this.fechaEmision);
       }
+      if (this.venta.extra && this.venta.extra.adelanto > 0) {
+        this.venta.totalSinAdelanto = this.venta.totalPagarVenta - this.venta.extra.adelanto;
+      }
       console.log('Se generó el pago');
       this.obtenerCorrelacionComprobante().then((numero: ContadorDeSerieInterface[]) => {
           this.venta.numeroComprobante = (numero[0].correlacion + 1).toString();
@@ -301,7 +304,8 @@ export class ConfirmarVentaPage implements OnInit {
                 tipo: 'egreso',
                 idReservaFiado: this.venta.extra.id,
                 dniVendedor: this.dniVendedor,
-                nombreVendedor: this.nombreVendedor
+                nombreVendedor: this.nombreVendedor,
+                noMostrar: true
               };
               this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
                 this.servGlobal.presentToast('Adelanto guardado como egreso');
