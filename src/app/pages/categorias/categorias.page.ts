@@ -61,7 +61,7 @@ export class CategoriasPage implements OnInit {
     this.textoBuscar = texto;
   }
 
-  async abrirModalNuevoCategoria(){
+  async abrirModalNuevaCategoria(){
 
     const modal =  await this.modalCtlr.create({
       component: ModalAgregarCategoriasPage,
