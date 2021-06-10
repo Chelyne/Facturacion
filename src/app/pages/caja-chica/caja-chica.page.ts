@@ -395,7 +395,7 @@ export class CajaChicaPage implements OnInit {
         const juntos = {
           ingresos: 0,
           egresos: 0,
-          formateadoIngresosCaja: formatoEgresosCaja,
+          formateadoIngresosCaja: null,
         };
         return juntos;
       } else {
@@ -539,10 +539,10 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
     return await  this.dataApi.obtenerVentaPorDiaVendedor(this.sede.toLowerCase(), dia, dniVendedor)
     .then( async (listaVentas: VentaInterface[]) => {
       if (!listaVentas.length) {
-        productosArray = null;
+        // productosArray = null;
         // this.crearArchivoExportar(datosCaja, extencionDoc, null, null); // no hay productos
         const juntos = {
-          productos: productosArray,
+          productos: null,
           listaDeVentas: null
         };
         return (juntos);
@@ -683,7 +683,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
       doc.setFont('bolditalic', 'bold');
       doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) , 300, 120);
 
-      if (isNullOrUndefined(DatosFormateados.FormatoProductos)) {
+      if (isNullOrUndefined(DatosFormateados.FormatoProductos) || !DatosFormateados.FormatoProductos.length) {
         if (!isNullOrUndefined(datosIngresos.formateadoIngresosCaja)) {
           doc.autoTable({
             head: [['#', 'Descripción', 'Tipo', 'Monto']],
@@ -696,6 +696,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
           doc.text( 'No se encontraron registros de Productos, Ingresos y Egresos.', 35, 140);
         }
       } else {
+          console.log('Hay Ventas');
           // const arrayJuntos =  DatosFormateados.FormatoProductos.concat(datosIngresos.formateadoIngresosCaja);
           doc.autoTable({
             head: [['#', 'Producto', 'cantidad', 'Comprobante', 'Precio']],
