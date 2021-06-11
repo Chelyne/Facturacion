@@ -600,7 +600,9 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
                 // tslint:disable-next-line:max-line-length
                 producto.producto.nombre = venta.canjeComprobante ? producto.producto.nombre + ' * (comprobante Canjeado)' : producto.producto.nombre;
                 produtosformteados.push({
-                  serieComprobante: venta.serieComprobante + '-'   + venta.numeroComprobante, ... producto
+                  serieComprobante: venta.serieComprobante + '-'   + venta.numeroComprobante,
+                  totalSinAdelanto: venta.totalSinAdelanto ? venta.totalSinAdelanto: null,
+                   ... producto
                 });
               }
               productosArray = [...productosArray, ... produtosformteados];
@@ -650,7 +652,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
         let formato: any;
         formato = [
           contador,
-          this.convertirMayuscula(datos.producto.nombre) || null,
+          (this.convertirMayuscula(datos.producto.nombre) || null) + (datos.totalSinAdelanto? ' (  *Venta con adelanto )': ''),
           datos.cantidad || null ,
           datos.serieComprobante || null,
           datos.totalxprod.toFixed(2) || null,
