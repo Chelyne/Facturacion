@@ -441,8 +441,8 @@ export class CajaChicaPage implements OnInit {
             let formato2: any;
             formato2 = [
               contador,
-              this.convertirMayuscula(datos.detalles),
-              datos.tipo ? this.convertirMayuscula(datos.tipo) : null,
+              datos.detalles.toUpperCase(),
+              datos.tipo ? datos.tipo.toUpperCase() : null,
               datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
             ];
             datosFormatoMostrar.push(formato2);
@@ -450,8 +450,8 @@ export class CajaChicaPage implements OnInit {
           }
           formato1 = [
             contador,
-            this.convertirMayuscula(datos.detalles),
-            datos.tipo ? this.convertirMayuscula(datos.tipo) : null,
+            datos.detalles.toUpperCase(),
+            datos.tipo ? datos.tipo.toUpperCase(): null,
             datos.monto ? parseFloat(datos.monto).toFixed(2) : null,
           ];
           formatoEgresosCaja.push(formato1);
@@ -652,7 +652,7 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
         let formato: any;
         formato = [
           contador,
-          (this.convertirMayuscula(datos.producto.nombre) || null) + (datos.totalSinAdelanto? ' (  *Venta con adelanto )': ''),
+          ((datos.producto.nombre).toUpperCase() || null) + (datos.totalSinAdelanto? ' (  *Venta con adelanto )': ''),
           datos.cantidad || null ,
           datos.serieComprobante || null,
           datos.totalxprod.toFixed(2) || null,
