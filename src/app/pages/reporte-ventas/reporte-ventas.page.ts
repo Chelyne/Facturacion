@@ -336,6 +336,7 @@ export class ReporteVentasPage implements OnInit {
               if (contador === arraVentas.length) {
                 console.log('FINALLLLL', arrayProductos);
               // this.exelVentas(arraVentas, 1, 20);
+              this.FormatearProductos(arrayProductos);
 
               }
             });
@@ -344,9 +345,38 @@ export class ReporteVentasPage implements OnInit {
           }
         }
         
-      })
+      }) 
       
-      
+    }
+
+  }
+  FormatearProductos(listaProductos){
+    // console.log('PRODUCTOS', listaProductos);
+    // tslint:disable-next-line:prefer-const
+    let dataExcel = [];
+    if (listaProductos.length === 0) {
+      console.log('toast de no hay datos');
+      this.globalSrv.presentToast('No existe datos ', {color: 'danger', position: 'top'});
+    }else {
+      let contador = 0;
+      console.log('datos', listaProductos);
+      for (const datos of listaProductos) {
+        // if (datos.tipoComprobante !== 'n. venta') {
+        // const FechaConsulta = new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm'));
+        const formato: any = {
+          'Producto': datos.producto.nombre,
+          'Cantidad': datos.cantidad,
+          'Precio Compra': datos.producto.precioCompra? datos.producto.precioCompra: null,
+          'Precio Venta': datos.producto.precio ? datos.producto.precio.toFixed(2): null,
+          'Monto pagado': datos.totalxprod,
+          'Ganancia': datos.producto.precioCompra? datos.totalxprod -(datos.producto.precioCompra * datos.cantidad): null
+        };
+        dataExcel.push(formato);
+        // }
+      }
+      // if (contador === listaProductos.length){
+      this.excelService.exportAsExcelFile(dataExcel, 'ReporteUtilidades ');
+      // }
     }
 
   }
