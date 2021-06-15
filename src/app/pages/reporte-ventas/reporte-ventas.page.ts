@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DbDataService } from 'src/app/services/db-data.service';
 import { MenuController, PopoverController } from '@ionic/angular';
 import { ExportarPDFService } from '../../services/exportar-pdf.service';
-import { formatDate } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import * as moment from 'moment';
 import { PopoverMesesComponent } from '../../components/popover-meses/popover-meses.component';
 import { StorageService } from 'src/app/services/storage.service';
@@ -20,6 +20,9 @@ import { formatearDateTime } from 'src/app/global/funciones-globales';
   selector: 'app-reporte-ventas',
   templateUrl: './reporte-ventas.page.html',
   styleUrls: ['./reporte-ventas.page.scss'],
+  providers: [
+    DatePipe
+  ]
 })
 export class ReporteVentasPage implements OnInit {
   arrayMes = [];
@@ -39,7 +42,8 @@ export class ReporteVentasPage implements OnInit {
                private menuCtrl: MenuController,
                private popoverCtrl: PopoverController,
                private storage: StorageService,
-               private reportesservice: ReportesService
+               private reportesservice: ReportesService, 
+               private datePipe: DatePipe
               ) {
                 this.ventasDiaForm = this.createFormGroup();
               }
@@ -287,6 +291,116 @@ export class ReporteVentasPage implements OnInit {
       });
     }
   }
+  async ReporteUtilidades(){
+    const arrayFechas = this.arrayFechaUtilidades();
+    console.log('fechassss', arrayFechas);
+    let arraVentas = [];
+    let contador = 0
+    for (const fecha of arrayFechas) {
+      contador ++;
+      console.log('consultaremos la fecha', fecha)
+      await this.dataApi.obtenerVentasBoletasFacturasPorDia(this.sede.toLocaleLowerCase(), fecha).then(async (res: any) => {
+        if (res.length === 0) {
+          console.log('no hay datos de dia', contador );
+        }else {
+          console.log('datos de dia', contador );
+          for (const venta of res) {
+              arraVentas = [...arraVentas, venta];
+          }
+        }
+        if (contador === arrayFechas.length) {
+          console.log('boletas y facturas ', arraVentas);
+          if (!arraVentas.length) {
+            this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
+  
+          } else {
+            // tslint:disable-next-line:no-shadowed-variable
+          let contador = 0;
+          let arrayProductos = [];
+
+          for (const venta of arraVentas) {
+            contador++;
+            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
+              console.log('producto venta', productoVenta);
+              for (const item2 of productoVenta) {
+                item2.venta = venta;
+                arrayProductos.push(item2);
+                console.log(item2);
+                // if (item2.subCategoria === 'cortes' || item2.subCategoria === 'servicio') {
+                  // nombres = nombres + item2.producto.nombre.toUpperCase()  + '( s/. ' + (item2.totalxprod ) + ')' + ', ';
+                  // venta.productos = nombres;
+                  // console.log('item:' ,  item2.producto.nombre + '(' + item2.producto.precio  + ')');
+
+                // }
+              }
+              if (contador === arraVentas.length) {
+                console.log('FINALLLLL', arrayProductos);
+              // this.exelVentas(arraVentas, 1, 20);
+
+              }
+            });
+          }
+
+          }
+        }
+        
+      })
+      
+      
+    }
+
+  }
+  arrayFechaUtilidades(){
+    const date = formatDate(new Date(), 'dd/MM/yyyy', 'en')
+    const diaInicio = parseInt(date.split('/', 1)[0], 10);
+    const mesInicio = parseInt(date.split('/', 2)[1], 10);
+    const anioInicio = parseInt((date.split('/', 3)[2]).split(' ', 1)[0], 10);
+    const limite = diaInicio -7;
+    let arrayFecha = [];
+    
+    for (let index = diaInicio; index > limite; index--) {
+      if(index == 0 || index == -1 || index == -2 || index == -3 || index == -4 || index == -5 || index == -6){
+        if(index == 0 ){
+          const newFechaConsulta = '31'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+        if(index == -1 ){
+          const newFechaConsulta = '30'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+        if(index == -2 ){
+          const newFechaConsulta = '29'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }if(index == -3 ){
+          const newFechaConsulta = '28'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }if(index == -4 ){
+          const newFechaConsulta = '27'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta); 
+          arrayFecha.push(newFechaConsulta);
+        }if(index == -5 ){
+          const newFechaConsulta = '26'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }if(index == -6 ){
+          const newFechaConsulta = '25'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+      }else{
+        const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + (mesInicio<=9 ?(  '0' + mesInicio) : mesInicio) + '-' + anioInicio;
+        arrayFecha.push(newFechaConsulta);
+        // console.log(newFechaConsulta) 
+      }
+      
+    }
+    // console.log(arrayFecha)
+    return arrayFecha;
+  }
 
 
 
@@ -297,7 +411,7 @@ export class ReporteVentasPage implements OnInit {
   //   // });
   //   await FileSaver.saveAs(data, nombre);
   // }
-
+ //................ZIP
 
   async saveZip() {
     const lista = [];
