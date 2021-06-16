@@ -714,16 +714,16 @@ ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
       doc.setFontSize(11);
       doc.text( 'Ingresos: ' + datosIngresos.ingresos.toFixed(2), 40, 110);
       doc.text( 'Egresos: ' + datosIngresos.egresos.toFixed(2), 185, 110);
-      doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
-      doc.text( 'Cierre Caja: ' + this.totalEnCaja.toFixed(2), 185, 100);
-      doc.text( 'Total Ventas: ' + DatosFormateados.totalVentas.toFixed(2), 40, 120);
+      // doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 40, 100);
+      // doc.text( 'Cierre Caja: ' + this.totalEnCaja.toFixed(2), 185, 100);
+      doc.text( 'Total Ventas: ' + DatosFormateados.totalVentas.toFixed(2), 40, 100);
       doc.setFont('Arial');
       
-      // doc.text( 'Total Anulados: ' + DatosFormateados.totalAnulados.toFixed(2), 185, 100);
-      // doc.text( 'Saldo Inicial: ' + datosCaja.saldoInicial.toFixed(2), 300, 100);
-      // doc.text( 'Descuento: ' + DatosFormateados.descuento.toFixed(2) , 300, 110);
-      // doc.text( 'Total Efectivo: ' + DatosFormateados.totalEfectivo.toFixed(2) , 40, 120);
-      // doc.text( 'Total Tarjeta: ' + DatosFormateados.totalTarjeta.toFixed(2) , 185, 120);
+      doc.text( 'Total Anulados: ' + DatosFormateados.totalAnulados.toFixed(2), 185, 100);
+      doc.text( 'Apertura Caja: ' + datosCaja.saldoInicial.toFixed(2), 300, 100);
+      doc.text( 'Descuento: ' + DatosFormateados.descuento.toFixed(2) , 300, 110);
+      doc.text( 'Total Efectivo: ' + DatosFormateados.totalEfectivo.toFixed(2) , 40, 120);
+      doc.text( 'Total Tarjeta: ' + DatosFormateados.totalTarjeta.toFixed(2) , 185, 120);
       // tslint:disable-next-line:max-line-length
       doc.setFont('bolditalic', 'bold');
       doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) , 300, 120);
