@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DbDataService } from 'src/app/services/db-data.service';
-import { MenuController, PopoverController } from '@ionic/angular';
+import { LoadingController, MenuController, PopoverController } from '@ionic/angular';
 import { ExportarPDFService } from '../../services/exportar-pdf.service';
 import { DatePipe, formatDate } from '@angular/common';
 import * as moment from 'moment';
@@ -42,7 +42,7 @@ export class ReporteVentasPage implements OnInit {
                private menuCtrl: MenuController,
                private popoverCtrl: PopoverController,
                private storage: StorageService,
-               private reportesservice: ReportesService, 
+               private reportesservice: ReportesService,
                private datePipe: DatePipe
               ) {
                 this.ventasDiaForm = this.createFormGroup();
@@ -292,17 +292,18 @@ export class ReporteVentasPage implements OnInit {
     }
   }
   async ReporteUtilidades(){
+    const loading = await this.globalSrv.presentLoading('Generando excel...', {duracion: 100000});
     const arrayFechas = this.arrayFechaUtilidades();
     console.log('fechassss', arrayFechas);
     let arraVentas = [];
-    let contador = 0
+    let contador = 0;
     for (const fecha of arrayFechas) {
       contador ++;
-      console.log('consultaremos la fecha', fecha)
+      console.log('consultaremos la fecha', fecha);
       await this.dataApi.obtenerVentasBoletasFacturasPorDia(this.sede.toLocaleLowerCase(), fecha).then(async (res: any) => {
         if (res.length === 0) {
           console.log('no hay datos de dia', contador );
-        }else {
+        } else {
           console.log('datos de dia', contador );
           for (const venta of res) {
               arraVentas = [...arraVentas, venta];
@@ -312,11 +313,11 @@ export class ReporteVentasPage implements OnInit {
           console.log('boletas y facturas ', arraVentas);
           if (!arraVentas.length) {
             this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
-  
+
           } else {
             // tslint:disable-next-line:no-shadowed-variable
           let contador = 0;
-          let arrayProductos = [];
+          const arrayProductos = [];
 
           for (const venta of arraVentas) {
             contador++;
@@ -335,8 +336,8 @@ export class ReporteVentasPage implements OnInit {
               }
               if (contador === arraVentas.length) {
                 console.log('FINALLLLL', arrayProductos);
-              // this.exelVentas(arraVentas, 1, 20);
-              this.FormatearProductos(arrayProductos);
+                // this.exelVentas(arraVentas, 1, 20);
+                this.FormatearProductos(arrayProductos);
 
               }
             });
@@ -344,12 +345,11 @@ export class ReporteVentasPage implements OnInit {
 
           }
         }
-        
-      }) 
-      
+      });
     }
-
+    loading.dismiss();
   }
+
   FormatearProductos(listaProductos){
     // console.log('PRODUCTOS', listaProductos);
     // tslint:disable-next-line:prefer-const
@@ -358,18 +358,18 @@ export class ReporteVentasPage implements OnInit {
       console.log('toast de no hay datos');
       this.globalSrv.presentToast('No existe datos ', {color: 'danger', position: 'top'});
     }else {
-      let contador = 0;
+      // let contador = 0;
       console.log('datos', listaProductos);
       for (const datos of listaProductos) {
         // if (datos.tipoComprobante !== 'n. venta') {
         // const FechaConsulta = new Date(moment.unix(datos.fechaEmision.seconds).format('D MMM YYYY H:mm'));
         const formato: any = {
-          'Producto': datos.producto.nombre,
-          'Cantidad': datos.cantidad,
-          'Precio Compra': datos.producto.precioCompra? datos.producto.precioCompra: null,
-          'Precio Venta': datos.producto.precio ? datos.producto.precio.toFixed(2): null,
+          Producto: datos.producto.nombre,
+          Cantidad: datos.cantidad,
+          'Precio Compra': datos.producto.precioCompra ? datos.producto.precioCompra : null,
+          'Precio Venta': datos.producto.precio ? datos.producto.precio.toFixed(2) : null,
           'Monto pagado': datos.totalxprod,
-          'Ganancia': datos.producto.precioCompra? datos.totalxprod -(datos.producto.precioCompra * datos.cantidad): null
+          Ganancia: datos.producto.precioCompra ? datos.totalxprod - (datos.producto.precioCompra * datos.cantidad) : null
         };
         dataExcel.push(formato);
         // }
@@ -381,52 +381,55 @@ export class ReporteVentasPage implements OnInit {
 
   }
   arrayFechaUtilidades(){
-    const date = formatDate(new Date(), 'dd/MM/yyyy', 'en')
+    const date = formatDate(new Date(), 'dd/MM/yyyy', 'en');
     const diaInicio = parseInt(date.split('/', 1)[0], 10);
     const mesInicio = parseInt(date.split('/', 2)[1], 10);
     const anioInicio = parseInt((date.split('/', 3)[2]).split(' ', 1)[0], 10);
-    const limite = diaInicio -7;
-    let arrayFecha = [];
-    
+    const limite = diaInicio - 7;
+    const arrayFecha = [];
     for (let index = diaInicio; index > limite; index--) {
-      if(index == 0 || index == -1 || index == -2 || index == -3 || index == -4 || index == -5 || index == -6){
-        if(index == 0 ){
-          const newFechaConsulta = '31'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+      if (index === 0 || index === -1 || index === -2 || index === -3 || index === -4 || index === -5 || index === -6){
+        if (index === 0 ){
+          const newFechaConsulta = '31' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
           // console.log(newFechaConsulta);
           arrayFecha.push(newFechaConsulta);
         }
-        if(index == -1 ){
-          const newFechaConsulta = '30'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+        if (index === -1 ){
+          const newFechaConsulta = '30' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
           // console.log(newFechaConsulta);
           arrayFecha.push(newFechaConsulta);
         }
-        if(index == -2 ){
-          const newFechaConsulta = '29'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
-          // console.log(newFechaConsulta);
-          arrayFecha.push(newFechaConsulta);
-        }if(index == -3 ){
-          const newFechaConsulta = '28'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
-          // console.log(newFechaConsulta);
-          arrayFecha.push(newFechaConsulta);
-        }if(index == -4 ){
-          const newFechaConsulta = '27'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
-          // console.log(newFechaConsulta); 
-          arrayFecha.push(newFechaConsulta);
-        }if(index == -5 ){
-          const newFechaConsulta = '26'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
-          // console.log(newFechaConsulta);
-          arrayFecha.push(newFechaConsulta);
-        }if(index == -6 ){
-          const newFechaConsulta = '25'+ '-' + (mesInicio!= 1? ((mesInicio-1) <= 9 ? '0' + (mesInicio-1):(mesInicio-1)):12) + '-' + (mesInicio!= 1? anioInicio:anioInicio -1);
+        if (index === -2 ){
+          const newFechaConsulta = '29' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
           // console.log(newFechaConsulta);
           arrayFecha.push(newFechaConsulta);
         }
-      }else{
-        const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + (mesInicio<=9 ?(  '0' + mesInicio) : mesInicio) + '-' + anioInicio;
+        if (index === -3 ){
+          const newFechaConsulta = '28' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+        if (index === -4 ){
+          const newFechaConsulta = '27' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+        if (index === -5 ){
+          const newFechaConsulta = '26' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+        if (index === -6 ){
+          const newFechaConsulta = '25' + '-' + (mesInicio !== 1 ? ((mesInicio - 1) <= 9 ? '0' + (mesInicio - 1) : (mesInicio - 1)) : 12) + '-' + (mesInicio !== 1 ? anioInicio : anioInicio - 1);
+          // console.log(newFechaConsulta);
+          arrayFecha.push(newFechaConsulta);
+        }
+      } else{
+        // tslint:disable-next-line:max-line-length
+        const newFechaConsulta = (index <= 9 ? '0' + index : index) + '-' + (mesInicio <= 9 ? (  '0' + mesInicio) : mesInicio) + '-' + anioInicio;
         arrayFecha.push(newFechaConsulta);
-        // console.log(newFechaConsulta) 
+        // console.log(newFechaConsulta)
       }
-      
     }
     // console.log(arrayFecha)
     return arrayFecha;
@@ -441,7 +444,7 @@ export class ReporteVentasPage implements OnInit {
   //   // });
   //   await FileSaver.saveAs(data, nombre);
   // }
- //................ZIP
+ // ................ZIP
 
   async saveZip() {
     const lista = [];
