@@ -108,6 +108,41 @@
         </ion-card>
       </ion-col>
     </ion-row>
+    <ion-row>
+      <ion-col size-lg="6">
+        <ion-card (click)="ReporteUtilidades()" style="cursor: pointer;" mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="cloud-download-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte de Utilidades</ion-card-title>
+              <ion-buttons slot="end">
+                <ion-button>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <!-- <ion-col size-lg="6">
+        <ion-card (click)="ObtenerVentasMes()" style="cursor: pointer;" mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="bar-chart-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte de ventas de {{mesActual}}</ion-card-title>
+              <ion-buttons slot="end">
+                <ion-button>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col> -->
+    </ion-row>
+    
   </ion-grid>
 
   <!-- <ion-button expand="block" (click)="obtenerLista()">LISTA</ion-button>

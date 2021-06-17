@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ModalController, MenuController } from '@ionic/angular';
+import { ModalController, MenuController, AlertController } from '@ionic/angular';
 import { AgregarEditarClientePage } from 'src/app/modals/agregar-editar-cliente/agregar-editar-cliente.page';
 import { ClienteInterface } from 'src/app/models/cliente-interface';
 import { DataBaseService } from '../../services/data-base.service';
@@ -27,6 +27,7 @@ export class ListaDeClientesPage implements OnInit {
   constructor(private dataApi: DataBaseService,
               private modalCtlr: ModalController,
               private menuCtrl: MenuController,
+              private alertController: AlertController,
               private servGlobal: GlobalService) {
     // this.usuarioForm = this.createFormGroupUsuario();
     this.ObtenerClientes();
@@ -106,6 +107,42 @@ export class ListaDeClientesPage implements OnInit {
       this.servGlobal.presentToast('No se pudo actualizar los datos', {color: 'danger'});
     });
   }
+  async alertEliminarCliente(cliente) {
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'Confirmar',
+      message: '¿Está seguro que desea eliminar el Cliente: <strong>' +  cliente.nombre +'</strong> ?' ,
+      mode: 'ios',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'Eliminar',
+          handler: () => {
+            this.eliminarCliente(cliente);
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
+  async eliminarCliente(cliente) {
+    const newLoading =  await this.servGlobal.presentLoading('Eliminando Cliente...', {duracion: 10000});
+
+    await this.dataApi.eliminarCliente(cliente.id).then(() => {
+      this.servGlobal.presentToast('El Cliente fue eliminado exitosamente', {position: 'top', color: 'success'} );
+    }).catch(() => {
+      this.servGlobal.presentToast('El Cliente no se pudo eliminar', {position: 'top', color: 'danger'} );
+    });
+    console.log('ELIMINANDO.....')
+    newLoading.dismiss();
+  }
+  
 
 
 }
