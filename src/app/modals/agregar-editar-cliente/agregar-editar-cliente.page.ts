@@ -145,11 +145,12 @@ export class AgregarEditarClientePage implements OnInit {
             'Authorization': 'token k4d2956bd531ab61d44f4fa07304b20e13913815'
           })
         };
-        this.http.get('https://dni.optimizeperu.com/api/persons/' + event.detail.value).subscribe((data: any) => {
+        // this.http.get('https://dni.optimizeperu.com/api/persons/' + event.detail.value).subscribe((data: any) => {
+        this.http.get('https://dniruc.apisperu.com/api/v1/dni/' + event.detail.value + '?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImFpaXp4Ym92c2dxcnRpZ2J3cEBuaXdnaHguY29tIn0.BwArIEbkSUE_GuXwPjETGTLvl88rhANKTsVcA7NY-WE').subscribe((data: any) => {
           console.log(data);
-          if (!isNullOrUndefined(data) && data !== 'Peticiones diarias excedidas' && data.name) {
+          if (!isNullOrUndefined(data) && data !== 'Peticiones diarias excedidas' && data.nombres) {
             this.encontrado = true;
-            this.clienteModalForm.value.nombre = data.name + ' ' + data.first_name + ' ' + data.last_name;
+            this.clienteModalForm.value.nombre = data.nombres + ' ' + data.apellidoPaterno + ' ' + data.apellidoMaterno;
             this.consultando = false;
           } else {
             this.encontrado = false;
