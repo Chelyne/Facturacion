@@ -183,6 +183,10 @@ const routes: Routes = [
     path: 'cobrar',
     loadChildren: () => import('./pages/cobrar/cobrar.module').then( m => m.CobrarPageModule)
   },
+  {
+    path: 'generar-comprobante',
+    loadChildren: () => import('./pages/generar-comprobante/generar-comprobante.module').then( m => m.GenerarComprobantePageModule)
+  },
 ];
 
 @NgModule({

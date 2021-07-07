@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary" menu="primerMenu">
+      </ion-menu-button>
+    </ion-buttons>
+    <ion-title color="primary">Generar Comprobante</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card mode="ios">
+    <ion-grid>
+      <ion-row class="ion-justify-content-center ion-align-items-center">
+        <ion-col size="6">
+          <ion-item lines="none">
+            <ion-icon slot="start" color="primary" name="person"></ion-icon>
+            <ion-card-title color="primary">Cliente</ion-card-title>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6">
+          <ion-item lines="none">
+            <ion-input [value]="cliente?(cliente.nombre | titlecase): null" (ionFocus)="abrirPoppoverClientes($event)"
+              type="text" placeholder="Seleccione Cliente"></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+  <ion-card mode="ios">
+    <form [formGroup]="productoForm">
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="7" size-md="7" size-sm="12" size-xs="12">
+            <div formGroupName="producto">
+              <ion-item lines="none">
+                <ion-label position="stacked" color="primary">Nombre del producto</ion-label>
+                <ion-input type="text" formControlName="nombre" placeholder="Nombre del producto"></ion-input>
+              </ion-item>
+              <div class="alertDanger" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
+                <div class="mensajeError" *ngIf="!!nombre.errors.required">
+                  Complete el nombre
+                </div>
+                <div class="mensajeError" *ngIf="!!nombre.errors.minlength">
+                  El nombre debe tener al menos 2 caracteres.
+                </div>
+                <div class="mensajeError" *ngIf="!!nombre.errors.maxlength">
+                  El nombre debe tener máximo 60 caracteres.
+                </div>
+              </div>
+            </div>
+          </ion-col>
+          <ion-col size-lg="2.5" size-md="2.5" size-sm="12" size-xs="12">
+            <div formGroupName="producto">
+              <ion-item lines="none">
+                <ion-label position="stacked" color="primary">Precio</ion-label>
+                <ion-input type="number" formControlName="precio" placeholder="Precio del producto"></ion-input>
+              </ion-item>
+              <div class="alertDanger" *ngIf="precio.invalid && (precio.dirty || precio.touched)">
+                <div class="mensajeError" *ngIf="!!precio.errors.required">
+                  Complete el precio.
+                </div>
+                <div class="mensajeError" *ngIf="!!precio.errors.min">
+                  El precio debe ser mayor a cero.
+                </div>
+                <div class="mensajeError" *ngIf="!!precio.errors.pattern">
+                  Ingrese valores numericos
+                </div>
+              </div>
+            </div>
+          </ion-col>
+          <ion-col size-lg="2.5" size-md="2.5" size-sm="12" size-xs="12">
+            <ion-item lines="none">
+              <ion-label position="stacked" color="primary">Cantidad</ion-label>
+              <ion-input type="number" formControlName="cantidad" placeholder="Cantidad"></ion-input>
+            </ion-item>
+            <div class="alertDanger" *ngIf="cantidad.invalid && (cantidad.dirty || cantidad.touched)">
+              <div class="mensajeError" *ngIf="!!cantidad.errors.required">
+                Complete la cantidad.
+              </div>
+              <div class="mensajeError" *ngIf="!!cantidad.errors.min">
+                La cantidad debe ser mayor a cero.
+              </div>
+              <div class="mensajeError" *ngIf="!!cantidad.errors.pattern">
+                Ingrese valores numericos enteros
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-justify-content-center ion-align-items-end">
+          <ion-col size-lg="7" size-md="7" size-sm="12" size-xs="12"></ion-col>
+          <ion-col size-lg="2.5" size-md="2.5" size-sm="12" size-xs="12">
+            <ion-item lines="none">
+              <ion-label position="stacked" color="primary">Total</ion-label>
+              <ion-input value="{{(this.productoForm.value.producto.precio * this.productoForm.value.cantidad).toFixed(2)}}" readonly type="number" placeholder="Total"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size-lg="2.5" size-md="2.5" size-sm="12" size-xs="12">
+              <ion-button color="success" (click)="agregarProducto()" expand="block" size="lg" shape="round">
+                <ion-icon name="add"></ion-icon> &nbsp;
+                <ion-label>Agregar producto</ion-label>
+              </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </form>
+  </ion-card>
+
+  <ion-card mode="ios">
+    <ion-grid>
+      <ion-row class="ion-justify-content-center ion-align-items-center headerTable">
+        <ion-col size="1">Cant.</ion-col>
+        <ion-col size="5">Producto</ion-col>
+        <ion-col size="2.5">Precio</ion-col>
+        <ion-col size="2.5">Total</ion-col>
+        <ion-col size="1"></ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-center ion-align-items-center" *ngFor="let item of listaItemsDeVenta">
+        <ion-col size="1">{{item.cantidad}} {{item.producto.unidad | titlecase}}</ion-col>
+        <ion-col size="5">{{item.producto.nombre}}</ion-col>
+        <ion-col size="2.5">S/. {{item.producto.precio}}</ion-col>
+        <ion-col size="2.5">S/. {{item.totalxprod}}</ion-col>
+        <ion-col size="1">
+          <ion-buttons>
+            <ion-button color="danger" (click)="quitarProducto(item)">
+              <ion-icon size="small" slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+  <ion-item lines="none" modle="ios" *ngIf="listaItemsDeVenta.length">
+    <ion-label class="ion-text-right" slot="end">S/. {{importeTotalPagar}}</ion-label>
+    <ion-button color="success" slot="end" (click)="irPagar()" size="lg">
+      <ion-icon name="document-outline"></ion-icon> &nbsp;
+      <ion-label>Generar Venta</ion-label>
+    </ion-button>
+  </ion-item>
+</ion-content>
