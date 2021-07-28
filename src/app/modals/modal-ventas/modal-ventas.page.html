@@ -58,7 +58,7 @@
           <ion-button color="danger" (click)="confirmarAnular(venta, 'anular')" [disabled]="venta.estadoVenta == 'anulado'">
             <ion-label>Anular</ion-label>
           </ion-button>
-          <ion-button (click)="generarComprobante(venta, 'copia')" color="success">
+          <ion-button (click)="popoverComprobante($event , venta)" color="success">
             <ion-label>Copiar</ion-label>
           </ion-button>
         </ion-item>

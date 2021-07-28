@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ModalController, AlertController } from '@ionic/angular';
+import { ModalController, AlertController, PopoverController } from '@ionic/angular';
 import { DbDataService } from '../../services/db-data.service';
 import { StorageService } from '../../services/storage.service';
 import { formatDate, DatePipe } from '@angular/common';
@@ -12,6 +12,13 @@ import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
 import { GENERAL_CONFIG } from '../../../config/generalConfig';
 import { DataBaseService } from '../../services/data-base.service';
 import { formatearDateTime } from '../../global/funciones-globales';
+import { PoppoverEditarComponent } from '../../components/poppover-editar/poppover-editar.component';
+import { UserOptions } from 'jspdf-autotable';
+// tslint:disable-next-line:class-name
+interface jsPDFWithPlugin extends jsPDF {
+
+  autoTable: (options: UserOptions) => jsPDF;
+ }
 
 @Component({
   selector: 'app-modal-ventas',
@@ -38,7 +45,8 @@ export class ModalVentasPage implements OnInit {
     private modalCtrl: ModalController,
     private dataApi: DataBaseService,
     private storage: StorageService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private popoverCtrl: PopoverController
   ) {}
 
   ngOnInit() {
@@ -187,6 +195,29 @@ export class ModalVentasPage implements OnInit {
       return '===== COMPROBANTE ANULADO  =====';
     }
     return '';
+  }
+  async popoverComprobante(ev: any , venta: VentaInterface){
+    // console.log('popover comprobante');
+    // this.generarComprobante(venta, typoAccion);
+    const popover = await this.popoverCtrl.create({
+      component: PoppoverEditarComponent,
+      event: ev,
+      translucent: true,
+      mode: 'ios',
+      componentProps: {
+        formato: true
+      }
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    console.log(data);
+    if (data) {
+      switch (data.action) {
+        case 'a4': console.log('a4'); this.generarComprobanteA4(venta); break;
+        case 'ticked': console.log('ticked');  this.generarComprobante(venta, 'copia'); break;
+      }
+    }
   }
 
   generarComprobante(venta: VentaInterface, typoAccion: string) {
@@ -580,6 +611,120 @@ export class ModalVentasPage implements OnInit {
         }
       }
     });
+  }
+  async generarComprobanteA4(venta: VentaInterface){
+    this.generarQR(this.RUC +  '|'  + '03' +  '|' + venta.serieComprobante +  '|' + venta.numeroComprobante +  '|' +
+        venta.totalPagarVenta +  '|' + venta.fechaEmision +  '|' + venta.cliente.numDoc);
+    await this.obtenerProductosVenta(venta.idListaProductos).then((datos: ItemDeVentaInterface[]) => {
+      console.log(datos);
+      venta.listaItemsDeVenta =  datos;
+      const arrayProductos = [];
+      // tslint:disable-next-line:no-shadowed-variable
+      for (const data of datos) {
+        console.log('datos de productos', data);
+        let formato: any;
+        formato = [
+          data.cantidad,
+          data.producto.nombre,
+          data.montoNeto.toFixed(2),
+          data.totalxprod.toFixed(2)
+        ];
+        arrayProductos.push(formato);
+      }
+      const tipoComprobante = this.obtenerTipoComprobante(venta.serieComprobante);
+      console.log(tipoComprobante);
+      console.log(venta);
+      const qr = this.getImage();
+      const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
+      doc.setFont('Arial Narrow');
+      // DIRECCIONES
+      doc.setFontSize(8);
+      doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 200, 30, {align: 'center'} );
+      doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 200, 37, {align: 'center'} );
+      doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 200, 44, {align: 'center'} );
+      doc.text('facturacionmueblesalva.web.app' , 200, 51, {align: 'center'} );
+      const index = 100;
+      doc.setFont('Arial Narrow');
+      doc.setFontSize(11);
+      // CUADRO
+      doc.rect(300, 20, 130, 90); // empty square
+      doc.text('R.U.C. ' + this.RUC, 365, 30, {align: 'center'} );
+      doc.text(venta.tipoComprobante.toUpperCase() + ' ELECTRONICA', 365, 40, {align: 'center'} );
+      doc.text(venta.serieComprobante + venta.numeroComprobante, 365, index , {align: 'center'} );
+      doc.addImage(qr, 'JPEG', 340, 43, 50, 50 );
+      // PRIMERA COLUMNA
+      doc.addImage(this.LogoEmpresa, 'JPEG', 20, 20, index, index / 2);
+      doc.text('FECHA ', 20, index - 20);
+      doc.text('R.U.C. ', 20, index - 10);
+      doc.text('SR (ES) ', 20, index);
+      doc.text('DIRECCIÓN ', 20, index + 10);
+      // DATOS
+      doc.text( formatearDateTime('DD/MM/YYYY', venta.fechaEmision), 70, index - 20);
+      doc.text(venta.cliente.numDoc, 70, index - 10 );
+      doc.text(venta.cliente.nombre.toUpperCase(), 70, index);
+      doc.text(venta.cliente.direccion ? venta.cliente.direccion : '', 70, index + 10);
+      // SEGUNDA COLUMNA
+      doc.text('TÉRMINO ', 200, index - 20);
+      doc.text('VENDEDOR ', 200, index - 10);
+      // DATOS
+      doc.text(this.convertirMayuscula(venta.tipoPago), 250, index - 20);
+      doc.text(this.convertirMayuscula(venta.vendedor.nombre) ,250, index - 10);
+      doc.autoTable({
+        head: [['CANT.', 'DESCRIPCIÓN', 'PRECIO UNIT.', 'TOTAL']],
+        startY: index + 20,
+        body: arrayProductos,
+        columnStyles: { 
+          0: { halign: 'center',cellWidth: 40 },
+          1: { halign: 'left' }, 
+          2: { halign: 'right',cellWidth: 70 } ,
+          3: { halign: 'right',cellWidth: 70 }  
+        }, 
+        theme: 'plain',
+        margin: {left: 20, right: 20},
+        styles: { // Defaul style
+          lineWidth: 0.01,
+          lineColor: 0,
+          halign: 'center',
+          valign: 'middle',
+          overflow: 'linebreak'
+      },
+      }, );
+      doc.text(MontoALetras(venta.totalPagarVenta), 20, index + 35 +(arrayProductos.length*25), {align: 'left'});
+      doc.autoTable({
+        head: [[null,'VALOR DE LA VENTA', 'DESCUENTO', 'I.G.V.', 'TOTAL ' + venta.tipoComprobante.toUpperCase()]],
+        headStyles:{
+          
+        },
+        startY: index + 45 +(arrayProductos.length*25),
+        body: [['NETO A PAGAR','S/ '+(venta.totalPagarVenta / 1.18).toFixed(2),'S/ '+venta.descuentoVenta.toFixed(2),'S/ '+(this.calcularIGVincluido(venta.totalPagarVenta)).toFixed(2),'S/ ' + venta.totalPagarVenta.toFixed(2)]],
+        columnStyles: { 
+          0: { halign: 'center',fontStyle:'bold'},
+          1: { halign: 'center',cellWidth: 100 },
+          2: { halign: 'center', cellWidth: 70 }, 
+          3: { halign: 'center',cellWidth: 70 } ,
+          4: { halign: 'center',cellWidth: 70 }  
+        }, 
+        theme: 'plain',
+        margin: {left: 20, right: 20},
+        styles: { // Defaul style
+          lineWidth: 0.01,
+          lineColor: 0,
+          halign: 'center',
+          valign: 'middle',
+          overflow: 'linebreak'
+      },
+      }, );
+      doc.setFont('Arial Narrow');
+      doc.setFontSize(11);
+      doc.text('Representación Impresa de '+ this.convertirMayuscula(venta.tipoComprobante) + ' Electrónica' ,20, index +20 +70 +(arrayProductos.length*25));
+      doc.text('Para consultar el documento ingrese a: https://facturacionmueblesalva.web.app/buscar ' ,20, index +20 +80 +(arrayProductos.length*25));
+
+
+
+
+      window.open(doc.output('bloburl').toString(), '_blank');
+    });
+
   }
 
 
