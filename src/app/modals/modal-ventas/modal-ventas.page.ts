@@ -656,7 +656,7 @@ export class ModalVentasPage implements OnInit {
       // PRIMERA COLUMNA
       doc.addImage(this.LogoEmpresa, 'JPEG', 20, 20, index, index / 2);
       doc.text('FECHA ', 20, index - 20);
-      doc.text('R.U.C. ', 20, index - 10);
+      doc.text(venta.cliente.tipoDoc.toUpperCase(), 20, index - 10);
       doc.text('SR (ES) ', 20, index);
       doc.text('DIRECCIÓN ', 20, index + 10);
       // tslint:disable-next-line:max-line-length
