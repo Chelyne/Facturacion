@@ -133,8 +133,8 @@ export class BuscarPage implements OnInit {
     console.log(final);
     return final;
   }
-  descargarComprobante(item: VentaInterface){
-    this.comprobanteSrv.generarComprobante(item);
+  descargarComprobante(venta: VentaInterface){
+    this.comprobanteSrv.generarComprobante(venta, this.sede);
   }
   async descargarZIP(venta: VentaInterface) {
     await this.presentLoading('Descargando...');

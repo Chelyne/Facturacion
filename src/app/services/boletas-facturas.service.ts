@@ -8,6 +8,13 @@ import { GENERAL_CONFIG } from '../../config/generalConfig';
 import { DataBaseService } from './data-base.service';
 import * as moment from 'moment';
 import { StorageService } from 'src/app/services/storage.service';
+import { formatearDateTime } from '../global/funciones-globales';
+import { UserOptions } from 'jspdf-autotable';
+// tslint:disable-next-line:class-name
+interface jsPDFWithPlugin extends jsPDF {
+
+  autoTable: (options: UserOptions) => jsPDF;
+ }
 
 
 
@@ -20,7 +27,7 @@ export class BoletasFacturasService {
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
   valueQR;
-  sede = this.storage.datosAdmi.sede.toLowerCase();
+  // sede = this.storage.datosAdmi.sede.toLowerCase();
 
 
   constructor(  private dataApi: DataBaseService, private storage: StorageService) { }
@@ -29,7 +36,8 @@ export class BoletasFacturasService {
   //   const imageData = canvas.toDataURL('image/jpeg').toString();
   //   return imageData;
   //   }
-  async generarComprobante(venta ) {
+  async generarComprobante(venta, sede: string) {
+    sede = sede.toLowerCase();
     venta.horaEmision = new Date(moment.unix(venta.fechaEmision.seconds).format('D MMM YYYY H:mm'));
     venta.fechaEmision = new Date(moment.unix(venta.fechaEmision.seconds).format('D MMM YYYY H:mm'));
     venta.fechaEmision = formatDate(venta.fechaEmision, 'dd/MM/yyyy', 'en');
@@ -49,10 +57,10 @@ export class BoletasFacturasService {
           doc.setFont('helvetica');
           doc.setFontSize(5.4);
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
           doc.setFontSize(6);
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 16, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -148,7 +156,7 @@ export class BoletasFacturasService {
           // const canvas = document.getElementById('pdf');
           break;
         case 'factura': {
-          console.log('es una facura');
+          console.log('es una factura');
           // tslint:disable-next-line:no-shadowed-variable
           let index = 41;
           // tslint:disable-next-line:no-shadowed-variable
@@ -157,10 +165,10 @@ export class BoletasFacturasService {
           doc.setFont('helvetica');
           doc.setFontSize(5.4);
           doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
           doc.setFontSize(6);
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 16, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
           doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
           doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
           // tslint:disable-next-line:max-line-length
@@ -268,6 +276,126 @@ export class BoletasFacturasService {
     });
 
   }
+  async generarComprobanteA4(venta: VentaInterface, sede: string){
+    this.generarQR(this.RUC +  '|'  + '03' +  '|' + venta.serieComprobante +  '|' + venta.numeroComprobante +  '|' +
+        venta.totalPagarVenta +  '|' + venta.fechaEmision +  '|' + venta.cliente.numDoc);
+    // tslint:disable-next-line:max-line-length
+    await this.obtenerProductosVenta(venta.idListaProductos, venta.vendedor.sede.toLocaleLowerCase()).then((datos: ItemDeVentaInterface[]) => {
+      console.log(datos);
+      venta.listaItemsDeVenta =  datos;
+      const arrayProductos = [];
+      // tslint:disable-next-line:no-shadowed-variable
+      for (const data of datos) {
+        console.log('datos de productos', data);
+        let formato: any;
+        formato = [
+          data.cantidad,
+          this.convertirMayuscula(data.producto.nombre),
+          data.producto.precio.toFixed(2),
+          data.totalxprod.toFixed(2)
+        ];
+        arrayProductos.push(formato);
+      }
+      const tipoComprobante = this.obtenerTipoComprobante(venta.serieComprobante);
+      console.log(tipoComprobante);
+      console.log(venta);
+      // const qr = this.getImage();
+      const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
+      doc.setFont('Arial Narrow');
+      // DIRECCIONES
+      doc.setFontSize(8);
+      doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 200, 30, {align: 'center'} );
+      doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 200, 37, {align: 'center'} );
+      doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 200, 44, {align: 'center'} );
+      doc.text('Email: mueblesalvaandahuaylas@gmail.com' , 200, 51, {align: 'center'} );
+      doc.text('www.mueblesalva.com' , 200, 58, {align: 'center'} );
+      const index = 100;
+      doc.setFont('Arial Narrow');
+      doc.setFontSize(11);
+      // CUADRO
+      doc.rect(300, 20, 130, 90); // empty square
+      doc.text('R.U.C. ' + this.RUC, 365, 30, {align: 'center'} );
+      doc.text(venta.tipoComprobante.toUpperCase() + ' ELECTRONICA', 365, 40, {align: 'center'} );
+      doc.text(venta.serieComprobante + venta.numeroComprobante, 365, index , {align: 'center'} );
+      // doc.addImage(qr, 'JPEG', 340, 43, 50, 50 );
+      // PRIMERA COLUMNA
+      doc.addImage(this.LogoEmpresa, 'JPEG', 20, 20, index, index / 2);
+      doc.text('FECHA ', 20, index - 20);
+      doc.text(venta.cliente.tipoDoc.toUpperCase(), 20, index - 10);
+      doc.text('SR (ES) ', 20, index);
+      doc.text('DIRECCIÓN ', 20, index + 10);
+      // tslint:disable-next-line:max-line-length
+      doc.text(formatearDateTime('DD/MM/YYYY', venta.fechaEmision) + '  '  + formatearDateTime('HH:mm a', venta.fechaEmision), 300, index + 20);
+      // DATOS
+      doc.text( formatearDateTime('DD/MM/YYYY', venta.fechaEmision), 70, index - 20);
+      doc.text(venta.cliente.numDoc, 70, index - 10 );
+      doc.text(venta.cliente.nombre.toUpperCase(), 70, index);
+      doc.text(venta.cliente.direccion ? this.convertirMayuscula(venta.cliente.direccion) : '', 70, index + 10);
+      // SEGUNDA COLUMNA
+      doc.text('TÉRMINO ', 200, index - 20);
+      doc.text('VENDEDOR ', 200, index - 10);
+      // DATOS
+      doc.text(this.convertirMayuscula(venta.tipoPago), 250, index - 20);
+      doc.text(this.convertirMayuscula(venta.vendedor.nombre) , 250, index - 10);
+      doc.autoTable({
+        head: [['CANT.', 'DESCRIPCIÓN', 'PRECIO UNIT.', 'TOTAL']],
+        startY: index + 30,
+        body: arrayProductos,
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 40 },
+          1: { halign: 'left' },
+          2: { halign: 'right', cellWidth: 70 } ,
+          3: { halign: 'right', cellWidth: 70 }
+        },
+        theme: 'plain',
+        margin: {left: 20, right: 20},
+        styles: { // Defaul style
+          lineWidth: 0.01,
+          lineColor: 0,
+          halign: 'center',
+          valign: 'middle',
+          overflow: 'linebreak'
+      },
+      }, );
+      doc.text(MontoALetras(venta.totalPagarVenta), 20, index + 50 + (arrayProductos.length * 25), {align: 'left'});
+      doc.autoTable({
+        head: [[null, 'VALOR DE LA VENTA', 'DESCUENTO', 'I.G.V.', 'TOTAL ' + venta.tipoComprobante.toUpperCase()]],
+        startY: index + 60 + (arrayProductos.length * 25),
+        body: [
+          ['NETO A PAGAR',
+            'S/ ' + (venta.totalPagarVenta / 1.18).toFixed(2),
+            'S/ ' + venta.descuentoVenta.toFixed(2),
+            'S/ ' + (this.calcularIGVincluido(venta.totalPagarVenta)).toFixed(2),
+            'S/ ' + venta.totalPagarVenta.toFixed(2)]],
+        columnStyles: {
+          0: { halign: 'center', fontStyle: 'bold'},
+          1: { halign: 'center', cellWidth: 100 },
+          2: { halign: 'center', cellWidth: 70 },
+          3: { halign: 'center', cellWidth: 70 } ,
+          4: { halign: 'center', cellWidth: 70 }
+        },
+        theme: 'plain',
+        margin: {left: 20, right: 20},
+        styles: { // Defaul style
+          lineWidth: 0.01,
+          lineColor: 0,
+          halign: 'center',
+          valign: 'middle',
+          overflow: 'linebreak'
+      },
+      }, );
+      doc.setFont('Arial Narrow');
+      doc.setFontSize(11);
+      // tslint:disable-next-line:max-line-length
+      doc.text('Representación Impresa de ' + this.convertirMayuscula(venta.tipoComprobante) + ' Electrónica' , 20, index + 35 + 70 + (arrayProductos.length * 25));
+      // tslint:disable-next-line:max-line-length
+      doc.text('Para consultar el documento ingrese a: https://facturacionmueblesalva.web.app/buscar ' , 20, index + 35 + 80 + (arrayProductos.length * 25));
+
+
+      window.open(doc.output('bloburl').toString(), '_blank');
+    });
+
+  }
   obtenerProductosVenta(idVenta: string, sede: string) {
     return this.dataApi.obtenerProductosDeVenta(idVenta, sede).then(datos => {
       console.log('obtenido', datos);
@@ -301,4 +429,21 @@ export class BoletasFacturasService {
     }
     return final;
   }
+  // boletas y facturas A4
+  obtenerTipoComprobante(serie: string) {
+    const letra = serie[0];
+    switch (letra) {
+      case 'B':
+        return 'boleta';
+      case 'F':
+        return 'factura';
+      case 'N':
+        return 'n. venta';
+    }
+  }
+  // getImage() {
+  //   const canvas = document.querySelector('canvas') as HTMLCanvasElement;
+  //   const imageData = canvas.toDataURL('image/jpeg').toString();
+  //   return imageData;
+  //   }
 }

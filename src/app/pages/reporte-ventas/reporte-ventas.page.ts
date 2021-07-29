@@ -258,6 +258,7 @@ export class ReporteVentasPage implements OnInit {
           'Sede: ': datos.vendedor.sede,
           'Estado Comprobante': datos.estadoVenta,
           'Descuento ': datos.descuentoVenta ? datos.descuentoVenta : null ,
+          'Nota de Crédito ': datos.cdrAnulado ? datos.cdrAnulado.serie + '-' + datos.cdrAnulado.correlacion : null ,
           'Servicio / Producto ': datos.productos ,
         };
         dataExcel.push(formato);
@@ -296,7 +297,7 @@ export class ReporteVentasPage implements OnInit {
             contadorarray++;
             if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura') {
               ContadorBoletas++ ;
-              await this.comprobanteSrv.generarComprobante(venta);
+              await this.comprobanteSrv.generarComprobante(venta, this.sede);
             }
             if (contadorarray === this.arrayMes.length) {
               console.log(this.arrayMes);

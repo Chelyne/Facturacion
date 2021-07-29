@@ -146,7 +146,6 @@ const routes: Routes = [
   {
     path: 'buscar',
     loadChildren: () => import('./pages/buscar/buscar.module').then( m => m.BuscarPageModule),
-    canActivate: [AuthGuard]
   },
   {
     path: 'reporte-ventas',

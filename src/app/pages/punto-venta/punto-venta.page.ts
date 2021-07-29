@@ -285,6 +285,10 @@ export class PuntoVentaPage implements OnInit {
 
   // RESERVAR
   reservarFiar(accion: string){
+    if (!this.cajaChica) {
+      this.servGlobal.presentToast('Por favor aperture su caja chica', {color: 'danger'});
+      return;
+    }
     if (this.cliente) {
       if (this.hayProductosVentaCero()) {
         this.servGlobal.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
