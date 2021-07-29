@@ -625,8 +625,8 @@ export class ModalVentasPage implements OnInit {
         let formato: any;
         formato = [
           data.cantidad,
-          data.producto.nombre,
-          data.montoNeto.toFixed(2),
+          this.convertirMayuscula(data.producto.nombre),
+          data.producto.precio.toFixed(2),
           data.totalxprod.toFixed(2)
         ];
         arrayProductos.push(formato);
@@ -642,7 +642,8 @@ export class ModalVentasPage implements OnInit {
       doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 200, 30, {align: 'center'} );
       doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 200, 37, {align: 'center'} );
       doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 200, 44, {align: 'center'} );
-      doc.text('facturacionmueblesalva.web.app' , 200, 51, {align: 'center'} );
+      doc.text('Email: mueblesalvaandahuaylas@gmail.com' , 200, 51, {align: 'center'} );
+      doc.text('www.mueblesalva.com' , 200, 58, {align: 'center'} );
       const index = 100;
       doc.setFont('Arial Narrow');
       doc.setFontSize(11);
@@ -658,27 +659,29 @@ export class ModalVentasPage implements OnInit {
       doc.text('R.U.C. ', 20, index - 10);
       doc.text('SR (ES) ', 20, index);
       doc.text('DIRECCIÓN ', 20, index + 10);
+      // tslint:disable-next-line:max-line-length
+      doc.text(formatearDateTime('DD/MM/YYYY', venta.fechaEmision) + '  '  + formatearDateTime('HH:mm a', venta.fechaEmision), 300, index + 20);
       // DATOS
       doc.text( formatearDateTime('DD/MM/YYYY', venta.fechaEmision), 70, index - 20);
       doc.text(venta.cliente.numDoc, 70, index - 10 );
       doc.text(venta.cliente.nombre.toUpperCase(), 70, index);
-      doc.text(venta.cliente.direccion ? venta.cliente.direccion : '', 70, index + 10);
+      doc.text(venta.cliente.direccion ? this.convertirMayuscula(venta.cliente.direccion) : '', 70, index + 10);
       // SEGUNDA COLUMNA
       doc.text('TÉRMINO ', 200, index - 20);
       doc.text('VENDEDOR ', 200, index - 10);
       // DATOS
       doc.text(this.convertirMayuscula(venta.tipoPago), 250, index - 20);
-      doc.text(this.convertirMayuscula(venta.vendedor.nombre) ,250, index - 10);
+      doc.text(this.convertirMayuscula(venta.vendedor.nombre) , 250, index - 10);
       doc.autoTable({
         head: [['CANT.', 'DESCRIPCIÓN', 'PRECIO UNIT.', 'TOTAL']],
-        startY: index + 20,
+        startY: index + 30,
         body: arrayProductos,
-        columnStyles: { 
-          0: { halign: 'center',cellWidth: 40 },
-          1: { halign: 'left' }, 
-          2: { halign: 'right',cellWidth: 70 } ,
-          3: { halign: 'right',cellWidth: 70 }  
-        }, 
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 40 },
+          1: { halign: 'left' },
+          2: { halign: 'right', cellWidth: 70 } ,
+          3: { halign: 'right', cellWidth: 70 }
+        },
         theme: 'plain',
         margin: {left: 20, right: 20},
         styles: { // Defaul style
@@ -689,21 +692,23 @@ export class ModalVentasPage implements OnInit {
           overflow: 'linebreak'
       },
       }, );
-      doc.text(MontoALetras(venta.totalPagarVenta), 20, index + 35 +(arrayProductos.length*25), {align: 'left'});
+      doc.text(MontoALetras(venta.totalPagarVenta), 20, index + 50 + (arrayProductos.length * 25), {align: 'left'});
       doc.autoTable({
-        head: [[null,'VALOR DE LA VENTA', 'DESCUENTO', 'I.G.V.', 'TOTAL ' + venta.tipoComprobante.toUpperCase()]],
-        headStyles:{
-          
+        head: [[null, 'VALOR DE LA VENTA', 'DESCUENTO', 'I.G.V.', 'TOTAL ' + venta.tipoComprobante.toUpperCase()]],
+        startY: index + 60 + (arrayProductos.length * 25),
+        body: [
+          ['NETO A PAGAR',
+            'S/ ' + (venta.totalPagarVenta / 1.18).toFixed(2),
+            'S/ ' + venta.descuentoVenta.toFixed(2),
+            'S/ ' + (this.calcularIGVincluido(venta.totalPagarVenta)).toFixed(2),
+            'S/ ' + venta.totalPagarVenta.toFixed(2)]],
+        columnStyles: {
+          0: { halign: 'center', fontStyle: 'bold'},
+          1: { halign: 'center', cellWidth: 100 },
+          2: { halign: 'center', cellWidth: 70 },
+          3: { halign: 'center', cellWidth: 70 } ,
+          4: { halign: 'center', cellWidth: 70 }
         },
-        startY: index + 45 +(arrayProductos.length*25),
-        body: [['NETO A PAGAR','S/ '+(venta.totalPagarVenta / 1.18).toFixed(2),'S/ '+venta.descuentoVenta.toFixed(2),'S/ '+(this.calcularIGVincluido(venta.totalPagarVenta)).toFixed(2),'S/ ' + venta.totalPagarVenta.toFixed(2)]],
-        columnStyles: { 
-          0: { halign: 'center',fontStyle:'bold'},
-          1: { halign: 'center',cellWidth: 100 },
-          2: { halign: 'center', cellWidth: 70 }, 
-          3: { halign: 'center',cellWidth: 70 } ,
-          4: { halign: 'center',cellWidth: 70 }  
-        }, 
         theme: 'plain',
         margin: {left: 20, right: 20},
         styles: { // Defaul style
@@ -716,8 +721,10 @@ export class ModalVentasPage implements OnInit {
       }, );
       doc.setFont('Arial Narrow');
       doc.setFontSize(11);
-      doc.text('Representación Impresa de '+ this.convertirMayuscula(venta.tipoComprobante) + ' Electrónica' ,20, index +20 +70 +(arrayProductos.length*25));
-      doc.text('Para consultar el documento ingrese a: https://facturacionmueblesalva.web.app/buscar ' ,20, index +20 +80 +(arrayProductos.length*25));
+      // tslint:disable-next-line:max-line-length
+      doc.text('Representación Impresa de ' + this.convertirMayuscula(venta.tipoComprobante) + ' Electrónica' , 20, index + 35 + 70 + (arrayProductos.length * 25));
+      // tslint:disable-next-line:max-line-length
+      doc.text('Para consultar el documento ingrese a: https://facturacionmueblesalva.web.app/buscar ' , 20, index + 35 + 80 + (arrayProductos.length * 25));
 
 
 
