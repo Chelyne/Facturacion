@@ -664,7 +664,7 @@ export class ModalVentasPage implements OnInit {
       // DATOS
       doc.text( formatearDateTime('DD/MM/YYYY', venta.fechaEmision), 70, index - 20);
       doc.text(venta.cliente.numDoc, 70, index - 10 );
-      doc.text(venta.cliente.nombre.toUpperCase(), 70, index);
+      doc.text(venta.cliente.nombre ? this.convertirMayuscula(venta.cliente.nombre) : '', 70, index);
       doc.text(venta.cliente.direccion ? this.convertirMayuscula(venta.cliente.direccion) : '', 70, index + 10);
       // SEGUNDA COLUMNA
       doc.text('TÉRMINO ', 200, index - 20);
