@@ -189,19 +189,19 @@
             <ion-label>TIPO DE PRESA</ion-label>
           </ion-item>
           <div style="text-align: center;">
-            <ion-button color="secondary" (click)="selectPresa('Pecho')" [fill]="tipoPresa === 'Pecho'? 'solid' : 'outline'" shape="round">
+            <ion-button color="tertiary" (click)="selectPresa('Pecho')" [fill]="tipoPresa === 'Pecho'? 'solid' : 'outline'" shape="round">
               <ion-icon slot="start" name="add"></ion-icon>
               <ion-label>Pecho</ion-label>
             </ion-button>
-            <ion-button color="secondary" (click)="selectPresa('Pierna')" [fill]="tipoPresa === 'Pierna'? 'solid' : 'outline'" shape="round">
+            <ion-button color="tertiary" (click)="selectPresa('Pierna')" [fill]="tipoPresa === 'Pierna'? 'solid' : 'outline'" shape="round">
               <ion-icon slot="start" name="add"></ion-icon>
               <ion-label>Pierna</ion-label>
             </ion-button>
-            <ion-button color="secondary" (click)="selectPresa('Ala')" [fill]="tipoPresa === 'Ala'? 'solid' : 'outline'" shape="round">
+            <ion-button color="tertiary" (click)="selectPresa('Ala')" [fill]="tipoPresa === 'Ala'? 'solid' : 'outline'" shape="round">
               <ion-icon slot="start" name="add"></ion-icon>
               <ion-label>Ala</ion-label>
             </ion-button>
-            <ion-button color="secondary" (click)="selectPresa('Rabadilla')" [fill]="tipoPresa === 'Rabadilla'? 'solid' : 'outline'" shape="round">
+            <ion-button color="tertiary" (click)="selectPresa('Rabadilla')" [fill]="tipoPresa === 'Rabadilla'? 'solid' : 'outline'" shape="round">
               <ion-icon slot="start" name="add"></ion-icon>
               <ion-label>Rabadilla</ion-label>
             </ion-button>
@@ -211,18 +211,21 @@
         <ion-card>
           <ion-item>
             <ion-label>CREMAS / OTROS</ion-label>
-            <ion-button size="lg" color="success" slot="end" (click)="onClick()" expand="block" shape="round">
-              <ion-icon name="document-text-outline"></ion-icon> &nbsp;
-              <ion-label>Generar Nota de Pedido</ion-label>
-            </ion-button>
           </ion-item>
           <div style="text-align: center;">
-            <ion-button shape="roud" color="danger" *ngFor="let item of listaExtras" (click)="changeItem(item)" [fill]="item.agregado?'solid':'outline'">
+            <ion-button shape="round" color="dark" *ngFor="let item of listaExtras" (click)="changeItem(item)" [fill]="item.agregado?'solid':'outline'">
               <ion-icon slot="start" name="add"></ion-icon>
               <ion-label>{{item.nombre | titlecase}}</ion-label>
             </ion-button>
           </div>
         </ion-card>
+
+        <ion-item lines="none" color="light">
+          <ion-button size="lg" color="success" slot="end" (click)="onClick()" expand="block" shape="round">
+            <ion-icon name="document-text-outline"></ion-icon> &nbsp;
+            <ion-label>Generar Nota de Pedido</ion-label>
+          </ion-button>
+        </ion-item>
 
         <!-- CARD DE DESCUENTOS -->
         <!-- <ion-card style="text-align:center" >
@@ -328,7 +331,8 @@
           </ion-grid>
         </ion-card>
 
-        <ion-card style="cursor: pointer;">
+        <!-- AGREGAR BOLSA -->
+        <!-- <ion-card style="cursor: pointer;">
           <ion-grid>
             <ion-row>
               <ion-col>
@@ -336,7 +340,6 @@
                   <ion-checkbox (ionChange)="changeBolsa()" [(ngModel)]="bolsa" slot="start"></ion-checkbox>
                   <ion-icon slot="end" color="primary" name="bag-outline"></ion-icon>
                   <ion-label>Agregar Bolsa</ion-label>
-                  <!-- <ion-toggle (ionChange)="changeBolsa()" [(ngModel)]="bolsa" slot="end" color="primary"></ion-toggle> -->
                 </ion-item>
               </ion-col>
               <ion-col *ngIf="bolsa" size="5">
@@ -354,7 +357,7 @@
               </ion-col>
             </ion-row>
           </ion-grid>
-        </ion-card>
+        </ion-card> -->
 
         <ion-card style="text-align:center" >
           <ion-grid>
