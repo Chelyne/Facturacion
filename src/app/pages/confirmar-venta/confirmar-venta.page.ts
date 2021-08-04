@@ -64,6 +64,38 @@ export class ConfirmarVentaPage implements OnInit {
   elementType = NgxQrcodeElementTypes.CANVAS;
   correctionLevel = NgxQrcodeErrorCorrectionLevels.HIGH;
   valueQR;
+
+  tipoPresa: string;
+  listaExtras = [
+    {
+      nombre: 'Mayonesa',
+      agregado: false,
+    },
+    {
+      nombre: 'Mostaza',
+      agregado: false,
+    },
+    {
+      nombre: 'Ketchup',
+      agregado: false,
+    },
+    {
+      nombre: 'Vinagreta',
+      agregado: false,
+    },
+    {
+      nombre: 'Ajie',
+      agregado: false,
+    },
+    {
+      nombre: 'Papas',
+      agregado: false,
+    },
+    {
+      nombre: 'Ensalada',
+      agregado: false,
+    }
+  ];
   @ViewChild('qr') qr: QrcodeComponent;
 
   generandoPago: boolean;
@@ -126,6 +158,23 @@ export class ConfirmarVentaPage implements OnInit {
     this.formPago.setControl('montoIngreso',
       new FormControl(this.importeTotal, [Validators.required, Validators.pattern(DECIMAL_REGEXP_PATTERN)])
     );
+  }
+
+  selectPresa(presa: string) {
+    console.log('PRESA', presa);
+    this.tipoPresa = presa;
+  }
+
+  changeItem(item) {
+    console.log(item);
+
+    if (item.agregado) {
+      // quitar
+      item.agregado = false;
+    } else {
+      item.agregado = true;
+      // agergar
+    }
   }
 
   createFormPago(){
