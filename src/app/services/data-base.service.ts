@@ -1153,6 +1153,13 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  eliminarCliente(idCliente: string) {
+    return this.afs.doc(`clientes/${idCliente}`).ref.delete()
+    .then(() => 'exito').catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
   // ----------------------------------------------------------- */
   // ----------------------------------------------------------- */
 

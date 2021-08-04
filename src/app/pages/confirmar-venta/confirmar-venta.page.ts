@@ -780,4 +780,154 @@ export class ConfirmarVentaPage implements OnInit {
   calcularPrecioTotalItemProducto(itemDeVenta: ItemDeVentaInterface){
     return itemDeVenta.totalxprod;
   }
+  async tikedNotaPedido(){
+    if (this.importeTotal > 0) {
+      await this.presentLoading('Generando Venta');
+      this.venta.tipoComprobante = this.tipoComprobante;
+      this.venta.serieComprobante = this.serieComprobante;
+      this.venta.vendedor = this.storage.datosAdmi;
+      this.venta.bolsa = this.bolsa;
+      this.venta.cantidadBolsa = this.cantidadBolsa;
+      this.venta.tipoPago = this.tipoPago;
+      this.venta.montoNeto = this.importeNeto;
+      this.venta.descuentoVenta = this.importeDescuento;
+      this.venta.totalPagarVenta = this.importeTotal;
+      this.venta.igv = this.igvImporteBase;
+      this.venta.montoBase = this.importeBase;
+      this.venta.estadoVenta = 'registrado';
+      this.venta.cantidadBolsa = this.cantidadBolsa;
+      this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
+      this.venta.montoPagado = this.montoEntrante;
+      console.log('Se generó el pago');
+      this.generarTikedNotaDePedido();
+    } else {
+      this.servGlobal.presentToast('El TOTAL tiene que ser mayor a s/. 0.00', {color: 'danger'});
+    }
+  }
+  generarTikedNotaDePedido(){
+     console.log('venta', this.venta);
+     // tslint:disable-next-line:no-shadowed-variable
+     let index = 39;
+     // tslint:disable-next-line:no-shadowed-variable
+     const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 20 + 12]);
+     doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+     doc.setFontSize(6);
+     doc.setFont('helvetica');
+     doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+     doc.setFontSize(5.4);
+     doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+     doc.setFontSize(6);
+     doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
+     doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+     doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
+     doc.text('NOTA DE PEDIDO', 22.5, 25, {align: 'center'});
+     // tslint:disable-next-line:max-line-length
+    //  doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
+     doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 29, {align: 'center'});
+     doc.text( 'Cliente:', 22.5, 31, {align: 'center'});
+     if (this.venta.cliente.nombre.length  >= 40){
+       const prue = this.venta.cliente.nombre.split(' ');
+       let contador = 0;
+       let count = 0;
+       let restante = '';
+       let primero = '';
+       for (const iterator of prue) {
+         count++;
+         contador = contador + iterator.length + 1;
+         if (contador >= 40) {
+           restante = restante + ' ' + iterator;
+         }else {
+           if (count === 1) {
+           primero =  iterator;
+           }
+           else{
+           primero = primero + ' ' + iterator;
+           }
+         }
+         console.log(count);
+       }
+       doc.text(this.convertirMayuscula(primero), 22.5, 33, {align: 'center'});
+       doc.text(this.convertirMayuscula(restante), 22.5, 35, {align: 'center'});
+       console.log('1' + primero, '2' + restante);
+       }else {
+       doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 33, {align: 'center'});
+       }
+     // tslint:disable-next-line:max-line-length
+     doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 37, {align: 'center'});
+     doc.setFontSize(5);
+
+     for (const c of this.venta.listaItemsDeVenta) {
+       doc.text( '__________________________________________', 22.5, index, {align: 'center'});
+       index = index + 3;
+       if (c.producto.nombre.length > 40) {
+         doc.text(c.producto.nombre.toUpperCase().slice(0, 38), 2, index);
+         doc.text(c.producto.nombre.toUpperCase().slice(38, -1), 2, index + 2);
+         index = index + 2;
+       } else {
+         doc.text(c.producto.nombre.toUpperCase(), 2, index);
+       }
+       // tslint:disable-next-line:max-line-length
+       doc.text( c.cantidad.toFixed(2) + '    ' + c.medida + '      ' + c.precio.toFixed(2), 2, index + 3, {align: 'justify'});
+       doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
+
+       doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});
+       index = index + 3;
+     }
+     if (this.venta.bolsa) {
+       console.log(this.venta.bolsa, this.venta.cantidadBolsa);
+       doc.text('BOLSA PLASTICA ', 2, index + 3);
+       // tslint:disable-next-line:max-line-length
+       doc.text( this.venta.cantidadBolsa.toFixed(2) + '    ' + 'Unidad' + '      ' + (this.ICBP_PER).toFixed(2), 2, index + 5, {align: 'justify'});
+       doc.text((this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 5, {align: 'right'} );
+       doc.text( '__________________________________________', 22.5, index +  5, {align: 'center'});
+       index = index + 5;
+
+     }
+     if (this.venta.descuentoVenta > 0) {
+       doc.text('SubTotal: S/ ', 35, index + 3, {align: 'right'});
+       doc.text((this.venta.montoNeto + (this.venta.cantidadBolsa * this.ICBP_PER)).toFixed(2), 43, index + 3, {align: 'right'});
+       doc.text('Descuento: S/ ', 35, index + 5, {align: 'right'});
+       doc.text(this.venta.descuentoVenta.toFixed(2), 43, index + 5, {align: 'right'});
+       index = index + 4;
+     }
+     doc.text('Importe Total: S/ ', 35, index + 3, {align: 'right'});
+     doc.text(this.venta.totalPagarVenta.toFixed(2), 43, index + 3, {align: 'right'});
+     if (this.vuelto > 0) {
+       doc.text('Vuelto: S/ ', 35, index + 5, {align: 'right'});
+       doc.text(this.vuelto.toFixed(2), 43, index + 5, {align: 'right'});
+     }
+     doc.setFontSize(3.5);
+     doc.text(MontoALetras(this.venta.totalPagarVenta), 2, index + 7, {align: 'left'});
+     doc.setFontSize(4);
+     doc.text('Vendedor: ' + this.convertirMayuscula(this.venta.vendedor.nombre), 2, index + 9, {align: 'left'});
+     doc.text('Forma de Pago: ' + this.convertirMayuscula(this.venta.tipoPago) , 2, index + 11, {align: 'left'});
+
+     doc.setFontSize(5);
+     doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 15, {align: 'center'}); // 13
+     doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
+     doc.autoPrint();
+     // window.open(doc.output('bloburl').toString(), '_blank');
+     // IMPRIME EN LA MISMA PAGINA
+     const hiddFrame = document.createElement('iframe');
+     hiddFrame.style.position = 'fixed';
+     // "visibility: hidden" would trigger safety rules in some browsers like safari，
+     // in which the iframe display in a pretty small size instead of hidden.
+     // here is some little hack ~
+     hiddFrame.style.width = '1px';
+     hiddFrame.style.height = '1px';
+     hiddFrame.style.opacity = '0.01';
+     const isSafari = /^((?!chrome|android).)*safari/i.test(window.navigator.userAgent);
+     if (isSafari) {
+       // fallback in safari
+       hiddFrame.onload = () => {
+         try {
+           hiddFrame.contentWindow.document.execCommand('print', false, null);
+         } catch (e) {
+           hiddFrame.contentWindow.print();
+         }
+       };
+     }
+     hiddFrame.src = doc.output('bloburl').toString();
+     document.body.appendChild(hiddFrame);
+  }
 }
