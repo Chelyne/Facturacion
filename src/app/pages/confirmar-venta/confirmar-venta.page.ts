@@ -831,7 +831,7 @@ export class ConfirmarVentaPage implements OnInit {
   }
   async tikedNotaPedido(){
     if (this.importeTotal > 0) {
-      await this.presentLoading('Generando Venta');
+      await this.presentLoading('Generando Nota de Pedido');
       this.venta.tipoComprobante = this.tipoComprobante;
       this.venta.serieComprobante = this.serieComprobante;
       this.venta.vendedor = this.storage.datosAdmi;
@@ -849,6 +849,7 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.montoPagado = this.montoEntrante;
       console.log('Se generó el pago');
       this.generarTikedNotaDePedido();
+      this.loading.dismiss();
     } else {
       this.servGlobal.presentToast('El TOTAL tiene que ser mayor a s/. 0.00', {color: 'danger'});
     }
@@ -945,15 +946,43 @@ export class ConfirmarVentaPage implements OnInit {
        doc.text('Vuelto: S/ ', 35, index + 5, {align: 'right'});
        doc.text(this.vuelto.toFixed(2), 43, index + 5, {align: 'right'});
      }
+     doc.setFontSize(5);
+     index = index + 7;
+
+     let ex = false;
+     for (const item of this.listaExtras) {
+       if (item.agregado) {
+        ex = true;
+       }
+     }
+     if (!isNullOrUndefined(this.tipoPresa) || ex){
+       doc.text('EXTRAS', 2, index, {align: 'left'});
+       if (this.tipoPresa ){
+        doc.text('TIPO PRESA:   ' + this.tipoPresa, 2, index + 2, {align: 'left'});
+        index = index + 2;
+       }
+       if (ex) {
+         doc.text('CREMAS / OTROS: ', 2, index + 2, {align: 'left'});
+         index = index + 2;
+         for (const iterator of this.listaExtras) {
+           console.log(iterator.nombre);
+           if (iterator.agregado){
+             index = index + 2;
+             doc.text('+ ' + iterator.nombre, 8, index , {align: 'left'});
+           }
+        }
+       }
+     }
+
      doc.setFontSize(3.5);
-     doc.text(MontoALetras(this.venta.totalPagarVenta), 2, index + 7, {align: 'left'});
+     doc.text(MontoALetras(this.venta.totalPagarVenta), 2, index + 4, {align: 'left'});
      doc.setFontSize(4);
-     doc.text('Vendedor: ' + this.convertirMayuscula(this.venta.vendedor.nombre), 2, index + 9, {align: 'left'});
-     doc.text('Forma de Pago: ' + this.convertirMayuscula(this.venta.tipoPago) , 2, index + 11, {align: 'left'});
+     doc.text('Vendedor: ' + this.convertirMayuscula(this.venta.vendedor.nombre), 2, index + 6, {align: 'left'});
+     doc.text('Forma de Pago: ' + this.convertirMayuscula(this.venta.tipoPago) , 2, index + 8, {align: 'left'});
 
      doc.setFontSize(5);
-     doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 15, {align: 'center'}); // 13
-     doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
+     doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 12, {align: 'center'}); // 13
+     doc.text( '__________________________________________', 22.5, index + 14, {align: 'center'});
      doc.autoPrint();
      // window.open(doc.output('bloburl').toString(), '_blank');
      // IMPRIME EN LA MISMA PAGINA

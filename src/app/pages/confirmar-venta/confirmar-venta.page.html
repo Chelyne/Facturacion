@@ -211,7 +211,7 @@
         <ion-card>
           <ion-item>
             <ion-label>CREMAS / OTROS</ion-label>
-            <ion-button size="lg" color="success" slot="end" (click)="onClick()" expand="block" shape="round">
+            <ion-button size="lg" color="success" slot="end" (click)="tikedNotaPedido()" expand="block" shape="round">
               <ion-icon name="document-text-outline"></ion-icon> &nbsp;
               <ion-label>Generar Nota de Pedido</ion-label>
             </ion-button>
@@ -367,11 +367,6 @@
               <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
                 <ion-button [disabled]="generandoPago" expand="block" color="primary" [disabled]="0>vuelto" (click)="generarPago()">
                   <ion-label color="light">Confirmar venta</ion-label>
-                </ion-button>
-              </ion-col>
-              <ion-col size="12" size-lg="6" size-md="6" size-sm="12" size-xs="12">
-                <ion-button [disabled]="generandoPago" expand="block" color="primary" [disabled]="0>vuelto" (click)="tikedNotaPedido()">
-                  <ion-label color="light">Nota de pedido</ion-label>
                 </ion-button>
               </ion-col>
             </ion-row>
