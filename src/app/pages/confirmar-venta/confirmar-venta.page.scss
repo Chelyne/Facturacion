@@ -53,3 +53,12 @@ ion-input {
     cursor: default;
 }
 
+.clienteExtra {
+    ion-item {
+        ion-input {
+            --padding-start: 12px;
+            font-family: Nunito;
+        }
+    }
+}
+
