@@ -49,6 +49,7 @@ export class ReportesService {
       doc.text( 'Empresa: ' + this.nombreEmpresa + ' ,' + this.sede, 40, 55);
       doc.text( 'RUC: ' + this.RUC, 40, 70);
       doc.text( 'Fecha reporte: ' + dia, 300, 55);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 65);
       doc.text( 'Ingresos: ' + this.Ingresos.toFixed(2) , 40, 130);
       doc.text( 'Egresos: ' + this.Egresos.toFixed(2) , 180, 130);
       doc.text( 'TOTAL CAJA: ' + (data.totalVentas + this.Ingresos - this.Egresos - data.totalTarjeta).toFixed(2) , 300, 145);
@@ -353,6 +354,7 @@ export class ReportesService {
       doc.text( 'RUC: ' + this.RUC, 40, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + dia, 300, 55);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 65);
       doc.text( 'Ingresos: ' + this.Ingresos.toFixed(2)  , 40, 85);
       doc.text( 'Egresos: ' + this.Egresos.toFixed(2) , 180, 85);
       if (isNullOrUndefined(data)) {
@@ -429,6 +431,7 @@ export class ReportesService {
       doc.text( 'RUC: ' + this.RUC, 40, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + dia, 300, 70);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 80);
       doc.text( 'Ingresos: ' + data.ingresosVend.toFixed(2)  , 40, 85);
       doc.text( 'Egresos: ' + data.egresosVend.toFixed(2) , 180, 85);
       if (isNullOrUndefined(data.FormatoIngresoEgresoVend)) {

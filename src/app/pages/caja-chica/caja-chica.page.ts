@@ -239,6 +239,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'Vendedor: ' + this.convertirMayuscula(datosCaja.nombreVendedor), 40, 80);
       doc.text( 'Establecimiento: ' + this.convertirMayuscula(datosCaja.sede), 185, 70);
       doc.text( 'Fecha: ' + datosCaja.FechaConsulta, 320, 60);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 320, 70);
       doc.text( 'Estado de Caja: ' + this.convertirMayuscula(datosCaja.estado), 40, 90);
       doc.text( 'Fecha y hora apertura: ' + datosCaja.FechaApertura, 185, 80);
       doc.text( 'Fecha y hora cierre: ' + (datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado'), 185, 90);
@@ -383,6 +384,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'Vendedor: ' + this.convertirMayuscula(datosCaja.nombreVendedor), 40, 80);
       doc.text( 'Estado de Caja: ' + this.convertirMayuscula(datosCaja.estado), 40, 90);
       doc.text( 'Fecha reporte: ' + datosCaja.FechaConsulta, 320, 60);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 320, 70);
       doc.text( 'Establecimiento: ' + this.convertirMayuscula(datosCaja.sede) , 185, 70);
       doc.text( 'Fecha y hora apertura: ' + datosCaja.FechaApertura, 185, 80);
       doc.text( 'Fecha y hora cierre: ' + datosCaja.FechaCierre , 185, 90);
@@ -574,7 +576,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'Estado de Caja: ' + datosCaja.estado, 40, 90);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + datosCaja.FechaConsulta, 320, 60);
-      doc.text( 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 320, 70);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 320, 70);
       doc.text( 'Establecimiento: ' + this.convertirMayuscula(datosCaja.sede), 185, 70);
       doc.text( 'Fecha y hora apertura: ' + datosCaja.FechaApertura, 185, 80);
       doc.text( 'Fecha y hora cierre: ' + (datosCaja.FechaCierre ? datosCaja.FechaCierre : 'Aun no cerrado'), 185, 90);
@@ -764,6 +766,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'RUC: ' + this.RUC, 40, 70);
       doc.text( 'SEDE: ' + this.sede, 40, 80);
       doc.text( 'Fecha reporte: ' + fechaFormateada, 300, 60);
+      doc.text( 'Hora reporte: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 70);
       doc.text( 'TOTAL VENTAS: ' + sumaTotal.toFixed(2) , 300, 80);
       if ( ListaVentasTarjeta.length){
         doc.autoTable({

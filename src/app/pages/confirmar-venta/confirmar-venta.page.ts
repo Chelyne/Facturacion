@@ -96,7 +96,8 @@ export class ConfirmarVentaPage implements OnInit {
       agregado: false,
     }
   ];
-  nombreSecundario;
+  nombreSecundario: string;
+  tipoPedido = 'mesa';
   @ViewChild('qr') qr: QrcodeComponent;
 
   generandoPago: boolean;
@@ -643,24 +644,24 @@ export class ConfirmarVentaPage implements OnInit {
       }
       case 'n. venta': {
         // tslint:disable-next-line:no-shadowed-variable
-        let index = 41;
+        let index = 31;
         // tslint:disable-next-line:no-shadowed-variable
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 20 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
         doc.setFontSize(6);
         doc.setFont('helvetica');
         doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-        doc.setFontSize(5.4);
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+        // doc.setFontSize(5.4);
+        // doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
         doc.setFontSize(6);
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-        doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-        doc.text('Nota de Venta electrónica', 22.5, 25, {align: 'center'});
+        // doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
+        // doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+        // doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
+        doc.text('Nota de Venta electrónica', 22.5, 15, {align: 'center'});
         // tslint:disable-next-line:max-line-length
-        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
-        doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 31, {align: 'center'});
-        doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
+        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 17, {align: 'center'});
+        doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 21, {align: 'center'});
+        doc.text( 'Cliente:', 22.5, 23, {align: 'center'});
         if (this.venta.cliente.nombre.length  >= 40){
           const prue = this.venta.cliente.nombre.split(' ');
           let contador = 0;
@@ -682,14 +683,14 @@ export class ConfirmarVentaPage implements OnInit {
             }
             console.log(count);
           }
-          doc.text(this.convertirMayuscula(primero), 22.5, 35, {align: 'center'});
-          doc.text(this.convertirMayuscula(restante), 22.5, 37, {align: 'center'});
+          doc.text(this.convertirMayuscula(primero), 22.5, 25, {align: 'center'});
+          doc.text(this.convertirMayuscula(restante), 22.5, 27, {align: 'center'});
           console.log('1' + primero, '2' + restante);
           }else {
-          doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 35, {align: 'center'});
+          doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 25, {align: 'center'});
           }
         // tslint:disable-next-line:max-line-length
-        doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 39, {align: 'center'});
+        doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 29, {align: 'center'});
         doc.setFontSize(5);
 
         for (const c of this.venta.listaItemsDeVenta) {
@@ -779,7 +780,12 @@ export class ConfirmarVentaPage implements OnInit {
   }
 
   convertirMayuscula(letra: string) {
-    return letra.charAt(0).toUpperCase() + letra.slice(1);
+    const textoAreaDividido = letra.split(' ');
+    let letraCompleta = '';
+    for (const iterator of textoAreaDividido) {
+      letraCompleta = letraCompleta + iterator.charAt(0).toUpperCase() + iterator.slice(1) + ' ';
+    }
+    return letraCompleta;
   }
 
   calcularIGVincluido(montoTotalPagar: number){
@@ -858,29 +864,29 @@ export class ConfirmarVentaPage implements OnInit {
   generarTikedNotaDePedido(){
      console.log('venta', this.venta);
      // tslint:disable-next-line:no-shadowed-variable
-     let index = 37;
+     let index = 27;
      // tslint:disable-next-line:no-shadowed-variable
      const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 20 + 12]);
      doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
      doc.setFontSize(6);
      doc.setFont('helvetica');
      doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-     doc.setFontSize(5.4);
-     doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-     doc.setFontSize(6);
-     doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-     doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-     doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-     doc.text('NOTA DE PEDIDO', 22.5, 25, {align: 'center'});
-     // tslint:disable-next-line:max-line-length
+    //  doc.setFontSize(5.4);
+    //  doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+    //  doc.setFontSize(6);
+    //  doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
+    //  doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
+    //  doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
+     doc.text('NOTA DE PEDIDO', 22.5, 15, {align: 'center'});
+      // tslint:disable-next-line:max-line-length
     //  doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
     //  doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 29, {align: 'center'});
     //  doc.text( 'Cliente:', 22.5, 31, {align: 'center'});
-     if(this.nombreSecundario){
-       doc.text( 'CLIENTE: ' + this.convertirMayuscula(this.nombreSecundario), 22.5, 29, {align: 'center'});
+     if (this.nombreSecundario){
+       doc.text( 'CLIENTE: ' + this.convertirMayuscula(this.nombreSecundario), 22.5, 19, {align: 'center'});
 
      }else{
-     doc.text( 'CLIENTE:', 22.5, 29, {align: 'center'});
+       doc.text( 'CLIENTE:', 22.5, 19, {align: 'center'});
        if (this.venta.cliente.nombre.length  >= 40){
        const prue = this.venta.cliente.nombre.split(' ');
        let contador = 0;
@@ -902,17 +908,16 @@ export class ConfirmarVentaPage implements OnInit {
          }
          console.log(count);
        }
-       doc.text(this.convertirMayuscula(primero), 22.5, 31, {align: 'center'});
-       doc.text(this.convertirMayuscula(restante), 22.5, 33, {align: 'center'});
+       doc.text(this.convertirMayuscula(primero), 22.5, 21, {align: 'center'});
+       doc.text(this.convertirMayuscula(restante), 22.5, 23, {align: 'center'});
        console.log('1' + primero, '2' + restante);
        }else {
-       doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 31, {align: 'center'});
+       doc.text((this.convertirMayuscula(this.venta.cliente.nombre)), 22.5, 21, {align: 'center'});
        }
 
      }
-     
      // tslint:disable-next-line:max-line-length
-     doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 35, {align: 'center'});
+     doc.text('Fecha: ' + formatDate(new Date(), 'dd/MM/yyyy', 'en') + '  ' + 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 22.5, 25, {align: 'center'});
      doc.setFontSize(5);
 
      for (const c of this.venta.listaItemsDeVenta) {
@@ -957,6 +962,8 @@ export class ConfirmarVentaPage implements OnInit {
      }
      doc.setFontSize(5);
      index = index + 7;
+     doc.text('PEDIDO PARA: ' + this.convertirMayuscula(this.tipoPedido), 2, index, {align: 'left'});
+     index = index + 2;
 
      let ex = false;
      for (const item of this.listaExtras) {
@@ -965,7 +972,9 @@ export class ConfirmarVentaPage implements OnInit {
        }
      }
      if (!isNullOrUndefined(this.tipoPresa) || ex){
-       doc.text('EXTRAS', 2, index, {align: 'left'});
+       doc.setFont('helvetica', 'bold');
+       doc.text('EXTRAS', 2, index, {align: 'left' });
+       doc.setFont('helvetica', 'normal');
        if (this.tipoPresa ){
         doc.text('TIPO PRESA:   ' + this.tipoPresa, 2, index + 2, {align: 'left'});
         index = index + 2;
@@ -982,6 +991,7 @@ export class ConfirmarVentaPage implements OnInit {
         }
        }
      }
+     doc.setFont('helvetica', 'normal');
 
      doc.setFontSize(3.5);
      doc.text(MontoALetras(this.venta.totalPagarVenta), 2, index + 4, {align: 'left'});
