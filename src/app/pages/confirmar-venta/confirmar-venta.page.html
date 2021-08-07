@@ -4,6 +4,14 @@
       <ion-back-button color="primary" defaultHref="punto-venta"></ion-back-button>
     </ion-buttons>
     <ion-title color="primary">Confirmar Venta</ion-title>
+    <ion-buttons slot="end">
+      <ion-select okText="Aceptar" cancelText="Cancelar" interface="popover" [interfaceOptions]="{cssClass: 'ionSelects'}"
+            mode="ios" [(ngModel)]="tipoPedido">
+              <ion-select-option value="mesa">Mesa </ion-select-option>
+              <ion-select-option value="delivery">Delivery </ion-select-option>
+              <ion-select-option value="recojo en local">Recojo en Local </ion-select-option>
+          </ion-select>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -204,6 +212,7 @@
               <ion-col size="6">
                 <ion-item color="light">
                   <ion-label>TIPO DE PRESA</ion-label>
+                  <ion-icon slot="end" name="add" (click)="agregarPresa()"></ion-icon>
                 </ion-item>
                 <div style="text-align: center;">
                   <ion-button color="tertiary" (click)="selectPresa('Pecho')" [fill]="tipoPresa === 'Pecho'? 'solid' : 'outline'" shape="round">

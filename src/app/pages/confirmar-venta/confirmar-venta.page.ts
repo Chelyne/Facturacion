@@ -98,6 +98,7 @@ export class ConfirmarVentaPage implements OnInit {
   ];
   nombreSecundario: string;
   tipoPedido = 'mesa';
+  listaPresa = [];
   @ViewChild('qr') qr: QrcodeComponent;
 
   generandoPago: boolean;
@@ -1026,5 +1027,22 @@ export class ConfirmarVentaPage implements OnInit {
      }
      hiddFrame.src = doc.output('bloburl').toString();
      document.body.appendChild(hiddFrame);
+  }
+
+  // AGREGAR PRESA
+  agregarPresa(){
+    console.log('agregando presa');
+    if (this.listaPresa.length < 4){
+      if (!isNullOrUndefined(this.tipoPresa)){
+
+        this.listaPresa.push(this.tipoPresa);
+      }else{
+        this.servGlobal.presentToast('Por Favor elija una presa', {position: 'top', color: 'danger'});
+      }
+    }else{
+      this.servGlobal.presentToast('No puede agregar mas de 4 presas', {position: 'top', color: 'danger'});
+    }
+    this.tipoPresa = null;
+    console.log('lista presa', this.listaPresa );
   }
 }
