@@ -972,12 +972,16 @@ export class ConfirmarVentaPage implements OnInit {
         ex = true;
        }
      }
-     if (!isNullOrUndefined(this.tipoPresa) || ex){
+     let presasLetras = '';
+     for (const item of this.listaPresa) {
+       presasLetras = presasLetras + item + ' ,';
+     }
+     if (this.listaPresa.length || ex){
        doc.setFont('helvetica', 'bold');
        doc.text('EXTRAS', 2, index, {align: 'left' });
        doc.setFont('helvetica', 'normal');
-       if (this.tipoPresa ){
-        doc.text('TIPO PRESA:   ' + this.tipoPresa, 2, index + 2, {align: 'left'});
+       if (this.listaPresa.length ){
+        doc.text('TIPO PRESA:   ' + presasLetras, 2, index + 2, {align: 'left'});
         index = index + 2;
        }
        if (ex) {
