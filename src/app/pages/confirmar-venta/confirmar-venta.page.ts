@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { ConfirmarVentaService } from 'src/app/services/confirmar-venta.service';
-import { MenuController, LoadingController } from '@ionic/angular';
+import { MenuController, LoadingController, ModalController } from '@ionic/angular';
 import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -18,6 +18,7 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
+import { GenerarNotaPedidoPage } from '../../modals/generar-nota-pedido/generar-nota-pedido.page';
 
 @Component({
   selector: 'app-confirmar-venta',
@@ -109,7 +110,8 @@ export class ConfirmarVentaPage implements OnInit {
     private dataApi: DataBaseService,
     private storage: StorageService,
     private loadingController: LoadingController,
-    private servGlobal: GlobalService
+    private servGlobal: GlobalService,
+    private modalController: ModalController
   ) {
     this.formPago = this.createFormPago();
   }
@@ -837,7 +839,7 @@ export class ConfirmarVentaPage implements OnInit {
   calcularPrecioTotalItemProducto(itemDeVenta: ItemDeVentaInterface){
     return itemDeVenta.totalxprod;
   }
-  async tikedNotaPedido(){
+  async tiketNotaPedido(){
     if (this.importeTotal > 0) {
       await this.presentLoading('Generando Nota de Pedido');
       this.venta.tipoComprobante = this.tipoComprobante;
@@ -856,13 +858,13 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
       this.venta.montoPagado = this.montoEntrante;
       console.log('Se generó el pago');
-      this.generarTikedNotaDePedido();
+      this.generarTiketNotaDePedido();
       this.loading.dismiss();
     } else {
       this.servGlobal.presentToast('El TOTAL tiene que ser mayor a s/. 0.00', {color: 'danger'});
     }
   }
-  generarTikedNotaDePedido(){
+  generarTiketNotaDePedido(){
      console.log('venta', this.venta);
      // tslint:disable-next-line:no-shadowed-variable
      let index = 27;
@@ -974,28 +976,40 @@ export class ConfirmarVentaPage implements OnInit {
      }
      let presasLetras = '';
      for (const item of this.listaPresa) {
-       presasLetras = presasLetras + item + ' ,';
+       presasLetras = presasLetras + item +  ', ';
      }
-     if (this.listaPresa.length || ex){
-       doc.setFont('helvetica', 'bold');
-       doc.text('EXTRAS', 2, index, {align: 'left' });
-       doc.setFont('helvetica', 'normal');
-       if (this.listaPresa.length ){
-        doc.text('TIPO PRESA:   ' + presasLetras, 2, index + 2, {align: 'left'});
-        index = index + 2;
-       }
-       if (ex) {
-         doc.text('CREMAS / OTROS: ', 2, index + 2, {align: 'left'});
-         index = index + 2;
-         for (const iterator of this.listaExtras) {
-           console.log(iterator.nombre);
-           if (iterator.agregado){
-             index = index + 2;
-             doc.text('+ ' + iterator.nombre, 8, index , {align: 'left'});
-           }
+    //  if (this.listaPresa.length){
+    //    doc.setFont('helvetica', 'bold');
+    //    doc.text('EXTRAS', 2, index, {align: 'left' });
+    //    doc.setFont('helvetica', 'normal');
+    //  }
+     if (this.listaPresa.length ){
+      doc.text('TIPO PRESA:   ' + presasLetras, 2, index + 2, {align: 'left'});
+      index = index + 2;
+     }else if (this.tipoPresa){
+      doc.text('TIPO PRESA:   ' + this.tipoPresa, 2, index + 2, {align: 'left'});
+      index = index + 2;
+     }
+     if (ex) {
+      doc.text('CREMAS / OTROS: ', 2, index + 2, {align: 'left'});
+      index = index + 2;
+      for (const iterator of this.listaExtras) {
+        console.log(iterator.nombre);
+        if (iterator.agregado){
+          index = index + 2;
+          doc.text('+ ' + iterator.nombre, 8, index , {align: 'left'});
         }
-       }
      }
+    }
+    //  if (ex){
+    //   doc.setFont('helvetica', 'bold');
+    //   doc.text('EXTRAS', 2, index, {align: 'left' });
+    //   doc.setFont('helvetica', 'normal');
+    //   if (this.listaPresa.length ){
+    //    doc.text('TIPO PRESA:   ' + presasLetras, 2, index + 2, {align: 'left'});
+    //    index = index + 2;
+    //   }
+    // }
      doc.setFont('helvetica', 'normal');
 
      doc.setFontSize(3.5);
@@ -1035,10 +1049,8 @@ export class ConfirmarVentaPage implements OnInit {
 
   // AGREGAR PRESA
   agregarPresa(){
-    console.log('agregando presa');
     if (this.listaPresa.length < 4){
       if (!isNullOrUndefined(this.tipoPresa)){
-
         this.listaPresa.push(this.tipoPresa);
       }else{
         this.servGlobal.presentToast('Por Favor elija una presa', {position: 'top', color: 'danger'});
@@ -1047,6 +1059,26 @@ export class ConfirmarVentaPage implements OnInit {
       this.servGlobal.presentToast('No puede agregar mas de 4 presas', {position: 'top', color: 'danger'});
     }
     this.tipoPresa = null;
-    console.log('lista presa', this.listaPresa );
+  }
+
+
+  async modalGenerarPedido() {
+    const modal = await this.modalController.create({
+      component: GenerarNotaPedidoPage,
+      cssClass: 'my-custom-class',
+      mode: 'ios'
+    });
+    await modal.present();
+
+    const { data } = await modal.onWillDismiss();
+
+    if (data && data.data) {
+      this.tipoPresa = data.data.tipoPresa;
+      this.listaExtras = data.data.listaExtras;
+      this.nombreSecundario = data.data.nombreSecundario;
+      this.tipoPedido = data.data.tipoPedido;
+      this.listaPresa = data.data.listaPresa;
+      await this.tiketNotaPedido();
+    }
   }
 }

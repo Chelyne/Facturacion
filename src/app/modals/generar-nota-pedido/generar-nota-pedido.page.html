@@ -1,0 +1,87 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">
+        <ion-icon color="primary" slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Nota de Pedido</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-item lines="none">
+          <ion-label position="stacked" color="primary">NOMBRE DE CLIENTE</ion-label>
+          <ion-input [(ngModel)]="nombreSecundario" type="text" placeholder="Nombre de cliente"></ion-input>
+        </ion-item>
+      </ion-col>
+      <ion-col size="6">
+        <ion-item lines="none">
+          <ion-label position="stacked" color="primary">PEDIDO PARA </ion-label>
+          <ion-select okText="Aceptar" cancelText="Cancelar" interface="popover" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" [(ngModel)]="tipoPedido">
+            <ion-select-option value="mesa">Mesa </ion-select-option>
+            <ion-select-option value="delivery">Delivery </ion-select-option>
+            <ion-select-option value="recojo en local">Recojo en Local </ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-item lines="none" *ngIf="listaPresa.length">
+    <ion-chip *ngFor="let item of listaPresa">
+      <ion-icon name="pin" color="primary"></ion-icon>
+      <ion-label>{{item}}</ion-label>
+      <ion-icon (click)="quitarPresa(item)" name="close"></ion-icon>
+    </ion-chip>
+  </ion-item>
+  <ion-item color="light" lines="none">
+    <ion-label>TIPO DE PRESA</ion-label>
+    <ion-buttons slot="end">
+      <ion-button color="success" (click)="agregarPresa()">
+        <ion-icon slot="icon-only" name="add-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-item>
+  <div style="text-align: center;">
+    <ion-button color="tertiary" (click)="selectPresa('Pecho')" [fill]="tipoPresa === 'Pecho'? 'solid' : 'outline'" shape="round">
+      <ion-icon name="radio-button-on-outline"></ion-icon> &nbsp;
+      <ion-label>Pecho</ion-label>
+    </ion-button>
+    <ion-button color="tertiary" (click)="selectPresa('Pierna')" [fill]="tipoPresa === 'Pierna'? 'solid' : 'outline'" shape="round">
+      <ion-icon name="radio-button-on-outline"></ion-icon> &nbsp;
+      <ion-label>Pierna</ion-label>
+    </ion-button>
+    <ion-button color="tertiary" (click)="selectPresa('Ala')" [fill]="tipoPresa === 'Ala'? 'solid' : 'outline'" shape="round">
+      <ion-icon name="radio-button-on-outline"></ion-icon> &nbsp;
+      <ion-label>Ala</ion-label>
+    </ion-button>
+    <ion-button color="tertiary" (click)="selectPresa('Rabadilla')" [fill]="tipoPresa === 'Rabadilla'? 'solid' : 'outline'" shape="round">
+      <ion-icon name="radio-button-on-outline"></ion-icon> &nbsp;
+      <ion-label>Rabadilla</ion-label>
+    </ion-button>
+  </div>
+
+  <ion-item>
+    <ion-label>CREMAS / OTROS</ion-label>
+  </ion-item>
+  <div style="text-align: center;">
+    <ion-button shape="round" color="dark" *ngFor="let item of listaExtras" (click)="changeItem(item)" [fill]="item.agregado?'solid':'outline'">
+      <ion-icon name="add"></ion-icon> &nbsp;
+      <ion-label>{{item.nombre | titlecase}}</ion-label>
+    </ion-button>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-item lines="none" color="light">
+    <ion-button (click)="cerrarModal()" color="danger" slot="end" size="md" expand="block" shape="round">
+      <ion-label>CANCELAR</ion-label>
+    </ion-button>
+    <ion-button (click)="generarNota()" color="success" slot="end" size="md" expand="block" shape="round">
+      <ion-label>GENERAR NOTA DE PEDIDO</ion-label>
+    </ion-button>
+  </ion-item>
+</ion-footer>

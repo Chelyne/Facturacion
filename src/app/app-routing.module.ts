@@ -174,6 +174,10 @@ const routes: Routes = [
     path: 'print/:sede/:fecha/:id',
     loadChildren: () => import('./pages/print/print.module').then( m => m.PrintPageModule)
   },
+  {
+    path: 'generar-nota-pedido',
+    loadChildren: () => import('./modals/generar-nota-pedido/generar-nota-pedido.module').then( m => m.GenerarNotaPedidoPageModule)
+  },
   // {
   //   path: 'agregar-editar-producto',
   // tslint:disable-next-line: max-line-length

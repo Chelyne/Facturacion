@@ -1,0 +1,10 @@
+* {
+    ion-label, ion-input {
+        font-family: Nunito;
+    }
+    ion-input, ion-select {
+        border: solid 1px var(--ion-color-primary);
+        border-radius: 10px;
+        --padding-start: 12px;
+    }
+}

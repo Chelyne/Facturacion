@@ -4,14 +4,13 @@
       <ion-back-button color="primary" defaultHref="punto-venta"></ion-back-button>
     </ion-buttons>
     <ion-title color="primary">Confirmar Venta</ion-title>
-    <ion-buttons slot="end">
-      <ion-select okText="Aceptar" cancelText="Cancelar" interface="popover" [interfaceOptions]="{cssClass: 'ionSelects'}"
-            mode="ios" [(ngModel)]="tipoPedido">
-              <ion-select-option value="mesa">Mesa </ion-select-option>
-              <ion-select-option value="delivery">Delivery </ion-select-option>
-              <ion-select-option value="recojo en local">Recojo en Local </ion-select-option>
-          </ion-select>
-    </ion-buttons>
+    <!-- <ion-buttons slot="end">
+      <ion-select okText="Aceptar" cancelText="Cancelar" interface="popover" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" [(ngModel)]="tipoPedido">
+        <ion-select-option value="mesa">Mesa </ion-select-option>
+        <ion-select-option value="delivery">Delivery </ion-select-option>
+        <ion-select-option value="recojo en local">Recojo en Local </ion-select-option>
+      </ion-select>
+    </ion-buttons> -->
   </ion-toolbar>
 </ion-header>
 
@@ -193,13 +192,29 @@
         </ion-card>
 
         <ion-card>
+          <ion-item lines="none" color="light">
+            <ion-label>NOTA DE PEDIDO</ion-label>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-button slot="end" size="lg" color="success" (click)="modalGenerarPedido()" expand="block" shape="round">
+              <ion-icon name="document-text-outline"></ion-icon> &nbsp;
+              <ion-label>Nota de Pedido</ion-label>
+            </ion-button>
+          </ion-item>
+        </ion-card>
+
+        <!-- <ion-card>
           <ion-grid>
             <ion-row>
               <ion-col size="6" class="clienteExtra">
                 <ion-item lines="none">
-                  <ion-button size="lg" color="success" (click)="tikedNotaPedido()" expand="block" shape="round">
+                  <ion-button size="lg" color="success" (click)="tiketNotaPedido()" expand="block" shape="round">
                     <ion-icon name="document-text-outline"></ion-icon> &nbsp;
                     <ion-label>Generar Nota de Pedido</ion-label>
+                  </ion-button>
+                  <ion-button size="lg" color="success" (click)="modalGenerarPedido()" expand="block" shape="round">
+                    <ion-icon name="document-text-outline"></ion-icon> &nbsp;
+                    <ion-label>Nota de Pedido</ion-label>
                   </ion-button>
                 </ion-item>
                 <ion-item color="light">
@@ -235,9 +250,9 @@
               </ion-col>
             </ion-row>
           </ion-grid>
-        </ion-card>
+        </ion-card> -->
 
-        <ion-card>
+        <!-- <ion-card>
           <ion-item>
             <ion-label>CREMAS / OTROS</ion-label>
           </ion-item>
@@ -247,7 +262,7 @@
               <ion-label>{{item.nombre | titlecase}}</ion-label>
             </ion-button>
           </div>
-        </ion-card>
+        </ion-card> -->
 
         <!-- CARD DE DESCUENTOS -->
         <!-- <ion-card style="text-align:center" >
