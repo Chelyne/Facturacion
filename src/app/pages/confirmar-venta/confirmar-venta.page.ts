@@ -291,7 +291,9 @@ export class ConfirmarVentaPage implements OnInit {
           this.generarQR(this.RUC +  '|'  + '03' +  '|' + this.serieComprobante +  '|' + this.venta.numeroComprobante +  '|' +
           this.venta.totalPagarVenta +  '|' + fecha +  '|' + this.venta.cliente.numDoc);
           this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
-            if (!this.venta.extra || this.venta.extra.evento !== 'fiar') {
+            // !this.venta.extra || this.venta.extra.evento !== 'fiar' ||
+            if (!this.venta.generado) {
+              console.log('DECREMENTARA', this.venta);
               for (const itemVenta of this.venta.listaItemsDeVenta) {
                 this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
               }

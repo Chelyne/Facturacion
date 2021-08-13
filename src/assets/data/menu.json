@@ -18,6 +18,11 @@
                 "icon": "receipt-outline",
                 "name": "Caja chica POS",
                 "redirecTo": "/caja-chica"
+            },
+            {
+                "icon": "document-text-outline",
+                "name": "Generar comprobante",
+                "redirecTo": "/generar-comprobante"
             }
         ]
     },
