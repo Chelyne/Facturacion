@@ -22,6 +22,7 @@ export class AgregarEditarClientePage implements OnInit {
 
   consultando: boolean;
   encontrado: boolean;
+  lenghtNumDoc = 8;
 
   constructor(
     private modalCtlr: ModalController,
@@ -41,7 +42,7 @@ export class AgregarEditarClientePage implements OnInit {
     return new FormGroup({
       nombre: new FormControl('', [Validators.required, Validators.minLength(3)]),
       tipoDoc: new FormControl('dni', [Validators.required]),
-      numDoc: new FormControl('', [Validators.required, Validators.minLength(8), Validators.maxLength(11)]),
+      numDoc: new FormControl('', [Validators.required]),
       celular: new FormControl('', [Validators.minLength(9), Validators.maxLength(9)]),
       direccion: new FormControl('', [Validators.minLength(3)]),
       email: new FormControl('', [Validators.minLength(3), Validators.pattern('^[_a-z0-9]+(\.[_a-z0-9]+)*@[a-z0-9-]+(\.[_a-z0-9]+)*\.([a-z]{2,4})$')]),
@@ -70,6 +71,7 @@ export class AgregarEditarClientePage implements OnInit {
   siRucoDni(){
     const typeDoc = this.clienteModalForm.value.tipoDoc;
     if (typeDoc === 'ruc'){
+      this.lenghtNumDoc = 11;
       this.clienteModalForm.setControl(
         'numDoc',
         new FormControl('', [Validators.required, Validators.minLength(11), Validators.maxLength(11)])
@@ -77,6 +79,7 @@ export class AgregarEditarClientePage implements OnInit {
 
       this.typoDocumento = 'ruc';
     } else if (typeDoc === 'dni'){
+      this.lenghtNumDoc = 8;
       this.clienteModalForm.setControl(
         'numDoc',
         new FormControl('', [Validators.required, Validators.minLength(8), Validators.maxLength(8)])
