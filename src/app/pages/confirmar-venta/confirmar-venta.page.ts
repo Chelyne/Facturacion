@@ -934,7 +934,7 @@ export class ConfirmarVentaPage implements OnInit {
          doc.text(c.producto.nombre.toUpperCase(), 2, index);
        }
        // tslint:disable-next-line:max-line-length
-       doc.text( c.cantidad.toFixed(2) + '    ' + c.medida + '      ' + c.precio.toFixed(2), 2, index + 3, {align: 'justify'});
+       doc.text( c.cantidad.toFixed(2) + '    ' + c.medida.toUpperCase() + '      ' + c.precio.toFixed(2), 2, index + 3, {align: 'justify'});
        doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
 
        doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});
@@ -965,7 +965,7 @@ export class ConfirmarVentaPage implements OnInit {
      }
      doc.setFontSize(5);
      index = index + 7;
-     doc.text('PEDIDO PARA: ' + this.convertirMayuscula(this.tipoPedido), 2, index, {align: 'left'});
+     doc.text('PEDIDO PARA: ' + this.tipoPedido.toUpperCase(), 2, index, {align: 'left'});
      index = index + 2;
 
      let ex = false;
@@ -984,10 +984,10 @@ export class ConfirmarVentaPage implements OnInit {
     //    doc.setFont('helvetica', 'normal');
     //  }
      if (this.listaPresa.length ){
-      doc.text('TIPO PRESA:   ' + presasLetras, 2, index + 2, {align: 'left'});
+      doc.text('TIPO PRESA:   ' + presasLetras.toUpperCase(), 2, index + 2, {align: 'left'});
       index = index + 2;
      }else if (this.tipoPresa){
-      doc.text('TIPO PRESA:   ' + this.tipoPresa, 2, index + 2, {align: 'left'});
+      doc.text('TIPO PRESA:   ' + this.tipoPresa.toUpperCase(), 2, index + 2, {align: 'left'});
       index = index + 2;
      }
      if (ex) {
@@ -997,7 +997,7 @@ export class ConfirmarVentaPage implements OnInit {
         console.log(iterator.nombre);
         if (iterator.agregado){
           index = index + 2;
-          doc.text('+ ' + iterator.nombre, 8, index , {align: 'left'});
+          doc.text('+ ' + iterator.nombre.toUpperCase(), 8, index , {align: 'left'});
         }
      }
     }
