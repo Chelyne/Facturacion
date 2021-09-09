@@ -18,6 +18,8 @@ export class FiadosPage implements OnInit {
   sede =  this.storage.datosAdmi.sede.toLocaleLowerCase();
   listaReservasPendientes = [];
   listaReservasPagados = [];
+  listaReservasAnulados = [];
+  sinDatosAnulados: boolean;
   sinDatosPendientes: boolean;
   sinDatosPagados: boolean;
   cajaChica = false;
@@ -58,6 +60,7 @@ export class FiadosPage implements OnInit {
     switch (this.valorSegment) {
       case 'pendientes': this.NroSlide = 0; break;
       case 'pagados': this.NroSlide = 1; break;
+      case 'anulados': this.NroSlide = 2; break;
       default:
         break;
     }
@@ -72,6 +75,8 @@ export class FiadosPage implements OnInit {
           this.valorSegment = 'pendientes'; break;
         case 1:
           this.valorSegment = 'pagados'; break;
+        case 2:
+          this.valorSegment = 'anulados'; break;
         default:
           break;
       }
@@ -103,6 +108,16 @@ export class FiadosPage implements OnInit {
         this.sinDatosPagados = false;
       } else {
         this.sinDatosPagados = true;
+      }
+    });
+    this.dataApi.obtenerReservasFiadosAnulados(this.sede, 'fiar').subscribe(datos => {
+      console.log( 'anulados: ', datos);
+      if (datos.length) {
+        this.listaReservasAnulados = datos;
+        this.formatearFechas(this.listaReservasAnulados);
+        this.sinDatosAnulados = false;
+      } else {
+        this.sinDatosAnulados = true;
       }
     });
   }

@@ -19,8 +19,10 @@ export class ReservadosPage implements OnInit {
   sede =  this.storage.datosAdmi.sede.toLocaleLowerCase();
   listaReservasPagados = [];
   listaReservasPendientes = [];
+  listaReservasAnulados = [];
   sinDatosPagados: boolean;
   sinDatosPendientes: boolean;
+  sinDatosAnulados: boolean;
   cajaChica = false;
   datosCaja: CajaChicaInterface;
 
@@ -59,6 +61,7 @@ export class ReservadosPage implements OnInit {
     switch (this.valorSegment) {
       case 'pendientes': this.NroSlide = 0; break;
       case 'pagados': this.NroSlide = 1; break;
+      case 'anulados': this.NroSlide = 2; break;
       default:
         break;
     }
@@ -73,6 +76,8 @@ export class ReservadosPage implements OnInit {
           this.valorSegment = 'pendientes'; break;
         case 1:
           this.valorSegment = 'pagados'; break;
+        case 2:
+          this.valorSegment = 'anulados'; break;
         default:
           break;
       }
@@ -104,6 +109,16 @@ export class ReservadosPage implements OnInit {
         this.sinDatosPendientes = false;
       } else {
         this.sinDatosPendientes = true;
+      }
+    });
+    this.dataApi.obtenerReservasFiadosAnulados(this.sede, 'reservar').subscribe(datos => {
+      console.log( 'anulados: ', datos);
+      if (datos.length) {
+        this.listaReservasAnulados = datos;
+        this.formatearFechas(this.listaReservasAnulados);
+        this.sinDatosAnulados = false;
+      } else {
+        this.sinDatosAnulados = true;
       }
     });
   }
@@ -162,6 +177,9 @@ export class ReservadosPage implements OnInit {
     } else {
       this.servGlobal.presentToast('Aperture su caja chica para realizar el pago.', {color: 'danger'});
     }
+  }
+  anular(item: any){
+    console.log('anular');
   }
 
 }

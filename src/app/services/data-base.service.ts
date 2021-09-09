@@ -215,6 +215,20 @@ export class DataBaseService {
       return datos;
     }));
   }
+  obtenerReservasFiadosAnulados(sede: string, tipo: 'reservar' | 'fiar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(25))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
 
   obtenerListaCategorias(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
