@@ -41,24 +41,26 @@
       <ion-grid>
         <ion-row>
           <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaReservasPendientes">
-            <ion-card mode="ios">
+            <ion-card mode="ios" >
               <ion-card-content>
                 <ion-card-title>{{item.cliente.nombre | titlecase}}</ion-card-title>
                 <ion-card-subtitle>{{item.fecha}}</ion-card-subtitle>
               </ion-card-content>
               <ion-item lines="none" color="light">
-                <ion-label>S/. {{item.adelanto.toFixed()}}</ion-label>
-                <ion-button (click)="modalReservaFiado(item)" color="secondary" slot="end" expand="block">
-                  <ion-label color="light">Ver Detalles</ion-label>
-                </ion-button>
-                <ion-button *ngIf="!item.pagado" (click)="anular(item)" color="danger" slot="end" expand="block">
-                  <ion-label color="light">Anular</ion-label>
+                <ion-label><b>Adelanto:</b> S/. {{item.adelanto.toFixed(2)}}</ion-label>
+                <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
+                  <ion-label>Ver Detalles</ion-label>
                 </ion-button>
                 <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
-                <ion-button *ngIf="!item.pagado" (click)="irPagar(item)" color="success" slot="end" expand="block">
+                <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
+                  <ion-label color="light">Anulado</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="confirmeAnular(item)" color="medium" slot="end" expand="block">
+                  <ion-label color="light">Anular Reserva</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">
                   <ion-label color="light">ir a Pagar</ion-label>
                 </ion-button>
-                
               </ion-item>
             </ion-card>
           </ion-col>
@@ -116,17 +118,32 @@
         <ion-row>
           <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaReservasAnulados">
             <ion-card mode="ios">
+              <ion-badge  *ngIf="!item.anulado" [color]="item.color">
+                <ion-label>{{item.diasRestantes}} Dias</ion-label>
+              </ion-badge>
+              <ion-badge  *ngIf="item.anulado" color="danger">
+                <ion-label>Anulado</ion-label>
+              </ion-badge>
+              <ion-badge class="vendedor" *ngIf="item.nombreVendedor" color="primary">
+                <ion-label>{{item.nombreVendedor | titlecase}}</ion-label>
+              </ion-badge>
               <ion-card-content>
                 <ion-card-title>{{item.cliente.nombre | titlecase}}</ion-card-title>
                 <ion-card-subtitle>{{item.fecha}}</ion-card-subtitle>
               </ion-card-content>
               <ion-item lines="none" color="light">
-                <ion-label>S/. {{item.adelanto.toFixed()}}</ion-label>
-                <ion-button (click)="modalReservaFiado(item)" color="secondary" slot="end" expand="block">
-                  <ion-label color="light">Ver Detalles</ion-label>
+                <ion-label>S/. {{item.adelanto.toFixed(2)}}</ion-label>
+                <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
+                  <ion-label>Ver Detalles</ion-label>
                 </ion-button>
                 <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
-                <ion-button *ngIf="!item.pagado" (click)="irPagar(item)" color="success" slot="end" expand="block">
+                <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
+                  <ion-label color="light">Anulado</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="confirmeAnular(item)" color="danger" slot="end" expand="block">
+                  <ion-label color="light">Anular Reserva</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">
                   <ion-label color="light">ir a Pagar</ion-label>
                 </ion-button>
               </ion-item>

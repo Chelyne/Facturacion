@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { IonSlides, MenuController, ModalController } from '@ionic/angular';
+import { IonSlides, MenuController, ModalController, LoadingController, AlertController } from '@ionic/angular';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
@@ -23,6 +23,7 @@ export class ReservadosPage implements OnInit {
   sinDatosPagados: boolean;
   sinDatosPendientes: boolean;
   sinDatosAnulados: boolean;
+  loading;
   cajaChica = false;
   datosCaja: CajaChicaInterface;
 
@@ -36,6 +37,8 @@ export class ReservadosPage implements OnInit {
               private modalCtlr: ModalController,
               private confirmarVentaServ: ConfirmarVentaService,
               private router: Router,
+              private loadingController: LoadingController,
+              private alertController: AlertController,
               private servGlobal: GlobalService) {
     this.menuCtrl.enable(true);
    }
@@ -104,9 +107,28 @@ export class ReservadosPage implements OnInit {
     this.dataApi.obtenerReservasFiados(this.sede, 'reservar', false).subscribe(datos => {
       console.log( 'pendientes: ', datos);
       if (datos.length) {
-        this.listaReservasPendientes = datos;
-        this.formatearFechas(this.listaReservasPendientes);
-        this.sinDatosPendientes = false;
+        let contador = 0;
+        this.listaReservasPendientes = [];
+        if (datos.length) {
+          for (const item of datos) {
+            contador++;
+            if (!item.anulado){
+              this.listaReservasPendientes.push(item);
+              console.log('deja entrar');
+            }
+            if (contador === datos.length ){
+              if (!this.listaReservasPendientes.length){
+                this.sinDatosPendientes = true;
+              }else {
+                this.formatearFechas(this.listaReservasPendientes);
+                this.sinDatosPendientes = false;
+              }
+
+            }
+          }}
+        // this.listaReservasPendientes = datos;
+        // this.formatearFechas(this.listaReservasPendientes);
+        // this.sinDatosPendientes = false;
       } else {
         this.sinDatosPendientes = true;
       }
@@ -178,8 +200,75 @@ export class ReservadosPage implements OnInit {
       this.servGlobal.presentToast('Aperture su caja chica para realizar el pago.', {color: 'danger'});
     }
   }
-  anular(item: any){
-    console.log('anular');
+ async confirmeAnular(item: any) {
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'Confirme',
+      message: 'Anular reserva de <strong>' + item.cliente.nombre.toLocaleUpperCase() + '</strong>?',
+      mode: 'ios',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'Aceptar',
+          handler: () => {
+            console.log('Confirm Okay');
+            if (item.adelanto > 0) {
+              this.anularReserva(item);
+            } else {
+              this.servGlobal.presentToast('El delanto es cero, no hay nada que devolver');
+              this.dataApi.actualizarEstadoReserva(this.sede, item.id, true).then(() => {
+                this.servGlobal.presentToast('Reserva anulada');
+              }).catch(() => {
+              this.servGlobal.presentToast('Ocurrio un error al actualizar estado de reserva', {color: 'danger'});
+              });
+            }
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  async anularReserva(item: any) {
+    await this.presentLoading('Anulando...');
+    const ingresoEgreso = {
+      monto: parseFloat(item.adelanto),
+      detalles: 'Reserva anulada de ' + item.cliente.nombre,
+      tipo: 'egreso',
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre
+    };
+    console.log(item.fechaSinFormato, ingresoEgreso);
+    item.fechaSinFormato =  formatearDateTime('DD-MM-YYYY');
+    console.log(item.fechaSinFormato);
+
+    this.dataApi.guardarIngresoEgresoFecha(ingresoEgreso, this.sede, item.fechaSinFormato).then(() => {
+      this.dataApi.actualizarEstadoReserva(this.sede, item.id, true).then(() => {
+        this.servGlobal.presentToast('Reserva anulada');
+        this.loading.dismiss();
+      }).catch(() => {
+      this.servGlobal.presentToast('Ocurrio un error al actualizar estado de reserva', {color: 'danger'});
+      this.loading.dismiss();
+      });
+    }).catch(() => {
+      this.servGlobal.presentToast('Ocurrio un error al generar egreso', {color: 'danger'});
+      this.loading.dismiss();
+    });
+  }
+  async presentLoading(mensaje: string) {
+    this.loading = await this.loadingController.create({
+      cssClass: 'my-custom-class',
+      message: mensaje,
+      duration: 12000
+    });
+    await this.loading.present();
   }
 
 }

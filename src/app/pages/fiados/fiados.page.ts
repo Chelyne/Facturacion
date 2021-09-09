@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MenuController, ModalController, IonSlides } from '@ionic/angular';
+import { MenuController, ModalController, IonSlides, AlertController, LoadingController } from '@ionic/angular';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
@@ -22,6 +22,7 @@ export class FiadosPage implements OnInit {
   sinDatosAnulados: boolean;
   sinDatosPendientes: boolean;
   sinDatosPagados: boolean;
+  loading;
   cajaChica = false;
   datosCaja: CajaChicaInterface;
 
@@ -35,6 +36,8 @@ export class FiadosPage implements OnInit {
               private modalCtlr: ModalController,
               private confirmarVentaServ: ConfirmarVentaService,
               private router: Router,
+              private alertController: AlertController,
+              private loadingController: LoadingController,
               private servGlobal: GlobalService) {
     this.menuCtrl.enable(true);
    }
@@ -92,9 +95,28 @@ export class FiadosPage implements OnInit {
     this.dataApi.obtenerReservasFiados(this.sede, 'fiar' , false).subscribe(datos => {
       console.log('pendientes', datos);
       if (datos.length) {
-        this.listaReservasPendientes = datos;
-        this.formatearFechas(this.listaReservasPendientes);
-        this.sinDatosPendientes = false;
+        // this.listaReservasPendientes = datos;
+        // this.formatearFechas(this.listaReservasPendientes);
+        // this.sinDatosPendientes = false;
+        let contador = 0;
+        this.listaReservasPendientes = [];
+        if (datos.length) {
+          for (const item of datos) {
+            contador++;
+            if (!item.anulado){
+              this.listaReservasPendientes.push(item);
+              console.log('deja entrar');
+            }
+            if (contador === datos.length ){
+              if (!this.listaReservasPendientes.length){
+                this.sinDatosPendientes = true;
+              }else {
+                this.formatearFechas(this.listaReservasPendientes);
+                this.sinDatosPendientes = false;
+              }
+
+            }
+          }}
       } else {
         this.sinDatosPendientes = true;
       }
@@ -175,6 +197,84 @@ export class FiadosPage implements OnInit {
       this.router.navigate(['/confirmar-venta']);
     }else {
       this.servGlobal.presentToast('Aperture su caja chica para realizar el pago.');
+    }
+  }
+  async confirmeAnular(item: any) {
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'Confirme',
+      message: 'Anular reserva de <strong>' + item.cliente.nombre.toLocaleUpperCase() + '</strong>?',
+      mode: 'ios',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'Aceptar',
+          handler: () => {
+            console.log('Confirm Okay');
+            if (item.adelanto > 0) {
+              this.anularReserva(item);
+              this.IncrementarItemsDeFiados(item.productos);
+            } else {
+              this.servGlobal.presentToast('El delanto es cero, no hay nada que devolver');
+              this.IncrementarItemsDeFiados(item.productos);
+              this.dataApi.actualizarEstadoReserva(this.sede, item.id, true).then(() => {
+                this.servGlobal.presentToast('Reserva anulada');
+              }).catch(() => {
+              this.servGlobal.presentToast('Ocurrio un error al actualizar estado de reserva', {color: 'danger'});
+              });
+            }
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  async anularReserva(item: any) {
+    await this.presentLoading('Anulando...');
+    const ingresoEgreso = {
+      monto: parseFloat(item.adelanto),
+      detalles: 'Fiado anulada de ' + item.cliente.nombre,
+      tipo: 'egreso',
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre
+    };
+    console.log(item.fechaSinFormato, ingresoEgreso);
+    item.fechaSinFormato =  formatearDateTime('DD-MM-YYYY');
+    console.log(item.fechaSinFormato);
+
+    this.dataApi.guardarIngresoEgresoFecha(ingresoEgreso, this.sede, item.fechaSinFormato).then(() => {
+      this.dataApi.actualizarEstadoReserva(this.sede, item.id, true).then(() => {
+        this.servGlobal.presentToast('Fiado anulada');
+        this.loading.dismiss();
+      }).catch(() => {
+      this.servGlobal.presentToast('Ocurrio un error al actualizar estado de fiado', {color: 'danger'});
+      this.loading.dismiss();
+      });
+    }).catch(() => {
+      this.servGlobal.presentToast('Ocurrio un error al generar egreso', {color: 'danger'});
+      this.loading.dismiss();
+    });
+  }
+  async presentLoading(mensaje: string) {
+    this.loading = await this.loadingController.create({
+      cssClass: 'my-custom-class',
+      message: mensaje,
+      duration: 12000
+    });
+    await this.loading.present();
+  }
+  IncrementarItemsDeFiados(listaItemsDeProductos){
+    for (const itemProducto of listaItemsDeProductos) {
+      console.log('itemDeProducto a Decrementar', itemProducto , itemProducto.cantidad );
+      this.dataApi.incrementarStockProducto(itemProducto.idProducto, this.sede, itemProducto.cantidad);
     }
   }
 }

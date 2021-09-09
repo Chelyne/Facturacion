@@ -84,7 +84,9 @@ export class ModalReservaFiadoPage implements OnInit {
       cliente: this.dataModal.cliente,
       productos: this.dataModal.productos,
       fecha: new Date(),
-      pagado: false
+      pagado: false,
+      dniVendedor: this.dniVendedor,
+      nombreVendedor: this.nombreVendedor,
     };
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {

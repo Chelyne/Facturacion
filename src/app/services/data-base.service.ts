@@ -158,6 +158,21 @@ export class DataBaseService {
         throw String('fail');
       });
   }
+  // INGRESO Y EGRESO FECHA
+  guardarIngresoEgresoFecha(ingresoEgreso: any, sede: string, fecha: string) {
+    // const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'es');
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.add(ingresoEgreso)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
   // ------------------------------LIBIO----------------------------- */
 
   // TODO: HACIENDO ESTO
@@ -940,6 +955,14 @@ export class DataBaseService {
 
   actualizarUrlFoto(sede: string, id: string, url: string) {
     return this.afs.collection('sedes').doc(sede).collection('productos').doc(id).update({img: url}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+  // ACTUALIZAR ESTADO RESERVA
+  actualizarEstadoReserva(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({anulado: estado}).then(() => 'exito')
     .catch(err => {
       throw String('fail');
     });
