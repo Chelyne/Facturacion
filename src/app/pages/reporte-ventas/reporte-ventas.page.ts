@@ -134,10 +134,18 @@ export class ReporteVentasPage implements OnInit {
   }
 
   async ObtenerVentasMesAnio(mes: number, anio: number) {
+    const loading = await this.globalSrv.presentLoading('Generando excel del mes: ' + mes + '...', {duracion: 60000});
     this.arrayMes = [];
     let formato: string;
+    const arrayIngresos = [];
     for (let contador = 1 ; contador <= 31; contador++) {
       formato = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
+      await this.consultaIngresoEgreso(formato).then(res => {
+        if (res.length){
+          arrayIngresos.push(...res);
+          console.log(arrayIngresos);
+        }
+      });
       await this.dataApi.obtenerVentasBoletasFacturasPorDia(this.sede.toLocaleLowerCase(), formato).then(async (res: any) => {
         if (res.length === 0) {
           console.log('no hay datos de dia', contador );
@@ -165,7 +173,7 @@ export class ReporteVentasPage implements OnInit {
 
           for (const venta of this.arrayMes) {
             contador++;
-            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
+            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( async productoVenta => {
               let  nombres = '';
               console.log('producto venta', productoVenta);
               for (const item2 of productoVenta) {
@@ -178,7 +186,8 @@ export class ReporteVentasPage implements OnInit {
               }
               if (contador === this.arrayMes.length) {
               console.log(this.arrayMes);
-              this.exelVentas(this.arrayMes, mes, anio);
+              await this.exelVentas(this.arrayMes, arrayIngresos, mes, anio);
+              loading.dismiss();
 
               }
             });
@@ -214,13 +223,20 @@ export class ReporteVentasPage implements OnInit {
 
   }
 
-  async exelVentas(data, mes: number, anio: number) {
+  async exelVentas(data, arrayIngresos , mes: number, anio: number) {
     console.log('PRODUCTOS', data);
     // tslint:disable-next-line:prefer-const
     let dataExcel = [];
     if (data.length === 0) {
-      console.log('toast de no hay datos');
-      this.globalSrv.presentToast('No existe datos del mes ', {color: 'danger', position: 'top'});
+      console.log('NO HAY PRODUCTOS');
+      if (arrayIngresos.length || !isNullOrUndefined(arrayIngresos)){
+        console.log('HAY INGRESOS', arrayIngresos);
+
+        this.excelService.exportAsExcelFile(arrayIngresos, 'ReporteVentas ' + mes + '-' + anio);
+      }else {
+        console.log('toast de no hay datos');
+        this.globalSrv.presentToast('No existe datos del mes ', {color: 'danger', position: 'top'});
+      }
     }else {
       let contador = 0;
       console.log('datos', data);
@@ -250,6 +266,8 @@ export class ReporteVentasPage implements OnInit {
         dataExcel.push(formato);
         // }
         if (contador === data.length){
+          console.log('concatenando......', dataExcel, arrayIngresos, );
+          dataExcel.push(...arrayIngresos);
           this.excelService.exportAsExcelFile(dataExcel, 'ReporteVentas ' + mes + '-' + anio);
         }
       }
@@ -513,6 +531,41 @@ export class ReporteVentasPage implements OnInit {
         console.log('FIN XML');
         resolve();
         return promesa;
+      }
+    });
+  }
+  // INGRESOSEGRESOS
+  consultaIngresoEgreso(dia) {
+    // tslint:disable-next-line:prefer-const
+    let datosEgresoIngreso = [];
+
+    return this.dataApi.obtenerIngresoEgresoDia(this.sede.toLowerCase(), dia).then( snapshot => {
+      console.log('Ingresos  y Egresos' + dia, snapshot);
+      if (snapshot.length === 0) {
+        datosEgresoIngreso = [];
+        return datosEgresoIngreso;
+      } else {
+        for (const datos of snapshot) {
+          const formato: any = {
+            'Nombre/Razon social': datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
+            'Tipo Doc': 'dniVendedor',
+            'DNI/RUC': datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
+            'Tipo Comprobante': datos.tipo.toUpperCase(),
+            'Serie Comprobante': null,
+            'Num. Comprobante': null,
+            'Serie con Numero': null,
+            'Monto Pagado': datos.tipo === 'egreso' ? -datos.monto : datos.monto,
+            'Metodo Pago': null,
+            'Fecha Emision': dia,
+            'Cant. bolsa': null,
+            'Sede: ': null,
+            'Estado Comprobante': null,
+            'Producto/Servicio': datos.detalles.toUpperCase(),
+          };
+          datosEgresoIngreso.push(formato);
+        }
+        console.log(datosEgresoIngreso);
+        return datosEgresoIngreso;
       }
     });
   }
