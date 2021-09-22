@@ -56,7 +56,7 @@ export function assertString(testName: string, valor1: string, valor2: string) {
 // tslint:disable-next-line: max-line-length
 export const activarToProduction = functions.runWith(runtimeOpts).pubsub.schedule('30 23 * * *').timeZone('America/Lima').onRun( async (context) => {
   const apiPeruService = new ApiPeruService();
-  apiPeruService.setSede('andahuaylas');
+  apiPeruService.setSede('sanjeronimo');
 
   /* obtener enviroment de empresa */
   const enviroment = await apiPeruService.obtenerEnviromentFromApisPeru();
@@ -80,7 +80,7 @@ export const activarToProduction = functions.runWith(runtimeOpts).pubsub.schedul
 // tslint:disable-next-line: max-line-length
 export const dectiveToProduction = functions.runWith(runtimeOpts).pubsub.schedule('50 23 * * *').timeZone('America/Lima').onRun( async (context) => {
   const apiPeruService = new ApiPeruService();
-  apiPeruService.setSede('andahuaylas');
+  apiPeruService.setSede('sanjeronimo');
 
   /* obtener enviroment de empresa */
   const enviroment = await apiPeruService.obtenerEnviromentFromApisPeru();
@@ -113,7 +113,7 @@ export const sender =  functions.runWith(runtimeOpts).pubsub.schedule('31 23 * *
   console.log('===================================START SEND TO SUNAT==========================================');
 
   const apiPeruService = new ApiPeruService();
-  apiPeruService.setSede('andahuaylas');
+  apiPeruService.setSede('sanjeronimo');
 
   /* obtener enviroment de empresa */
   const enviroment = await apiPeruService.obtenerEnviromentFromApisPeru();
