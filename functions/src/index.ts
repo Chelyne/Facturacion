@@ -54,7 +54,7 @@ export function assertString(testName: string, valor1: string, valor2: string) {
 }
 
 // tslint:disable-next-line: max-line-length
-export const activarToProduction = functions.runWith(runtimeOpts).pubsub.schedule('30 22 * * *').timeZone('America/Lima').onRun( async (context) => {
+export const activarToProduction = functions.runWith(runtimeOpts).pubsub.schedule('30 23 * * *').timeZone('America/Lima').onRun( async (context) => {
   const apiPeruService = new ApiPeruService();
   apiPeruService.setSede('andahuaylas');
 
@@ -78,7 +78,7 @@ export const activarToProduction = functions.runWith(runtimeOpts).pubsub.schedul
 });
 
 // tslint:disable-next-line: max-line-length
-export const dectiveToProduction = functions.runWith(runtimeOpts).pubsub.schedule('45 22 * * *').timeZone('America/Lima').onRun( async (context) => {
+export const dectiveToProduction = functions.runWith(runtimeOpts).pubsub.schedule('50 23 * * *').timeZone('America/Lima').onRun( async (context) => {
   const apiPeruService = new ApiPeruService();
   apiPeruService.setSede('andahuaylas');
 
@@ -106,7 +106,7 @@ export const dectiveToProduction = functions.runWith(runtimeOpts).pubsub.schedul
 
 
 
-export const sender =  functions.runWith(runtimeOpts).pubsub.schedule('31 22 * * *').timeZone('America/Lima').onRun( async (context) => {
+export const sender =  functions.runWith(runtimeOpts).pubsub.schedule('31 23 * * *').timeZone('America/Lima').onRun( async (context) => {
 
 // export const sender = functions.runWith(runtimeOpts).https.onRequest(async (request, response) => {
 
@@ -235,118 +235,49 @@ export function ConstruirMensaje(input: any, venta: VentaInterface, sede: string
 /* -------------------------------------------------------------------------- */
 /*                            CONFIGURACION GENERAL                           */
 /* -------------------------------------------------------------------------- */
+
+
+
 export const GENERAL_CONFIG = {
-  datosApiPeru: {
-      usuario: 'friendscode',
-      password: 'friends2019peru'
-  },
-  datosEmpresa: {
-      logo: '../../../assets/img/logo_app.png',
-      ruc: '20601831032',
-      razon_social: 'CLÍNICA VETERINARIA TOOBY E.I.R.L',
-      nombreComercial: 'VETERINARIAS TOBBY',
-      token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE2MDk2MTUzMDAsInVzZXJuYW1lIjoiZnJpZW5kc2NvZGUiLCJjb21wYW55IjoiMjA2MDE4MzEwMzIiLCJleHAiOjQ3NjMyMTUzMDB9.JIikuy-l6I74EB5-DNMlFjdqtIhIwR4CDDc10LLuiUuwt3AdxSbpQlgZbIHsGA7cMFAGkhP0trdZVFp40Z35Ayr9fL-JA4NX6Scd6VdnlIBkf2FT32irpGwkY71bEUnjDxGARWGtFnZwhK3MMLWAdjemGrTP25AqtGK8IjkiFZSKQ90toFxpd1Ije6zigRxrkFl0vS6WsFWwHXG-vmCyBqw_i_qE8MVT1zVemas1RZxaDH3UIhCB7mXxZqEUO8QqcmUB8L9OY6tCFOYm_whDjOdkz4GrxdfWMoAQHwDhEhI85k4fwrdynbGyonH1Invcv5xejz0u99geEJmTns9TdqV0dDjhvE4Prqtb53PwRSpJ6Bpo9lIq_YFoMcJk9duXqS2iVNgFDEc3oa35OeM75x0xfrv5i7uIr_JajjQ1-LLz36hJpc1lt9dwAEPrtGoEoSwImGByBZA7yU19cw_3r429-bHMAjnvdF9tPBPJCfVFfW0SYsLfR_UVXoZNzWk1gYDLUvvQw5PtLh6GVGtphy4sSTElZ1-fZ1Q2lmf8Jh8XSdeE4qDfXhW9YHIBUwn99K_9H80Hd8mi2rqJzig4ftudNZtAU0YqLHq6WohTXWNwf9Fob7b66vlwXHawQ6HGoN046kAebuWKBQeYwJFYzfQJOznEtkw5aiJ2wo9hcaU',
-      apisPeruId: 401,
-  },
-  sedes: {
-      andahuaylas: {
-          direccion: {
-              ubigueo: '030201',
-              direccion : 'AV. PERU NRO. 236 (FRENTE Al PARQUE LAMPA DE ORO) APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
-              direccionCorta: 'Av. Peru 236 Andahuaylas Apurimac',
-              referencia: 'Parque Lampa de Oro',
-              codigoPais: 'PE',
-              departamento: 'APURIMAC',
-              provincia: 'ANDAHUAYLAS',
-              distrito: 'ANDAHUAYLAS'
-          },
-          telefono: '983905066',
-          caja1: {
-              boleta: 'B001',
-              factura: 'F001',
-              notaVenta: 'NV01'
-          }
-      },
-      abancay: {
-          direccion: {
-              ubigueo: '030101',
-              direccion : 'AV. SEOANE NRO. 100 (PARQUE EL OLIVO) APURIMAC - ABANCAY - ABANCAY',
-              direccionCorta: 'Av. Seoane 100 Abancay Apurimac',
-              referencia: 'Parque el Olivo',
-              codigoPais: 'PE',
-              departamento: 'APURIMAC',
-              provincia: 'ABANCAY',
-              distrito: 'ABANCAY'
-          },
-          telefono: '988907777',
-          caja1: {
-              boleta: 'B002',
-              factura: 'F002',
-              notaVenta: 'NV02'
-          }
-      },
-      talavera: {
-          direccion: {
-              ubigueo: '030101',
-              direccion : 'AV. MANCO CAPAC NRO. 305 APURIMAC - ANDAHUAYLAS - TALAVERA',
-              direccionCorta: 'Av. Manco Capac 305 Talavera Apurimac',
-              referencia: 'A 1 cuadra de la plaza de Talavera',
-              codigoPais: 'PE',
-              departamento: 'APURIMAC',
-              provincia: 'ANDAHUAYLAS',
-              distrito: 'TALAVERA'
-          },
-          telefono: '970066627',
-          caja1: {
-              boleta: 'B003',
-              factura: 'F003',
-              notaVenta: 'NV03'
-          }
-      }
-  }
+    datosApiPeru: {
+        usuario: 'friendscode',
+        password: 'friends2019peru'
+    },
+    datosEmpresa: {
+        logo: '../../../assets/img/logo_app.png',
+        ruc: '20608235702',
+        razon_social: 'LA PLAZA POLLOS Y PARRILLAS E.I.R.L.',
+        nombreComercial: 'POLLERIA LA PLAZA',
+        token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE2MjgwMDQ3NzEsImV4cCI6NDc4MTYwNDc3MSwidXNlcm5hbWUiOiJmcmllbmRzY29kZSIsImNvbXBhbnkiOiIyMDYwODIzNTcwMiJ9.hzWQyS_g7bDxWCnYY45C5uYiWczAjZoCoUIA7No5CsJCqXD2hLhOvOtN5YLLxxc81e4JFGbY9blvb-OD-DhaeU_qMD_AxPHb5UagccEoYRlhviq3ak008LDGg8UmmvOOeeX7d7NsTmDqI-vsaIQ-UOMxSbIvncaf2O2ODwe18oGx9GKoJks5K7BodIknYL-JBlhsO-83cEzDr0Moa3tIneVMuNb3s4ztst-bPgMZg2GNQXUee9Vl0X80Anqk9CQqB0RMtvHzyaG5CRKQooJP1EVjqNyVa38VGRAwI6gLzeBzrjJ7YyqrGo-Faf_FStpcUme6R4Nq1wNw8C5VkV0__lvvS7o_XOcF_lKngZErEpQqRKUAy1Xb5Qo4CCQBV8fuVHhO9FypHYxd-FJsN6wF42eUFei5szCGNsesS8bpqHxkXh4fkTaYxR-KaEypVRoA71lPz82dGGhK2PlW1cV7ll0GrNoeU3bvUZQWTJKTLF4ToJ6Qib7Xe34OE_fYiu6VA0wHjEAqJToZKB7eyiZ1ivjhSkcM22Qnfhe9Uvrv-yr8RUGZhlMTQV_5uMqQ0yl-BtqKJ3ELJPZh0OEXvb931yCgnD0VTJrNlftPcSN3DEnjxismiTd3bNNGfocN-osHtKzxOl_mIdpAHxcp9QWGtFd4EqgWEJKAadrA15sKZqc',
+        apisPeruId: 946,
+        urlWeb: 'facturacionpollerialaplaza.web.app'
+    },
+    sedes: {
+        sanjeronimo: {
+            direccion: {
+                ubigueo: '030213',
+                direccion : 'AV. ALFONSO UGARTE NRO. 108 URB. SAN JERONIMO APURIMAC ANDAHUAYLAS SAN JERONIMO',
+                direccionCorta: 'Av. Alfonso Ugarte 108 San Jerónimo Apurímac',
+                referencia: 'Costado de la Comisaria',
+                codigoPais: 'PE',
+                departamento: 'APURIMAC',
+                provincia: 'ANDAHUAYLAS',
+                distrito: 'SAN JERONIMO'
+            },
+            telefono: '983600032',
+            caja1: {
+                boleta: 'B001',
+                factura: 'F001',
+                notaVenta: 'NV01'
+            }
+        }
+    }
 };
 
 
-// export const GENERAL_CONFIG = {
-//   datosApiPeru: {
-//     usuario: 'hz',
-//     password: '123456'
-//   },
-//   datosEmpresa: {
-//     ruc: '20722440881',
-//     razon_social: 'EMPRESA DE EJEMPLO E.I.R.L',
-//     nombreComercial: 'EMPRESA DE EJEMPLO',
-// tslint:disable-next-line:max-line-length
-//     token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE2MDkxNzE3NDQsInVzZXJuYW1lIjoiaHoiLCJjb21wYW55IjoiMjA3MjI0NDA4ODEiLCJleHAiOjQ3NjI3NzE3NDR9.DfrmovRyJGC0UR3FZblxmeUMKDGA5M9_FfFm9SIqCj-JvjTkIz8IqIWNmTnC7nZN2WiXg_yik4rv3vDi29g5d9b-YdKGL05QeSLDLgenD-W9AL3YiE_U0uSrGtPv9PvETwCcn3RoaGG3R9atB28geSPFzkcEccjyJRckyMNYRgZHuq9KLdu6mhKHdCOMhmxcMIt9OIO577QQpQkYljFiY0WC7cSlRjJyTSH2QxDAOfbz-PKOrs2fBJBi2X5cE4JmH0JeHhDikUY1cUcmo3_HOrV-IZk2hn9lcAZ-tfzvIvLeReTpA_quh9UiOs4Xy5Fwo93dj4fbSvRetN5RqylfHpnETzAKSZrj_AhdTmdTPWFZkNkoIB6eazqE7CKmh8URc_xQM3N3WEB-myZPyX8LRQ25xkE1DJKV9zxzuLDiUgi7ggGTQW_pC67uHi0ykeWD2D0KrY4eQanRdecBYfJyZ7LktOe1fUy-vMeBeYsniigVOY2u2s5e1ZG37gOmdDJJX_TC6GCRRfolor1M3z6B1a4UAiSpwGUcYxvKIMl9OgbmO1slCKnyx-S9KccF6PlapEPRkee_blEc4Gq39_sx2Eo6HxSyo27BQ80DpSTj2AsRTFtKVWc5mDvt7CnQLPc8rMJvtqwtrhdNxrVC-FHgItRHsWQ7mTUUYOWo2AcBH3c',
-//     apisPeruId: 354
-//   },
-//   sedes: {
-//     andahuaylas: {
-//       direccion: {
-//         ubigueo: '030201',
-//         direccion: 'AV. PERU NRO. 236 (FRENTE Al PARQUE LAMPA DE ORO) APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
-//         codigoPais: 'PE',
-//         departamento: 'APURIMAC',
-//         provincia: 'ANDAHUAYLAS',
-//         distrito: 'ANDAHUAYLAS'
-//       }
-//     },
-//     abancay: {
-//       direccion: {
-//         ubigueo: '030101',
-//         direccion: 'AV.SEOANE NRO. 100 (PARQUE EL OLIVO) APURIMAC - ABANCAY - ABANCAY',
-//         codigoPais: 'PE',
-//         departamento: 'APURIMAC',
-//         provincia: 'ABANCAY',
-//         distrito: 'ABANCAY'
-//       }
-//     }
-//   }
-// };
 
 
-
-const LISTA_SEDE = ['talavera'];
+const LISTA_SEDE = ['sanjeronimo'];
 // const LISTA_SEDE = ['andahuaylas'];
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
