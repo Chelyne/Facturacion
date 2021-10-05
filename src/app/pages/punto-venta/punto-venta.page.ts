@@ -293,8 +293,9 @@ export class PuntoVentaPage implements OnInit {
       if (this.hayProductosVentaCero()) {
         this.servGlobal.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
       } else {
-        this.listaDeVentas.push(this.CrearItemDeVentas());
-        console.log(this.listaDeVentas);
+        // CREO QUE SE DEBERIA BORRRAR LAS 2 LINEAS
+        // this.listaDeVentas.push(this.CrearItemDeVentas());
+        // console.log(this.listaDeVentas);
         this.modalReservaFiado(accion);
       }
     } else {

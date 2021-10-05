@@ -131,7 +131,11 @@
     </ion-grid>
   </ion-card>
   <ion-item lines="none" modle="ios" *ngIf="listaItemsDeVenta.length">
-    <ion-label class="ion-text-right" slot="end">S/. {{importeTotalPagar}}</ion-label>
+    <ion-label class="ion-text-right" slot="end">S/. {{importeTotalPagar.toFixed(2)}}</ion-label>
+    <ion-button slot="end" title="RESERVAR productos de la lista de venta" [disabled]="listaItemsDeVenta.length===0" (click)="reservarFiar('reservar')" color="primary" size="lg">
+      <ion-icon color="light" name="hourglass-outline"></ion-icon>
+      <ion-label color="light">Reservar</ion-label>
+    </ion-button>
     <ion-button color="success" slot="end" (click)="irPagar()" size="lg">
       <ion-icon name="document-outline"></ion-icon> &nbsp;
       <ion-label>Generar Venta</ion-label>

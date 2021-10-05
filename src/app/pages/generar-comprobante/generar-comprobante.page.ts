@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController, PopoverController } from '@ionic/angular';
+import { MenuController, PopoverController, ModalController } from '@ionic/angular';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { GlobalService } from '../../global/global.service';
 import { ItemDeVentaInterface } from 'src/app/models/venta/item-de-venta';
@@ -9,6 +9,7 @@ import { DataBaseService } from '../../services/data-base.service';
 import { Router } from '@angular/router';
 import { ConfirmarVentaService } from '../../services/confirmar-venta.service';
 import { VentaInterface } from 'src/app/models/venta/venta';
+import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @Component({
   selector: 'app-generar-comprobante',
@@ -28,7 +29,8 @@ export class GenerarComprobantePage implements OnInit {
     private dataApi: DataBaseService,
     private storage: StorageService,
     private router: Router,
-    private confirmarVentaServ: ConfirmarVentaService
+    private confirmarVentaServ: ConfirmarVentaService,
+    private modalCtlr: ModalController
   ) {
     this.menuCtrl.enable(true);
    }
@@ -166,5 +168,51 @@ export class GenerarComprobantePage implements OnInit {
       this.cliente = data.cliente;
     }
   }
+  hayProductosVentaCero() {
+    for (const item of this.listaItemsDeVenta) {
+      if (item.totalxprod === 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+    // RESERVAR
+    reservarFiar(accion: string){
+      if (!this.cajaChica) {
+        this.globalServ.presentToast('Por favor aperture su caja chica', {color: 'danger'});
+        return;
+      }
+      if (this.cliente) {
+        if (this.hayProductosVentaCero()) {
+          this.globalServ.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
+        } else {
+          // this.listaDeVentas.push(this.CrearItemDeVentas());
+          // console.log(this.listaDeVentas);
+          this.modalReservaFiado(accion);
+        }
+      } else {
+        this.globalServ.presentToast('Selecione un cliente', {color: 'danger'});
+      }
+    }
+
+    async modalReservaFiado(accion: string){
+      const modal =  await this.modalCtlr.create({
+        component: ModalReservaFiadoPage,
+        componentProps: {
+          dataModal: {
+            evento: accion,
+            cliente: this.cliente,
+            productos: this.listaItemsDeVenta
+          }
+        }
+      });
+      await modal.present();
+      const {data} = await modal.onWillDismiss();
+      if (data && data.data === true) {
+        this.listaItemsDeVenta = [];
+        this.cliente = null;
+        this.importeTotalPagar = 0;
+      }
+    }
 
 }
