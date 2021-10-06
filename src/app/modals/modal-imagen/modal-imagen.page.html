@@ -1,0 +1,19 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="translucent">
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">
+        <ion-icon color="light" slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="imagenes">
+<ion-slides #slideFotos class="imgProducto" *ngIf="mostrar" [options]="sliderOpt" zoom>
+  <ion-slide *ngFor="let imagen of imagenes">
+    <img [src]="imagen">
+  </ion-slide>
+</ion-slides>
+</ion-content>
+<ion-footer>
+  <ion-toolbar color="translucent"></ion-toolbar>
+</ion-footer>

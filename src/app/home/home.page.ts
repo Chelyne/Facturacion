@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MenuController} from '@ionic/angular';
 import { Router } from '@angular/router';
 import { StorageService } from '../services/storage.service';
@@ -15,7 +15,7 @@ import { CategoriasService } from '../services/categorias.service';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
 })
-export class HomePage implements OnInit {
+export class HomePage {
   logo = GENERAL_CONFIG.datosEmpresa.logo;
   sede = this.storage.datosAdmi ? this.storage.datosAdmi.sede : '';
   Datos = [
@@ -36,14 +36,8 @@ export class HomePage implements OnInit {
               private exportar: ExportarPDFService,
               private categorias: CategoriasService) {
     this.menuCtrl.enable(true);
-    this.sede = this.storage.datosAdmi.sede;
   }
-  ngOnInit(){
-    // if (isNullOrUndefined(this.storage.datosAdmi)) {
-    //   this.authSrvc.logOut();
 
-    // }
-  }
   categoriaPage(categoria: string) {
     switch (categoria) {
       case 'dashboard':
@@ -59,12 +53,12 @@ export class HomePage implements OnInit {
 
   // FUNCIONES PARA USAR RARAS VECES
 
-  // getAll() {
-  //   this.dataApi.obtenerListaProductosTodos('abancay').subscribe(todos => {
-  //     console.log(todos);
-  //     this.todosProductos = todos;
-  //   });
-  // }
+  getAll() {
+    this.dataApi.obtenerListaProductosTodos('andahuaylas').subscribe(todos => {
+      console.log(todos);
+      this.todosProductos = todos;
+    });
+  }
 
   // SUBIRARRAY() {
   //   let contador = 0;
@@ -80,26 +74,36 @@ export class HomePage implements OnInit {
   //   });
   // }
 
-  // ActualizarUrlProductos() {
-  //   let contador = 0;
-  //   this.todosProductos.forEach(element => {
-  //     console.log(element);
-  //     // tslint:disable-next-line:prefer-const
-  //     let storageRef = this.firebaseStorage.storage.ref();
-  //     // tslint:disable-next-line:prefer-const
-  //     let imageRef = storageRef.child('productos/' + element.id + '.jpg');
-  //     console.log('REF: ', imageRef);
-  //     imageRef.getDownloadURL().then((url) => {
-  //       console.log(url);
-  //       this.dataApi.actualizarUrlFoto('abancay', element.id, url).then(() => {
-  //         console.log(contador, 'Actualizado foto de ', element.nombre);
-  //         contador++;
-  //       });
-  //     }).catch(err => {
-  //       console.log('error: ', err);
-  //     });
-  //   });
-  // }
+  ActualizarUrlProductos() {
+    let contador = 0;
+    this.todosProductos.forEach(element => {
+      console.log(element);
+      // tslint:disable-next-line:prefer-const
+      let storageRef = this.firebaseStorage.storage.ref();
+      // tslint:disable-next-line:prefer-const
+      let imageRef = storageRef.child('productos/' + element.nombre + '.jpg');
+      console.log('REF: ', imageRef);
+      imageRef.getDownloadURL().then((url) => {
+        console.log(url);
+        this.dataApi.actualizarUrlFoto('andahuaylas', element.id, url).then(() => {
+          console.log(contador, 'Actualizado foto de ', element.nombre);
+          contador++;
+        });
+      }).catch(err => {
+        console.log('error: ', err);
+      });
+    });
+  }
+
+  ActualizarSede() {
+    let contador = 0;
+    this.todosProductos.forEach(element => {
+      this.dataApi.actualizarSede('andahuaylas', element.id).then(() => {
+        console.log(contador, 'Actualizado sede ', element.nombre);
+        contador++;
+      });
+    });
+  }
 
   // consultar(nombre) {
   //   const consulta = this.afs.collection('sedes').doc('talavera').collection('productos', ref => ref.where('nombre', '==', nombre)

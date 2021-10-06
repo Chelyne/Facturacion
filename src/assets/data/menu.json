@@ -18,6 +18,11 @@
                 "icon": "receipt-outline",
                 "name": "Caja chica POS",
                 "redirecTo": "/caja-chica"
+            },
+            {
+                "icon": "document-text-outline",
+                "name": "Generar comprobante",
+                "redirecTo": "/generar-comprobante"
             }
         ]
     },
@@ -51,6 +56,16 @@
                 "icon": "document-text-outline",
                 "name": "Lista de ventas",
                 "redirecTo": "/lista-de-ventas"
+            },
+            {
+                "icon": "bag-handle-outline",
+                "name": "Ventas Reservadas",
+                "redirecTo": "/reservados"
+            },
+            {
+                "icon": "bag-handle-outline",
+                "name": "Cuentas por cobrar",
+                "redirecTo": "/cobrar"
             }
         ]
     },

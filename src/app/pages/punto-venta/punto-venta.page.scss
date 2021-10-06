@@ -75,14 +75,6 @@
   }
 }
 
-ion-segment::-webkit-scrollbar {
-  // width: 5px;
-  height: 10px;
-}
-ion-segment::-webkit-scrollbar-thumb {
-  background: var(--ion-color-primary);
-  border-radius: 10px;
-}
 .gridPrincipal {
     height: 100%;
     padding: 0px;
@@ -137,6 +129,19 @@ ion-card:hover {
         color: var(--ion-color-light);
       }
     }
+    // img {
+    //   height: 100%;
+    //   width: 100%;
+    //   object-fit: cover;
+    // }
+    // ion-label {
+    //   height: 20%;
+    //   font-size: 2vh;
+    // }
+  }
+
+  ion-card:hover {
+    transform: (scale(1.02));
   }
 
   ion-card:hover {
@@ -292,7 +297,7 @@ ion-card:hover {
   padding: 0px;
   margin: 0px;
   .headerItems {
-    text-align: center;
+    // text-align: center;
     background-color: var(--ion-color-primary);
     color: var(--ion-color-light);
     font-size: 14px;
@@ -300,4 +305,11 @@ ion-card:hover {
   .contentItems {
     padding: 2px;
   }
+}
+
+.separadorExtra {
+  border:         none;
+  border-left:    2px solid hsla(200, 10%, 50%,100);
+  height:         20px;
+  // width:          2px;
 }

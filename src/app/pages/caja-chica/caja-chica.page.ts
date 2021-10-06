@@ -71,6 +71,7 @@ export class CajaChicaPage implements OnInit {
     this.menuCtrl.enable(true);
   }
   listaCajaChicaSede(sede: string){
+    console.log(this.sede);
     this.dataApi.obtenerListaCajaChica(sede).subscribe(data => {
       if (data.length) {
         this.listaCajaChica = data;
@@ -84,8 +85,13 @@ export class CajaChicaPage implements OnInit {
 
   convertirFecha(lista) {
     lista.forEach(element => {
-      element.FechaConsulta = new Date(moment.unix(element.FechaApertura.seconds).format('D MMM YYYY H:mm'));
-      element.FechaConsulta = formatDate(element.FechaConsulta, 'dd-MM-yyyy', 'en');
+      if (element.FechaConsulta) {
+        console.log('usa fecha consulta', element.FechaConsulta);
+      }else{
+        element.FechaConsulta = new Date(moment.unix(element.FechaApertura.seconds).format('D MMM YYYY H:mm'));
+        element.FechaConsulta = formatDate(element.FechaConsulta, 'dd-MM-yyyy', 'en');
+
+      }
       element.FechaApertura = new Date(moment.unix(element.FechaApertura.seconds).format('D MMM YYYY H:mm'));
       element.FechaApertura = this.datePipe.transform(element.FechaApertura, 'short');
       if (element.FechaCierre ) {
@@ -106,7 +112,6 @@ export class CajaChicaPage implements OnInit {
       // await this.ReporteProductosVendedorDia( datos, 'pdf');
       await this.ReportePuntoVenta(datos);
       datos.saldoFinal = this.totalEnCaja;
-      this.loading.dismiss();
     }
     const modal = await this.modalController.create({
       component: AbrirCerrarCajaPage,
@@ -188,7 +193,11 @@ export class CajaChicaPage implements OnInit {
   async ReportePDFDiaIngresoEgreso(){
     await this.presentLoading('Consultando... Por Favor espere');
     const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
-    this.reportesservice.ReportePDFDiaIngresoEgreso(dia).then(() => {this.loading.dismiss(); });
+    this.reportesservice.ReportePDFDiaIngresoEgreso(dia);
+  }
+  ReporteVendedorDiaIngresoEgreso(){
+    const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+    this.reportesservice.ReportePDFDiaIngresoEgresoVendedor(dia, this.dniAdmi, this.storage.datosAdmi.nombre);
   }
   // ------------FIN  REPORTE INGRESO EGRESO GENERAL CAJA CHICA------------
   // ------------INICIO REPORTE  GENERAL ------------
@@ -211,8 +220,8 @@ export class CajaChicaPage implements OnInit {
     if (data) {
       await this.presentLoading('consultando Datos...');
       switch (data.action) {
-        case 'a4': console.log('a4'); this.reportesservice.ReporteVentaDiaGeneralPDF(dia).then(() => this.loading.dismiss()); break;
-        case 'ticked': console.log('ticked'); this.reportesservice.ReporteTiket(dia).then(() => this.loading.dismiss()); break;
+        case 'a4': console.log('a4'); this.reportesservice.ReporteVentaDiaGeneralPDF(dia); break;
+        case 'ticked': console.log('ticked'); this.reportesservice.ReporteTiket(dia); break;
       }
     }
   }
@@ -276,6 +285,15 @@ export class CajaChicaPage implements OnInit {
           startY: false,
           theme: 'grid',
         });
+        // tslint:disable-next-line:max-line-length
+        if (!isNullOrUndefined(data.DatosIngresosEgresos.formatoMostrarIngresosEgresos) || !data.DatosIngresosEgresos.formatoMostrarIngresosEgresos.length){
+          doc.autoTable({
+            head: [['#', 'Descripción', 'Comprobante', 'Monto']],
+            body: data.DatosIngresosEgresos.formatoMostrarIngresosEgresos,
+            startY: false,
+            theme: 'grid',
+          });
+        }
       }
       window.open(doc.output('bloburl').toString(), '_blank');
       // doc.save('reporte Punto de Venta ' + formatDate(new Date(), 'dd-MM-yyyy', 'en') + '.pdf');
@@ -468,11 +486,17 @@ export class CajaChicaPage implements OnInit {
         return (juntos);
 
       } else {
+        productosArray = [];
+        console.log('lista de ventas', listaVentas, 'productos array', productosArray);
         for (const venta of listaVentas) {
           if (venta.estadoVenta !== 'anulado'){
             await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
               const produtosformteados: any[] = [];
               for (const producto of productoVenta) {
+                console.log(producto.nombre, venta.porCobrar);
+                producto.producto.nombre = venta.porCobrar ? producto.producto.nombre + ' * (por cobrar)' : producto.producto.nombre;
+                // tslint:disable-next-line:max-line-length
+                producto.producto.nombre = venta.canjeComprobante ? producto.producto.nombre + ' * (comprobante Canjeado)' : producto.producto.nombre;
                 produtosformteados.push({
                   serieComprobante: venta.serieComprobante + '-'  + venta.numeroComprobante, ... producto
                 });
@@ -782,11 +806,6 @@ export class CajaChicaPage implements OnInit {
     });
   }
   // ------------FIN REPORTE TARJETAS------------
-  // ------------INICIO REPORTE INGRESOS EGRESOS POR VENDEDOR------------
-  ReporteVendedorDiaIngresoEgreso(){
-    const dia = formatDate(new Date(), 'dd-MM-yyyy', 'en');
-    this.reportesservice.ReportePDFDiaIngresoEgresoVendedor(dia, this.dniAdmi, this.storage.datosAdmi.nombre);
-  }
   // ------------FIN REPORTE INGRESOS EGRESOS POR VENDEDOR------------
 
   convertirMayuscula(letra: string) {

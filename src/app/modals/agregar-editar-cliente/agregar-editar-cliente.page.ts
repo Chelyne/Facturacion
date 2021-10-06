@@ -28,6 +28,7 @@ export class AgregarEditarClientePage implements OnInit {
 
   consultando: boolean;
   encontrado: boolean;
+  lenghtNumDoc = 8;
 
   constructor(
     private modalCtlr: ModalController,
@@ -58,10 +59,11 @@ export class AgregarEditarClientePage implements OnInit {
     return new FormGroup({
       nombre: new FormControl('', [Validators.required, Validators.minLength(3)]),
       tipoDoc: new FormControl('dni', [Validators.required]),
-      numDoc: new FormControl('', [Validators.required, Validators.minLength(8), Validators.maxLength(11)]),
+      numDoc: new FormControl('', [Validators.required]),
       celular: new FormControl('', [Validators.minLength(9), Validators.maxLength(9)]),
       direccion: new FormControl('', [Validators.minLength(3)]),
-      email: new FormControl('', [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)])
+      email: new FormControl('', [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)]),
+      fechaRegistro: new FormControl(new Date())
     });
   }
 
@@ -85,14 +87,16 @@ export class AgregarEditarClientePage implements OnInit {
 
   resetearTypoDocumento() {
     const typeDoc = this.clienteModalForm.value.tipoDoc;
-    if (typeDoc === 'ruc') {
+    if (typeDoc === 'ruc'){
+      // this.lenghtNumDoc = 11; // activar si no limita el length
       this.clienteModalForm.setControl(
         'numDoc',
         new FormControl('', [Validators.required, Validators.minLength(11), Validators.maxLength(11)])
       );
 
       this.typoDocumento = 'ruc';
-    } else if (typeDoc === 'dni') {
+    } else if (typeDoc === 'dni'){
+      // this.lenghtNumDoc = 8; // activar si no limita el length
       this.clienteModalForm.setControl(
         'numDoc',
         new FormControl('', [Validators.required, Validators.minLength(8), Validators.maxLength(8)])

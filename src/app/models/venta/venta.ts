@@ -18,9 +18,12 @@ export interface VentaInterface {
     cdrStatus?: string; // ? NOTE: Este item esta en el cdr ya no se usa
     cdr?: CDRInterface;
     bolsa?: boolean;
+    porCobrar?: boolean;
+    canjeComprobante?: boolean;
     cantidadBolsa?: number;
     tipoPago?: string;
     totalPagarVenta?: number; /** importe obtenido en la venta */
+    totalSinAdelanto?: number; /** cundo pagan una venta reservada */
     descuentoVenta?: number; /** diferencia MontoNeto - totalPagarVenta */
     montoNeto?: number; /** Sumatoria de totales de items de venta */
     igv?: number; /** totalPagarVenta - montoBase */
@@ -31,6 +34,8 @@ export interface VentaInterface {
     // fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
     cdrAnulado?: CDRAnuladoInteface;
     idCajaChica?: string;
+    extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
+    generado?: boolean;
 }
 
 export interface CDRAnuladoInteface {

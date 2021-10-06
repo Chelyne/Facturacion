@@ -146,7 +146,6 @@ const routes: Routes = [
   {
     path: 'buscar',
     loadChildren: () => import('./pages/buscar/buscar.module').then( m => m.BuscarPageModule),
-    // canActivate: [AuthGuard]
   },
   {
     path: 'reporte-ventas',
@@ -174,11 +173,19 @@ const routes: Routes = [
     path: 'print/:sede/:fecha/:id',
     loadChildren: () => import('./pages/print/print.module').then( m => m.PrintPageModule)
   },
-  // {
-  //   path: 'agregar-editar-producto',
-  // tslint:disable-next-line: max-line-length
-  //   loadChildren: () => import('./modals/agregar-editar-producto/agregar-editar-producto.module').then( m => m.AgregarEditarProductoPageModule)
-  // },
+  {
+    path: 'reservados',
+    loadChildren: () => import('./pages/reservados/reservados.module').then( m => m.ReservadosPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'cobrar',
+    loadChildren: () => import('./pages/cobrar/cobrar.module').then( m => m.CobrarPageModule)
+  },
+  {
+    path: 'generar-comprobante',
+    loadChildren: () => import('./pages/generar-comprobante/generar-comprobante.module').then( m => m.GenerarComprobantePageModule)
+  },
 ];
 
 @NgModule({

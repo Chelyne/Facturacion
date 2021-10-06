@@ -1,0 +1,14 @@
+ion-content{
+    --background: transparent;
+}
+.imgProducto {
+    height: 100%;
+    ion-slide{
+        .img {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+        }
+    }
+}

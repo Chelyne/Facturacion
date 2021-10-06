@@ -6,11 +6,13 @@ import { CajaChicaInterface } from '../../models/CajaChica';
 import { isNullOrUndefined } from 'util';
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-abrir-cerrar-caja',
   templateUrl: './abrir-cerrar-caja.page.html',
   styleUrls: ['./abrir-cerrar-caja.page.scss'],
+  providers: [DatePipe]
 })
 export class AbrirCerrarCajaPage implements OnInit {
   @Input() modo: string;
@@ -21,13 +23,13 @@ export class AbrirCerrarCajaPage implements OnInit {
   listaUsuarios;
   sede = this.storage.datosAdmi.sede;
   loading;
-
   constructor(
     private dataApi: DataBaseService,
     private globalSrv: GlobalService,
     private modalCrl: ModalController,
     public storage: StorageService,
-    private loadingController: LoadingController
+    private datePipe: DatePipe,
+    private loadingController: LoadingController,
   ) {
     this.abrirCajaChicaForm = this.guardarCajaChicaFormGroup();
     this.CerrarCajaChicaForm =  this.createFormGroupCerrarCajaChica();
@@ -61,8 +63,8 @@ export class AbrirCerrarCajaPage implements OnInit {
       this.abrirCajaChicaForm.addControl('dniUsuario' , new FormControl( this.storage.datosAdmi.dni, [Validators.required]));
     });
   }
-  abrirCajachica(){
-    this.presentLoading('Guardando datos...');
+  async abrirCajachica(){
+    await this.presentLoading('Aperturando...');
     let nombreVend ;
     console.log('guardar caja', this.abrirCajaChicaForm.value);
     for (const datos of this.listaUsuarios) {
@@ -78,27 +80,26 @@ export class AbrirCerrarCajaPage implements OnInit {
       saldoFinal: 0,
       FechaApertura: new Date(),
       estado: 'Aperturado',
-      sede: this.sede
+      sede: this.sede,
+      FechaConsulta: this.datePipe.transform( new Date() , 'dd-MM-yyyy')
     };
     console.log('datos a guardar', cajaApertura);
-    this.dataApi.validarCajaChicaVendedor('Aperturado', this.abrirCajaChicaForm.value.dniUsuario).then(snapshot => {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.abrirCajaChicaForm.value.dniUsuario).then(async snapshot => {
       if (!snapshot.length) {
         console.log('deja ingresar');
-        this.GuardarDatosCajaChica(cajaApertura).then(() =>  this.loading.dismiss());
-
-
-      } else {
+        await this.GuardarDatosCajaChica(cajaApertura);
         this.loading.dismiss();
+      } else {
         console.log('no deja entrar', snapshot);
         // tslint:disable-next-line:max-line-length
         this.globalSrv.presentToast('No se pudo crear Caja Chica.Por favor cierre Caja Chica para el usuario: ' + cajaApertura.nombreVendedor, {color: 'warning', position: 'top', icon: 'alert-circle-outline'});
-
+        this.loading.dismiss();
       }
     });
   }
 
-  GuardarDatosCajaChica(caja: any){
-    return this.dataApi.guardarCajaChica(caja).then( () => {
+  async GuardarDatosCajaChica(caja: any){
+    await this.dataApi.guardarCajaChica(caja).then( () => {
       this.cerrarModal();
       this.globalSrv.presentToast('Caja Chica guardado correctamente.',
                                   {color: 'success', icon: 'checkmark-circle-outline', position: 'top'});
@@ -111,7 +112,8 @@ export class AbrirCerrarCajaPage implements OnInit {
 
   guardarCajaChicaFormGroup() {
     return new FormGroup({
-      montoInicial: new FormControl(isNullOrUndefined(this.datosCaja) ? '' : this.datosCaja.saldoInicial , [Validators.required]),
+      // tslint:disable-next-line:max-line-length
+      montoInicial: new FormControl(isNullOrUndefined(this.datosCaja) ? '' : this.datosCaja.saldoInicial , [Validators.required, Validators.min(0)]),
     });
   }
 
@@ -142,7 +144,7 @@ export class AbrirCerrarCajaPage implements OnInit {
 
   createFormGroupCajaChicaEdit() {
     return new FormGroup({
-      montoInicialEdit: new FormControl(this.datosCaja ? this.datosCaja.saldoInicial : '', [Validators.required]),
+      montoInicialEdit: new FormControl(this.datosCaja ? this.datosCaja.saldoInicial : '', [Validators.required, Validators.min(0)]),
       dniUsuarioEdit: new FormControl(  this.datosCaja ? this.datosCaja.dniVendedor : '', [Validators.required]),
     });
   }
@@ -150,7 +152,8 @@ export class AbrirCerrarCajaPage implements OnInit {
   get montoInicialEdit() { return this.cajaChicaEditForm.get('montoInicialEdit'); }
   get dniUsuarioEdit() { return this.cajaChicaEditForm.get('dniUsuarioEdit'); }
 
-  CerrarCaja(){
+  async CerrarCaja(){
+    await this.presentLoading('Cerrando...');
     const cajaCierre = {
       saldoFinal: this.CerrarCajaChicaForm.value.montoFinal,
       FechaCierre: new Date(),
@@ -181,11 +184,11 @@ export class AbrirCerrarCajaPage implements OnInit {
     console.log('cerrado modal.....');
     this.modalCrl.dismiss();
   }
+
   async presentLoading(mensaje: string) {
     this.loading = await this.loadingController.create({
       cssClass: 'my-custom-class',
       message: mensaje,
-      // duration: 5000
     });
     await this.loading.present();
   }

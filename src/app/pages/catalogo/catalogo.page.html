@@ -9,7 +9,6 @@
 </ion-header>
 
 <ion-content>
-
   <ion-card mode="ios">
     <ion-card-content>
       <ion-item lines="none">
@@ -88,42 +87,10 @@
             <ion-toggle slot="end" (ionChange)="verPorStock($event)" color="primary"></ion-toggle>
             <ion-label>Ordenar por Stock</ion-label>
           </ion-item>
-          <ion-card-content>
-            <ion-item>
-              <ion-searchbar (ionClear)="limpiarBuscador()" (ionChange)="Search($event)" #search placeholder="Buscar"
-                inputmode="text" debounce="1000" animated="true" mode="ios">
-              </ion-searchbar>
-            </ion-item>
-            <ion-list>
-              <ion-item *ngFor="let prod of listaDeProductos; let i = index">
-                <ion-avatar slot="start">
-                  <img *ngIf="prod.img" src="{{prod.img}}" alt="">
-                  <img *ngIf="!prod.img" src="../../../assets/img/producto_default.png" alt="">
-                </ion-avatar>
-                <ion-label>
-                  <ion-grid>
-                    <ion-row>
-                      <ion-col>
-                        <ion-label class="ion-text-wrap">{{prod.nombre | titlecase}}</ion-label>
-                      </ion-col>
-                    </ion-row>
-                    <ion-row>
-                      <ion-col>
-                        <h3>{{prod.cantidad}} {{prod.medida}}</h3>
-                        <h3><b>Stock: {{prod.cantStock}}</b></h3>
-                      </ion-col>
-                      <ion-col
-                        style=" display: flex; justify-content: center; align-content: center; align-items: center;">
-                        <h2 class="precio">S/. {{prod.precio | number:
-                          '1.2'}}</h2>
-                      </ion-col>
-                    </ion-row>
-                  </ion-grid>
-                </ion-label>
-                <ion-buttons slot="end">
-                  <ion-button (click)="presentModalEditar(prod)">
-                    <ion-icon slot="icon-only" color="success" name="create-outline"></ion-icon>
-                  </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card> -->
 
                   <ion-button (click)="alertEliminarProducto(prod)">
                     <ion-icon slot="icon-only" color="danger" name="trash-outline"></ion-icon>

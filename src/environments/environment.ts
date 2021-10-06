@@ -44,6 +44,19 @@ export const environment = {
 //   }
 // };
 
+// FACTURACION MUEBLES ALVA
+// export const environment = {
+//   production: false,
+//   firebaseConfig: {
+//     apiKey: 'AIzaSyCqWqBph8V79hXnIP0xbUn6K2z6AJGTSJo',
+//     authDomain: 'facturacionmueblesalva.firebaseapp.com',
+//     projectId: 'facturacionmueblesalva',
+//     storageBucket: 'facturacionmueblesalva.appspot.com',
+//     messagingSenderId: '853164703525',
+//     appId: '1:853164703525:web:1f4f7de45dbaa39f4324cc'
+//   }
+// };
+
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

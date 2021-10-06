@@ -87,7 +87,7 @@
             <ion-col>
               <ion-item lines="none">
                 <ion-label color="primary" position="stacked">Medida (*)</ion-label>
-                <ion-select class="custom-options" interface="popover" formControlName="medida" placeholder="medida"
+                <ion-select [interfaceOptions]="{cssClass: 'ionSelects'}" class="custom-options" interface="popover" formControlName="medida" placeholder="medida"  
                   value="{{dataProducto.medida}}"  cancelText="Cancelar" okText="Aceptar" mode="ios">
                   <ion-select-option *ngFor="let med of medidas" [value]="med.nombre">{{med.tag | titlecase}}</ion-select-option>
                 </ion-select>
@@ -188,7 +188,7 @@
               </ion-button>
             </ion-buttons>
           </ion-item-divider>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <!-- <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="stacked">Fecha de vencimiento:</ion-label>
               <ion-input type="date" formControlName="fechaDeVencimiento" class="form-control"
@@ -199,6 +199,46 @@
               <div class="mensajeError" *ngIf="  fechaDeVencimiento.errors.required">
                 Ingrese fecha de vencimiento
               </div>
+            </div>
+          </ion-col> -->
+          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+            <ion-item lines="none">
+              <ion-label color="primary" position="floating">Descripción</ion-label>
+              <ion-textarea formControlName="descripcionProducto" placeholder="Ingrese una descripción del producto...">
+              </ion-textarea>
+            </ion-item>
+          </ion-col>
+        </ion-col>
+        <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
+          <ion-item-divider>Datos extra
+            <ion-buttons slot="end">
+              <ion-button>
+                <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item-divider>
+          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+            <div formGroupName="caracteristicas">
+            <ion-row>
+                <ion-col>
+                  <ion-item class="caracteristicas" lines="none">
+                    <ion-label color="primary" position="floating">Largo</ion-label>
+                    <ion-input maxLength="35" formControlName="largo" name="largo" class="marca" placeholder="Largo"></ion-input>
+                  </ion-item>
+                </ion-col>
+                <ion-col>
+                  <ion-item class="caracteristicas" lines="none">
+                    <ion-label color="primary" position="floating">Altura</ion-label>
+                    <ion-input maxLength="35" formControlName="altura" name="altura" class="marca" placeholder="Altura"></ion-input>
+                  </ion-item>
+                </ion-col>
+                <ion-col>
+                  <ion-item class="caracteristicas" lines="none">
+                    <ion-label color="primary" position="floating">Profundidad</ion-label>
+                    <ion-input maxLength="35" formControlName="profundidad" name="profundidad" class="marca" placeholder="Profundidad"></ion-input>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
             </div>
           </ion-col>
           <ion-col>
@@ -216,23 +256,7 @@
               </div>
             </div>
           </ion-col>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
-            <ion-item lines="none">
-              <ion-label color="primary" position="floating">Descripción</ion-label>
-              <ion-textarea formControlName="descripcionProducto" placeholder="Ingrese una descripción del producto...">
-              </ion-textarea>
-            </ion-item>
-          </ion-col>
-        </ion-col>
-        <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
-          <ion-item-divider>Variantes del producto
-            <ion-buttons slot="end">
-              <ion-button>
-                <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
-              </ion-button>
-            </ion-buttons>
-          </ion-item-divider>
-          <ion-col>
+          <!-- <ion-col>
             <ion-row>
               <ion-col size="3.5">
                 <ion-item lines="none">
@@ -280,7 +304,7 @@
                 </ion-row>
               </ion-col>
             </ion-row>
-          </ion-col>
+          </ion-col> -->
         </ion-col>
       </ion-row>
     </ion-grid>

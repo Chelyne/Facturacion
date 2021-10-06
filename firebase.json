@@ -1,6 +1,10 @@
 {
   "hosting": {
+<<<<<<< HEAD
     "site": "facturaciontooby",
+=======
+    "site": "facturacionmueblesalva",
+>>>>>>> 5976000def3d20e4875a84307a67fc638dfe5356
     "public": "www",
     "ignore": [
       "firebase.json",

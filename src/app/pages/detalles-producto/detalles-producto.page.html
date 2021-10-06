@@ -15,7 +15,7 @@
   <!-- [style.background-color]="colorFondo" -->
   <div class="datos" *ngIf="sinDatos===false">
     <div class="fotoProducto">
-      <img *ngIf="dataProducto.img" src="{{dataProducto.img}}" alt="foto de {{dataProducto.nombre}}">
+      <img *ngIf="dataProducto.img" (click)="zoomImagen(dataProducto.img)" src="{{dataProducto.img}}" alt="foto de {{dataProducto.nombre}}">
       <img *ngIf="!dataProducto.img" src="../../../assets/img/producto_default.png" alt="">
     </div>
     <!-- <div class="badge">
@@ -30,8 +30,11 @@
           </ion-button>
         </ion-buttons> -->
       </ion-item>
-      <div class="cantidad">
-        <span>{{dataProducto.cantidad}} {{dataProducto.medida}}</span>
+      <div class="cantidad" *ngIf="dataProducto.caracteristicas">
+        <!-- <span>{{dataProducto.cantidad}} {{dataProducto.medida}}</span> -->
+        <span><b>Altura: </b> {{dataProducto.caracteristicas.altura}}</span> &nbsp; &nbsp;
+        <span><b>Largo: </b> {{dataProducto.caracteristicas.largo}}</span> &nbsp; &nbsp;
+        <span><b>Profundidad: </b> {{dataProducto.caracteristicas.profundidad}}</span>
       </div>
       <ion-item class="precio" lines="none" *ngIf="dataProducto.precio">
         <ion-label class="precio"><span>S/.</span> {{dataProducto.precio | number: '1.2'}}</ion-label>

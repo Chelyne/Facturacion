@@ -7,6 +7,7 @@ import { PoppoverEditarComponent } from '../../components/poppover-editar/poppov
 import { EditarProductoPage } from '../../modals/editar-producto/editar-producto.page';
 import { DbDataService } from '../../services/db-data.service';
 import { DataBaseService } from '../../services/data-base.service';
+import { ModalImagenPage } from '../../modals/modal-imagen/modal-imagen.page';
 
 @Component({
   selector: 'app-detalles-producto',
@@ -53,6 +54,18 @@ export class DetallesProductoPage implements OnInit {
         this.sinDatos = true;
       }
     });
+  }
+
+  async zoomImagen(img) {
+    const modal = await this.modalController.create({
+      component: ModalImagenPage,
+      cssClass: 'modal-imagen',
+      componentProps: {
+        imagenes: [img],
+        // indice: this.numSlide
+      }
+    });
+    return await modal.present();
   }
 
   async presentToast(mensaje: string) {

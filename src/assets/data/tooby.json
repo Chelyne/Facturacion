@@ -1,4 +1,5 @@
 [
+<<<<<<< HEAD
     {
         "codigo": "1",
         "nombre": "shampoo doky 400 ml",
@@ -4096,4 +4097,206 @@
         "medida": "unidad",
         "categoria": "petshop"
     }
+=======
+    [
+        {
+            "nombre": "escritorio estante",
+            "precio": "400.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "escritorio recto",
+            "precio": "390.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "escritorio general",
+            "precio": "800.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "escritorio para niños",
+            "precio": "250.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "escritorio en l",
+            "precio": "600.00",
+            "cantStock": "12",
+            "subCategoria": "escritorios",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "ropero puertas batientes",
+            "precio": "1020.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "ropero puerta corrediza",
+            "precio": "1500.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "ropero pequeño",
+            "precio": "850.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "ropero tocador",
+            "precio": "1300.00",
+            "cantStock": "12",
+            "subCategoria": "roperos",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "shyni silla",
+            "precio": "620.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "silla pequeña",
+            "precio": "400.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "silla alva",
+            "precio": "590.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "silla awora",
+            "precio": "585.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "silla toscana",
+            "precio": "550.00",
+            "cantStock": "12",
+            "subCategoria": "sillas",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "tocador 9 cajones y espejo",
+            "precio": "750.00",
+            "cantStock": "12",
+            "subCategoria": "tocadores",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "tocador simple",
+            "precio": "500.00",
+            "cantStock": "12",
+            "subCategoria": "tocadores",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "estante archivador",
+            "precio": "420.00",
+            "cantStock": "12",
+            "subCategoria": "estantes",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        },
+        {
+            "nombre": "estante diseño",
+            "precio": "450.00",
+            "cantStock": "12",
+            "subCategoria": "estantes",
+            "sede": "mercado",
+            "fechaRegistro": "Thursday, April 22, 2021",
+            "cantidad": "1",
+            "medida": "unidad",
+            "categoria": "muebles"
+        }
+    ]
+>>>>>>> 5976000def3d20e4875a84307a67fc638dfe5356
 ]

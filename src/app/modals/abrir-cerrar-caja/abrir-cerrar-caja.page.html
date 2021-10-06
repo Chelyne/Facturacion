@@ -28,6 +28,14 @@
           <ion-label position="floating" color="primary">Saldo Inicial</ion-label>
           <ion-input placeholder="Ingrese saldo inicial" type="number" formControlName="montoInicial"></ion-input>
         </ion-item>
+        <div class="alertDanger" *ngIf="montoInicial.invalid && (montoInicial.dirty || montoInicial.touched)">
+          <div class="mensajeError" *ngIf="montoInicial.errors.required">
+            *Debe ingresar el monto inicial
+          </div>
+          <div class="mensajeError" *ngIf="montoInicial.errors.min">
+            *El montoinicial debe ser numero positivo
+          </div>
+        </div>
       </form>
     </ion-card-content>
   </ion-card>
@@ -69,6 +77,14 @@
           <ion-label position="floating" color="primary">Saldo Inicial</ion-label>
           <ion-input placeholder="Ingrese monto" type="number" formControlName="montoInicialEdit"></ion-input>
         </ion-item>
+        <div class="alertDanger" *ngIf="montoInicialEdit.invalid && (montoInicialEdit.dirty || montoInicialEdit.touched)">
+          <div class="mensajeError" *ngIf="montoInicialEdit.errors.required">
+            *Debe ingresar el monto inicial
+          </div>
+          <div class="mensajeError" *ngIf="montoInicialEdit.errors.min">
+            *El montoinicial debe ser numero positivo
+          </div>
+        </div>
       </form>
     </ion-card-content>
   </ion-card>

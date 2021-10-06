@@ -79,8 +79,8 @@
             </ion-col>
             <ion-col>
               <ion-item lines="none">
-                <ion-label color="primary" position="stacked">Unidad de medida (*)</ion-label>
-                <ion-select class="custom-options" interface="popover" formControlName="medida" placeholder="medida"
+                <ion-label color="primary" position="stacked">Medida (*)</ion-label>
+                <ion-select [interfaceOptions]="{cssClass: 'ionSelects'}" class="custom-options" interface="popover" formControlName="medida" placeholder="medida"
                   cancelText="Cancelar" okText="Aceptar" mode="ios">
                   <ion-select-option *ngFor="let med of medidas" [value]="med.nombre">{{med.tag | titlecase}}</ion-select-option>
                 </ion-select>
@@ -94,11 +94,11 @@
             <ion-col>
               <ion-item lines="none">
                 <ion-label color="primary" position="stacked">Categoria (*)</ion-label>
-                <ion-select class="custom-options" [value]="listaDeCategorias.length ? listaDeCategorias[0].categoria : 'no hay categorias'" interface="popover"
+                <ion-select [interfaceOptions]="{cssClass: 'ionSelects'}" class="custom-options" [value]="listaDeCategorias.length ? listaDeCategorias[0].categoria : 'no hay categorias'" interface="popover"
                   formControlName="subCategoria" placeholder="categorias" cancelText="Cancelar" okText="Aceptar"
                   mode="ios">
                   <ion-select-option *ngFor="let item of listaDeCategorias" [value]="item.categoria">
-                    {{item.categoria}}
+                    {{item.categoria | titlecase}}
                   </ion-select-option>
                 </ion-select>
               </ion-item>
@@ -173,7 +173,7 @@
               </ion-button>
             </ion-buttons>
           </ion-item-divider>
-          <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <!-- <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="stacked">Fecha de vencimiento:</ion-label>
               <ion-input type="date" formControlName="fechaDeVencimiento" class="form-control"></ion-input>
@@ -201,14 +201,56 @@
           </ion-col>
         </ion-col>
         <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
-          <ion-item-divider>Variantes del producto
+          <ion-item-divider>Datos extra
           <ion-buttons slot="end">
             <ion-button>
               <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
             </ion-button>
           </ion-buttons>
         </ion-item-divider>
-        <ion-col>
+        <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <div formGroupName="caracteristicas">
+          <ion-row>
+              <ion-col>
+                <ion-item class="caracteristicas" lines="none">
+                  <ion-label color="primary" position="floating">Largo</ion-label>
+                  <ion-input maxLength="35" formControlName="largo" name="largo" class="marca" placeholder="Largo"></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item class="caracteristicas" lines="none">
+                  <ion-label color="primary" position="floating">Altura</ion-label>
+                  <ion-input maxLength="35" formControlName="altura" name="altura" class="marca" placeholder="Altura"></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col>
+                <ion-item class="caracteristicas" lines="none">
+                  <ion-label color="primary" position="floating">Profundidad</ion-label>
+                  <ion-input maxLength="35" formControlName="profundidad" name="profundidad" class="marca" placeholder="Profundidad"></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </div>
+        </ion-col>
+        <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+          <ion-item lines="none">
+            <ion-label color="primary" position="floating">Ingrese la marca</ion-label>
+            <ion-input maxLength="35" formControlName="marca" class="marca" placeholder="Ingrese marca del producto">
+            </ion-input>
+          </ion-item>
+          <div class="alertDanger" *ngIf="marca.invalid && (marca.dirty || marca.touched)">
+            <div class="mensajeError" *ngIf="!!marca.errors.required">
+              Complete el marca
+            </div>
+            <div class="mensajeError" *ngIf="!!marca.errors.minlength">
+              El marca debe tener al menos 3 caracteres.
+            </div>
+            <div class="mensajeError" *ngIf="!!marca.errors.maxlength">
+              El marca debe tener máximo 35 caracteres.
+            </div>
+          </div>
+        </ion-col>
+        <!-- <ion-col>
           <ion-row>
             <ion-col size="3.5">
               <ion-item lines="none">
@@ -256,7 +298,7 @@
               </ion-row>
             </ion-col>
           </ion-row>
-        </ion-col>
+        </ion-col> -->
         </ion-col>
       </ion-row>
       <ion-row>

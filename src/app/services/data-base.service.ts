@@ -68,10 +68,10 @@ export class DataBaseService {
           if (resp === 'exito'){
             return 'exito';
           }else {
-            throw String('no se pudo incrementar la correlacion');
+            return String('no se pudo incrementar la correlacion');
           }
         }
-        throw String('fail');
+        return String('fail');
       }
     });
   }
@@ -108,14 +108,17 @@ export class DataBaseService {
           tipoComprobante: venta.tipoComprobante,
           serieComprobante: venta.serieComprobante,
           numeroComprobante: venta.numeroComprobante,
-          fechaEmision: new Date(),
+          fechaEmision: venta.fechaEmision ? venta.fechaEmision : new Date(),
           bolsa: venta.bolsa,
+          porCobrar: venta.porCobrar,
+          canjeComprobante: venta.canjeComprobante,
           cantidadBolsa: venta.cantidadBolsa,
           tipoPago: venta.tipoPago,
           estadoVenta: venta.estadoVenta,
           montoNeto: venta.montoNeto,
           descuentoVenta: venta.descuentoVenta,
           totalPagarVenta: venta.totalPagarVenta,
+          totalSinAdelanto: venta.totalSinAdelanto ? venta.totalSinAdelanto : null,
           igv: venta.igv,
           montoBase: venta.montoBase,
           montoPagado: venta.montoPagado,
@@ -320,6 +323,18 @@ export class DataBaseService {
     });
   }
 
+  guardarReservaFiado(newData: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados').ref.add(newData).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
+
 
   // ----------------------------------------------------------- */
   // ----------------------------------------------------------- */
@@ -363,7 +378,7 @@ export class DataBaseService {
 
   // CLIENTES
   obtenerListaDeClientes() {
-    return this.afs.collection('clientes') // ,  ref => ref.orderBy('fechaRegistro', 'desc'))
+    return this.afs.collection('clientes', ref => ref.orderBy('fechaRegistro', 'desc'))
     .snapshotChanges().pipe(map(changes => {
     const datos: ClienteInterface[] = [];
     changes.map((action: any) => {
@@ -529,6 +544,35 @@ export class DataBaseService {
       throw String ('fail');
     });
   }
+  obtenerCajasChicasDia(sede: string, fecha: string) {
+    return this.afs.collection('CajaChica').ref.where('FechaConsulta', '==' , fecha).where('sede', '==' , sede).get()
+    .then((querySnapshot) => {
+      const datos: any[] = [];
+      querySnapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las cajas chicas', err);
+      throw String ('fail');
+    });
+  }
+
+  obtenerVentasBoletasFacturasPorDia(sede: string, fecha: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
+    .collection('ventasDia').ref.where('tipoComprobante', '<', 'n. venta').get()
+    .then((querySnapshot) => {
+      const datos: any [] = [];
+      querySnapshot.forEach((doc) => {
+        // console.log(doc.id, ' => ', doc.data());
+        datos.push({...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las ventas', err);
+      throw String ('fail');
+    });
+  }
   // -----------------------CELINE------------------------------------ */
 
   obtenerListaProductosSinLIMITE(sede: string) {
@@ -549,7 +593,8 @@ export class DataBaseService {
   }
     // CAJA CHICA
     obtenerListaCajaChica(sede: string) {
-      return this.afs.collection('CajaChica', ref => ref.where('sede', '==', sede ).orderBy('FechaApertura', 'desc').limit(10) )
+      return this.afs.collection('CajaChica', ref =>
+      ref.where('sede', '==', sede ).orderBy('FechaApertura', 'desc').limit(10) )
       .snapshotChanges().pipe(map(changes => {
         const datos: any[] = [];
 
@@ -613,21 +658,7 @@ export class DataBaseService {
       throw String('fail');
     });
   }
-  obtenerVentasBoletasFacturasPorDia(sede: string, fecha: string) {
-    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-    .collection('ventasDia').ref.where('tipoComprobante', '<', 'n. venta').get()
-    .then((querySnapshot) => {
-      const datos: any [] = [];
-      querySnapshot.forEach((doc) => {
-        // console.log(doc.id, ' => ', doc.data());
-        datos.push({...doc.data(), id: doc.id});
-      });
-      return datos;
-    }).catch(err => {
-      console.log('no se pudo obtener las ventas', err);
-      throw String ('fail');
-    });
-  }
+
   obtenerVentasDiaTarjeta(sede: string, fecha: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
     .collection('ventasDia').ref.where('tipoPago', '==', 'tarjeta').get()
@@ -842,6 +873,80 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+
+  // obtenerReservasFiados(sede: string, tipo: 'reservar' | 'fiar') {
+  //   return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+  //   ref.where('evento', '==', tipo).orderBy('fecha', 'desc'))
+  //   .snapshotChanges().pipe(map(changes => {
+  //     const datos: any[] = [];
+  //     changes.map((action: any) => {
+  //       datos.push({
+  //         id: action.payload.doc.id,
+  //         ...action.payload.doc.data()
+  //       });
+  //     });
+  //     return datos;
+  //   }));
+  // }
+
+  obtenerReservasPagadosPendientes(sede: string, tipo: 'reservar', estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).orderBy('fecha', 'desc').limit(22))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
+  obtenerReservasAnulados(sede: string, tipo: 'reservar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(10))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
+  // obtenerListaPorCobrar(sede: string) {
+  //   return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('porCobrar', ref =>
+  //   ref.orderBy('fechaVenta', 'desc').limit(30))
+  //   .snapshotChanges().pipe(map(changes => {
+  //     const datos: any[] = [];
+  //     changes.map((action: any) => {
+  //       datos.push({
+  //         id: action.payload.doc.id,
+  //         ...action.payload.doc.data()
+  //       });
+  //     });
+  //     return datos;
+  //   }));
+  // }
+  obtenerListaPorCobrarPagadoPendiente(sede: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('porCobrar', ref =>
+    ref.where('pagado', '==', estado).orderBy('fechaVenta', 'desc').limit(25))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
   // ----------------------------------------------------------- */
 
 
@@ -1025,6 +1130,24 @@ export class DataBaseService {
     });
 
   }
+
+  // ACTUALIZAR Reserva Fiado a PAGADO
+  actualizarPagoReservaFiado(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+
+  // ACTUALIZAR PAGO POR COBRAR
+  actualizarPagoPorCobrar(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('porCobrar').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
   // -------------------------------LIBIO---------------------------- */
   async actualizarCompra(idCompra: string, datosCompra: CompraInterface, sede: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras').doc(idCompra).ref
@@ -1076,6 +1199,13 @@ export class DataBaseService {
     });
   }
 
+  actualizarSede(sede1: string, id: string) {
+    return this.afs.collection('sedes').doc(sede1).collection('productos').doc(id).update({sede: sede1}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+
   incrementarCorrelacionTypoDocumento(idSerie: string, sede: string, correlacionActual: number) {
 
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('serie')
@@ -1096,6 +1226,15 @@ export class DataBaseService {
     .doc(idProducto).ref.update({precioCompra: precioDeCompra})
     .then(() => 'exito').catch(err => {
       console.log('error', err);
+      throw String('fail');
+    });
+  }
+
+  // ACTUALIZAR ESTADO RESERVA
+  actualizarEstadoReserva(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({anulado: estado}).then(() => 'exito')
+    .catch(err => {
       throw String('fail');
     });
   }

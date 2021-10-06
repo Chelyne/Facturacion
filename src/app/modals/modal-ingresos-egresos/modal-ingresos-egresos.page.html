@@ -36,6 +36,9 @@
           <div class="mensajeError" *ngIf="monto.errors.pattern">
             *Ingrese formatato decimal: 00.00
           </div>
+          <div class="mensajeError" *ngIf="monto.errors.min">
+            *De ingresar un monto mayor a cero.
+          </div>
         </div>
       </form>
     </ion-card-content>

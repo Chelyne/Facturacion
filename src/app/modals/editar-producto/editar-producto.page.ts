@@ -28,9 +28,9 @@ export class EditarProductoPage implements OnInit {
   medidas = MEDIDAS;
 
   @Input() dataProducto: ProductoInterface;
-  listaDeCategorias: CategoriaInterface[] = [{categoria: 'accesorios'}];
   obsCategoria: any;
   listaDeVariantes: VariantesInterface[] = [];
+  listaDeCategorias: CategoriaInterface[] = [{categoria: 'escritorios'}];
 
   // processing: boolean;
   // uploadImage: string | ArrayBuffer;
@@ -63,6 +63,7 @@ export class EditarProductoPage implements OnInit {
   }
 
   ngOnInit() {
+    this.listaDeCategorias.push({categoria: this.dataProducto.subCategoria});
     this.updateForm = this.createFormGroup();
     // this.updateForm = this.createFormGroup();
     console.log(this.dataProducto);
@@ -77,7 +78,7 @@ export class EditarProductoPage implements OnInit {
   }
 
   ionViewWillEnter(){
-
+    // this.ObtenerCategorias(); en alva estaba aqui
   }
 
 
@@ -225,6 +226,11 @@ export class EditarProductoPage implements OnInit {
       categoria: new FormControl(),
       subCategoria: new FormControl(this.dataProducto.subCategoria, [Validators.required]),
       descripcionProducto: new FormControl(this.dataProducto.descripcionProducto),
+      caracteristicas: new FormGroup({
+        largo: new FormControl( this.dataProducto.caracteristicas ? this.dataProducto.caracteristicas.largo : ''),
+        altura: new FormControl(this.dataProducto.caracteristicas ? this.dataProducto.caracteristicas.altura : ''),
+        profundidad: new FormControl(this.dataProducto.caracteristicas ? this.dataProducto.caracteristicas.profundidad : ''),
+      })
     });
   }
 
@@ -271,6 +277,10 @@ export class EditarProductoPage implements OnInit {
       if (!this.imagenBin64){
 
         console.log('%c%s', 'color: #00e600', 'misma imagen' );
+      }
+
+      if (!this.updateForm.value.caracteristicas) {
+        this.updateForm.removeControl('caracteristicas');
       }
 
       console.log('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb');

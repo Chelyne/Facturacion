@@ -81,9 +81,13 @@
                     <img *ngIf="!prod.img" src="../../../assets/img/producto_default.png" alt="">
                   </div>
                 </ion-col>
-                <ion-col size-xs="5" class="colDatos">
+                <ion-col size-xs="6" class="colDatos">
                   <ion-label style="font-size: 17px; font-weight: bold;">{{prod.nombre | titlecase}}</ion-label><br>
-                  <ion-label>{{prod.cantidad}} {{prod.medida}}</ion-label><br>
+                  <ion-badge color="warning">
+                    <ion-label *ngIf="prod.cantStock">Stock: {{prod.cantStock}} Unidad<span *ngIf="prod.cantStock>1">es</span></ion-label>
+                    <ion-label *ngIf="!prod.cantStock">Sin Stock</ion-label>
+                  </ion-badge> <br>
+                  <!-- <ion-label>{{prod.cantidad}} {{prod.medida}}</ion-label><br> -->
                   <ion-badge>
                     <ion-label color="light">{{prod.subCategoria | titlecase}}</ion-label>
                   </ion-badge>
@@ -154,7 +158,13 @@
                     <img *ngIf="!producto.img" src="../../../assets/img/producto_default.png" alt="">
                   </div>
                   <ion-card-title>{{producto.nombre | titlecase}}</ion-card-title>
-                  <ion-card-subtitle>{{producto.cantidad}} {{producto.medida}}</ion-card-subtitle>
+                  <!-- <ion-label *ngIf="producto.cantStock">{{producto.cantStock}} Unidad<span *ngIf="producto.cantStock>1">es</span> Disponible<span *ngIf="producto.cantStock>1">s</span></ion-label>
+                  <ion-label *ngIf="!producto.cantStock">Sin Stock</ion-label> -->
+                  <!-- <ion-card-subtitle>{{producto.cantidad}} {{producto.medida}}</ion-card-subtitle> -->
+                  <ion-badge color="warning">
+                    <ion-label *ngIf="producto.cantStock">Stock: {{producto.cantStock}} Unidad<span *ngIf="producto.cantStock>1">es</span></ion-label>
+                    <ion-label *ngIf="!producto.cantStock">Sin Stock</ion-label>
+                  </ion-badge>
                   <ion-card-subtitle class="precio">S/. {{producto.precio | number: '1.2'}}
                   </ion-card-subtitle>
                 </ion-card>
@@ -167,13 +177,19 @@
         <ion-header class="ion-no-border">
           <ion-toolbar color="light">
             <ion-buttons slot="start">
-              <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="AgregaraListaDeEspera()" color="primary">
+              <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="AgregaraListaDeEspera()" color="secondary">
                 <ion-icon slot="icon-only" name="snow-outline"></ion-icon>
               </ion-button>
               <ion-button (click)="modalCongelados()" color="danger">
                 <ion-icon slot="icon-only" name="flame-outline"></ion-icon>
               </ion-button>
             </ion-buttons>
+            <ion-buttons slot="end">
+              <ion-button title="RESERVAR productos de la lista de venta" [disabled]="listaItemsDeVenta.length===0" (click)="reservarFiar('reservar')" color="success">
+                <ion-icon slot="icon-only" name="hourglass-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+            <hr slot="end" class="separadorExtra">
             <ion-buttons slot="end">
               <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="QuitarListaDeVenta()" color="danger">
                 <ion-icon slot="icon-only" name="trash-bin"></ion-icon>
@@ -188,6 +204,27 @@
               <ion-label color="medium">No hay productos agregados</ion-label>
             </div>
           </div>
+          <!-- CONSTRUYENDO NUEVO DISENIO NO ELIMINAR -->
+          <!-- <ion-grid class="itemsVender" *ngIf="listaItemsDeVenta.length > 0">
+            <ion-row class="headerItems">
+              <ion-col size="1.5"></ion-col>
+              <ion-col size="6">
+                <ion-label>Nombre</ion-label>
+              </ion-col>
+              <ion-col size="2.5">
+                <ion-label>Cantidad</ion-label>
+              </ion-col>
+              <ion-col size="2">
+                <ion-label>Precio</ion-label>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" *ngFor="let item of listaItemsDeVenta; let i = index">
+                <app-producto-venta [itemDeVenta]="item" (cambiarPropiedadesProducto)="inputModificado($event)"
+                  (quitarItemDeVenta)="quitarProducto($event)"></app-producto-venta>
+              </ion-col>
+            </ion-row>
+          </ion-grid> -->
           <ion-grid class="itemsVender" *ngIf="listaItemsDeVenta.length > 0">
             <ion-row class="headerItems">
               <ion-col size="1"><ion-label>Cant.</ion-label></ion-col>

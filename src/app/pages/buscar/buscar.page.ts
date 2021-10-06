@@ -4,6 +4,8 @@ import { completarCeros } from '../../global/funciones-globales';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { DataBaseService } from '../../services/data-base.service';
+import { LoadingController } from '@ionic/angular';
+import * as FileSaver from 'file-saver';
 
 
 
@@ -21,6 +23,7 @@ export class BuscarPage implements OnInit {
   mensaje: string;
   numDocu: string;
   total: string;
+  loading;
   comprobante: VentaInterface[] = [];
 
   sinDatos;
@@ -28,7 +31,8 @@ export class BuscarPage implements OnInit {
 
   constructor(
     private dataApi: DataBaseService,
-    private comprobanteSrv: BoletasFacturasService
+    private comprobanteSrv: BoletasFacturasService,
+    private loadingController: LoadingController,
   ) {
     this.buscarForm = this.createFormGroup();
 
@@ -86,9 +90,11 @@ export class BuscarPage implements OnInit {
     if (this.buscarForm.valid){
       if (this.serie === 'F001' || this.serie === 'B001' ){
         this.sede = 'andahuaylas';
-      }else if (this.serie === 'F002' || this.serie === 'B002' ){
-        this.sede = 'abancay';
-      }else{
+      }
+      // else if (this.serie === 'F002' || this.serie === 'B002' ){
+      //   this.sede = 'abancay';
+      // }
+      else{
         this.sede = ' ';
         console.log('no existe sede');
       }
@@ -127,8 +133,45 @@ export class BuscarPage implements OnInit {
     console.log(final);
     return final;
   }
-  descargarComprobante(item: VentaInterface){
-    this.comprobanteSrv.generarComprobante(item, this.sede);
+  descargarComprobante(venta: VentaInterface){
+    this.comprobanteSrv.generarComprobante(venta, this.sede);
+  }
+  async descargarZIP(venta: VentaInterface) {
+    await this.presentLoading('Descargando...');
+    const binaryString = window.atob(venta.cdr.sunatResponse.cdrZip);
+    const binaryLen = binaryString.length;
+    const ab = new ArrayBuffer(binaryLen);
+    const ia = new Uint8Array(ab);
+    for (let i = 0; i < binaryLen; i++) {
+      ia[i] = binaryString.charCodeAt(i);
+    }
+    // tslint:disable-next-line:prefer-const
+    let bb: any = new Blob([ab]);
+    bb.lastModifiedDate = new Date();
+    bb.name = 'archive.zip';
+    // bb.type = 'zip';
+    // return bb;
+    this.loading.dismiss();
+    FileSaver.saveAs(bb, venta.serieComprobante + '-' + venta.numeroComprobante + '.zip');
+  }
+
+  async descargarXML(venta: VentaInterface) {
+    await this.presentLoading('Descargando...');
+    const fileToExport = new Blob([venta.cdr.xml], {type: 'text/xml'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(fileToExport);
+    a.target = '_blank';
+    a.download = venta.serieComprobante + '-' + venta.numeroComprobante + '.xml';
+    this.loading.dismiss();
+    a.click();
+  }
+  async presentLoading(mensaje: string) {
+    this.loading = await this.loadingController.create({
+      cssClass: 'my-custom-class',
+      message: mensaje,
+      // duration: 10000
+    });
+    await this.loading.present();
   }
 
 }

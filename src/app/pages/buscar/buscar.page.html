@@ -13,11 +13,11 @@
                                 <ion-col size="12 " size-xs="12 " size-sm="12" size-md="12" size-lg="8">
                                     <ion-item lines="none">
                                         <ion-label color="primary" position="stacked">Tipo de Comprobante</ion-label>
-                                        <ion-select class="custom-options" interface="popover"
+                                        <ion-select class="custom-options" [interfaceOptions]="{cssClass: 'ionSelects'}" interface="popover"
                                             formControlName="tipoComprobante" placeholder="Comprobantes"
                                             cancelText="Cancelar" okText="Aceptar" mode="ios">
-                                            <ion-select-option value="factura">FACTURA</ion-select-option>
-                                            <ion-select-option value="boleta">BOLETA </ion-select-option>
+                                            <ion-select-option value="factura">Factura</ion-select-option>
+                                            <ion-select-option value="boleta">Boleta</ion-select-option>
                                         </ion-select>
                                     </ion-item>
                                     <div class="alertDanger"
@@ -125,14 +125,23 @@
                     <div class="Datos">
                         <ion-list>
                             <ion-item lines="none" *ngFor="let item of comprobante">
-                                <ion-label slot="start">{{item.serieComprobante}} - {{item.numeroComprobante}}
-                                </ion-label>
-                                <ion-label color="success" *ngIf="item.estadoVenta !=='anulado'">{{item.estadoVenta |
+                                <ion-label>{{item.serieComprobante}} - {{item.numeroComprobante}}</ion-label>
+                                <ion-label class="ion-text-center" color="success" *ngIf="item.estadoVenta !=='anulado'">{{item.estadoVenta |
                                     titlecase}}</ion-label>
-                                <ion-label color="danger" *ngIf="item.estadoVenta ==='anulado'">{{item.estadoVenta |
+                                <ion-label class="ion-text-center" color="danger" *ngIf="item.estadoVenta ==='anulado'">{{item.estadoVenta |
                                     titlecase}}</ion-label>
-                                <ion-icon slot="end" name="archive-outline" color="primary"
-                                    (click)="descargarComprobante(item)"></ion-icon>
+                                <ion-buttons slot="end">
+                                    <ion-button *ngIf="item.cdr" color="tertiary" (click)="descargarZIP(item)"  fill="outline">
+                                        <ion-label>ZIP</ion-label>
+                                    </ion-button>
+                                    <ion-button *ngIf="item.cdr" color="warning" (click)="descargarXML(item)" fill="outline">
+                                        <ion-label>XML</ion-label>
+                                    </ion-button>
+                                    <ion-button (click)="descargarComprobante(item)"  color="secondary">
+                                        <ion-icon slot="icon-only" name="cloud-download-outline" ></ion-icon>
+                                    </ion-button>
+                                </ion-buttons>
+                                    
                             </ion-item>
                         </ion-list>
                     </div>

@@ -23,6 +23,11 @@ export interface ProductoInterface {
     fechaRegistro?: string|{seconds?: number, nanoseconds?: number }|Date;
     fechaDeVencimiento?: string|{seconds?: number, nanoseconds?: number }|Date;
     variantes?: VariantesInterface[];
+    caracteristicas?: {
+        largo?: string,
+        altura?: string,
+        profundidad?: string,
+    };
 }
 
 export interface VariantesInterface {
