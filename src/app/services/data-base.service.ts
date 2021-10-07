@@ -190,6 +190,22 @@ export class DataBaseService {
       });
   }
 
+  // INGRESO Y EGRESO
+  guardarIngresoEgresoFecha(ingresoEgreso: any, sede: string, fecha: string) {
+    // const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'es');
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.add(ingresoEgreso)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
+
   // GUARDAR CLIENTE
   guardarCongelarVenta(sede: string, venta: VentaInterface) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventasCongeladas').ref.add(venta).then(data => {
@@ -202,6 +218,20 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+
+  guardarPorCobrar(datos: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('porCobrar').ref.add(datos)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
 
   // INGRESO Y EGRESO VENDEDOR
   obtenerIngresoEgresoDiaVendedor(sede: string, fecha: string, dniVendedor: string) {

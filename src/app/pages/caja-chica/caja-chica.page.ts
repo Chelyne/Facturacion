@@ -181,6 +181,7 @@ export class CajaChicaPage implements OnInit {
           handler: async () => {
             await this.presentLoading('Consultando... Por Favor espere');
             this.modalAperturaCajaChica('cerrar', datos);
+            this.loading.dismiss();
           }
         }
       ]
