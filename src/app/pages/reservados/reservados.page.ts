@@ -112,13 +112,14 @@ export class ReservadosPage implements OnInit {
       }
     });
 
-    await this.dataApi.obtenerReservasPagadosPendientes(this.sede, 'reservar', false).subscribe(data => {
+    await this.dataApi.obtenerReservasPendientesSinAnular(this.sede, 'reservar', false).subscribe(data => {
       console.log(data);
       if (data.length) {
         this.listaPendientes = data;
         this.formatearFechas(this.listaPendientes);
         this.sinPendientes = false;
       } else {
+        this.listaPendientes = [];
         this.sinPendientes = true;
       }
     });

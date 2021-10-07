@@ -859,10 +859,24 @@ export class DataBaseService {
       return datos;
     }));
   }
+  obtenerReservasPendientesSinAnular(sede: string, tipo: 'reservar', estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).where('anulado', '==', false).orderBy('fecha', 'desc').limit(30))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
 
   obtenerReservasAnulados(sede: string, tipo: 'reservar') {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
-    ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(10))
+    ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(22))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {
