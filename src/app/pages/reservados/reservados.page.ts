@@ -104,32 +104,14 @@ export class ReservadosPage implements OnInit {
       }
     });
 
-    this.dataApi.obtenerReservasFiados(this.sede, 'reservar', false).subscribe(datos => {
+    this.dataApi.obtenerReservasFiadosPendienteSinAnular(this.sede, 'reservar', false).subscribe(datos => {
       console.log( 'pendientes: ', datos);
       if (datos.length) {
-        let contador = 0;
-        this.listaReservasPendientes = [];
-        if (datos.length) {
-          for (const item of datos) {
-            contador++;
-            if (!item.anulado){
-              this.listaReservasPendientes.push(item);
-              console.log('deja entrar');
-            }
-            if (contador === datos.length ){
-              if (!this.listaReservasPendientes.length){
-                this.sinDatosPendientes = true;
-              }else {
-                this.formatearFechas(this.listaReservasPendientes);
-                this.sinDatosPendientes = false;
-              }
-
-            }
-          }}
-        // this.listaReservasPendientes = datos;
-        // this.formatearFechas(this.listaReservasPendientes);
-        // this.sinDatosPendientes = false;
+        this.listaReservasPendientes = datos;
+        this.formatearFechas(this.listaReservasPendientes);
+        this.sinDatosPendientes = false;
       } else {
+        this.listaReservasPendientes = [];
         this.sinDatosPendientes = true;
       }
     });

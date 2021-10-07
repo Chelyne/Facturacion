@@ -85,6 +85,7 @@ export class ModalReservaFiadoPage implements OnInit {
       productos: this.dataModal.productos,
       fecha: new Date(),
       pagado: false,
+      anulado: false,
       dniVendedor: this.dniVendedor,
       nombreVendedor: this.nombreVendedor,
     };

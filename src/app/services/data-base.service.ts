@@ -230,6 +230,20 @@ export class DataBaseService {
       return datos;
     }));
   }
+  obtenerReservasFiadosPendienteSinAnular(sede: string, tipo: 'reservar' | 'fiar', pagado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('pagado', '==', pagado).where('anulado', '==', false).orderBy('fecha', 'desc').limit(25))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
   obtenerReservasFiadosAnulados(sede: string, tipo: 'reservar' | 'fiar') {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
     ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(25))
