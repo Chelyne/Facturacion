@@ -163,6 +163,7 @@ export class AbrirCerrarCajaPage implements OnInit {
       this.dataApi.cerrarCajaChica(this.datosCaja.id, cajaCierre).then(res => {
         this.globalSrv.presentToast('Cerraste la caja correctamente',
                                     {color: 'success', icon: 'checkmark-circle-outline', position: 'top'});
+        this.loading.dismiss();
         this.cerrarModal();
       });
     } else {

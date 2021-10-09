@@ -7,6 +7,7 @@ import { formatearDateTime } from '../../global/funciones-globales';
 import { ConfirmarVentaService } from '../../services/confirmar-venta.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../../global/global.service';
+import { CajaChicaInterface } from '../../models/CajaChica';
 
 @Component({
   selector: 'app-reservados',
@@ -26,6 +27,7 @@ export class ReservadosPage implements OnInit {
   sinAnulados: boolean;
   loading;
   cajaChica = false;
+  datosCaja: CajaChicaInterface;
   valorSegment = 'pendientes';
   NroSlide = 0;
   constructor(private menuCtrl: MenuController,
@@ -48,8 +50,9 @@ export class ReservadosPage implements OnInit {
   ionViewDidEnter() {
     this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
       console.log('CAJA, ', data);
-      if (data) {
+      if (data && data.length) {
         this.cajaChica = true;
+        this.datosCaja = data[0];
       } else {
         this.cajaChica = false;
       }
@@ -109,10 +112,11 @@ export class ReservadosPage implements OnInit {
         this.sinPagados = false;
       } else {
         this.sinPagados = true;
+        this.listaPagados = [];
       }
     });
 
-    await this.dataApi.obtenerReservasPagadosPendientes(this.sede, 'reservar', false).subscribe(data => {
+    await this.dataApi.obtenerReservasPendientesSinAnular(this.sede, 'reservar', false).subscribe(data => {
       console.log(data);
       if (data.length) {
         this.listaPendientes = data;
@@ -120,6 +124,7 @@ export class ReservadosPage implements OnInit {
         this.sinPendientes = false;
       } else {
         this.sinPendientes = true;
+        this.listaPendientes = [];
       }
     });
 
@@ -131,6 +136,7 @@ export class ReservadosPage implements OnInit {
         this.sinAnulados = false;
       } else {
         this.sinAnulados = true;
+        this.listaAnulados = [];
       }
     });
   }
@@ -184,6 +190,7 @@ export class ReservadosPage implements OnInit {
 
   CrearItemDeVentas(item): any{
     return {
+      idCajaChica: this.datosCaja.id,
       cliente: item.cliente,
       listaItemsDeVenta: item.productos,
       montoNeto: this.calcularTotalGeneral(item.productos),

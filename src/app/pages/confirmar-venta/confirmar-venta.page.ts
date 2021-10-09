@@ -299,12 +299,12 @@ export class ConfirmarVentaPage implements OnInit {
           const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'en');
           this.generarQR(this.RUC +  '|'  + '03' +  '|' + this.serieComprobante +  '|' + this.venta.numeroComprobante +  '|' +
           this.venta.totalPagarVenta +  '|' + fecha +  '|' + this.venta.cliente.numDoc);
-          this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
+          this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(async data => {
             // !this.venta.extra || this.venta.extra.evento !== 'fiar' ||
             if (!this.venta.generado) {
               console.log('DECREMENTARA', this.venta);
               for (const itemVenta of this.venta.listaItemsDeVenta) {
-                this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+                await this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
               }
             }
             this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);

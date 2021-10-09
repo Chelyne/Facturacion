@@ -123,7 +123,6 @@ export class DataBaseService {
           montoBase: venta.montoBase,
           montoPagado: venta.montoPagado,
           idCajaChica: venta.idCajaChica
-
         };
         // tslint:disable-next-line:max-line-length
         this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(id).collection('ventasDia').add(dataVenta).then(ventas => {
@@ -922,6 +921,21 @@ export class DataBaseService {
   obtenerReservasPagadosPendientes(sede: string, tipo: 'reservar', estado: boolean) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
     ref.where('evento', '==', tipo).where('pagado', '==', estado).orderBy('fecha', 'desc').limit(22))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
+  obtenerReservasPendientesSinAnular(sede: string, tipo: 'reservar', estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).where('anulado', '==', false).orderBy('fecha', 'desc').limit(30))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {
