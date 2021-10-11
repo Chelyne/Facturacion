@@ -75,7 +75,7 @@
           <div class="productos" *ngIf="productos">
             <ion-card mode="ios" class="cardBuscador" *ngFor="let prod of productos" (click)="AgregarItemDeVenta(prod)">
               <ion-row class="ion-justify-content-center ion-align-items-center">
-                <ion-col size-xs="3" class="colImg">
+                <ion-col size-xs="2" class="colImg">
                   <div class="buscarImg">
                     <img *ngIf="prod.img" [src]='prod.img' alt="">
                     <img *ngIf="!prod.img" src="../../../assets/img/producto_default.png" alt="">
