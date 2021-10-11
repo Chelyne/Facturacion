@@ -275,7 +275,7 @@ async  ReportePuntoVenta(datosCaja: CajaChicaInterface) {
         theme: 'grid',
       });
       // tslint:disable-next-line:max-line-length
-      if (!isNullOrUndefined(data.DatosIngresosEgresos.formatoMostrarIngresosEgresos) || !data.DatosIngresosEgresos.formatoMostrarIngresosEgresos.length){
+      if (!isNullOrUndefined(data.DatosIngresosEgresos.formatoMostrarIngresosEgresos)){
         doc.autoTable({
           head: [['#', 'Descripción', 'Comprobante', 'Monto']],
           body: data.DatosIngresosEgresos.formatoMostrarIngresosEgresos,
@@ -440,7 +440,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
         theme: 'grid',
       });
       if (isNullOrUndefined(data.FormatoVentas)) {
-        doc.text( 'No se encontraron registros.', 35, 150);
+        doc.text( 'No se encontraron registros.', 35, 260);
       } else {
         doc.autoTable({
           head: [['#', 'Vendedor', 'Fecha y hora emisión' , 'Tipo documento', 'Documento', 'Método de pago', 'Estado', 'Moneda', 'Monto']],
