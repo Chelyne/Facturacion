@@ -249,6 +249,9 @@
                 </ion-button><ion-button *ngIf="venta.cdr" color="warning" (click)="descargarXML(venta)">
                   <ion-label>XML</ion-label>
                 </ion-button>
+                <ion-button color="success" (click)="descargarboleta($event , venta)">
+                  <ion-label>Descargar</ion-label>
+                </ion-button>
               </ion-item>
             </ion-col>
           </ion-row>

@@ -3,12 +3,14 @@ import { VentaInterface } from '../../models/venta/venta';
 import { FormGroup, FormControl } from '@angular/forms';
 import { StorageService } from '../../services/storage.service';
 import { ApiPeruService } from 'src/app/services/api/api-peru.service';
-import { LoadingController, MenuController, ToastController } from '@ionic/angular';
+import { LoadingController, MenuController, ToastController, PopoverController } from '@ionic/angular';
 import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from '../../global/global.service';
 import { ProductoInterface } from '../../models/ProductoInterface';
 import * as FileSaver from 'file-saver';
 import {CalcularPorcentaje} from 'src/app/global/funciones-globales';
+import { PoppoverEditarComponent } from '../../components/poppover-editar/poppover-editar.component';
+import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 
 @Component({
   selector: 'app-lista-de-ventas',
@@ -51,7 +53,9 @@ export class ListaDeVentasPage implements OnInit {
     private menuCtrl: MenuController,
     private toastController: ToastController,
     private loadingController: LoadingController,
-    private servGlobal: GlobalService
+    private servGlobal: GlobalService,
+    private popoverCtrl: PopoverController,
+    private boletaFacturaService: BoletasFacturasService
   ) {
     this.ventasForm = this.createFormGroup();
     this.setEnviroment();
@@ -398,5 +402,29 @@ export class ListaDeVentasPage implements OnInit {
     a.download = venta.serieComprobante + '-' + venta.numeroComprobante + '.xml';
     this.loading.dismiss();
     a.click();
+  }
+  // ....COPIAR COMPROBANTE
+  async descargarboleta(ev: any , venta: VentaInterface){
+    // console.log('popover comprobante');
+    // this.generarComprobante(venta, typoAccion);
+    const popover = await this.popoverCtrl.create({
+      component: PoppoverEditarComponent,
+      event: ev,
+      translucent: true,
+      mode: 'ios',
+      componentProps: {
+        formato: true
+      }
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    console.log(data);
+    if (data) {
+      switch (data.action) {
+        case 'a4': console.log('a4'); this.boletaFacturaService.generarComprobanteA4(venta, this.sede); break;
+        case 'ticked': console.log('ticked'); this.boletaFacturaService.generarComprobante(venta, this.sede); break;
+      }
+    }
   }
 }
