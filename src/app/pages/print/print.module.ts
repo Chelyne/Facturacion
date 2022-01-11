@@ -18,3 +18,4 @@ import { PrintPage } from './print.page';
   declarations: [PrintPage]
 })
 export class PrintPageModule {}
+
