@@ -12,17 +12,17 @@
 //   }
 // };
 
-// FACTURACION FERRECHANKAS
+// PRODUCCION OPTICA CUSCO
 export const environment = {
   production: true,
   firebaseConfig: {
-    apiKey: 'AIzaSyDHgOYQGLNE1ZBxotogh4Scu3gZytihYHg',
-    authDomain: 'facturacionferrechankas.firebaseapp.com',
-    projectId: 'facturacionferrechankas',
-    storageBucket: 'facturacionferrechankas.appspot.com',
-    messagingSenderId: '20973621238',
-    appId: '1:20973621238:web:d98bdf3d7e621b90d681d7',
-    measurementId: 'G-L1X9FCD4XN'
+    apiKey: 'AIzaSyBYahE10EBXfm61Vge95xkhmI0ILe0XSbM',
+    authDomain: 'facturacionopticacusco.firebaseapp.com',
+    projectId: 'facturacionopticacusco',
+    storageBucket: 'facturacionopticacusco.appspot.com',
+    messagingSenderId: '1053580482151',
+    appId: '1:1053580482151:web:709b84a3b06ac269dba6c2',
+    measurementId: 'G-HC5Y3LVJ05'
   }
 };
 
