@@ -9,7 +9,13 @@
     {
         "icon": "calculator-outline",
         "name": "POS",
-        "sub": [{
+        "sub": [
+            {
+                "icon": "receipt-outline",
+                "name": "Consulta Médica",
+                "redirecTo": "/consulta-medica"
+            },
+            {
                 "icon": "receipt-outline",
                 "name": "Punto de Venta",
                 "redirecTo": "/punto-venta"

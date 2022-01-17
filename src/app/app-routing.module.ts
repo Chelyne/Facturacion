@@ -186,6 +186,14 @@ const routes: Routes = [
     path: 'generar-comprobante',
     loadChildren: () => import('./pages/generar-comprobante/generar-comprobante.module').then( m => m.GenerarComprobantePageModule)
   },
+  {
+    path: 'consulta-medica',
+    loadChildren: () => import('./pages/consulta-medica/consulta-medica.module').then( m => m.ConsultaMedicaPageModule)
+  },
+  {
+    path: 'modal-productos',
+    loadChildren: () => import('./modals/modal-productos/modal-productos.module').then( m => m.ModalProductosPageModule)
+  },
 ];
 
 @NgModule({
