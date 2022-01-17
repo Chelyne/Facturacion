@@ -1,0 +1,252 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons wen="xs" slot="start">
+      <ion-menu-button color="primary" menu="primerMenu">
+      </ion-menu-button>
+    </ion-buttons>
+    <ion-title color="primary">Consulta Médica</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid class="gridPrincipal">
+    <ion-row>
+      <ion-col size-lg="4">
+        <ion-card class="cardCliente" mode="ios">
+          <ion-item-divider color="primary">
+            <ion-label>Cliente</ion-label>
+          </ion-item-divider>
+          <ion-card-content>
+            <ion-item style="border-radius: 10px;" lines="none" color="light">
+              <ion-icon slot="start" color="primary" name="person"></ion-icon>
+              <ion-input [value]="cliente?(cliente.nombre | titlecase): null" (ionFocus)="abrirPoppoverClientes($event)"
+                type="text" placeholder="Cliente"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary"><b>Procedencia: </b></ion-label>&nbsp;&nbsp;<ion-label>Pacucha</ion-label>
+              <ion-label color="primary"><b>Edad: </b></ion-label>&nbsp;&nbsp;<ion-label>45</ion-label>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+        <ion-header class="ion-no-border">
+          <ion-toolbar color="light">
+            <ion-buttons slot="start">
+              <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="AgregaraListaDeEspera()" color="secondary">
+                <ion-icon slot="icon-only" name="snow-outline"></ion-icon>
+              </ion-button>
+              <ion-button (click)="modalCongelados()" color="danger">
+                <ion-icon slot="icon-only" name="flame-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+            <ion-buttons slot="end">
+              <ion-button title="RESERVAR productos de la lista de venta" [disabled]="listaItemsDeVenta.length===0" (click)="reservarFiar('reservar')" color="success">
+                <ion-icon slot="icon-only" name="hourglass-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+            <hr slot="end" class="separadorExtra">
+            <ion-buttons slot="end">
+              <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="QuitarListaDeVenta()" color="danger">
+                <ion-icon slot="icon-only" name="trash-bin"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="contentItemsVenta">
+          <div class="sinDatosVenta" *ngIf="listaItemsDeVenta.length === 0">
+            <div class="textoSindatos">
+              <ion-icon class="icono" name="reader-outline" color="medium"></ion-icon> <br><br>
+              <ion-label color="medium">No hay productos agregados</ion-label>
+            </div>
+          </div>
+          <ion-grid class="itemsVender" *ngIf="listaItemsDeVenta.length > 0">
+            <ion-row class="headerItems">
+              <ion-col size="1"><ion-label>Cant.</ion-label></ion-col>
+              <ion-col size="6.5"><ion-label>Nombre</ion-label></ion-col>
+              <ion-col size="1"><ion-label>%</ion-label></ion-col>
+              <ion-col size="1"><ion-label>S/</ion-label></ion-col>
+              <ion-col size="1.5"><ion-label>Total</ion-label></ion-col>
+              <ion-col size="1"><ion-label></ion-label></ion-col>
+            </ion-row>
+            <ion-row class="contentItems">
+              <ion-col size="12" *ngFor="let item of listaItemsDeVenta; let i = index">
+                <!-- <app-producto-venta
+                  [itemDeVenta]="item"
+                  (cambiarPropiedadesProducto)="inputModificado($event)"
+                  (quitarItemDeVenta)="quitarProducto($event)"
+                ></app-producto-venta> -->
+                <app-producto-venta
+                  [itemDeVenta]="item"
+                  (cambiarPropiedadesItemVenta)="inputModificado($event)"
+                  (quitarItemDeVenta)="quitarProducto($event)"
+                ></app-producto-venta>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-content>
+        <div class="botonPagar">
+          <ion-button [disabled]="!importeTotalPagar" style="height: 100%;" expand="block" (click)="irPagar()">
+            <ion-icon color="light" name="caret-forward-outline"></ion-icon>
+            <ion-label color="light">PAGAR</ion-label> &nbsp;&nbsp;
+            <ion-label color="light">S/. {{importeTotalPagar | number: '1.2'}}</ion-label>
+          </ion-button>
+        </div>
+      </ion-col>
+      <ion-col size-lg="8">
+        <ion-card mode="ios" class="cardConsulta">
+          <ion-item-divider color="light">
+            <ion-label>Consulta</ion-label>
+          </ion-item-divider>
+          <ion-card-content>
+            <ion-row>
+              <ion-col size="4">
+                <div class="botonesTipo">
+                  <ion-button *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
+                    <ion-label>Monofocal</ion-label>
+                  </ion-button>
+                  <ion-button *ngIf="tipo=='monofocal'" expand="block" shape="round">
+                    <ion-label>Monofocal</ion-label>
+                  </ion-button>
+                  <ion-button *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
+                    <ion-label>Bifocal</ion-label>
+                  </ion-button>
+                  <ion-button *ngIf="tipo=='bifocal'" expand="block" shape="round">
+                    <ion-label>Bifocal</ion-label>
+                  </ion-button>
+                  <ion-button *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
+                    <ion-label>Multifocal</ion-label>
+                  </ion-button>
+                  <ion-button *ngIf="tipo=='multifocal'" expand="block" shape="round">
+                    <ion-label>Multifocal</ion-label>
+                  </ion-button>
+                </div>
+              </ion-col>
+              <ion-col size="8">
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item class="datos" lines="none">
+                      <ion-label color="primary" position="stacked">Luna</ion-label>
+                      <ion-select [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" value="{{sede}}" interface="popover">
+                        <ion-select-option value="resina">Resina</ion-select-option>
+                        <ion-select-option value="Cristal">cristal</ion-select-option>
+                        <ion-select-option value="Policarbonato">policarbonato</ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                   </ion-col>
+                   <ion-col size="12">
+                    <ion-item class="montura" lines="none" (click)="presentModalProductos()">
+                      <ion-label color="primary" position="stacked">Montura</ion-label>
+                      <ion-input type="text" placeholder="Montura"></ion-input>
+                     </ion-item>
+                   </ion-col>
+                </ion-row>
+              </ion-col>
+            </ion-row>
+          </ion-card-content>
+        </ion-card>
+        <ion-item-divider mode="ios" color="light">
+          <ion-label>Datos</ion-label>
+        </ion-item-divider>
+        <ion-card mode="ios" class="cardMedida">
+          <ion-row class="rowTitulos ion-justify-content-center ion-align-items-center">
+            <ion-col size="2"></ion-col>
+            <ion-col size="3">ESFERA</ion-col>
+            <ion-col size="3">CILINDRO</ion-col>
+            <ion-col size="2">EJE</ion-col>
+            <ion-col size="2">DIP</ion-col>
+          </ion-row>
+          <ion-row class="rowO">
+            <ion-col size="2" class="ojos">OD</ion-col>
+            <ion-col size="3">
+              <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="+0.00"></ion-input>
+             </ion-item>
+            </ion-col>
+            <ion-col size="3">
+              <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="+0.00"></ion-input>
+             </ion-item>
+            </ion-col>
+            <ion-col size="2">
+              <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="0"></ion-input>
+             </ion-item>
+            </ion-col>
+            <ion-col size="2">
+              <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="0"></ion-input>
+             </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row class="rowO">
+           <ion-col size="2" class="ojos">OI</ion-col>
+           <ion-col size="3">
+             <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="+0.00"></ion-input>
+             </ion-item>
+           </ion-col>
+           <ion-col size="3">
+             <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="+0.00"></ion-input>
+             </ion-item>
+           </ion-col>
+           <ion-col size="2">
+             <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="0"></ion-input>
+             </ion-item>
+           </ion-col>
+           <ion-col size="2">
+             <ion-item color="light" lines="none">
+              <ion-input type="text" placeholder="0"></ion-input>
+             </ion-item>
+           </ion-col>
+          </ion-row>
+          <ion-row class="rowE">
+            <ion-col size="6">
+             <ion-item lines="none">
+               <ion-label position="stacked" color="primary">PIO</ion-label>
+               <ion-input type="text" placeholder="PIO"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+             <ion-item lines="none">
+               <ion-label position="stacked" color="primary">ADD</ion-label>
+               <ion-input type="text" placeholder="ADD"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-card>
+        <ion-card mode="ios" class="cardEntrega">
+          <ion-item-divider color="primary">
+            <ion-label>Fecha de Entrega</ion-label>
+            <ion-item slot="end" lines="none" color="primary">
+              <ion-input class="fecha" type="date" placeholder="Fecha de entrega"></ion-input>
+            </ion-item>
+          </ion-item-divider>
+          <ion-card-content>
+            <ion-item lines="none">
+              <ion-item lines="none">
+                <ion-label color="primary" position="stacked">A cuenta</ion-label>
+                <ion-input type="number" placeholder="0.00"></ion-input>
+              </ion-item>
+              <ion-item lines="none">
+                <ion-label color="primary" position="stacked">Saldo</ion-label>
+                <ion-input type="number" placeholder="0.00"></ion-input>
+              </ion-item>
+            </ion-item>
+          </ion-card-content>
+          <ion-item lines="none" color="light">
+            <ion-item lines="none" slot="end" color="light">
+              <ion-label>Agregar como reservado</ion-label>
+              <ion-checkbox color="success" slot="start"></ion-checkbox>
+            </ion-item>
+            <ion-button color="success" slot="end" [disabled]="!importeTotalPagar"expand="block" (click)="irPagar()" size="lg">
+              <ion-icon color="light" name="caret-forward-outline"></ion-icon>
+              <ion-label color="light">PAGAR</ion-label> &nbsp;&nbsp;
+              <ion-label color="light">S/. {{importeTotalPagar | number: '1.2'}}</ion-label>
+            </ion-button>
+          </ion-item>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+ </ion-content>

@@ -1,0 +1,168 @@
+* {
+    ion-label {
+        font-family: Nunito;
+    }
+
+    ion-input {
+        font-family: Nunito;
+    }
+}
+.gridPrincipal {
+    height: 100%;
+    padding: 0px;
+    margin: 0px;
+    ion-row {
+        height: 100%; //se cambio a 100
+        padding: 0px;
+        margin: 0px;
+        ion-col {
+            height: 100%;
+            padding: 0px;
+            margin: 0px;
+        }
+    }
+}
+
+.cardCliente {
+    padding: 0px;
+    margin: 0px;
+    border-radius: 0px;
+    ion-card-content {
+        margin: 0px;
+        padding: 1%;
+    }
+}
+
+.cardConsulta {
+    padding: 0px;
+    margin: 0px;
+    border-radius: 0px;
+    ion-card-content {
+        margin: 0px;
+        padding: 1%;
+    }
+}
+
+.botonesTipo {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.datos {
+    --background: var(--ion-color-light);
+    border-radius: 5px;
+    ion-select {
+        border: solid 1px var(--ion-color-primary);
+        border-radius: 10px;
+        --padding-start: 12px;
+    }
+}
+
+.montura {
+    --background: var(--ion-color-light);
+    ion-input {
+        border: solid 1px var(--ion-color-primary);
+        border-radius: 10px;
+        --padding-start: 12px;
+    }
+}
+.cardMedida {
+    margin: 1%;
+    text-align: center;
+    .rowTitulos {
+        background-color: var(--ion-color-primary);
+        color: var(--ion-color-light);
+    }
+    ion-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .ojos {
+        font-weight: bold;
+        font-size: 20px;
+    }
+    .rowO {
+        padding-top: 0.5%;
+        margin-bottom: 1%;
+        background-color: var(--ion-color-light);
+        ion-input {
+            background-color: white;
+            text-align: center;
+        }
+    }
+    .rowE {
+        margin-top: 0.5%;
+        margin-bottom: 0.5%;
+    }
+    ion-input {
+        border: solid 1px var(--ion-color-primary);
+        border-radius: 10px;
+        --padding-start: 12px;
+    }
+}
+
+.cardEntrega {
+    margin: 1%;
+    ion-card-content {
+        margin: 0px;
+        padding: 0px;
+    }
+    ion-input {
+        border: solid 1px var(--ion-color-primary);
+        border-radius: 10px;
+        --padding-start: 12px;
+    }
+
+    .fecha {
+        background-color: var(--ion-color-light);
+        border-radius: 10px;
+        --padding-start: 12px;
+        color: var(--ion-color-dark);;
+    }
+}
+
+.contentItemsVenta {
+    // overwrite inline styles
+    height: 57%;
+    --offset-bottom: auto!important;
+    --overflow: hidden;
+    overflow: auto;
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--ion-color-primary);
+      border-radius: 10px;
+    }
+  }
+
+  .botonPagar {
+    height: 10%; width: 100%; position: absolute;
+  }
+
+  .sinDatosVenta {
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    .textoSindatos {
+        text-align: center;
+        // border: solid 2px var(--ion-color-danger);
+        padding: 10%;
+        margin: 10%;
+        border-radius: 10px;
+        font-weight: bold;
+        .icono {
+            zoom: 4;
+        }
+    }
+  }
+  
+  .separadorExtra {
+    border:         none;
+    border-left:    2px solid hsla(200, 10%, 50%,100);
+    height:         20px;
+    // width:          2px;
+  }
