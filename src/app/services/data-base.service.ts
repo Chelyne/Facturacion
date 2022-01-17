@@ -741,7 +741,7 @@ export class DataBaseService {
   }
   obtenerVentaPorDiaCajaChica(sede: string, dia: string, idCaja: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(dia).collection('ventasDia')
-    .ref.where('idCajaChica', '==', idCaja).get().then((querySnapshot) => {
+    .ref.where('idCajaChica', '==', idCaja).orderBy('fechaEmision', 'desc').get().then((querySnapshot) => {
       const datos: VentaInterface [] = [];
       querySnapshot.forEach((doc) => {
         datos.push( {...doc.data(), idVenta: doc.id});

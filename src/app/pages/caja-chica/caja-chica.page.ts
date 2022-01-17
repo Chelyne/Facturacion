@@ -400,7 +400,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
   // ------------INICIO REPORTE  VENDEDOR TABLA METODOS PAGO (INGRESOS)------------
 
   ReporteIngresoMetPagoVendedor(datosCaja: CajaChicaInterface) {
-    this.ConsultaPuntoVentaVendedor(datosCaja.FechaConsulta, datosCaja.dniVendedor, 'ventasMetodoPago').then(data => {
+    this.ConsultaPuntoVentaVendedor(datosCaja.FechaConsulta, datosCaja.id, 'ventasMetodoPago').then(data => {
       const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
       doc.setFontSize(16);
       doc.setFont('bold');

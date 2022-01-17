@@ -75,6 +75,11 @@
     <ion-item>
       <ion-label color="primary" position="floating">Celular</ion-label>
       <ion-input maxlength="9" type="text" (keypress)="numberOnlyValidation($event)" formControlName="celular" placeholder="Celular"></ion-input>
+
+      <ion-item slot='end'lines='none'>
+        <ion-label color="primary" position="floating">Fecha Nacimiento</ion-label>
+        <ion-input type="date" formControlName="fechaNacimiento" placeholder="Fecha Nacimiento"></ion-input>
+      </ion-item>
     </ion-item>
     <div class="alertDanger" *ngIf="celular.invalid && (celular.dirty || celular.touched)">
       <div class="mensajeError" *ngIf="celular.errors.required">

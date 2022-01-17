@@ -191,15 +191,16 @@ const routes: Routes = [
     loadChildren: () => import('./pages/consulta-medica/consulta-medica.module').then( m => m.ConsultaMedicaPageModule)
   },
   {
+    path: 'historial-clinico',
+    loadChildren: () => import('./pages/historial-clinico/historial-clinico.module').then( m => m.HistorialClinicoPageModule)
+  },
+  {
+    path: 'consulta-medica',
+    loadChildren: () => import('./pages/consulta-medica/consulta-medica.module').then( m => m.ConsultaMedicaPageModule)
+  },
+  {
     path: 'modal-productos',
     loadChildren: () => import('./modals/modal-productos/modal-productos.module').then( m => m.ModalProductosPageModule)
   },
 ];
 
-@NgModule({
-  imports: [
-    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
-  ],
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }
