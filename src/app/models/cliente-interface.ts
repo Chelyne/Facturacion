@@ -6,5 +6,5 @@ export interface ClienteInterface {
     direccion?: string;
     email?: string;
     celular?: string;
-    fechaNacimiento: any;
+    fechaNacimiento?: any;
 }
