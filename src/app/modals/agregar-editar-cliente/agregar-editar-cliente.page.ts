@@ -37,7 +37,6 @@ export class AgregarEditarClientePage implements OnInit {
   ) {
 
 
-
     this.clienteModalForm = this.createFormCliente();
   }
 
@@ -49,6 +48,7 @@ export class AgregarEditarClientePage implements OnInit {
 
     if ( this.dataModal.evento === 'actualizar' ){
       this.clienteModalForm = this.formForUpdate();
+
     }
   }
 
@@ -63,6 +63,7 @@ export class AgregarEditarClientePage implements OnInit {
       celular: new FormControl('', [Validators.minLength(9), Validators.maxLength(9)]),
       direccion: new FormControl('', [Validators.minLength(3)]),
       email: new FormControl('', [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)]),
+      fechaNacimiento: new FormControl(''),
       fechaRegistro: new FormControl(new Date())
     });
   }
@@ -73,6 +74,7 @@ export class AgregarEditarClientePage implements OnInit {
   get celular() { return this.clienteModalForm.get('celular'); }
   get direccion() { return this.clienteModalForm.get('direccion'); }
   get email() { return this.clienteModalForm.get('email'); }
+  get fechaNacimiento() { return this.clienteModalForm.get('fechaNacimiento'); }
 
   formForUpdate() {
     return new FormGroup({
@@ -81,7 +83,8 @@ export class AgregarEditarClientePage implements OnInit {
       numDoc: new FormControl(this.dataModal.cliente.numDoc, [Validators.required, Validators.minLength(8), Validators.maxLength(11)]),
       celular: new FormControl(this.dataModal.cliente.celular, [Validators.minLength(9), Validators.maxLength(9)]),
       direccion: new FormControl(this.dataModal.cliente.direccion, [Validators.minLength(3)]),
-      email: new FormControl(this.dataModal.cliente.email, [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)])
+      email: new FormControl(this.dataModal.cliente.email, [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)]),
+      fechaNacimiento: new FormControl(this.dataModal.cliente.fechaNacimiento),
     });
   }
 

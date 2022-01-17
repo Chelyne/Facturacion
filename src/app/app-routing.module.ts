@@ -185,7 +185,11 @@ const routes: Routes = [
   {
     path: 'generar-comprobante',
     loadChildren: () => import('./pages/generar-comprobante/generar-comprobante.module').then( m => m.GenerarComprobantePageModule)
+  },  {
+    path: 'historial-clinico',
+    loadChildren: () => import('./pages/historial-clinico/historial-clinico.module').then( m => m.HistorialClinicoPageModule)
   },
+
 ];
 
 @NgModule({

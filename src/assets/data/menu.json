@@ -96,6 +96,11 @@
         "name": "Usuarios",
         "redirecTo": "/usuarios"
     },
+    {
+        "icon": "briefcase-outline",
+        "name": "Historial Clínico",
+        "redirecTo": "/historial-clinico"
+    },
 
     {
         "icon": "stats-chart-outline",

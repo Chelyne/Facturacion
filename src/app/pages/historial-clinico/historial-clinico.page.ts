@@ -1,0 +1,44 @@
+import { Component, OnInit } from '@angular/core';
+import { MenuController} from '@ionic/angular';
+import { DataBaseService } from 'src/app/services/data-base.service';
+
+@Component({
+  selector: 'app-historial-clinico',
+  templateUrl: './historial-clinico.page.html',
+  styleUrls: ['./historial-clinico.page.scss'],
+})
+export class HistorialClinicoPage implements OnInit {
+  // textoBuscar = '';
+  sinDatos: boolean;
+  dataPaciente;
+  constructor(
+    private menuCtrl: MenuController,
+    private dataApi: DataBaseService,
+    ) {}
+
+  ngOnInit() {
+    this.menuCtrl.enable(true);
+  }
+   buscarPaciente(event) {
+    const texto = event.target.value;
+    // this.textoBuscar = texto;
+    // console.log(this.textoBuscar);
+    // buscar en base de datos
+    this.getDataPaciente(texto);
+
+  }
+  getDataPaciente(dniPaciente: string) {
+    // this.dataProducto = {};
+    // this.dataApi.obtenerPacientePorDni(dniPaciente).then( data => {
+    //   console.log(data);
+    //   if (data.id) {
+    //     this.dataPaciente = data;
+    //     this.sinDatos = false;
+    //     // console.log(this.dataProducto);
+    //   } else {
+    //     this.sinDatos = true;
+    //   }
+    // });
+  }
+
+}
