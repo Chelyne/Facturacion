@@ -25,7 +25,7 @@ export class BoletasFacturasService {
 
   LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
-  nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
+  nombreEmpresa = GENERAL_CONFIG.datosEmpresa.nombreComercial;
   urlFacturacion = GENERAL_CONFIG.datosEmpresa.dominio;
   valueQR;
   // sede = this.storage.datosAdmi.sede.toLowerCase();
@@ -406,6 +406,92 @@ export class BoletasFacturasService {
       }
     });
   }
+   // ............INICIO TICKED DE NOTA DE PEDIDO
+   TiketNotaPedido(venta: any, sede: string) {
+    // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
+      // tslint:disable-next-line:prefer-const
+      let index = 41;
+      const doc = new jsPDF( 'p', 'mm', [45, 65]);
+      doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+      doc.setFont('helvetica');
+      doc.setFontSize(5.4);
+      doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+      doc.setFontSize(5);
+      doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
+      doc.setFontSize(6);
+      doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 16, {align: 'center'});
+      doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
+      doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
+      doc.text('Ticked de Reserva', 22.5, 25, {align: 'center'});
+      // tslint:disable-next-line:max-line-length
+      doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
+      doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
+      doc.text( 'Cliente: ', 22.5, 33, {align: 'center'});
+      if (venta.cliente.nombre.length  >= 40){
+        const prue = venta.cliente.nombre.split(' ');
+        let contador = 0;
+        let count = 0;
+        let restante = '';
+        let primero = '';
+        for (const iterator of prue) {
+          count++;
+          contador = contador + iterator.length + 1;
+          // primero = primero + ' ' + iterator;
+          if (contador >= 40) {
+            restante = restante + ' ' + iterator;
+          }else {
+            if (count === 1) {
+            primero =  iterator;
+            }
+            else{
+            primero = primero + ' ' + iterator;
+            }
+          }
+          console.log(count);
+        }
+        doc.text(this.convertirMayuscula(primero), 22.5, 35, {align: 'center'});
+        doc.text(this.convertirMayuscula(restante), 22.5, 37, {align: 'center'});
+        console.log('1' + primero, '2' + restante);
+        }else {
+          // console.log(prueba);
+        doc.text((this.convertirMayuscula(venta.cliente.nombre)), 22.5, 35, {align: 'center'});
+        }
+      // tslint:disable-next-line:max-line-length
+      doc.text('Fecha: ' +  venta.fechaEmision + '  ' + 'Hora: ' + venta.horaEmision, 22.5, 39, {align: 'center'});
+      doc.setFontSize(5);
+      doc.text( '____________________________________________', 22.5, 41, {align: 'center'});
+
+      doc.text( 'Esfera ', 10 , 44, {align: 'left'});
+      doc.text( 'Cilindro. ', 23 , 44, {align: 'center'});
+      doc.text( 'Eje. ', 33 , 44, {align: 'right'});
+      doc.text( 'DIP ', 39 , 44, {align: 'right'});
+      doc.text( '____________________________________________', 22.5, 44  , {align: 'center'});
+
+      doc.text( 'OD ', 2 , 47, {align: 'left'});
+      doc.text( 'OI ', 2 , 49, {align: 'left'});
+
+      doc.text( '____________________________________________', 22.5, 49  , {align: 'center'});
+      doc.text( 'ADD: ', 2 , 52, {align: 'left'});
+      doc.text( 'Fecha de Entrega: ', 2 , 54, {align: 'left'});
+
+
+
+      doc.text('A CUENTA :', 18, 57, {align: 'left'});
+      doc.text('s/ 15.00 ', 43, 57, {align: 'right'});
+      doc.text('SALDO:', 18, 59, {align: 'left'});
+      doc.text('s/ 15.00 ', 43, 59, {align: 'right'});
+      doc.text('TOTAL:', 18, 61, {align: 'left'});
+      doc.text('s/ 15000.00 ', 43, 61, {align: 'right'});
+      // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
+      // }
+      // else{
+      // index += 28;
+      // doc.text( 'No se encontraron registros ', 2 , 29, {align: 'left'});
+      // }
+      window.open(doc.output('bloburl').toString(), '_blank');
+      // });
+  }
+  // FIN TICKED DE NOTA DE PEDIDO
 
   convertirMayuscula(letra: string) {
     const textoAreaDividido = letra.split(' ');

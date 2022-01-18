@@ -14,6 +14,7 @@ import { DataBaseService } from '../../services/data-base.service';
 import { formatearDateTime } from '../../global/funciones-globales';
 import { PoppoverEditarComponent } from '../../components/poppover-editar/poppover-editar.component';
 import { UserOptions } from 'jspdf-autotable';
+import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 // tslint:disable-next-line:class-name
 interface jsPDFWithPlugin extends jsPDF {
 
@@ -47,7 +48,8 @@ export class ModalVentasPage implements OnInit {
     private dataApi: DataBaseService,
     private storage: StorageService,
     private alertController: AlertController,
-    private popoverCtrl: PopoverController
+    private popoverCtrl: PopoverController,
+    private comprobanteSrv: BoletasFacturasService
   ) {}
 
   ngOnInit() {
@@ -196,6 +198,10 @@ export class ModalVentasPage implements OnInit {
       return '===== COMPROBANTE ANULADO  =====';
     }
     return '';
+  }
+  notapedido(venta){
+    this.comprobanteSrv.TiketNotaPedido(venta, this.sede);
+
   }
   async popoverComprobante(ev: any , venta: VentaInterface){
     // console.log('popover comprobante');
