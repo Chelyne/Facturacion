@@ -422,7 +422,7 @@ export class BoletasFacturasService {
       doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 16, {align: 'center'});
       doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
       doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-      doc.text('Ticked de Reserva', 22.5, 25, {align: 'center'});
+      doc.text('Ticket de Reserva', 22.5, 25, {align: 'center'});
       // tslint:disable-next-line:max-line-length
       doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
       doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
