@@ -29,8 +29,9 @@
           </ion-card-content>
         </ion-card>
         <ion-header class="ion-no-border">
-          <ion-toolbar color="light">
-            <ion-buttons slot="start">
+          <ion-toolbar color="primary">
+            <ion-title>Lista de productos</ion-title>
+            <!-- <ion-buttons slot="start">
               <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="AgregaraListaDeEspera()" color="secondary">
                 <ion-icon slot="icon-only" name="snow-outline"></ion-icon>
               </ion-button>
@@ -42,7 +43,7 @@
               <ion-button title="RESERVAR productos de la lista de venta" [disabled]="listaItemsDeVenta.length===0" (click)="reservarFiar('reservar')" color="success">
                 <ion-icon slot="icon-only" name="hourglass-outline"></ion-icon>
               </ion-button>
-            </ion-buttons>
+            </ion-buttons> -->
             <hr slot="end" class="separadorExtra">
             <ion-buttons slot="end">
               <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="QuitarListaDeVenta()" color="danger">
@@ -135,7 +136,7 @@
                    <ion-col size="12">
                     <ion-item class="montura" lines="none" (click)="presentModalProductos()">
                       <ion-label color="primary" position="stacked">Montura</ion-label>
-                      <ion-input type="text" placeholder="Montura"></ion-input>
+                      <ion-input [value]="nombreMontura" type="text" placeholder="Montura"></ion-input>
                      </ion-item>
                    </ion-col>
                 </ion-row>

@@ -7,6 +7,9 @@ import { IonicModule } from '@ionic/angular';
 import { ConsultaMedicaPageRoutingModule } from './consulta-medica-routing.module';
 
 import { ConsultaMedicaPage } from './consulta-medica.page';
+import { ProductoVentaComponent } from 'src/app/components/producto-venta/producto-venta.component';
+import { PoppoverClientesComponent } from 'src/app/components/poppover-clientes/poppover-clientes.component';
+import { PopoverVariantesComponent } from 'src/app/components/popover-variantes/popover-variantes.component';
 
 @NgModule({
   imports: [
@@ -15,6 +18,6 @@ import { ConsultaMedicaPage } from './consulta-medica.page';
     IonicModule,
     ConsultaMedicaPageRoutingModule
   ],
-  declarations: [ConsultaMedicaPage]
+  declarations: [ConsultaMedicaPage, ProductoVentaComponent, PoppoverClientesComponent, PopoverVariantesComponent]
 })
 export class ConsultaMedicaPageModule {}
