@@ -5,6 +5,29 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Consulta Médica</ion-title>
+    <ion-item lines="none" slot="end">
+      <ion-button (click)="modalIngresoEgreso('Ingreso')" size="small" fill="outline">
+        <ion-icon name="trending-up-outline"></ion-icon> &nbsp;
+        <ion-label>Ingresos</ion-label>
+      </ion-button>
+      <ion-button (click)="modalIngresoEgreso('Egreso')" size="small" fill="outline">
+        <ion-icon name="trending-down-outline"></ion-icon> &nbsp;
+        <ion-label>Egresos</ion-label>
+      </ion-button>
+      <ion-button (click)="modalVentas()" size="small" fill="outline">
+        <ion-icon name="clipboard-outline"></ion-icon> &nbsp;
+        <ion-label>Ventas</ion-label>
+      </ion-button>
+      <ion-button (click)="AgregarNuevoCliente()" size="small" fill="outline">
+        <ion-icon name="person-outline"></ion-icon> &nbsp;
+        <ion-label>Agregar Cliente</ion-label>
+      </ion-button>
+      <ion-button *ngIf="storage.datosAdmi && storage.datosAdmi.rol==='Administrador'" (click)="abrirModalNuevoProducto()"
+        size="small" fill="outline">
+        <ion-icon name="gift-outline"></ion-icon> &nbsp;
+        <ion-label>Agregar Producto</ion-label>
+      </ion-button>
+    </ion-item>
   </ion-toolbar>
 </ion-header>
 
@@ -158,14 +181,14 @@
           <ion-row class="rowO">
             <ion-col size="2" class="ojos">OD</ion-col>
             <ion-col size="3">
-              <ion-item color="light" lines="none">
-              <ion-input type="text" placeholder="+0.00"></ion-input>
-             </ion-item>
+             <ion-select [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" value="0.00" interface="action-sheet">
+              <ion-select-option *ngFor="let item of esfericoGeneral" [value]="item">{{item}}</ion-select-option>
+            </ion-select>
             </ion-col>
             <ion-col size="3">
-              <ion-item color="light" lines="none">
-              <ion-input type="text" placeholder="+0.00"></ion-input>
-             </ion-item>
+              <ion-select [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" value="0.00" interface="popover">
+                <ion-select-option *ngFor="let item of cilNegativo" [value]="item">{{item}}</ion-select-option>
+              </ion-select>
             </ion-col>
             <ion-col size="2">
               <ion-item color="light" lines="none">

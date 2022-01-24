@@ -12,6 +12,10 @@ import { GlobalService } from 'src/app/global/global.service';
 import { DataBaseService } from 'src/app/services/data-base.service';
 import { ConfirmarVentaService } from 'src/app/services/confirmar-venta.service';
 import { CajaChicaInterface } from 'src/app/models/CajaChica';
+import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/modal-ingresos-egresos.page';
+import { ModalVentasPage } from 'src/app/modals/modal-ventas/modal-ventas.page';
+import { AgregarEditarClientePage } from '../../modals/agregar-editar-cliente/agregar-editar-cliente.page';
+import { ModalAgregarProductoPage } from 'src/app/modals/modal-agregar-producto/modal-agregar-producto.page';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -21,6 +25,11 @@ import { CajaChicaInterface } from 'src/app/models/CajaChica';
 export class ConsultaMedicaPage implements OnInit {
 
   cliente;
+
+  // ADD NUEVO CLIENTE INGRESO EGRESO
+  dataModal = {
+    evento: '',
+  };
 
   // Ventas
   listaDeVentas: VentaInterface[] = [];
@@ -42,6 +51,11 @@ export class ConsultaMedicaPage implements OnInit {
 
   datosCaja: CajaChicaInterface;
 
+  esfNegativo: any[];
+  esfPositivo: any[];
+  esfericoGeneral: any [];
+  cilNegativo: any[];
+
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -52,6 +66,11 @@ export class ConsultaMedicaPage implements OnInit {
     private confirmarVentaServ: ConfirmarVentaService,
     ) {
     this.menuCtrl.enable(true);
+    this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25);
+    this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25).reverse();
+    this.esfericoGeneral = this.esfPositivo.concat(this.esfNegativo);
+    this.cilNegativo = this.generarIntervaloNegativo(0, -8, 0.25);
+    console.log(this.esfericoGeneral);
   }
 
   ngOnInit() {
@@ -77,6 +96,28 @@ export class ConsultaMedicaPage implements OnInit {
         this.cajaChica = false;
       }
     });
+  }
+
+  generarIntervaloPositivo(desde: number, hasta: number, intervalo: number) {
+    const newArray = [];
+    let contador = 0;
+    for (let index = desde; index <= hasta; index = index + intervalo) {
+      const element = index;
+      newArray[contador] =  '+' + element.toFixed(2);
+      contador++;
+    }
+    return newArray;
+  }
+
+  generarIntervaloNegativo(desde: number, hasta: number, intervalo: number) {
+    const newArray = [];
+    let contador = 0;
+    for (let index = desde; index >= hasta; index = index - intervalo) {
+      const element = index;
+      newArray[contador] = element.toFixed(2);
+      contador++;
+    }
+    return newArray;
   }
 
   changeTipo(newTipo: string) {
@@ -303,6 +344,70 @@ export class ConsultaMedicaPage implements OnInit {
     }
 
     this.calcularTotalaPagar();
+  }
+
+    // MODAL INGRESOS EGRESOS
+    modalIngresoEgreso(accion: string){
+      console.log(accion);
+      if (accion === 'Ingreso') {
+        this.dataModal.evento = 'ingreso';
+      } else if (accion === 'Egreso') {
+        this.dataModal.evento = 'egreso';
+      } else{
+        console.log('La funcion no es valida');
+      }
+      this.abrirModalIngresosEgresos();
+    }
+
+    async abrirModalIngresosEgresos(){
+      const modal =  await this.modalController.create({
+        component: ModalIngresosEgresosPage,
+        componentProps: {
+          dataModal: this.dataModal
+        }
+      });
+      return await modal.present();
+    }
+
+    async modalVentas() {
+      const modal = await this.modalController.create({
+        component: ModalVentasPage,
+        cssClass: 'modal-fullscreen'
+      });
+      return await modal.present();
+    }
+
+  // AGREGAR NUEVO CLIENTE
+  AgregarNuevoCliente(){
+    this.dataModal.evento = 'agregar';
+    this.abrirModal();
+  }
+
+  async abrirModal(){
+    const modal =  await this.modalController.create({
+      component: AgregarEditarClientePage,
+      componentProps: {
+        dataModal: this.dataModal
+      }
+    });
+    await modal.present();
+
+    // const {data} = await modal.onWillDismiss();
+    // console.log(data);
+    // if (data && data.data) {
+    //   if (data.evento === 'agregar') {
+    //     console.log('agregar', data.data);
+    //     this.agregar(data.data);
+    //   }
+    // }
+  }
+
+  async abrirModalNuevoProducto(){
+    const modal =  await this.modalController.create({
+      component: ModalAgregarProductoPage,
+      cssClass: 'modal-fullscreen'
+    });
+    await modal.present();
   }
 
 }
