@@ -6,6 +6,7 @@ import {NumberOnlyValidation, StringOnlyValidation, EMAIL_REGEXP_PATTERN} from '
 import { ConsultarRUC_DNI } from 'src/app/global/consultaRucDni';
 import { DataBaseService } from 'src/app/services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
 
 @Component({
   selector: 'app-agregar-editar-cliente',
@@ -29,6 +30,8 @@ export class AgregarEditarClientePage implements OnInit {
   consultando: boolean;
   encontrado: boolean;
   lenghtNumDoc = 8;
+  fechaMaximo = formatearDateTime('YYYY-MM-DD');
+  fechaMinimo = formatearDateTime('YYYY-MM-DD', this.restarDias(36500));
 
   constructor(
     private modalCtlr: ModalController,
@@ -63,8 +66,9 @@ export class AgregarEditarClientePage implements OnInit {
       celular: new FormControl('', [Validators.minLength(9), Validators.maxLength(9)]),
       direccion: new FormControl('', [Validators.minLength(3)]),
       email: new FormControl('', [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)]),
-      fechaNacimiento: new FormControl(''),
-      fechaRegistro: new FormControl(new Date())
+      fechaNacimiento: new FormControl('', [Validators.minLength(3)]),
+      fechaRegistro: new FormControl(new Date()),
+      ocupacion: new FormControl(''),
     });
   }
 
@@ -72,9 +76,10 @@ export class AgregarEditarClientePage implements OnInit {
   get apellidos() { return this.clienteModalForm.get('apellidos'); }
   get numDoc() { return this.clienteModalForm.get('numDoc'); }
   get celular() { return this.clienteModalForm.get('celular'); }
-  get direccion() { return this.clienteModalForm.get('direccion'); }
+  get direccion() { return this.clienteModalForm.get('ocupacion'); }
   get email() { return this.clienteModalForm.get('email'); }
   get fechaNacimiento() { return this.clienteModalForm.get('fechaNacimiento'); }
+  get ocupacion() { return this.clienteModalForm.get('direccion'); }
 
   formForUpdate() {
     return new FormGroup({
@@ -85,6 +90,8 @@ export class AgregarEditarClientePage implements OnInit {
       direccion: new FormControl(this.dataModal.cliente.direccion, [Validators.minLength(3)]),
       email: new FormControl(this.dataModal.cliente.email, [Validators.minLength(3), Validators.pattern(EMAIL_REGEXP_PATTERN)]),
       fechaNacimiento: new FormControl(this.dataModal.cliente.fechaNacimiento),
+      ocupacion: new FormControl(this.dataModal.cliente.ocupacion, [Validators.minLength(3)]),
+
     });
   }
 
@@ -173,6 +180,11 @@ export class AgregarEditarClientePage implements OnInit {
     }).catch(err => {
       this.globalService.presentToast('No se pudo actualizar los datos', {color: 'danger'});
     });
+  }
+  restarDias(dias){
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() - dias);
+    return fecha;
   }
 
 

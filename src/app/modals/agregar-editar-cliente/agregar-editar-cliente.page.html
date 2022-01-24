@@ -78,7 +78,7 @@
 
       <ion-item slot='end'lines='none'>
         <ion-label color="primary" position="floating">Fecha Nacimiento</ion-label>
-        <ion-input type="date" formControlName="fechaNacimiento" placeholder="Fecha Nacimiento"></ion-input>
+        <ion-input type="date" formControlName="fechaNacimiento" placeholder="Fecha Nacimiento" [min]="fechaMinimo" [max]="fechaMaximo"></ion-input>
       </ion-item>
     </ion-item>
     <div class="alertDanger" *ngIf="celular.invalid && (celular.dirty || celular.touched)">
@@ -94,14 +94,24 @@
     </div>
 
     <ion-item>
-      <ion-label color="primary" position="floating">Dirección</ion-label>
+      <ion-label color="primary" position="floating">Dirección/Procedencia</ion-label>
       <ion-input value="{{this.clienteModalForm.value.direccion}}" maxlength="100" type="text" formControlName="direccion" placeholder="Dirección"></ion-input>
     </ion-item>
     <div class="alertDanger" *ngIf="direccion.invalid && (direccion.dirty || direccion.touched)">
       <div class="mensajeError" *ngIf="direccion.errors.required">
-        *Ingrese la dirección del cliente
+        *Ingrese la dirección o procedencia del cliente
       </div>
       <div class="alertDanger" *ngIf="direccion.errors.minlength">
+        *Ingrese mínimo 3 caracteres
+      </div>
+    </div>
+
+    <ion-item>
+      <ion-label color="primary" position="floating">Ocupación</ion-label>
+      <ion-input value="{{this.clienteModalForm.value.ocupacion}}" maxlength="100" type="text" formControlName="ocupacion" placeholder="Ocupación"></ion-input>
+    </ion-item>
+    <div class="alertDanger" *ngIf="ocupacion.invalid && (ocupacion.dirty || ocupacion.touched)">
+      <div class="alertDanger" *ngIf="ocupacion.errors.minlength">
         *Ingrese mínimo 3 caracteres
       </div>
     </div>

@@ -18,8 +18,8 @@ export const GENERAL_CONFIG = {
             direccion: {
                 ubigueo: '030201',
                 direccion : 'Jr. Juan Antonio Trelles N° 336 APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
-                direccionCorta: 'Jr. Juan Antonio Trelles N° 336 Andahuaylas Apurimac',
-                referencia: 'Cel: 984674700  - 945196683',
+                direccionCorta: 'Jr. Juan Antonio Trelles N° 336 - Andahuaylas',
+                referencia: 'Cel: 984674700 - 945196683',
                 codigoPais: 'PE',
                 departamento: 'APURIMAC',
                 provincia: 'ANDAHUAYLAS',

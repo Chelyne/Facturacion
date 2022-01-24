@@ -414,14 +414,16 @@ export class BoletasFacturasService {
       const doc = new jsPDF( 'p', 'mm', [45, 65]);
       doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
       doc.setFont('helvetica');
-      doc.setFontSize(5.4);
-      doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+      // doc.setFontSize(5.4);
       doc.setFontSize(5);
+      doc.text('Av. Tupac Amaru - Uripa', 22.5, 10, {align: 'center'});
+      doc.text('Jr. Ramon Castilla N° 435 - Andahuaylas', 22.5, 12, {align: 'center'});
       doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-      doc.setFontSize(6);
-      doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 16, {align: 'center'});
+      doc.setFontSize(5.4);
+      doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 17, {align: 'center'});
       doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
       doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
+      doc.setFontSize(6);
       doc.text('Ticket de Reserva', 22.5, 25, {align: 'center'});
       // tslint:disable-next-line:max-line-length
       doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
@@ -469,6 +471,17 @@ export class BoletasFacturasService {
 
       doc.text( 'OD ', 2 , 47, {align: 'left'});
       doc.text( 'OI ', 2 , 49, {align: 'left'});
+      //    ........... O DERECHO......
+      doc.text( '0.5 ', 10 , 47, {align: 'left'});
+      doc.text( '0.1. ', 23 , 47, {align: 'center'});
+      doc.text( '0.0. ', 33 , 47, {align: 'right'});
+      doc.text( '0.3 ', 39 , 47, {align: 'right'});
+
+      //    ........... O IZQUIERDO......
+      doc.text( '0.6 ', 10 , 49, {align: 'left'});
+      doc.text( '0.5. ', 23 , 49, {align: 'center'});
+      doc.text( '0.8. ', 33 , 49, {align: 'right'});
+      doc.text( '0.9 ', 39 , 49, {align: 'right'});
 
       doc.text( '____________________________________________', 22.5, 49  , {align: 'center'});
       doc.text( 'ADD: ', 2 , 52, {align: 'left'});
