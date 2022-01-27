@@ -188,6 +188,70 @@ export class HomePage {
   //     });
   //   });
   // }
+  async subirDatosOpticaCusco() {
+    const combinacion = this.darFormatoCilindroOpticaCusco();
+    const data = await this.categorias.getData();
+    let contador = 0;
+    await data.forEach(async (datos: any) => {
+      datos.forEach(async element => {
+        element.nombre = element.nombre.toLocaleLowerCase();
+        element.material = element.material.toLocaleLowerCase();
+        element.medidaLente = element.medidaLente;
+        element.medida = element.medida.toLocaleLowerCase();
+        element.subCategoria = element.subCategoria.toLocaleLowerCase();
+        element.sede = element.sede.toLocaleLowerCase();
+        element.cantidad = 1;
+        element.precio = parseFloat(element.precio) || 0;
+        element.combinacion = (await combinacion.then(res => res)).combinacion;
+        if (element.precioCompra) {
+          element.precioCompra = parseFloat(element.precioCompra);
+        }
+        console.log(element);
+        // nuevos
+        await this.afs.collection('sedes').doc('andahuaylas').collection('productos').add(element).then( resp => {
+          console.log(contador, 'Ingresado', resp);
+          contador++;
+        }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+      });
+    });
+ }
+ async darFormatoCilindroOpticaCusco(){
+  const dataCilindro = await this.categorias.getDataCilindrosOpticaCusco();
+  const objetoCombinacion = {
+    ['combinacion']: {
+    }
+  };
+  let contador = 0;
+
+  await dataCilindro.forEach(async (datosCilindro: any) => {
+    datosCilindro.forEach(async elementCilindro => {
+      contador ++;
+
+      elementCilindro.nombreCombinacion = elementCilindro.nombreCombinacion.toLocaleLowerCase();
+      elementCilindro.cantidad = parseInt(elementCilindro.stock, 10);
+
+      elementCilindro.precio = parseFloat(elementCilindro.precio) || 0;
+      if (elementCilindro.precioCompra) {
+        elementCilindro.precioCompra = parseFloat(elementCilindro.precioCompra);
+      }
+      console.log(elementCilindro);
+      objetoCombinacion.combinacion[elementCilindro.nombreCombinacion] = {
+          nombreCombinacion: elementCilindro.nombreCombinacion,
+          precio: elementCilindro.precio,
+          precioCompra: elementCilindro.precioCompra,
+          stock: elementCilindro.stock,
+        };
+    });
+
+  // await this.afs.collection('sedes').doc('andahuaylas').collection('productos').add(element).then( resp => {
+  //   console.log(contador, 'Ingresado', resp);
+  //   contador++;
+  // }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+
+  });
+  console.log(objetoCombinacion);
+  return objetoCombinacion;
+ }
 
   // subirDatos() {
   //     // tslint:disable-next-line:prefer-const

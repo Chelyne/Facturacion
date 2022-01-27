@@ -9,4 +9,7 @@ export class CategoriasService {
   getData() {
     return this.http.get('../../assets/data/tooby.json');
   }
+  getDataCilindrosOpticaCusco() {
+    return this.http.get('../../assets/data/cilindroOpticaCusco.json');
+  }
 }
