@@ -374,6 +374,22 @@ export class DataBaseService {
   //                          ANCHOR OBTENER                            */
   // ----------------------------------------------------------- */
 
+  // obtener producto con medida
+  obtenerProductoMedida(sede: string, medida: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos',
+    ref => ref.where('medidaLente', '==', medida))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: ProductoInterface[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
   // OBTENER VENTAS CONGELADAS
   obtenerVentasCongeladas(sede: string, idUser: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventasCongeladas',

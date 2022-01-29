@@ -36,6 +36,7 @@ export interface VentaInterface {
     idCajaChica?: string;
     extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
     generado?: boolean;
+    dataConsulta?: any;
 }
 
 export interface CDRAnuladoInteface {

@@ -28,6 +28,10 @@ export interface ProductoInterface {
         altura?: string,
         profundidad?: string,
     };
+    tipo?: string;
+    material?: string;
+    medidaLente?: string;
+    combinacion?: any;
 }
 
 export interface VariantesInterface {
