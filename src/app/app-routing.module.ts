@@ -201,7 +201,11 @@ const routes: Routes = [
   {
     path: 'modal-productos',
     loadChildren: () => import('./modals/modal-productos/modal-productos.module').then( m => m.ModalProductosPageModule)
+  },  {
+    path: 'modal-multifocal',
+    loadChildren: () => import('./modals/modal-multifocal/modal-multifocal.module').then( m => m.ModalMultifocalPageModule)
   },
+
 ];
 
 @NgModule({
