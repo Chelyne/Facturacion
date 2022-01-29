@@ -10,7 +10,7 @@
 </ion-header>
 
 <ion-content>
-  <ion-searchbar class="searchbar-input" (ionFocus)="focusLimpio()" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
+  <ion-searchbar *ngIf="!categoriaSelect" class="searchbar-input" (ionFocus)="focusLimpio()" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
   #search placeholder="Buscar producto" inputmode="text" debounce="800"></ion-searchbar>
 
   <ion-grid class="gridPrincipal">
@@ -96,7 +96,7 @@
           </ion-grid>
         </ion-content>
         <ion-content class="productosContent" *ngIf="categoria && !productos">
-          <ion-segment mode="md" size="small" scrollable value="{{categoria}}">
+          <ion-segment *ngIf="!categoriaSelect" mode="md" size="small" scrollable value="{{categoria}}">
             <ion-segment-button [id]="categoria.categoria" value="{{categoria.categoria}}"
               *ngFor="let categoria of categorias" (click)="listaProductosCategoria(categoria.categoria)">
               <ion-label [style.color]="categoria.color">{{categoria.categoria | titlecase}}</ion-label>

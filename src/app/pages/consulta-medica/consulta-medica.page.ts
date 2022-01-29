@@ -16,6 +16,8 @@ import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/mo
 import { ModalVentasPage } from 'src/app/modals/modal-ventas/modal-ventas.page';
 import { AgregarEditarClientePage } from '../../modals/agregar-editar-cliente/agregar-editar-cliente.page';
 import { ModalAgregarProductoPage } from 'src/app/modals/modal-agregar-producto/modal-agregar-producto.page';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -23,6 +25,7 @@ import { ModalAgregarProductoPage } from 'src/app/modals/modal-agregar-producto/
   styleUrls: ['./consulta-medica.page.scss'],
 })
 export class ConsultaMedicaPage implements OnInit {
+  sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
 
   cliente;
 
@@ -56,6 +59,28 @@ export class ConsultaMedicaPage implements OnInit {
   esfericoGeneral: any [];
   cilNegativo: any[];
 
+  // Datos medida de vista
+  luna: string;
+
+  esferaOD = '0.00';
+  cilindroOD = '0.00';
+  ejeOD: string;
+  dipOD: string;
+
+  esferaOI = '0.00';
+  cilindroOI = '0.00';
+  ejeOI: string;
+  dipOI: string;
+
+  add = '0.00';
+  listaAdd: any[];
+
+  fechaEntrega: string;
+  fechaEntregaMinimo = formatearDateTime('YYYY-MM-DD');
+
+  aCuenta: number;
+  seReserva = true;
+
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -64,13 +89,14 @@ export class ConsultaMedicaPage implements OnInit {
     private servGlobal: GlobalService,
     private dataApi: DataBaseService,
     private confirmarVentaServ: ConfirmarVentaService,
+    private router: Router,
     ) {
     this.menuCtrl.enable(true);
     this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25);
     this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25).reverse();
     this.esfericoGeneral = this.esfPositivo.concat(this.esfNegativo);
     this.cilNegativo = this.generarIntervaloNegativo(0, -8, 0.25);
-    console.log(this.esfericoGeneral);
+    this.listaAdd = this.generarIntervaloPositivo(0, 6, 0.25);
   }
 
   ngOnInit() {
@@ -103,7 +129,7 @@ export class ConsultaMedicaPage implements OnInit {
     let contador = 0;
     for (let index = desde; index <= hasta; index = index + intervalo) {
       const element = index;
-      newArray[contador] =  '+' + element.toFixed(2);
+      newArray[contador] =   ((contador > 0) ? '+' : '') + element.toFixed(2);
       contador++;
     }
     return newArray;
@@ -136,6 +162,25 @@ export class ConsultaMedicaPage implements OnInit {
     if (data && data.data) {
       console.log('DATA: ', data);
       this.nombreMontura = data.data.nombre;
+      this.AgregarItemDeVenta(data.data);
+    }
+  }
+
+  async modalRegalo() {
+    const modal = await this.modalController.create({
+      component: ModalProductosPage,
+      cssClass: 'modal-fullscreen',
+      mode: 'ios',
+      componentProps: {
+        categoriaSelect: 'accesorios'
+      }
+    });
+    await modal.present();
+
+    const { data } = await modal.onWillDismiss();
+    if (data && data.data) {
+      data.data.regalo = true;
+      console.log('DATA: ', data);
       this.AgregarItemDeVenta(data.data);
     }
   }
@@ -267,6 +312,23 @@ export class ConsultaMedicaPage implements OnInit {
       idCajaChica: this.datosCaja.id,
       vendedor: {
         id: this.storage.datosAdmi.id
+      },
+      dataConsulta: {
+        tipo: this.tipo,
+        luna: this.luna,
+        montura: this.nombreMontura,
+        medida: {
+          esferaOD: this.esferaOD,
+          cilindroOD: this.cilindroOD,
+          dipOD: this.dipOD,
+          ejeOD: this.ejeOD,
+          esferaOI: this.esferaOI,
+          cilindroOI: this.cilindroOI,
+          dipOI: this.dipOI,
+          ejeOI: this.ejeOI,
+          add: this.add,
+        },
+        fechaEntrega: this.fechaEntrega,
       }
       // totalPagarVenta: this.importeTotalPagar // Descuento 0;
     };
@@ -315,8 +377,10 @@ export class ConsultaMedicaPage implements OnInit {
     await popover.present();
 
     const { data } = await popover.onWillDismiss();
-    console.log(data);
     if (data && data.cliente) {
+      if (data.cliente.fechaNacimiento) {
+        data.cliente.edad = this.servGlobal.calcularEdad(data.fechaNacimiento); //  fecha:
+      }
       this.cliente = data.cliente;
     }
   }
@@ -408,6 +472,102 @@ export class ConsultaMedicaPage implements OnInit {
       cssClass: 'modal-fullscreen'
     });
     await modal.present();
+  }
+
+  inputModificado(
+    evento: ItemDeVentaInterface
+  ){
+    const itemVentaActualizado: ItemDeVentaInterface = evento;
+
+    if (this.listaItemsDeVenta.length > 0) {
+      for (let itemDeVenta of this.listaItemsDeVenta) {
+        if (itemVentaActualizado.idProducto === itemDeVenta.idProducto){
+          itemDeVenta = itemVentaActualizado;
+          break;
+        }
+      }
+    }
+
+    this.calcularTotalaPagar();
+  }
+
+  async agregarMedidaProducto() {
+    if (this.tipo && this.luna && this.esferaOD && this.cilindroOD && this.esferaOI && this.cilindroOI) {
+      // buscamos el producto y agregamos
+      console.log(this.tipo, this.luna, this.esferaOD, this.cilindroOD, this.esferaOI, this.cilindroOI);
+      // LUNA OJO DERECHO
+      const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.esferaOD).subscribe(res => {
+        sus.unsubscribe();
+        if (res && res.length) {
+          console.log(res);
+          console.log('precio: ', res[0].combinacion[this.cilindroOD]);
+          res[0].tipo = res[0].nombre;
+          // tslint:disable-next-line:max-line-length
+          res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + ' /' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
+          res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOD].precio;
+          const producto: ProductoInterface = res[0];
+          this.AgregarItemDeVenta(producto);
+        } else {
+          this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
+        }
+      });
+
+      // LUNA OJO IZQUIERDO
+      const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.esferaOI).subscribe(res => {
+        sus2.unsubscribe();
+        if (res && res.length) {
+          console.log(res);
+          console.log('precio: ', res[0].combinacion[this.cilindroOI]);
+          res[0].tipo = res[0].nombre;
+          // tslint:disable-next-line:max-line-length
+          res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + '/' + res[0].combinacion[this.cilindroOI].nombreCombinacion;
+          res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOI].precio;
+          const producto: ProductoInterface = res[0];
+          this.AgregarItemDeVenta(producto);
+        } else {
+          this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
+        }
+      });
+    } else {
+      this.servGlobal.presentToast('Complete las medidas y la luna para agregar', {color: 'danger', position: 'bottom'});
+    }
+  }
+
+
+  hayProductosVentaCero() {
+    for (const item of this.listaItemsDeVenta) {
+      if (item.totalxprod === 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  irPagar(){
+    if (this.cliente) {
+      if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
+        if (this.cajaChica) {
+          if (this.seReserva) {
+            const dataConsulta = this.CrearItemDeVentas();
+            console.log(dataConsulta);
+            // this.guardarReserva(); // crear funcion
+            // this.guardarHistorialClinico(); // crear funcion
+            // this.imprimirTicketReserva(); // crear funcion
+            // alert de confirmacion
+          } else {
+            // CASO QUE NO SE HAGA LA RESERVA
+            // this.confirmarVentaServ.setVenta(this.CrearItemDeVentas());
+            // this.router.navigate(['/confirmar-venta']);
+          }
+        } else {
+          this.servGlobal.presentToast('Por favor aperture su caja chica para vender', {color: 'danger'});
+        }
+      } else {
+        this.servGlobal.presentToast('Por favor agregue productos a vender o verifique que no haya productos con precio S/. 0.00', {color: 'danger', duracion: 3000});
+      }
+    } else {
+      this.servGlobal.presentToast('Por favor seleccione un cliente', {color: 'danger'});
+    }
   }
 
 }

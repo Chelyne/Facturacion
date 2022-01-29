@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ProductoInterface } from 'src/app/models/ProductoInterface';
 import { BuscadorService } from 'src/app/services/buscador.service';
 import { GlobalService } from 'src/app/global/global.service';
@@ -12,6 +12,7 @@ import { ModalController } from '@ionic/angular';
   styleUrls: ['./modal-productos.page.scss'],
 })
 export class ModalProductosPage implements OnInit {
+  @Input() categoriaSelect;
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
 
   @ViewChild('search', {static: false}) search: any;
@@ -43,6 +44,10 @@ export class ModalProductosPage implements OnInit {
       }
     });
     this.sinDatos = false;
+    if (this.categoriaSelect) {
+      this.categoria = this.categoriaSelect;
+      this.listaProductosCategoria(this.categoria);
+    }
   }
 
    // limpia el buscador
