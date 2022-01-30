@@ -26,6 +26,8 @@ import { Router } from '@angular/router';
 })
 export class ConsultaMedicaPage implements OnInit {
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
+  dniVendedor = this.storage.datosAdmi.dni;
+  nombreVendedor = this.storage.datosAdmi.nombre;
 
   cliente;
 
@@ -550,7 +552,7 @@ export class ConsultaMedicaPage implements OnInit {
           if (this.seReserva) {
             const dataConsulta = this.CrearItemDeVentas();
             console.log(dataConsulta);
-            // this.guardarReserva(); // crear funcion
+            this.guardarReserva(); // crear funcion
             // this.guardarHistorialClinico(); // crear funcion
             // this.imprimirTicketReserva(); // crear funcion
             // alert de confirmacion
@@ -568,6 +570,74 @@ export class ConsultaMedicaPage implements OnInit {
     } else {
       this.servGlobal.presentToast('Por favor seleccione un cliente', {color: 'danger'});
     }
+  }
+
+
+  guardarReserva() {
+    if (this.aCuenta === 0) {
+      this.servGlobal.crearAlertController('<strong>' + this.dataModal.evento.toLocaleUpperCase() + '</strong> con S/. 0.00 de adelanto?', 'Aceptar', () => this.guardarDatos());
+    } else if (this.aCuenta > 0){
+      this.guardarDatos();
+    } else {
+      this.servGlobal.presentToast('El adelanto no puede ser negativo', {color: 'danger'});
+    }
+  }
+
+  async guardarDatos() {
+    const loading = await this.servGlobal.presentLoading('Guardando...');
+    const data: any = {
+      evento: 'reservar',
+      adelanto: this.aCuenta,
+      cliente: this.cliente,
+      productos: this.listaItemsDeVenta,
+      fecha: new Date(),
+      pagado: false,
+      anulado: false,
+      dniVendedor: this.dniVendedor,
+      nombreVendedor: this.nombreVendedor
+    };
+    // opcion de comentarios proximamente
+    // if (this.descripcion) {
+    //   data.descripcion = this.descripcion;
+    // }
+    if (this.fechaEntrega) {
+      data.fechaEntrega = this.fechaEntrega;
+    }
+    this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
+      if (id) {
+        const ingresoEgreso = {
+          monto: data.adelanto,
+          detalles: this.dataModal.evento + ' ' + data.productos.length + ' productos para ' + data.cliente.nombre,
+          tipo: 'ingreso',
+          idReservaFiado: id,
+          dniVendedor: this.dniVendedor,
+          nombreVendedor: this.nombreVendedor
+        };
+        if (data.adelanto > 0) {
+          this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
+            this.servGlobal.presentToast('Adelanto guardado como ingreso');
+          });
+        }
+        if (data.evento === 'fiar') {
+          for (const item of data.productos) {
+            console.log('Antes: ', item);
+            this.dataApi.decrementarStockProducto(item.producto.id, this.sede, item.cantidad).then(() => {
+              this.servGlobal.presentToast('Stock actualizado', {position: 'middle'});
+            });
+          }
+        }
+        this.servGlobal.presentToast('Guardado correctamente', {color: 'success'});
+      } else {
+        this.servGlobal.presentToast('No se pudo guardar ' + this.dataModal.evento, {color: 'danger'});
+      }
+      // que hacer una vez que se guarde todo
+      this.listaItemsDeVenta = [];
+      this.cliente = null;
+      this.importeTotalPagar = 0;
+      this.servGlobal.crearAlertController('Reservado correctamente', 'Aceptar', () => {});
+
+      loading.dismiss();
+    });
   }
 
 }

@@ -249,7 +249,7 @@
           <ion-item-divider color="primary">
             <ion-label>Fecha de Entrega</ion-label>
             <ion-item slot="end" lines="none" color="primary">
-              <ion-input [min]="fechaEntregaMinimo" class="fecha" type="date" placeholder="Fecha de entrega"></ion-input>
+              <ion-input [(ngModel)]="fechaEntrega" [min]="fechaEntregaMinimo" class="fecha" type="date" placeholder="Fecha de entrega"></ion-input>
             </ion-item>
           </ion-item-divider>
           <ion-card-content>
