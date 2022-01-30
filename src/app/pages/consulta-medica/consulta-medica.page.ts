@@ -18,6 +18,7 @@ import { AgregarEditarClientePage } from '../../modals/agregar-editar-cliente/ag
 import { ModalAgregarProductoPage } from 'src/app/modals/modal-agregar-producto/modal-agregar-producto.page';
 import { formatearDateTime } from 'src/app/global/funciones-globales';
 import { Router } from '@angular/router';
+import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -90,6 +91,8 @@ export class ConsultaMedicaPage implements OnInit {
     private dataApi: DataBaseService,
     private confirmarVentaServ: ConfirmarVentaService,
     private router: Router,
+    private comprobanteSrv: BoletasFacturasService,
+
     ) {
     this.menuCtrl.enable(true);
     this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25);
@@ -549,10 +552,10 @@ export class ConsultaMedicaPage implements OnInit {
         if (this.cajaChica) {
           if (this.seReserva) {
             const dataConsulta = this.CrearItemDeVentas();
-            console.log(dataConsulta);
+            console.log('DATOS CONSULTA', dataConsulta);
             // this.guardarReserva(); // crear funcion
-            // this.guardarHistorialClinico(); // crear funcion
-            // this.imprimirTicketReserva(); // crear funcion
+            this.guardarHistorialClinico(dataConsulta); // crear funcion
+            this.imprimirTicketReserva(dataConsulta); // crear funcion
             // alert de confirmacion
           } else {
             // CASO QUE NO SE HAGA LA RESERVA
@@ -568,6 +571,38 @@ export class ConsultaMedicaPage implements OnInit {
     } else {
       this.servGlobal.presentToast('Por favor seleccione un cliente', {color: 'danger'});
     }
+  }
+  // GUARDAR HISTORIA CLINICA
+  guardarHistorialClinico(dataConsulta){
+    console.log(dataConsulta.cliente.numDoc);
+    const datosIngresar = this.darFormatoHistorialClinico(dataConsulta);
+    const dniPaciente = dataConsulta.cliente.numDoc;
+    if (dniPaciente){
+      this.dataApi.guardarHistorialClinico(dniPaciente, datosIngresar).then(res => {
+        console.log('guardado correcta,mente historial');
+        this.servGlobal.presentToast('Historial guardado correctamente', {color: 'success'});
+      }).catch( () => this.servGlobal.presentToast('No se pudo guardar historialClinico', {color: 'danger'}));
+    }else{
+
+    }
+  }
+  imprimirTicketReserva(data){
+    const datosIngresar = this.darFormatoHistorialClinico(data);
+    console.log('DATOS A IMPRIMIRRRR', datosIngresar);
+    this.comprobanteSrv.TiketNotaPedido(datosIngresar, this.sede);
+  }
+
+  // DAR FORMATO CONSULTA CLINICA
+  darFormatoHistorialClinico(data){
+     console.log('formateando historialClilnico', data);
+     return  {
+       dniCliente: data.cliente.numDoc,
+       nombreCliente: data.cliente.nombre,
+       fechaAtencion: new Date(),
+       dniVendedor: this.storage.datosAdmi.dni,
+       nombreVendedor: this.storage.datosAdmi.nombre,
+       dataConsulta: data.dataConsulta,
+     };
   }
 
 }
