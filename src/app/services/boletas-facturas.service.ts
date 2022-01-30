@@ -408,6 +408,13 @@ export class BoletasFacturasService {
   }
    // ............INICIO TICKED DE NOTA DE PEDIDO
    TiketNotaPedido(venta: any, sede: string) {
+      venta.horaAtencion = new Date(moment.unix(venta.fechaAtencion.getSeconds()).format('D MMM YYYY H:mm'));
+      venta.fechaAtencion = new Date(moment.unix(venta.fechaAtencion.getSeconds()).format('D MMM YYYY H:mm'));
+      venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
+      venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
+      venta.verFechaEntrega = venta.dataConsulta.fechaEntrega.split('-').reverse().join('-');
+      console.log(venta);
+
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
       // tslint:disable-next-line:prefer-const
       let index = 41;
@@ -424,13 +431,13 @@ export class BoletasFacturasService {
       doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
       doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
       doc.setFontSize(6);
-      doc.text('Ticket de Reserva', 22.5, 25, {align: 'center'});
+      doc.text('TICKED DE RESERVA', 22.5, 25, {align: 'center'});
       // tslint:disable-next-line:max-line-length
-      doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
-      doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
-      doc.text( 'Cliente: ', 22.5, 33, {align: 'center'});
-      if (venta.cliente.nombre.length  >= 40){
-        const prue = venta.cliente.nombre.split(' ');
+      // doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
+      // doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
+      doc.text( 'Cliente: ', 22.5, 29, {align: 'center'});
+      if (venta.nombreCliente.length  >= 40){
+        const prue = venta.nombreCliente.split(' ');
         let contador = 0;
         let count = 0;
         let restante = '';
@@ -451,50 +458,50 @@ export class BoletasFacturasService {
           }
           console.log(count);
         }
-        doc.text(this.convertirMayuscula(primero), 22.5, 35, {align: 'center'});
-        doc.text(this.convertirMayuscula(restante), 22.5, 37, {align: 'center'});
+        doc.text(this.convertirMayuscula(primero), 22.5, 31, {align: 'center'});
+        doc.text(this.convertirMayuscula(restante), 22.5, 33, {align: 'center'});
         console.log('1' + primero, '2' + restante);
         }else {
           // console.log(prueba);
-        doc.text((this.convertirMayuscula(venta.cliente.nombre)), 22.5, 35, {align: 'center'});
+        doc.text((this.convertirMayuscula(venta.nombreCliente)), 22.5, 31, {align: 'center'});
         }
       // tslint:disable-next-line:max-line-length
-      doc.text('Fecha: ' +  venta.fechaEmision + '  ' + 'Hora: ' + venta.horaEmision, 22.5, 39, {align: 'center'});
+      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 35, {align: 'center'});
       doc.setFontSize(5);
-      doc.text( '____________________________________________', 22.5, 41, {align: 'center'});
+      doc.text( '____________________________________________', 22.5, 37, {align: 'center'});
 
-      doc.text( 'Esfera ', 10 , 44, {align: 'left'});
-      doc.text( 'Cilindro. ', 23 , 44, {align: 'center'});
-      doc.text( 'Eje. ', 33 , 44, {align: 'right'});
-      doc.text( 'DIP ', 39 , 44, {align: 'right'});
-      doc.text( '____________________________________________', 22.5, 44  , {align: 'center'});
+      doc.text( 'Esfera ', 10 , 40, {align: 'left'});
+      doc.text( 'Cilindro. ', 23 , 40, {align: 'center'});
+      doc.text( 'Eje. ', 33 , 40, {align: 'right'});
+      doc.text( 'DIP ', 39 , 40, {align: 'right'});
+      doc.text( '____________________________________________', 22.5, 40  , {align: 'center'});
 
-      doc.text( 'OD ', 2 , 47, {align: 'left'});
-      doc.text( 'OI ', 2 , 49, {align: 'left'});
+      doc.text( 'OD ', 2 , 43, {align: 'left'});
+      doc.text( 'OI ', 2 , 45, {align: 'left'});
       //    ........... O DERECHO......
-      doc.text( '0.5 ', 10 , 47, {align: 'left'});
-      doc.text( '0.1. ', 23 , 47, {align: 'center'});
-      doc.text( '0.0. ', 33 , 47, {align: 'right'});
-      doc.text( '0.3 ', 39 , 47, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.esferaOD  , 10 , 43, {align: 'left'});
+      doc.text( venta.dataConsulta.medida.cilindroOD, 23 , 43, {align: 'center'});
+      doc.text( venta.dataConsulta.medida.ejeOD + '.00', 33 , 43, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.dipOD + '.00', 39 , 43, {align: 'right'});
 
       //    ........... O IZQUIERDO......
-      doc.text( '0.6 ', 10 , 49, {align: 'left'});
-      doc.text( '0.5. ', 23 , 49, {align: 'center'});
-      doc.text( '0.8. ', 33 , 49, {align: 'right'});
-      doc.text( '0.9 ', 39 , 49, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.esferaOI, 10 , 45, {align: 'left'});
+      doc.text( venta.dataConsulta.medida.cilindroOI, 23 , 45, {align: 'center'});
+      doc.text( venta.dataConsulta.medida.ejeOI + '.00', 33 , 45, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.dipOI + '.00', 39 , 45, {align: 'right'});
 
-      doc.text( '____________________________________________', 22.5, 49  , {align: 'center'});
-      doc.text( 'ADD: ', 2 , 52, {align: 'left'});
-      doc.text( 'Fecha de Entrega: ', 2 , 54, {align: 'left'});
+      doc.text( '____________________________________________', 22.5, 45  , {align: 'center'});
+      doc.text( 'ADD: ', 2 , 48, {align: 'left'});
+      doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 50, {align: 'left'});
 
 
 
-      doc.text('A CUENTA :', 18, 57, {align: 'left'});
-      doc.text('s/ 15.00 ', 43, 57, {align: 'right'});
-      doc.text('SALDO:', 18, 59, {align: 'left'});
-      doc.text('s/ 15.00 ', 43, 59, {align: 'right'});
-      doc.text('TOTAL:', 18, 61, {align: 'left'});
-      doc.text('s/ 15000.00 ', 43, 61, {align: 'right'});
+      doc.text('A CUENTA :', 18, 53, {align: 'left'});
+      doc.text('s/ 15.00 ', 43, 53, {align: 'right'});
+      doc.text('SALDO:', 18, 55, {align: 'left'});
+      doc.text('s/ 15.00 ', 43, 55, {align: 'right'});
+      doc.text('TOTAL:', 18, 57, {align: 'left'});
+      doc.text('s/ 15000.00 ', 43, 57, {align: 'right'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
       // else{
@@ -502,6 +509,8 @@ export class BoletasFacturasService {
       // doc.text( 'No se encontraron registros ', 2 , 29, {align: 'left'});
       // }
       window.open(doc.output('bloburl').toString(), '_blank');
+      // doc.save('pruebaaaa.pdf');
+
       // });
   }
   // FIN TICKED DE NOTA DE PEDIDO

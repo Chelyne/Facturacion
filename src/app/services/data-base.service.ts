@@ -231,6 +231,20 @@ export class DataBaseService {
       throw String('fail');
     });
 }
+// GUARDAR HISTORIAL CLINICO
+  guardarHistorialClinico(dniPaciente: string, dataConsulta: any) {
+    return this.afs.collection('historialClinico').doc(dniPaciente)
+    .collection('fichaTecnica').ref.add(dataConsulta)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
 
   // INGRESO Y EGRESO VENDEDOR
   obtenerIngresoEgresoDiaVendedor(sede: string, fecha: string, dniVendedor: string) {
