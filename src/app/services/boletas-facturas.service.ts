@@ -406,7 +406,7 @@ export class BoletasFacturasService {
       }
     });
   }
-   // ............INICIO TICKED DE NOTA DE PEDIDO
+   // ............INICIO TICKET DE NOTA DE PEDIDO
    TiketNotaPedido(venta: any, sede: string) {
       venta.horaAtencion = new Date(moment.unix(venta.fechaAtencion.getSeconds()).format('D MMM YYYY H:mm'));
       venta.fechaAtencion = new Date(moment.unix(venta.fechaAtencion.getSeconds()).format('D MMM YYYY H:mm'));
@@ -431,7 +431,7 @@ export class BoletasFacturasService {
       doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 22.5, 19, {align: 'center'});
       doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
       doc.setFontSize(6);
-      doc.text('TICKED DE RESERVA', 22.5, 25, {align: 'center'});
+      doc.text('TICKET DE RESERVA', 22.5, 25, {align: 'center'});
       // tslint:disable-next-line:max-line-length
       // doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
       // doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
@@ -508,12 +508,30 @@ export class BoletasFacturasService {
       // index += 28;
       // doc.text( 'No se encontraron registros ', 2 , 29, {align: 'left'});
       // }
-      window.open(doc.output('bloburl').toString(), '_blank');
+      doc.autoPrint();
+      const hiddFrame = document.createElement('iframe');
+      hiddFrame.style.position = 'fixed';
+      hiddFrame.style.width = '1px';
+      hiddFrame.style.height = '1px';
+      hiddFrame.style.opacity = '0.01';
+      const isSafari = /^((?!chrome|android).)*safari/i.test(window.navigator.userAgent);
+      if (isSafari) {
+        // fallback in safari
+        hiddFrame.onload = () => {
+          try {
+            hiddFrame.contentWindow.document.execCommand('print', false, null);
+          } catch (e) {
+            hiddFrame.contentWindow.print();
+          }
+        };
+      }
+      hiddFrame.src = doc.output('bloburl').toString();
+      document.body.appendChild(hiddFrame);
       // doc.save('pruebaaaa.pdf');
 
       // });
   }
-  // FIN TICKED DE NOTA DE PEDIDO
+  // FIN TICKET DE NOTA DE PEDIDO
 
   convertirMayuscula(letra: string) {
     const textoAreaDividido = letra.split(' ');

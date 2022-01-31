@@ -35,6 +35,8 @@ export class ModalAgregarCategoriasPage implements OnInit {
   imagenTargetFile: any = '';
   imagenUrl = '';
 
+  montura = false;
+
   constructor(
     private dataApi: DataBaseService,
     private datePipe: DatePipe,
@@ -296,7 +298,8 @@ export class ModalAgregarCategoriasPage implements OnInit {
     const categoria: CategoriaInterface = {
       img: this.imagenUrl || this.imagenUrl,
       categoria: refProdForm.categoria.toLowerCase(),
-      fechaTimeRegistro: new Date()
+      fechaTimeRegistro: new Date(),
+      montura: this.montura
     };
 
     return categoria;

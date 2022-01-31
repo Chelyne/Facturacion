@@ -34,7 +34,7 @@ export class ModalProductosPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.dataApi.obtenerListaCategorias(this.sede).subscribe(categorias => {
+    this.dataApi.obtenerListaCategoriasMonturas(this.sede).subscribe(categorias => {
       if (categorias.length > 0) {
         this.categorias = categorias;
         console.log('CATS: ', this.categorias);

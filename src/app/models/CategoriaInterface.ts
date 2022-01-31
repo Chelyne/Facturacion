@@ -3,4 +3,5 @@ export interface CategoriaInterface {
     img?: string;
     categoria?: string;
     fechaTimeRegistro?: string|{seconds?: number, nanoseconds?: number }|Date;
+    montura: boolean;
 }

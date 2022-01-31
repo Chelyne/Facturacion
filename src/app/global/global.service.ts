@@ -141,7 +141,7 @@ export class GlobalService {
 
     await alert.present();
   }
-  calcularEdad(fechaNacimiento: string) {
+  calcularEdad(fechaNacimiento: string) { // 'YYYY-MM-DD'
     // Edad formato string
     const hoy = new Date();
     const fechaNac = Date.parse(fechaNacimiento);

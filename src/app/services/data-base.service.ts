@@ -389,9 +389,9 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
 
   // obtener producto con medida
-  obtenerProductoMedida(sede: string, medida: string) {
+  obtenerProductoMedida(sede: string, luna: string, medida: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos',
-    ref => ref.where('medidaLente', '==', medida))
+    ref => ref.where('material', '==', luna).where('medidaLente', '==', medida))
     .snapshotChanges().pipe(map(changes => {
       const datos: ProductoInterface[] = [];
       changes.map((action: any) => {
@@ -423,6 +423,23 @@ export class DataBaseService {
   obtenerListaCategorias(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede1).collection('categorias', ref => ref.orderBy('categoria', 'asc'))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: CategoriaInterface[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
+
+  // obtiene la categorias qu tenga montura true para mostrar en la seleccion de monturas en consulta medica
+  obtenerListaCategoriasMonturas(sede: string) {
+    const sede1 = sede.toLocaleLowerCase();
+    return this.afs.collection('sedes').doc(sede1).collection('categorias', ref => ref.where('montura', '==', true).orderBy('categoria', 'asc'))
     .snapshotChanges().pipe(map(changes => {
       const datos: CategoriaInterface[] = [];
       changes.map((action: any) => {

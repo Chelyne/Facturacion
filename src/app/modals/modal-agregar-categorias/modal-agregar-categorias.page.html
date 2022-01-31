@@ -66,6 +66,10 @@
                       La categoria debe tener máximo 35 caracteres.
                     </div>
                   </div>
+                  <ion-item lines="none" color="light">
+                    <ion-checkbox slot="start" [(ngModel)]="montura" [ngModelOptions]="{standalone: true}" color="primary"></ion-checkbox>
+                    <ion-label>Es una categoria de montura</ion-label>
+                  </ion-item>
                 </ion-col>
               </ion-row>
             </ion-grid>

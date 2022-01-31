@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController, PopoverController, ModalController } from '@ionic/angular';
+import { MenuController, PopoverController, ModalController, AlertController } from '@ionic/angular';
 import { ProductoInterface } from '../../../../functions/src/index';
 import { ItemDeVentaInterface } from 'src/app/models/venta/item-de-venta';
 import { VentaInterface } from 'src/app/models/venta/venta';
@@ -84,6 +84,7 @@ export class ConsultaMedicaPage implements OnInit {
   aCuenta: number;
   seReserva = true;
 
+  bloqueado = false;
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -94,6 +95,7 @@ export class ConsultaMedicaPage implements OnInit {
     private confirmarVentaServ: ConfirmarVentaService,
     private router: Router,
     private comprobanteSrv: BoletasFacturasService,
+    private alertController: AlertController
 
     ) {
     this.menuCtrl.enable(true);
@@ -134,7 +136,7 @@ export class ConsultaMedicaPage implements OnInit {
     let contador = 0;
     for (let index = desde; index <= hasta; index = index + intervalo) {
       const element = index;
-      newArray[contador] =   ((contador > 0) ? '+' : '') + element.toFixed(2);
+      newArray[contador] =   ((index > 0) ? '+' : '') + element.toFixed(2);
       contador++;
     }
     return newArray;
@@ -384,7 +386,8 @@ export class ConsultaMedicaPage implements OnInit {
     const { data } = await popover.onWillDismiss();
     if (data && data.cliente) {
       if (data.cliente.fechaNacimiento) {
-        data.cliente.edad = this.servGlobal.calcularEdad(data.fechaNacimiento); //  fecha:
+        console.log(data);
+        data.cliente.edad = this.servGlobal.calcularEdad(data.cliente.fechaNacimiento); //  fecha: 'YYYY-MM-DD'
       }
       this.cliente = data.cliente;
     }
@@ -501,11 +504,9 @@ export class ConsultaMedicaPage implements OnInit {
       // buscamos el producto y agregamos
       console.log(this.tipo, this.luna, this.esferaOD, this.cilindroOD, this.esferaOI, this.cilindroOI);
       // LUNA OJO DERECHO
-      const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.esferaOD).subscribe(res => {
+      const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOD).subscribe(res => {
         sus.unsubscribe();
         if (res && res.length) {
-          console.log(res);
-          console.log('precio: ', res[0].combinacion[this.cilindroOD]);
           res[0].tipo = res[0].nombre;
           // tslint:disable-next-line:max-line-length
           res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + ' /' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
@@ -518,11 +519,9 @@ export class ConsultaMedicaPage implements OnInit {
       });
 
       // LUNA OJO IZQUIERDO
-      const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.esferaOI).subscribe(res => {
+      const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOI).subscribe(res => {
         sus2.unsubscribe();
         if (res && res.length) {
-          console.log(res);
-          console.log('precio: ', res[0].combinacion[this.cilindroOI]);
           res[0].tipo = res[0].nombre;
           // tslint:disable-next-line:max-line-length
           res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + '/' + res[0].combinacion[this.cilindroOI].nombreCombinacion;
@@ -533,9 +532,32 @@ export class ConsultaMedicaPage implements OnInit {
           this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
         }
       });
+
+      this.bloqueado = true;
     } else {
       this.servGlobal.presentToast('Complete las medidas y la luna para agregar', {color: 'danger', position: 'bottom'});
     }
+  }
+
+  desbloquearReset() {
+    this.bloqueado = false;
+    // resetear todas la variables
+
+    // Datos medida de vista
+    this.luna = '';
+    this.esferaOD = '0.00';
+    this.cilindroOD = '0.00';
+    this.ejeOD = null;
+    this.dipOD = null;
+    this.esferaOI = '0.00';
+    this.cilindroOI = '0.00';
+    this.ejeOI = null;
+    this.dipOI = null;
+    this.add = '0.00';
+
+    this.nombreMontura = '';
+
+    this.QuitarListaDeVenta();
   }
 
 
@@ -548,25 +570,40 @@ export class ConsultaMedicaPage implements OnInit {
     return false;
   }
 
-  irPagar(){
+  async alertCorrecto() {
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'CONFIRMADO',
+      subHeader: 'Reservado correctamente',
+      mode: 'ios',
+      // message: 'Reservado correctamente',
+      buttons: ['OK']
+    });
+
+    await alert.present();
+
+    const { role } = await alert.onDidDismiss();
+    console.log('onDidDismiss resolved with role', role);
+    this.desbloquearReset();
+    this.cliente = null;
+  }
+
+  async irPagar(){
     if (this.cliente) {
       if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
         if (this.cajaChica) {
           if (this.seReserva) {
             const dataConsulta = this.CrearItemDeVentas();
-            console.log(dataConsulta);
-            this.guardarReserva(); // crear funcion
-            // this.guardarHistorialClinico(); // crear funcion
-            // this.imprimirTicketReserva(); // crear funcion
             console.log('DATOS CONSULTA', dataConsulta);
-            // this.guardarReserva(); // crear funcion
-            this.guardarHistorialClinico(dataConsulta); // crear funcion
-            this.imprimirTicketReserva(dataConsulta); // crear funcion
+            await this.guardarReserva(); // crear funcion
+            await this.guardarHistorialClinico(dataConsulta); // crear funcion
+            await this.imprimirTicketReserva(dataConsulta); // crear funcion
+            this.alertCorrecto();
             // alert de confirmacion
           } else {
             // CASO QUE NO SE HAGA LA RESERVA
-            // this.confirmarVentaServ.setVenta(this.CrearItemDeVentas());
-            // this.router.navigate(['/confirmar-venta']);
+            this.confirmarVentaServ.setVenta(this.CrearItemDeVentas());
+            this.router.navigate(['/confirmar-venta']);
           }
         } else {
           this.servGlobal.presentToast('Por favor aperture su caja chica para vender', {color: 'danger'});
@@ -657,14 +694,15 @@ export class ConsultaMedicaPage implements OnInit {
             this.servGlobal.presentToast('Adelanto guardado como ingreso');
           });
         }
-        if (data.evento === 'fiar') {
-          for (const item of data.productos) {
-            console.log('Antes: ', item);
-            this.dataApi.decrementarStockProducto(item.producto.id, this.sede, item.cantidad).then(() => {
-              this.servGlobal.presentToast('Stock actualizado', {position: 'middle'});
-            });
-          }
-        }
+        // NO SE US EN ESTA EMPRESA
+        // if (data.evento === 'fiar') {
+        //   for (const item of data.productos) {
+        //     console.log('Antes: ', item);
+        //     this.dataApi.decrementarStockProducto(item.producto.id, this.sede, item.cantidad).then(() => {
+        //       this.servGlobal.presentToast('Stock actualizado', {position: 'middle'});
+        //     });
+        //   }
+        // }
         this.servGlobal.presentToast('Guardado correctamente', {color: 'success'});
       } else {
         this.servGlobal.presentToast('No se pudo guardar ' + this.dataModal.evento, {color: 'danger'});
@@ -673,8 +711,6 @@ export class ConsultaMedicaPage implements OnInit {
       this.listaItemsDeVenta = [];
       this.cliente = null;
       this.importeTotalPagar = 0;
-      this.servGlobal.crearAlertController('Reservado correctamente', 'Aceptar', () => {});
-
       loading.dismiss();
     });
   }
