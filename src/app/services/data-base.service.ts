@@ -1038,6 +1038,21 @@ export class DataBaseService {
       return datos;
     }));
   }
+  // REPORTES
+  obtenerHistorialPaciente(dniPaciente: string) {
+    return this.afs.collection('historialClinico').doc(dniPaciente.toLocaleLowerCase()).collection('fichaTecnica', ref =>
+    ref.orderBy('fechaAtencion', 'desc').limit(10))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
   // ----------------------------------------------------------- */
 
 

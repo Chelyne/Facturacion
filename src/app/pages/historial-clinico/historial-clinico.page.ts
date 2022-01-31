@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuController} from '@ionic/angular';
 import { DataBaseService } from 'src/app/services/data-base.service';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
 
 @Component({
   selector: 'app-historial-clinico',
@@ -28,17 +29,17 @@ export class HistorialClinicoPage implements OnInit {
 
   }
   getDataPaciente(dniPaciente: string) {
-    // this.dataProducto = {};
-    // this.dataApi.obtenerPacientePorDni(dniPaciente).then( data => {
-    //   console.log(data);
-    //   if (data.id) {
-    //     this.dataPaciente = data;
-    //     this.sinDatos = false;
-    //     // console.log(this.dataProducto);
-    //   } else {
-    //     this.sinDatos = true;
-    //   }
-    // });
+    this.dataPaciente = [];
+    this.dataApi.obtenerHistorialPaciente(dniPaciente).subscribe( data => {
+      console.log(data);
+      if (data.length) {
+        this.dataPaciente = data;
+        this.sinDatos = false;
+        // console.log(this.dataProducto);
+      } else {
+        this.sinDatos = true;
+      }
+    });
   }
 
 }
