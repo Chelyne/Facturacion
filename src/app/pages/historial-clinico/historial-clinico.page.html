@@ -32,8 +32,8 @@
         <ion-spinner name="bubbles" color="primary"></ion-spinner>
       </div>
     </div> -->
-    <!-- <ion-row>
-      <ion-col size="4"*ngIf="dataPaciente">
+    <ion-row>
+      <!-- <ion-col size="4"*ngIf="dataPaciente">
         <ion-card class="cliente" mode="ios">
           <div class="img">
             <img src="../../../assets/img/usuario_cliente_default.jpg" alt="">
@@ -49,18 +49,26 @@
             <ion-label>Editar</ion-label>
           </ion-button>
         </ion-card>
+      </ion-col> -->
+      <ion-col size="12" *ngIf="dataPaciente">
+        <ion-item color="primary">
+          <ion-label>Paciente: </ion-label>
+          <ion-label>Vendedor:  </ion-label>
+          <ion-label>Fecha Atención: </ion-label>
+          <ion-button slot="end" size="small" fill="outline">
+            <ion-label color="light" >Acción</ion-label>
+          </ion-button>
+        </ion-item >
+        <ion-item *ngFor="let historial of dataPaciente">
+          <ion-label>{{this.historial.nombreCliente}}</ion-label>
+          <ion-label>{{this.historial.nombreVendedor}}</ion-label>
+          <ion-label>{{this.historial.fechaAtencion.seconds * 1000 | date: 'dd/MM/yyyy'}}</ion-label>
+          <ion-button slot="end" size="small" fill="outline" (click)="AgregarNuevoCliente()">
+            <ion-icon name="add-circle-outline" color="primary"></ion-icon> &nbsp;
+            <ion-label color="primary">Ver Detalles</ion-label>
+          </ion-button>
+        </ion-item >
       </ion-col>
-      <ion-col size="8"*ngIf="dataPaciente">
-        <ion-card class="cliente" mode="ios">
-          <ion-item *ngFor="let historial of dataPaciente.fichaTecnica">
-            <ion-label>Fecha Atención: {{historial.fechaAtencion}}</ion-label>
-            <ion-button slot="end" size="small" fill="outline" (click)="AgregarNuevoCliente()">
-              <ion-icon name="add-circle-outline" color="primary"></ion-icon> &nbsp;
-              <ion-label color="primary">Ver Detalles</ion-label>
-            </ion-button>
-          </ion-item >
-        </ion-card>
-      </ion-col>
-    </ion-row> -->
+    </ion-row>
   </ion-grid>
 </ion-content>

@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuController, PopoverController, ModalController } from '@ionic/angular';
-import { ProductoInterface } from '../../../../functions/src/index';
 import { ItemDeVentaInterface } from 'src/app/models/venta/item-de-venta';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { PoppoverClientesComponent } from '../../components/poppover-clientes/poppover-clientes.component';
 import { ModalProductosPage } from '../../modals/modal-productos/modal-productos.page';
-import { VariantesInterface } from 'src/app/models/ProductoInterface';
+import { VariantesInterface, ProductoInterface } from 'src/app/models/ProductoInterface';
 import { PopoverVariantesComponent } from 'src/app/components/popover-variantes/popover-variantes.component';
 import { StorageService } from 'src/app/services/storage.service';
 import { GlobalService } from 'src/app/global/global.service';

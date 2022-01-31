@@ -9,6 +9,7 @@ import { ExportarPDFService } from '../services/exportar-pdf.service';
 import { GENERAL_CONFIG } from '../../config/generalConfig';
 import { DataBaseService } from '../services/data-base.service';
 import { CategoriasService } from '../services/categorias.service';
+import { GenerarComprobantePage } from '../pages/generar-comprobante/generar-comprobante.page';
 
 @Component({
   selector: 'app-home',
@@ -208,7 +209,7 @@ export class HomePage {
         }
         console.log(element);
         // nuevos
-        await this.afs.collection('sedes').doc('andahuaylas').collection('productos').add(element).then( resp => {
+        await this.afs.collection('sedes').doc('andahuaylas').collection('lunas').add(element).then( resp => {
           console.log(contador, 'Ingresado', resp);
           contador++;
         }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
@@ -251,6 +252,28 @@ export class HomePage {
   });
   console.log(objetoCombinacion);
   return objetoCombinacion;
+ }
+ async GenerarProductosBifocal(){
+  const combinacion = await this.darFormatoCilindroOpticaCusco();
+  const data = await this.categorias.getDataBifocal();
+  let contador = 0;
+  const resina = {};
+  await data.forEach(async (datos: any) => {
+    await datos.forEach(async element => {
+      // const aux = {
+      resina[element.medidaLente] = {
+        medidaLente: element.medidaLente,
+        precio: parseFloat(element.precio) || 0,
+        combinacion: combinacion.combinacion
+      };
+      // };
+      console.log(element);
+      // nuevos
+      contador++;
+    });
+    console.log(datos);
+  });
+  console.log('RESINA: ', JSON.stringify(resina));
  }
 
   // subirDatos() {

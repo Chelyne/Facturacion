@@ -12,4 +12,7 @@ export class CategoriasService {
   getDataCilindrosOpticaCusco() {
     return this.http.get('../../assets/data/cilindroOpticaCusco.json');
   }
+  getDataBifocal() {
+    return this.http.get('../../assets/data/bifocal.json');
+  }
 }
