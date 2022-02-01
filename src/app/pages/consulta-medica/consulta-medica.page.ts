@@ -389,6 +389,7 @@ export class ConsultaMedicaPage implements OnInit {
         data.cliente.edad = this.servGlobal.calcularEdad(data.cliente.fechaNacimiento); //  fecha: 'YYYY-MM-DD'
       }
       this.cliente = data.cliente;
+      this.cliente.Historial = await this.getHistorialPaciente(data.cliente.numDoc).then(res => res);
     }
   }
 
@@ -712,6 +713,22 @@ export class ConsultaMedicaPage implements OnInit {
       this.importeTotalPagar = 0;
       loading.dismiss();
     });
+  }
+  // OBTENER HISTORIAL CLINICO
+  async getHistorialPaciente(dniPaciente: string) {
+    let HistorialPaciente = [];
+    await this.dataApi.obtenerHistorialPaciente(dniPaciente).subscribe( data => {
+      console.log('Historial', data);
+      HistorialPaciente = data;
+      // if (data.length) {
+        // this.dataPaciente = data;
+        // this.sinDatos = false;
+        // console.log(this.dataProducto);
+      // } else {
+        // this.sinDatos = true;
+      // }
+    });
+    return HistorialPaciente;
   }
 
 }

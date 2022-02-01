@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController} from '@ionic/angular';
+import { MenuController, ModalController } from '@ionic/angular';
 import { DataBaseService } from 'src/app/services/data-base.service';
 import { formatearDateTime } from 'src/app/global/funciones-globales';
+import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
 
 @Component({
   selector: 'app-historial-clinico',
@@ -15,6 +16,7 @@ export class HistorialClinicoPage implements OnInit {
   constructor(
     private menuCtrl: MenuController,
     private dataApi: DataBaseService,
+    private modalCtlr: ModalController
     ) {}
 
   ngOnInit() {
@@ -40,6 +42,16 @@ export class HistorialClinicoPage implements OnInit {
         this.sinDatos = true;
       }
     });
+  }
+  async abrirModalDetalleHistorial(data){
+    const modal =  await this.modalCtlr.create({
+      component: ModalVerDetalleHistorialPage,
+      componentProps: {
+        dataHistorial: data
+      },
+      cssClass: 'modal-fullscreen'
+    });
+    await modal.present();
   }
 
 }

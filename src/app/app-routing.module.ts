@@ -205,6 +205,10 @@ const routes: Routes = [
     path: 'modal-multifocal',
     loadChildren: () => import('./modals/modal-multifocal/modal-multifocal.module').then( m => m.ModalMultifocalPageModule)
   },
+  {
+    path: 'modal-ver-detalle-historial',
+    loadChildren: () => import('./modals/modal-ver-detalle-historial/modal-ver-detalle-historial.module').then( m => m.ModalVerDetalleHistorialPageModule)
+  },
 
 ];
 

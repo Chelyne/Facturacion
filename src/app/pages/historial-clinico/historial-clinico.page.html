@@ -8,7 +8,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="ion-padding">
   <ion-grid>
     <ion-row>
       <ion-col>
@@ -27,31 +27,9 @@
         <ion-label color="medium">No existen historial del paciente</ion-label> <br> <br>
       </div>
     </div>
-    <!-- <div class="cargando" *ngIf="(sinDatos===null || sinDatos===undefined)">
-      <div class="textoCargando">
-        <ion-spinner name="bubbles" color="primary"></ion-spinner>
-      </div>
-    </div> -->
     <ion-row>
-      <!-- <ion-col size="4"*ngIf="dataPaciente">
-        <ion-card class="cliente" mode="ios">
-          <div class="img">
-            <img src="../../../assets/img/usuario_cliente_default.jpg" alt="">
-          </div>
-          <ion-item lines="none">
-            <ion-label>{{((dataPaciente.nombre.length > 25) ? (dataPaciente.nombre.slice(0, 25) + '...') : dataPaciente.nombre) | titlecase}}</ion-label>
-          </ion-item>
-          <ion-item color="light" lines="none">
-            <ion-label class="ion-text-center">{{dataPaciente.id}}</ion-label>
-          </ion-item>
-          <ion-button fill="clear" size="small" color="success" (click)="ActualizarDataCliente(cliente)">
-            <ion-icon name="create-outline"></ion-icon> &nbsp;
-            <ion-label>Editar</ion-label>
-          </ion-button>
-        </ion-card>
-      </ion-col> -->
       <ion-col size="12" *ngIf="dataPaciente">
-        <ion-item color="primary">
+        <ion-item color="primary" *ngIf="dataPaciente.length">
           <ion-label>Paciente: </ion-label>
           <ion-label>Vendedor:  </ion-label>
           <ion-label>Fecha Atención: </ion-label>
@@ -60,10 +38,10 @@
           </ion-button>
         </ion-item >
         <ion-item *ngFor="let historial of dataPaciente">
-          <ion-label>{{this.historial.nombreCliente}}</ion-label>
-          <ion-label>{{this.historial.nombreVendedor}}</ion-label>
-          <ion-label>{{this.historial.fechaAtencion.seconds * 1000 | date: 'dd/MM/yyyy'}}</ion-label>
-          <ion-button slot="end" size="small" fill="outline" (click)="AgregarNuevoCliente()">
+          <ion-label>{{historial.nombreCliente}}</ion-label>
+          <ion-label>{{historial.nombreVendedor}}</ion-label>
+          <ion-label>{{historial.fechaAtencion.seconds * 1000 | date: 'dd/MM/yyyy'}}</ion-label>
+          <ion-button slot="end" size="small" fill="outline" (click)="abrirModalDetalleHistorial(historial)">
             <ion-icon name="add-circle-outline" color="primary"></ion-icon> &nbsp;
             <ion-label color="primary">Ver Detalles</ion-label>
           </ion-button>
