@@ -44,6 +44,7 @@ export class ModalAgregarProductoPage implements OnInit {
   imagenTargetFile: any = '';
   imagenUrl = '';
 
+  categoriaSelect: any;
   constructor(
     private dataApi: DataBaseService,
     private globalservice: GlobalService,
@@ -57,6 +58,14 @@ export class ModalAgregarProductoPage implements OnInit {
   }
 
   ngOnInit() {
+  }
+
+  obtenerDataCategoria(ev: any) {
+    for (const iterator of this.listaDeCategorias) {
+      if (iterator.categoria === ev.detail.value) {
+        this.categoriaSelect = iterator;
+      }
+    }
   }
 
   createFormAgregarProducto() {
@@ -262,7 +271,7 @@ export class ModalAgregarProductoPage implements OnInit {
       sede: this.sede,
       medida: refProdForm.medida.toLowerCase(),
       cantStock: parseFloat(refProdForm.cantStock) || 0,
-      categoria: 'petshop',
+      categoria: (this.categoriaSelect && this.categoriaSelect.montura) ? 'montura' : 'optica',
       subCategoria: refProdForm.subCategoria.toLowerCase(),
       descripcionProducto: refProdForm.descripcionProducto,
       marca: refProdForm.marca ? refProdForm.marca.toLowerCase() : null,

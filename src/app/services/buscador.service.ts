@@ -27,6 +27,32 @@ export class BuscadorService {
     return this.sede;
   }
 
+  /* -------------------------------------------------------------------------- */
+  /*                            función Buscar Luna                             */
+  /* -------------------------------------------------------------------------- */
+  async BuscarMontura(target: string){
+
+    if (!target.length){
+      return [];
+    }
+
+    let listaResultante: ProductoInterface[] = [];
+    target = target.toLocaleLowerCase();
+
+    if (target.split(' ').length > 1){
+      await this.busquedaPorNombreMontura(target).then( data => listaResultante = data);
+
+    } else {
+
+      const flagFullStrOrNum = this.isFullStringoOrNamber(target);
+
+      if (flagFullStrOrNum === 'allString'){
+        await this.busquedaPorNombreMontura(target).then( data => listaResultante = data);
+
+      }
+    }
+    return listaResultante;
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                              función principal                             */
@@ -202,6 +228,46 @@ export class BuscadorService {
 
 
   /* -------------------------------------------------------------------------- */
+  // CONSULTA DE BUSQUEDA DE LUNAS
+
+  async busquedaPorNombreMontura(target: string){
+    let a: any[] = [];
+    let b: any[] = [];
+    await (
+      this.busquedaPorNombreInicioMontura(target).then( data => a = data),
+      this.busquedaPorNombreCuerpoMontura(target.split(' ')).then( data => b = data)
+    );
+
+    return this.unirArrayProductos(a, b);
+  }
+
+  async busquedaPorNombreInicioMontura(target: string){
+    // BUSCA POR NOMBRE
+
+    return this.afs.collection('sedes').doc(this.sede.toLowerCase())
+    .collection('productos').ref.where('categoria', '==', 'montura')
+    .orderBy('nombre').startAt(target).endAt(target + '\uf8ff').limit(this.LIMIT_SEARCH)
+    .get().then((querySnapshot) => {
+      const resultList: ProductoInterface[] = [];
+      querySnapshot.forEach( (doc) => {
+        resultList.push({id: doc.id, ...doc.data()});
+      });
+      return resultList;
+    });
+  }
+
+  async busquedaPorNombreCuerpoMontura(arrayTargets: string[]){
+    return this.afs.collection('sedes').doc(this.sede.toLowerCase()).collection('productos').ref.where('categoria', '==', 'montura')
+    .where('arrayNombre', 'array-contains-any', arrayTargets ).limit(25).get().then((querySnapshot) => {
+      const resultList: ProductoInterface[] = [];
+      querySnapshot.forEach( (doc) => {
+        resultList.push({id: doc.id, ...doc.data()});
+      });
+      return resultList;
+    });
+  }
+
+
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */
 
