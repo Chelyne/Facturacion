@@ -154,10 +154,8 @@
                   <ion-col size="12">
                     <ion-item class="datos" lines="none">
                       <ion-label color="primary" position="stacked">Luna</ion-label>
-                      <ion-select [disabled]="bloqueado" [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" value="{{luna}}" interface="popover">
-                        <ion-select-option value="resina duraquarz">Resina Duraquarz</ion-select-option>
-                        <ion-select-option value="Cristal">cristal</ion-select-option>
-                        <ion-select-option value="Policarbonato">policarbonato</ion-select-option>
+                      <ion-select (ionChange)="precioLunaBifocalMultifocal($event)" [disabled]="bloqueado" [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
+                        <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item | titlecase}}</ion-select-option>
                       </ion-select>
                     </ion-item>
                    </ion-col>
@@ -243,7 +241,7 @@
               </ion-item>
             </ion-col>
             <ion-col size="6">
-              <ion-button color="success" (click)="agregarMedidaProducto()" shape="round">
+              <ion-button [disabled]="bloqueado" color="success" (click)="agregarMedidaProducto()" shape="round">
                 <ion-icon name="add-outline"></ion-icon> &nbsp;
                 <ion-label>Agregar medida</ion-label>
               </ion-button>

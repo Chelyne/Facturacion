@@ -68,7 +68,7 @@ export class ModalProductosPage implements OnInit {
     const target = ev.detail.value;
 
     if (target.length) {
-      this.buscadorService.Buscar(target).then( data => {
+      this.buscadorService.BuscarMontura(target).then( data => {
         console.log(data);
         if (data.length){
           this.productos = data;

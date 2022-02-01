@@ -63,6 +63,25 @@ export class ConsultaMedicaPage implements OnInit {
 
   // Datos medida de vista
   luna: string;
+  listaLuna = ['resina duraquarz', 'cristal', 'policarbonato'];
+  dataLunaSelect: any;
+  datosLuna = {
+    'resina duraquarz': {
+      nombre: 'resina duraquarz',
+      bifocal: 85,
+      multifocal: 112
+    },
+    cristal: {
+      nombre: 'cristal',
+      bifocal: 110,
+      multifocal: 150
+    },
+    policarbonato: {
+      nombre: 'policarbonato',
+      bifocal: 180,
+      multifocal: 220
+    }
+  };
 
   esferaOD = '0.00';
   cilindroOD = '0.00';
@@ -502,37 +521,50 @@ export class ConsultaMedicaPage implements OnInit {
     if (this.tipo && this.luna && this.esferaOD && this.cilindroOD && this.esferaOI && this.cilindroOI) {
       // buscamos el producto y agregamos
       console.log(this.tipo, this.luna, this.esferaOD, this.cilindroOD, this.esferaOI, this.cilindroOI);
-      // LUNA OJO DERECHO
-      const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOD).subscribe(res => {
-        sus.unsubscribe();
-        if (res && res.length) {
-          res[0].tipo = res[0].nombre;
-          // tslint:disable-next-line:max-line-length
-          res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + ' /' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
-          res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOD].precio;
-          const producto: ProductoInterface = res[0];
-          this.AgregarItemDeVenta(producto);
-        } else {
-          this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
-        }
-      });
+      if (this.tipo === 'monofocal') {
+        // LUNA OJO DERECHO
+        const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOD).subscribe(res => {
+          sus.unsubscribe();
+          if (res && res.length) {
+            res[0].tipo = res[0].nombre;
+            // tslint:disable-next-line:max-line-length
+            res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + ' /' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
+            res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOD].precio;
+            const producto: ProductoInterface = res[0];
+            this.AgregarItemDeVenta(producto);
+          } else {
+            this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
+          }
+        });
 
-      // LUNA OJO IZQUIERDO
-      const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOI).subscribe(res => {
-        sus2.unsubscribe();
-        if (res && res.length) {
-          res[0].tipo = res[0].nombre;
-          // tslint:disable-next-line:max-line-length
-          res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + '/' + res[0].combinacion[this.cilindroOI].nombreCombinacion;
-          res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOI].precio;
-          const producto: ProductoInterface = res[0];
-          this.AgregarItemDeVenta(producto);
-        } else {
-          this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
-        }
-      });
+        // LUNA OJO IZQUIERDO
+        const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOI).subscribe(res => {
+          sus2.unsubscribe();
+          if (res && res.length) {
+            res[0].tipo = res[0].nombre;
+            // tslint:disable-next-line:max-line-length
+            res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + '/' + res[0].combinacion[this.cilindroOI].nombreCombinacion;
+            res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOI].precio;
+            const producto: ProductoInterface = res[0];
+            this.AgregarItemDeVenta(producto);
+          } else {
+            this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
+          }
+        });
 
-      this.bloqueado = true;
+        this.bloqueado = true;
+      } else if (this.tipo === 'bifocal' || this.tipo === 'multifocal'){
+        const producto: ProductoInterface = {
+          // tslint:disable-next-line:max-line-length
+          nombre: this.tipo + ' ' + this.luna + ' ' + this.esferaOD + '/' + this.cilindroOD + ' | ' + this.esferaOI + '/' + this.cilindroOI,
+          cantidad: 1,
+          medida: 'unidad',
+          precio: (this.tipo === 'bifocal') ? this.dataLunaSelect.bifocal : this.dataLunaSelect.multifocal,
+          tipo: this.tipo
+        };
+        this.AgregarItemDeVenta(producto);
+        this.bloqueado = true;
+      }
     } else {
       this.servGlobal.presentToast('Complete las medidas y la luna para agregar', {color: 'danger', position: 'bottom'});
     }
@@ -712,6 +744,11 @@ export class ConsultaMedicaPage implements OnInit {
       this.importeTotalPagar = 0;
       loading.dismiss();
     });
+  }
+
+  precioLunaBifocalMultifocal(item: any) {
+    console.log(item.detail.value);
+    this.dataLunaSelect = this.datosLuna[item.detail.value];
   }
 
 }
