@@ -305,7 +305,17 @@ export class ConfirmarVentaPage implements OnInit {
             if (!this.venta.generado) {
               console.log('DECREMENTARA', this.venta);
               for (const itemVenta of this.venta.listaItemsDeVenta) {
-                await this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+                if (itemVenta.producto && (itemVenta.producto.tipo === 'bifocal' || itemVenta.producto.tipo === 'multifocal')) {
+                  // NO SE DECREMENTA STOCK
+                  console.log('NO DECREMENTA NADA');
+                } else {
+                  if (itemVenta.producto && (itemVenta.producto.tipo === 'monofocal')) {
+                    // decrementar luna DISTINTO
+                    console.log('DECREMENTARA DISTINTO');
+                  } else {
+                    await this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+                  }
+                }
               }
             }
             this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);

@@ -41,7 +41,7 @@ export class ConsultaMedicaPage implements OnInit {
   // Ventas
   listaDeVentas: VentaInterface[] = [];
   venta: VentaInterface;
-  importeTotalPagar: number;
+  importeTotalPagar = 0; // estaba sin definir
 
 
   // ObjetoVentas o ItemsDeVenta
