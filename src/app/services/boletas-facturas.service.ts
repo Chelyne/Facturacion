@@ -417,8 +417,8 @@ export class BoletasFacturasService {
 
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
       // tslint:disable-next-line:prefer-const
-      let index = 41;
-      const doc = new jsPDF( 'p', 'mm', [45, 65]);
+      let index = 54;
+      const doc = new jsPDF( 'p', 'mm', [45, 54 + 11 + (venta.nombreCliente.length * 7)]);
       doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
       doc.setFont('helvetica');
       // doc.setFontSize(5.4);
@@ -489,19 +489,37 @@ export class BoletasFacturasService {
       doc.text( venta.dataConsulta.medida.cilindroOI, 23 , 45, {align: 'center'});
       doc.text( venta.dataConsulta.medida.ejeOI + '.00', 33 , 45, {align: 'right'});
       doc.text( venta.dataConsulta.medida.dipOI + '.00', 39 , 45, {align: 'right'});
-
       doc.text( '____________________________________________', 22.5, 45  , {align: 'center'});
-      doc.text( 'ADD: ', 2 , 48, {align: 'left'});
-      doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 50, {align: 'left'});
+      doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 48, {align: 'left'});
+      doc.text( 'ADD: ' + venta.dataConsulta.medida.add, 43 , 48, {align: 'right'});
+      doc.text( 'PRODUCTOS', 2 , 52, {align: 'left'});
 
+      doc.text( '__________________________________________', 22.5, index, {align: 'center'});
+      for (const c of venta.productos) {
+        index = index + 3;
+        if (c.nombreProducto.length > 40) {
+          doc.text(c.nombreProducto.toUpperCase().slice(0, 38), 2, index);
+          doc.text(c.nombreProducto.toUpperCase().slice(38, -1), 2, index + 2);
+          index = index + 2;
+        } else {
+          doc.text(c.nombreProducto.toUpperCase(), 2, index);
+        }
+        // tslint:disable-next-line:max-line-length
+        // tslint:disable-next-line:max-line-length
+        doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + ( c.precio ? c.precio.toFixed(2) : c.producto.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
+        doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
 
+        doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});
+        index = index + 5;
+      }
 
-      doc.text('A CUENTA :', 18, 53, {align: 'left'});
-      doc.text('s/ 15.00 ', 43, 53, {align: 'right'});
-      doc.text('SALDO:', 18, 55, {align: 'left'});
-      doc.text('s/ 15.00 ', 43, 55, {align: 'right'});
-      doc.text('TOTAL:', 18, 57, {align: 'left'});
-      doc.text('s/ 15000.00 ', 43, 57, {align: 'right'});
+      doc.text('A CUENTA : s/ ', 18, index + 5 , {align: 'left'});
+      doc.text(venta.adelanto.toFixed(2), 43, index + 5 , {align: 'right'});
+      doc.text('SALDO:  s/ ', 18, index + 7, {align: 'left'});
+      doc.text((venta.montoNeto - venta.adelanto).toFixed(2), 43, index + 7, {align: 'right'});
+      doc.text( '_________', 43, index + 7  , {align: 'right'});
+      doc.text('TOTAL: s/ ', 18, index + 9, {align: 'left'});
+      doc.text(venta.montoNeto.toFixed(2), 43, index + 9, {align: 'right'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
       // else{
