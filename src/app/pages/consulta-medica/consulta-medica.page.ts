@@ -120,9 +120,9 @@ export class ConsultaMedicaPage implements OnInit {
 
     ) {
     this.menuCtrl.enable(true);
-    this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25);
-    this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25).reverse();
-    this.esfericoGeneral = this.esfPositivo.concat(this.esfNegativo);
+    this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25).reverse();
+    this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25);
+    this.esfericoGeneral = this.esfNegativo.concat(this.esfPositivo);
     this.cilNegativo = this.generarIntervaloNegativo(0, -8, 0.25);
     this.listaAdd = this.generarIntervaloPositivo(0, 6, 0.25);
   }
@@ -348,12 +348,12 @@ export class ConsultaMedicaPage implements OnInit {
         medida: {
           esferaOD: this.esferaOD,
           cilindroOD: this.cilindroOD,
-          dipOD: this.dipOD,
-          ejeOD: this.ejeOD,
+          dipOD: this.dipOD || 0,
+          ejeOD: this.ejeOD || 0,
           esferaOI: this.esferaOI,
           cilindroOI: this.cilindroOI,
-          dipOI: this.dipOI,
-          ejeOI: this.ejeOI,
+          dipOI: this.dipOI || 0,
+          ejeOI: this.ejeOI || 0,
           add: this.add,
         },
         fechaEntrega: this.fechaEntrega,
@@ -741,7 +741,7 @@ export class ConsultaMedicaPage implements OnInit {
       pagado: false,
       anulado: false,
       dniVendedor: this.dniVendedor,
-      nombreVendedor: this.nombreVendedor
+      nombreVendedor: this.nombreVendedor,
     };
     // opcion de comentarios proximamente
     // if (this.descripcion) {
@@ -758,7 +758,8 @@ export class ConsultaMedicaPage implements OnInit {
           tipo: 'ingreso',
           idReservaFiado: id,
           dniVendedor: this.dniVendedor,
-          nombreVendedor: this.nombreVendedor
+          nombreVendedor: this.nombreVendedor,
+          idCajaChica: this.datosCaja.id,
         };
         if (data.adelanto > 0) {
           this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {

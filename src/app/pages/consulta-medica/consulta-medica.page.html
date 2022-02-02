@@ -193,7 +193,7 @@
           <ion-row class="rowO">
             <ion-col size="2" class="ojos">OD</ion-col>
             <ion-col size="3">
-             <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" [(ngModel)]="esferaOD" interface="action-sheet">
+             <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" [(ngModel)]="esferaOD" interface="popover">
               <ion-select-option *ngFor="let item of esfericoGeneral" [value]="item">{{item}}</ion-select-option>
             </ion-select>
             </ion-col>
@@ -216,7 +216,7 @@
           <ion-row class="rowO">
            <ion-col size="2" class="ojos">OI</ion-col>
            <ion-col size="3">
-            <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" [(ngModel)]="esferaOI" interface="action-sheet">
+            <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" [(ngModel)]="esferaOI" interface="popover">
               <ion-select-option *ngFor="let item of esfericoGeneral" [value]="item">{{item}}</ion-select-option>
             </ion-select>
            </ion-col>
