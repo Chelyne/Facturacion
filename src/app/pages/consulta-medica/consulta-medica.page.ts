@@ -19,6 +19,7 @@ import { formatearDateTime } from 'src/app/global/funciones-globales';
 import { Router } from '@angular/router';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
+import { HistorialClienteInterface, ProductosHistorialCliente } from '../../models/historialCliente';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -672,15 +673,40 @@ export class ConsultaMedicaPage implements OnInit {
 
   // DAR FORMATO CONSULTA CLINICA
   darFormatoHistorialClinico(data){
+     // tslint:disable-next-line:prefer-const
+     let dataProductos = [];
      console.log('formateando historialClilnico', data);
-     return  {
+    //  const dataProductos
+     if (data.listaItemsDeVenta.length) {
+       console.log(' entra a productos');
+       for (const item of data.listaItemsDeVenta) {
+        console.log('formatea datos');
+        const formato: ProductosHistorialCliente = {
+          cantidad: item.cantidad ,
+          medida: item.medida ,
+          nombreProducto: item.producto.nombre ,
+          tipoProducto: item.producto.tipo ? item.producto.tipo : 'sinTipo' ,
+          subCategoriaProducto: item.producto.subCategoria ? item.producto.subCategoria : null ,
+          totalxprod: item.totalxprod ,
+          precio: item.precio ,
+          regalo: item.producto.regalo ? item.producto.regalo : false,
+        };
+        dataProductos.push(formato);
+     }}
+     const aux: HistorialClienteInterface = {
        dniCliente: data.cliente.numDoc,
        nombreCliente: data.cliente.nombre,
        fechaAtencion: new Date(),
        dniVendedor: this.storage.datosAdmi.dni,
        nombreVendedor: this.storage.datosAdmi.nombre,
        dataConsulta: data.dataConsulta,
+       montoNeto: data.montoNeto,
+       productos: dataProductos,
+       adelanto: this.aCuenta ? this.aCuenta : 0,
+
      };
+     console.log('AUX', aux);
+     return aux;
   }
 
 
