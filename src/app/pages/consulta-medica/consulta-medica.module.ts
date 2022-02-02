@@ -7,10 +7,8 @@ import { IonicModule } from '@ionic/angular';
 import { ConsultaMedicaPageRoutingModule } from './consulta-medica-routing.module';
 
 import { ConsultaMedicaPage } from './consulta-medica.page';
-import { ProductoVentaComponent } from 'src/app/components/producto-venta/producto-venta.component';
-import { PoppoverClientesComponent } from 'src/app/components/poppover-clientes/poppover-clientes.component';
-import { PopoverVariantesComponent } from 'src/app/components/popover-variantes/popover-variantes.component';
 import { PipesModule } from 'src/app/pipes/pipes.module';
+import { ComponentesModule } from 'src/app/components/componentes.module';
 
 @NgModule({
   imports: [
@@ -19,8 +17,9 @@ import { PipesModule } from 'src/app/pipes/pipes.module';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    ConsultaMedicaPageRoutingModule
+    ConsultaMedicaPageRoutingModule,
+    ComponentesModule
   ],
-  declarations: [ConsultaMedicaPage, ProductoVentaComponent, PoppoverClientesComponent, PopoverVariantesComponent]
+  declarations: [ConsultaMedicaPage]
 })
 export class ConsultaMedicaPageModule {}

@@ -7,12 +7,10 @@ import { IonicModule } from '@ionic/angular';
 import { PuntoVentaPageRoutingModule } from './punto-venta-routing.module';
 
 import { PuntoVentaPage } from './punto-venta.page';
-import { ProductoVentaComponent } from 'src/app/components/producto-venta/producto-venta.component';
-import { PoppoverClientesComponent } from '../../components/poppover-clientes/poppover-clientes.component';
 import { PipesModule } from '../../pipes/pipes.module';
 import { NgxQRCodeModule } from '@techiediaries/ngx-qrcode';
-import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
+import { ComponentesModule } from 'src/app/components/componentes.module';
 
 @NgModule({
   imports: [
@@ -22,8 +20,9 @@ import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-re
     IonicModule,
     PuntoVentaPageRoutingModule,
     NgxQRCodeModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ComponentesModule
   ],
-  declarations: [PuntoVentaPage, ProductoVentaComponent, PoppoverClientesComponent, PopoverVariantesComponent, ModalReservaFiadoPage]
+  declarations: [PuntoVentaPage, ModalReservaFiadoPage],
 })
 export class PuntoVentaPageModule {}

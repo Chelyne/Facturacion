@@ -32,6 +32,7 @@ export interface ProductoInterface {
     material?: string;
     medidaLente?: string;
     combinacion?: any;
+    regalo?: boolean;
 }
 
 export interface VariantesInterface {

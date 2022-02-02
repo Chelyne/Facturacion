@@ -32,6 +32,7 @@ import { PipesModule } from './pipes/pipes.module';
 
 import { NgxQRCodeModule } from '@techiediaries/ngx-qrcode';
 import { PoppoverEditarComponent } from './components/poppover-editar/poppover-editar.component';
+import { ComponentesModule } from 'src/app/components/componentes.module';
 registerLocaleData(localeEs);
 
 @NgModule({
@@ -47,7 +48,8 @@ registerLocaleData(localeEs);
     AngularFireAuthModule,
     HttpClientModule,
     PipesModule,
-    NgxQRCodeModule
+    NgxQRCodeModule,
+    ComponentesModule
   ],
   providers: [
     StatusBar,

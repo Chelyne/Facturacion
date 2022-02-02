@@ -24,6 +24,7 @@ export class ModalProductosPage implements OnInit {
   listaProductos = [];
   categoria: string;
   categoriaObservador;
+  sinResultados: string;
 
   constructor(
     private buscadorService: BuscadorService,

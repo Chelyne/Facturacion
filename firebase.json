@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "facturacionferrechankas",
     "public": "www",
     "ignore": [
       "firebase.json",
