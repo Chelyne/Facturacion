@@ -9,10 +9,15 @@ import { ModalController} from '@ionic/angular';
 })
 export class ModalVerDetalleHistorialPage implements OnInit {
   @Input() dataHistorial;
+  @Input() listaHistorial;
 
   constructor(private modalCtrl: ModalController) { }
 
   ngOnInit() {
+    console.log(this.listaHistorial);
+    if (this.listaHistorial && this.listaHistorial.length) {
+      this.dataHistorial = this.listaHistorial[0];
+    }
     console.log(this.dataHistorial);
   }
   cerrarModal(){

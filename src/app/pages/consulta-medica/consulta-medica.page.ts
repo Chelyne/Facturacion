@@ -18,6 +18,7 @@ import { ModalAgregarProductoPage } from 'src/app/modals/modal-agregar-producto/
 import { formatearDateTime } from 'src/app/global/funciones-globales';
 import { Router } from '@angular/router';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
+import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -405,10 +406,12 @@ export class ConsultaMedicaPage implements OnInit {
     if (data && data.cliente) {
       if (data.cliente.fechaNacimiento) {
         console.log(data);
-        data.cliente.edad = this.servGlobal.calcularEdad(data.cliente.fechaNacimiento); //  fecha: 'YYYY-MM-DD'
+        data.cliente.edad = await this.servGlobal.calcularEdad(data.cliente.fechaNacimiento); //  fecha: 'YYYY-MM-DD'
       }
       this.cliente = data.cliente;
-      this.cliente.Historial = await this.getHistorialPaciente(data.cliente.numDoc).then(res => res);
+      await (await this.getHistorialPaciente(data.cliente.numDoc)).subscribe(res => {
+        this.cliente.historial = res;
+      });
     }
   }
 
@@ -748,24 +751,29 @@ export class ConsultaMedicaPage implements OnInit {
   }
   // OBTENER HISTORIAL CLINICO
   async getHistorialPaciente(dniPaciente: string) {
-    let HistorialPaciente = [];
-    await this.dataApi.obtenerHistorialPaciente(dniPaciente).subscribe( data => {
-      console.log('Historial', data);
-      HistorialPaciente = data;
-      // if (data.length) {
-        // this.dataPaciente = data;
-        // this.sinDatos = false;
-        // console.log(this.dataProducto);
-      // } else {
-        // this.sinDatos = true;
-      // }
-    });
-    return HistorialPaciente;
+    // let HistorialPaciente = [];
+    return await this.dataApi.obtenerHistorialPaciente(dniPaciente);
+    // .subscribe( data => {
+    //   return data;
+    // });
+    // return HistorialPaciente;
   }
 
   precioLunaBifocalMultifocal(item: any) {
     console.log(item.detail.value);
     this.dataLunaSelect = this.datosLuna[item.detail.value];
+  }
+
+
+  async verHistorialClinico(){
+    const modal =  await this.modalController.create({
+      component: ModalVerDetalleHistorialPage,
+      componentProps: {
+        listaHistorial: this.cliente.historial,
+      },
+      cssClass: 'modal-fullscreen'
+    });
+    await modal.present();
   }
 
 }

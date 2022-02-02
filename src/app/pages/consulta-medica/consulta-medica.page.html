@@ -44,6 +44,11 @@
               <ion-icon slot="start" color="primary" name="person"></ion-icon>
               <ion-input [value]="cliente?(cliente.nombre | titlecase): null" (ionFocus)="abrirPoppoverClientes($event)"
                 type="text" placeholder="Cliente"></ion-input>
+              <ion-buttons slot="end">
+                <ion-button (click)="verHistorialClinico()">
+                  <ion-icon slot="icon-only" color="primary" name="document-text-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
             </ion-item>
             <ion-item>
               <ion-label color="primary"><b>Procedencia: </b></ion-label>&nbsp;&nbsp;<ion-label>{{cliente?(cliente.direccion | titlecase): null}}</ion-label>
