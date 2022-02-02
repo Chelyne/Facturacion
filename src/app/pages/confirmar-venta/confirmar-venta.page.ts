@@ -342,6 +342,9 @@ export class ConfirmarVentaPage implements OnInit {
                 this.servGlobal.presentToast('Cuenta por cobrar registrado');
               });
             }
+            if (this.venta.dataConsulta) {
+              await this.guardarHistorialClinico(this.venta.dataConsulta);
+            }
             // for (const itemVenta of this.venta.listaItemsDeVenta) {
             //   this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
             // }
@@ -423,6 +426,33 @@ export class ConfirmarVentaPage implements OnInit {
     }
     return final;
   }
+
+  // GUARDAR HISTORIA CLINICA
+  guardarHistorialClinico(dataConsulta){
+    // console.log(dataConsulta.cliente.numDoc);
+    const datosIngresar = this.darFormatoHistorialClinico(dataConsulta);
+    const dniPaciente = this.venta.cliente.numDoc;
+    if (dniPaciente){
+      this.dataApi.guardarHistorialClinico(dniPaciente, datosIngresar).then(res => {
+        console.log('guardado correctamente historial');
+        this.servGlobal.presentToast('Historial guardado correctamente', {color: 'success'});
+      }).catch( () => this.servGlobal.presentToast('No se pudo guardar historialClinico', {color: 'danger'}));
+    }else{
+    }
+  }
+
+      // DAR FORMATO CONSULTA CLINICA
+  darFormatoHistorialClinico(data){
+    console.log('formateando historialClilnico', data);
+    return  {
+      dniCliente: this.venta.cliente.numDoc,
+      nombreCliente: this.venta.cliente.nombre,
+      fechaAtencion: new Date(),
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre,
+      dataConsulta: data,
+    };
+ }
 
   generarComprobante() {
     const qr = this.getImage();

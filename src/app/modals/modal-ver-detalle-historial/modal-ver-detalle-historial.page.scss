@@ -1,3 +1,8 @@
+* {
+    ion-label, ion-input {
+        font-family: Nunito;
+    }
+}
 ion-grid {
     margin: 0px;
     padding: 0px;
@@ -42,5 +47,18 @@ ion-grid {
     .ojos{
         font-weight: bold;
         font-size: 18px;
+    }
+}
+
+.itemHistorial:hover {
+    cursor: pointer;
+}
+
+.listaHistorial {
+    ion-card {
+        padding: 0px;
+        ion-card-content {
+            padding: 0px;
+        }
     }
 }

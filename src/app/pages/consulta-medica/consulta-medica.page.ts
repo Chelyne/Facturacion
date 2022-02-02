@@ -100,10 +100,11 @@ export class ConsultaMedicaPage implements OnInit {
   fechaEntrega: string;
   fechaEntregaMinimo = formatearDateTime('YYYY-MM-DD');
 
-  aCuenta: number;
+  aCuenta = 0;
   seReserva = true;
 
   bloqueado = false;
+  mensajeSaldo: string;
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -593,6 +594,9 @@ export class ConsultaMedicaPage implements OnInit {
     this.nombreMontura = '';
 
     this.QuitarListaDeVenta();
+    this.aCuenta = 0;
+    this.fechaEntrega = null;
+    this.tipo = 'monofocal';
   }
 
 
@@ -624,13 +628,17 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   async irPagar(){
+    if (!this.fechaEntrega) {
+      this.servGlobal.presentToast('Complete la fecha de entrega', {color: 'danger'});
+      return;
+    }
     if (this.cliente) {
       if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
         if (this.cajaChica) {
           if (this.seReserva) {
             const dataConsulta = this.CrearItemDeVentas();
             console.log('DATOS CONSULTA', dataConsulta);
-            await this.guardarReserva(); // crear funcion
+            await this.guardarDatosReserva(); // crear funcion
             await this.guardarHistorialClinico(dataConsulta); // crear funcion
             await this.imprimirTicketReserva(dataConsulta); // crear funcion
             this.alertCorrecto();
@@ -657,13 +665,14 @@ export class ConsultaMedicaPage implements OnInit {
     const dniPaciente = dataConsulta.cliente.numDoc;
     if (dniPaciente){
       this.dataApi.guardarHistorialClinico(dniPaciente, datosIngresar).then(res => {
-        console.log('guardado correcta,mente historial');
+        console.log('guardado correctamente historial');
         this.servGlobal.presentToast('Historial guardado correctamente', {color: 'success'});
       }).catch( () => this.servGlobal.presentToast('No se pudo guardar historialClinico', {color: 'danger'}));
     }else{
 
     }
   }
+
   imprimirTicketReserva(data){
     const datosIngresar = this.darFormatoHistorialClinico(data);
     console.log('DATOS A IMPRIMIRRRR', datosIngresar);
@@ -684,21 +693,22 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
 
-  guardarReserva() {
-    if (this.aCuenta === 0) {
-      this.servGlobal.crearAlertController('<strong>' + this.dataModal.evento.toLocaleUpperCase() + '</strong> con S/. 0.00 de adelanto?', 'Aceptar', () => this.guardarDatos());
-    } else if (this.aCuenta > 0){
-      this.guardarDatos();
-    } else {
-      this.servGlobal.presentToast('El adelanto no puede ser negativo', {color: 'danger'});
-    }
-  }
+  // guardarReserva() {
+  //   if (this.aCuenta === 0) {
+  // tslint:disable-next-line:max-line-length
+  //     this.servGlobal.crearAlertController('<strong>' + this.dataModal.evento.toLocaleUpperCase() + '</strong> con S/. 0.00 de adelanto?', 'Aceptar', () => this.guardarDatos());
+  //   } else if (this.aCuenta > 0){
+  //     this.guardarDatos();
+  //   } else {
+  //     this.servGlobal.presentToast('El adelanto no puede ser negativo', {color: 'danger'});
+  //   }
+  // }
 
-  async guardarDatos() {
+  async guardarDatosReserva() {
     const loading = await this.servGlobal.presentLoading('Guardando...');
     const data: any = {
       evento: 'reservar',
-      adelanto: this.aCuenta,
+      adelanto: this.aCuenta || 0,
       cliente: this.cliente,
       productos: this.listaItemsDeVenta,
       fecha: new Date(),
@@ -774,6 +784,37 @@ export class ConsultaMedicaPage implements OnInit {
       cssClass: 'modal-fullscreen'
     });
     await modal.present();
+
+    const {data} = await modal.onWillDismiss();
+    if (data && data.data) {
+      this.desbloquearReset();
+      console.log(data);
+      const datos = data.data;
+      this.tipo = datos.dataConsulta.tipo;
+      this.luna = datos.dataConsulta.luna;
+
+      // medida
+      this.esferaOD = datos.dataConsulta.medida.esferaOD;
+      this.cilindroOD = datos.dataConsulta.medida.cilindroOD;
+      this.ejeOD = datos.dataConsulta.medida.ejeOD;
+      this.dipOD = datos.dataConsulta.medida.dipOD;
+
+      this.esferaOI = datos.dataConsulta.medida.esferaOI;
+      this.cilindroOI = datos.dataConsulta.medida.cilindroOI;
+      this.ejeOI = datos.dataConsulta.medida.ejeOI;
+      this.dipOI = datos.dataConsulta.medida.dipOI;
+      this.add = datos.dataConsulta.medida.add;
+    }
+  }
+
+  validarSaldo(ev: any) {
+    const cuenta = parseInt(ev.detail.value, 10);
+    console.log(cuenta, this.aCuenta, this.importeTotalPagar);
+    if (this.importeTotalPagar - this.aCuenta >= 0) {
+      this.mensajeSaldo = null;
+    } else {
+      this.mensajeSaldo = 'No puede ser mayor al total';
+    }
   }
 
 }

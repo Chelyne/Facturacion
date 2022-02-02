@@ -267,13 +267,16 @@
             <ion-item lines="none">
               <ion-item lines="none">
                 <ion-label color="primary" position="stacked">A cuenta</ion-label>
-                <ion-input [(ngModel)]="aCuenta" type="number" placeholder="0.00"></ion-input>
+                <ion-input [disabled]="!importeTotalPagar" (ionChange)="validarSaldo($event)" [(ngModel)]="aCuenta" type="number" placeholder="0.00"></ion-input>
               </ion-item>
               <ion-item lines="none">
                 <ion-label color="primary" position="stacked">Saldo</ion-label>
                 <ion-input readonly type="number" placeholder="0.00" [value]="importeTotalPagar - aCuenta"></ion-input>
               </ion-item>
             </ion-item>
+            <div class="mensaje" *ngIf="mensajeSaldo">
+              <ion-label color="light">{{mensajeSaldo}}</ion-label>
+            </div>
           </ion-card-content>
           <br>
           <ion-item lines="none" color="light">
@@ -281,9 +284,9 @@
               <ion-label>Agregar como reservado</ion-label>
               <ion-checkbox [(ngModel)]="seReserva" color="success" slot="start"></ion-checkbox>
             </ion-item>
-            <ion-button color="success" slot="end" [disabled]="!importeTotalPagar"expand="block" (click)="irPagar()" size="lg">
+            <ion-button [color]="seReserva?'warning':'success'" slot="end" [disabled]="!importeTotalPagar || mensajeSaldo" expand="block" (click)="irPagar()" size="lg">
               <ion-icon color="light" name="caret-forward-outline"></ion-icon>
-              <ion-label color="light">PAGAR</ion-label> &nbsp;&nbsp;
+              <ion-label color="light">{{seReserva ? 'RESERVAR' : 'IR A PAGAR'}}</ion-label> &nbsp;&nbsp;
               <ion-label color="light">S/. {{importeTotalPagar | number: '1.2'}}</ion-label>
             </ion-button>
           </ion-item>

@@ -14,7 +14,6 @@ export class ConfirmarVentaService {
 
   constructor() { }
 
-
   getVentaService(): VentaInterface{
     return this.venta;
   }

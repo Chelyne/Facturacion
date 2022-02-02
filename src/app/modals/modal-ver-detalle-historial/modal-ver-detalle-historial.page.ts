@@ -20,6 +20,17 @@ export class ModalVerDetalleHistorialPage implements OnInit {
     }
     console.log(this.dataHistorial);
   }
+
+  cambiarDataHistorial(item: any) {
+    this.dataHistorial = item;
+  }
+
+  cargarHitorial() {
+    this.modalCtrl.dismiss({
+      data: this.dataHistorial
+    });
+  }
+
   cerrarModal(){
     this.modalCtrl.dismiss();
   }
