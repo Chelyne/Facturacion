@@ -344,7 +344,7 @@ export class ConsultaMedicaPage implements OnInit {
       dataConsulta: {
         tipo: this.tipo,
         luna: this.luna,
-        montura: this.nombreMontura,
+        montura: this.nombreMontura || null,
         medida: {
           esferaOD: this.esferaOD,
           cilindroOD: this.cilindroOD,
