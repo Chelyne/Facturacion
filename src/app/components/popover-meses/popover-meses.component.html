@@ -1,7 +1,7 @@
 <ion-list *ngIf="mes">
   <div *ngFor="let data of mesesMostrar">
-    <ion-item (click)="popAction(data.numero + 1)" lines="none">
-      <ion-label>{{data.mes}}</ion-label>
+    <ion-item (click)="popAction(data.numero + 1, data.anio)" lines="none">
+      <ion-label>{{data.mes}} - {{ data.anio ? data.anio : ''}}</ion-label>
     </ion-item>
   </div>
   <!-- <ion-item (click)="popAction(1)" lines="none">

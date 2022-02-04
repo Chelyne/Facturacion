@@ -135,8 +135,8 @@ export class ReporteVentasPage implements OnInit {
     await this.loading.present();
   }
 
-  ObtenerVentasMes(){
-    this.presentLoading('Por favor espere...');
+  async ObtenerVentasMes(){
+    await this.presentLoading('Por favor espere...');
     const d = new Date();
     const mes = d.getMonth() + 1;
     const anio = d.getFullYear();
@@ -160,8 +160,60 @@ export class ReporteVentasPage implements OnInit {
             if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura'){
               // this.arrayMes = [...this.arrayMes, ...res];
               this.arrayMes = [...this.arrayMes, venta];
+              }
+          }
+        }
+        if (contador === 31) {
+        console.log('boletas y facturas ', this.arrayMes);
+        if (!this.arrayMes.length) {
+          this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
+
+        } else {
+          // tslint:disable-next-line:no-shadowed-variable
+          let contador = 0;
+          console.log('total ', this.arrayMes);
+
+
+          for (const venta of this.arrayMes) {
+            contador++;
+            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
+              let  nombres = '';
+              console.log('producto venta', productoVenta);
+              for (const item2 of productoVenta) {
+                // if (item2.subCategoria === 'cortes' || item2.subCategoria === 'servicio') {
+                  nombres = nombres + item2.producto.nombre.toUpperCase()  + '( s/. ' + (item2.totalxprod ) + ')' + ', ';
+                  venta.productos = nombres;
+                  console.log('item:' ,  item2.producto.nombre + '(' + item2.producto.precio  + ')');
+
+                // }
+              }
+              if (contador === this.arrayMes.length) {
+              console.log(this.arrayMes);
+              this.exelVentas(this.arrayMes, mes, anio);
 
               }
+            });
+          }
+        }
+        }
+      });
+    }
+  }
+
+  async ObtenerVentasMesAnioGeneral(mes: number, anio: number) {
+    this.arrayMes = [];
+    let formato: string;
+    for (let contador = 1 ; contador <= 31; contador++) {
+      formato = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
+      await this.dataApi.obtenerVentasBoletasFacturasPorDiaGeneral(this.sede.toLocaleLowerCase(), formato)
+      .then(async (res: any) => {
+        if (res.length === 0) {
+          console.log('no hay datos de dia', contador );
+        }else {
+          console.log('datos de dia', contador );
+          console.log('datos ', res );
+          for (const venta of res) {
+            this.arrayMes = [...this.arrayMes, venta];
           }
         }
         if (contador === 31) {
@@ -217,13 +269,37 @@ export class ReporteVentasPage implements OnInit {
     const { data } = await popover.onWillDismiss();
     console.log(data);
     if (data) {
-      this.presentLoading('Por favor espere....');
+      await this.presentLoading('Por favor espere....');
       const d = new Date();
-      const mes = data.action;
-      const anio = d.getFullYear();
+      const mes = data.action.mes;
+      const anio = data.action.anio;
+      // const anio = d.getFullYear();
       this.ObtenerVentasMesAnio(mes, anio).then(() => this.loading.dismiss());
     }
+  }
 
+  async ReporteVentaMesGeneral(ev: any){
+    console.log(ev);
+    const popover = await this.popoverCtrl.create({
+      component: PopoverMesesComponent,
+      event: ev,
+      translucent: true,
+      mode: 'ios',
+      componentProps: {
+        mes: true
+      }
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    console.log(data);
+    if (data) {
+      await this.presentLoading('Por favor espere....');
+      const d = new Date();
+      const mes = data.action.mes;
+      const anio = data.action.anio;
+      this.ObtenerVentasMesAnioGeneral(mes, anio).then(() => this.loading.dismiss());
+    }
   }
 
   async exelVentas(data, mes: number, anio: number) {

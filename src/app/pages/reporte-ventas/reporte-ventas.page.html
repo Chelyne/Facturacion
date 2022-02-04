@@ -107,6 +107,26 @@
         </ion-card>
       </ion-col>
     </ion-row>
+
+    <ion-row>
+      <ion-col size-lg="6">
+        <ion-card mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="calendar-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte General de ventas del mes</ion-card-title> &nbsp;&nbsp;&nbsp;
+            </ion-item>
+            <ion-button expand="block" (click)="ReporteVentaMesGeneral($event)" size="small" fill="outline">
+              <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
+              <ion-label>Seleccionar mes</ion-label>
+              <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
   </ion-grid>
   <!-- <ion-button expand="block" (click)="ObtenerVentasMesAnioDescargarComprobantes(5,2021)">DESCARGAR COMPROBANTES DEL MES</ion-button> -->
   <!-- <ion-button expand="block" (click)="obtenerLista()">LISTA</ion-button> -->

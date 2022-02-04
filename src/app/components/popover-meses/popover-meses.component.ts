@@ -10,6 +10,7 @@ import * as moment from 'moment';
 export class PopoverMesesComponent implements OnInit {
   @Input() mes;
   mesActual;
+  anioActual;
   meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   mesesMostrar = [];
   constructor(private popoverController: PopoverController) { }
@@ -17,17 +18,38 @@ export class PopoverMesesComponent implements OnInit {
   ngOnInit() {
     console.log(this.mes);
     this.mesActual = moment().month();
+    this.anioActual = moment().year();
     for (let index = 0; index <= this.mesActual; index++) {
       const data = {
         numero: index,
-        mes: this.meses[index]
+        mes: this.meses[index],
+        anio: this.anioActual
       };
       this.mesesMostrar.push(data);
     }
+    this.mesesMostrar = this.mesesAnteriores().concat(this.mesesMostrar);
   }
-  popAction(valor: number) {
+
+  mesesAnteriores() {
+    const mesesAnteriores = [];
+    for (let index = 8; index <= 11; index++) {
+      const data = {
+        numero: index,
+        mes: this.meses[index],
+        anio: this.anioActual - 1
+      };
+      mesesAnteriores.push(data);
+    }
+    console.log(mesesAnteriores);
+    return mesesAnteriores;
+  }
+
+  popAction(valor: number, anio1: number) {
     this.popoverController.dismiss({
-      action: valor
+      action: {
+        mes: valor,
+        anio: anio1
+      }
     });
   }
 
