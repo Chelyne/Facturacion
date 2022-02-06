@@ -219,4 +219,77 @@ export class HomePage {
         });
       } );
     }
+    subirCategorias() {
+      // tslint:disable-next-line:prefer-const
+      let data = this.categorias.getCategorias();
+      // console.log(this.datos);
+      data.forEach( (obj: []) => {
+        console.log(obj);
+        obj.forEach( (res: any[]) => {
+          let contador = 0;
+          // let contadorFallos = 0;
+          this.listaFallos = [];
+          res.forEach(element => {
+            element.categoria = element.categoria.toLocaleLowerCase();
+            element.fechaRegistro = element.fechaRegistro;
+            element.sede = element.sede;
+            if (element.img) {
+            element.img = element.img;
+          }else {
+              element.img = null;
+
+            }
+            console.log(element);
+            this.afs.collection('sedes').doc('talavera').collection('categorias').add(element).then( resp => {
+              console.log(contador, 'Ingresado', resp);
+              contador++;
+              }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+          });
+          console.log('LISTA FALLOS', this.listaFallos);
+          console.log(res);
+        });
+      } );
+    }
+    subirDatosSerie(){
+      const datos = [
+        {
+          correlacion: 0,
+          disponible : true,
+          serie: 'B002',
+          tipoComprobante: 'boleta'
+        },
+        {
+          correlacion: 0,
+          disponible : true,
+          serie: 'F002',
+          tipoComprobante: 'factura'
+        },
+        {
+          correlacion: 0,
+          disponible : true,
+          serie: 'BC02',
+          tipoComprobante: 'n.credito.boleta'
+        },
+        {
+          correlacion: 0,
+          disponible : true,
+          serie: 'FC02',
+          tipoComprobante: 'n.credito.factura'
+        },
+        {
+          correlacion: 0,
+          disponible : true,
+          serie: 'NV02',
+          tipoComprobante: 'nota de venta'
+        },
+      ];
+      let contador = 0;
+      datos.forEach(element => {
+        console.log(element);
+        this.afs.collection('sedes').doc('talavera').collection('serie').add(element).then( resp => {
+          console.log(contador, 'Ingresado', resp);
+          contador++;
+          }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+      });
+    }
 }
