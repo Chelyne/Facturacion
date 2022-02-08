@@ -11,6 +11,7 @@ import * as FileSaver from 'file-saver';
 import {CalcularPorcentaje} from 'src/app/global/funciones-globales';
 import { PoppoverEditarComponent } from '../../components/poppover-editar/poppover-editar.component';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
+import { formatearDateTime } from '../../global/funciones-globales';
 
 @Component({
   selector: 'app-lista-de-ventas',
@@ -46,6 +47,8 @@ export class ListaDeVentasPage implements OnInit {
 
   // beta o produccion
   activo = false;
+
+  fechaConsulta = formatearDateTime('YYYY-MM-DD');
   constructor(
     private dataApi: DataBaseService,
     private storage: StorageService,
@@ -63,6 +66,13 @@ export class ListaDeVentasPage implements OnInit {
 
   ngOnInit() {
     this.menuCtrl.enable(true);
+    const event = {
+      detail: {
+        value: this.fechaConsulta
+      }
+    };
+    this.ObtenerVentas(event);
+
     // this.ObtenerVentas();
   }
 
@@ -72,26 +82,27 @@ export class ListaDeVentasPage implements OnInit {
     });
   }
 
-  NoEnviados(){
+  // NoEnviados(){
+  // this.ObtenerVentas();
 
-    this.ObtenerVentas();
 
-  }
+  // }
 
 /* -------------------------------------------------------------------------- */
 /*                           obtener lista de ventas                          */
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 
-  ObtenerVentas(){
+  ObtenerVentas(event: any){
     this.buscando = true;
     // const fecha = this.ventasForm.value.fechadeventa;
-    this.fechaventaYYYYMMDD = this.ventasForm.value.fechadeventa;
-    this.ventasForm.value.fechadeventa = this.ventasForm.value.fechadeventa.split('-').reverse().join('-');
+    // this.fechaventaYYYYMMDD = this.ventasForm.value.fechadeventa;
+    // this.ventasForm.value.fechadeventa = this.ventasForm.value.fechadeventa.split('-').reverse().join('-');
     // console.log(this.ventasForm.value.fechadeventa);
-    this.fechaventaDDMMYYYY = this.ventasForm.value.fechadeventa;
-    console.log(this.fechaventaDDMMYYYY, this.fechaventaYYYYMMDD);
-    this.dataApi.obtenerVentasPorDiaBoletaFacturaObs(this.sede, this.ventasForm.value.fechadeventa).subscribe(data => {
+    // this.fechaventaDDMMYYYY = this.ventasForm.value.fechadeventa;
+    // console.log(this.fechaventaDDMMYYYY, this.fechaventaYYYYMMDD);
+    const fecha = event.detail.value.split('-').reverse().join('-');
+    this.dataApi.obtenerVentasPorDiaBoletaFacturaObs(this.sede, fecha).subscribe(data => {
       if (data.length > 0) {
         this.listaDeVentas = data;
         console.log(this.listaDeVentas);

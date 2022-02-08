@@ -30,6 +30,24 @@ export const GENERAL_CONFIG = {
                 factura: 'F001',
                 notaVenta: 'NV01'
             }
+        },
+        talavera: {
+            direccion: {
+                ubigueo: '030216',
+                direccion : 'Av.28 de julio Talavera s/n (a media cuadra de la plaza de talavera) APURIMAC - ANDAHUAYLAS - TALAVERA',
+                direccionCorta: 'Av.28 de julio Talavera s/n  Apurimac',
+                referencia: 'A media cuadra de la plaza de talavera',
+                codigoPais: 'PE',
+                departamento: 'APURIMAC',
+                provincia: 'ANDAHUAYLAS',
+                distrito: 'TALAVERA'
+            },
+            telefono: '921511377',
+            caja1: {
+                boleta: 'B002',
+                factura: 'F002',
+                notaVenta: 'NV02'
+            }
         }
     }
 };
