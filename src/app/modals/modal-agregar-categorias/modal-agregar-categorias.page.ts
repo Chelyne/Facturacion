@@ -162,6 +162,7 @@ export class ModalAgregarCategoriasPage implements OnInit {
         this.uploadImages(this.image).then( url => {
           this.categoriaForm.value.img = url;
           this.categoriaForm.value.categoria = this.categoriaForm.value.categoria.toLowerCase();
+          this.categoriaForm.value.letraCategoria = this.categoriaForm.value.letraCategoria.toLowerCase();
           this.categoriaForm.value.sede = this.sede;
           this.categoriaForm.value.fechaRegistro = new Date();
           this.dataApi.guardarCategoria(this.categoriaForm.value, this.sede).then(data => {
@@ -179,6 +180,7 @@ export class ModalAgregarCategoriasPage implements OnInit {
       }else{
         this.categoriaForm.value.img = null;
         this.categoriaForm.value.categoria = this.categoriaForm.value.categoria.toLowerCase();
+        this.categoriaForm.value.letraCategoria = this.categoriaForm.value.letraCategoria.toLowerCase();
         this.categoriaForm.value.sede = this.sede;
         this.categoriaForm.value.fechaRegistro = new Date();
         this.dataApi.guardarCategoria(this.categoriaForm.value, this.sede);

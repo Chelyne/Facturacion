@@ -216,8 +216,8 @@ export class ReporteVentasPage implements OnInit {
     console.log(data);
     if (data) {
       const d = new Date();
-      const mes = data.action;
-      const anio = d.getFullYear();
+      const mes = data.action.mes;
+      const anio = data.action.anio;
       this.ObtenerVentasMesAnio(mes, anio);
     }
 
