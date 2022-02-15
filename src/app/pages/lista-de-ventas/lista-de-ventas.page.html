@@ -231,7 +231,7 @@
                 <ion-badge slot="end" color="danger" *ngIf="venta.estadoVenta==='anulado'">{{venta.estadoVenta | titlecase}}</ion-badge>
               </ion-item>
               <ion-item *ngIf="venta.tipoComprobante !== 'n. venta'">
-                <!-- <ion-icon slot="start" name="extension-puzzle-outline" color="primary"></ion-icon>
+                <ion-icon slot="start" name="extension-puzzle-outline" color="primary"></ion-icon>
                 <ion-button *ngIf="!venta.cdr && venta.estadoVenta !== 'anulado'" color="danger">
                   <ion-label>Anular</ion-label>
                 </ion-button>
@@ -243,7 +243,7 @@
                 </ion-button>
                 <ion-button *ngIf="!venta.cdr" color="success" (click)="enviarUnComprobante(venta)">
                   <ion-label>Enviar</ion-label>
-                </ion-button> -->
+                </ion-button>
                 <ion-button *ngIf="venta.cdr" color="tertiary" (click)="descargarZIP(venta)">
                   <ion-label>ZIP</ion-label>
                 </ion-button><ion-button *ngIf="venta.cdr" color="warning" (click)="descargarXML(venta)">
