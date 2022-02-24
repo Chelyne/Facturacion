@@ -1026,7 +1026,7 @@ export class DataBaseService {
       codigo: productoObtenido.codigo,
       codigoBarra: productoObtenido.codigoBarra,
       precio: productoObtenido.precio,
-      categoria: productoObtenido.categoria,
+      subCategoria: productoObtenido.categoria,
       cantStock: productoObtenido.cantStock,
       fechaDeVencimiento: productoObtenido.fechaDeVencimiento,
       descripcionProducto: productoObtenido.descripcionProducto,
