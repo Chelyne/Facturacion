@@ -1,200 +1,3369 @@
- [
+
+    [
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "0.00",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-0.25",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-0.50",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-0.75",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-1.00",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-1.25",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-1.50",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-1.75",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-2.00",
-            "precioCompra": 2.50,
-            "precio": 2.50,
-            "stock": 10
+            "precioCompra": 2.5,
+            "precio": 17.5
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-2.25",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-2.50",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-2.75",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-3.00",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-3.25",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-3.50",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-3.75",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-4.00",
-            "precioCompra": 6.50,
-            "precio": 6.50,
-            "stock": 10
+            "precioCompra": 6.5,
+            "precio": 30
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-4.25",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-4.50",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-4.75",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-5.00",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-5.25",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-5.50",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-5.75",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-6.00",
-            "precioCompra": 13.00,
-            "precio": 13.00,
-            "stock": 10
+            "precioCompra": 13,
+            "precio": 40
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-6.25",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-6.50",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-6.75",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-7.00",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-7.25",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-7.50",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-7.75",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
         },
         {
+            "conjunto": "0.00",
             "nombreCombinacion": "-8.00",
-            "precioCompra": 0.00,
-            "precio": 0.00,
-            "stock": 10
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.25",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.50",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-0.75",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.00",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.25",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.50",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 17.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 25
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-1.75",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 13,
+            "precio": 45
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.00",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.25",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.50",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-2.75",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.00",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.25",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.50",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 22.5
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-3.75",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "0.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-0.25",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-0.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-0.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-1.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-1.25",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-1.50",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-1.75",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-2.00",
+            "precioCompra": 2.5,
+            "precio": 30
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-2.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-2.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-2.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-3.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-3.25",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-3.50",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-3.75",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-4.00",
+            "precioCompra": 6.5,
+            "precio": 35
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-4.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-4.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-4.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-5.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-5.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-5.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-5.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-6.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-6.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-6.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-6.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-7.00",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-7.25",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-7.50",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-7.75",
+            "precioCompra": 0,
+            "precio": 0
+        },
+        {
+            "conjunto": "-4.00",
+            "nombreCombinacion": "-8.00",
+            "precioCompra": 0,
+            "precio": 0
         }
     ]
