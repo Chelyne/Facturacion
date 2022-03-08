@@ -209,6 +209,10 @@ const routes: Routes = [
     path: 'modal-ver-detalle-historial',
     loadChildren: () => import('./modals/modal-ver-detalle-historial/modal-ver-detalle-historial.module').then( m => m.ModalVerDetalleHistorialPageModule)
   },
+  {
+    path: 'agregar-historial',
+    loadChildren: () => import('./modals/agregar-historial/agregar-historial.module').then( m => m.AgregarHistorialPageModule)
+  },
 
 ];
 

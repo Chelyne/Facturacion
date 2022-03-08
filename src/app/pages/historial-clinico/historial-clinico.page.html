@@ -16,6 +16,10 @@
           <ion-card-content>
             <ion-item lines="none">
               <ion-searchbar #search (ionChange)="buscarPaciente($event)" placeholder="Ingrese DNI o RUC" inputmode="text" debounce="1000" mode="ios"></ion-searchbar>
+              <ion-button (click)="abrirModalAgregarHistorial()" expand="block" >
+                <ion-icon slot="start" name="add"></ion-icon>
+                Agregar Historial
+              </ion-button>
             </ion-item>
           </ion-card-content>
         </ion-card>

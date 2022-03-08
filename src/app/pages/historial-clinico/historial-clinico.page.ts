@@ -3,6 +3,7 @@ import { MenuController, ModalController } from '@ionic/angular';
 import { DataBaseService } from 'src/app/services/data-base.service';
 import { formatearDateTime } from 'src/app/global/funciones-globales';
 import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
+import { AgregarHistorialPage } from '../../modals/agregar-historial/agregar-historial.page';
 
 @Component({
   selector: 'app-historial-clinico',
@@ -53,5 +54,16 @@ export class HistorialClinicoPage implements OnInit {
     });
     await modal.present();
   }
+  async abrirModalAgregarHistorial(data){
+    const modal =  await this.modalCtlr.create({
+      component: AgregarHistorialPage,
+      componentProps: {
+        dataHistorial: data
+      },
+      cssClass: 'modal-fullscreen'
+    });
+    await modal.present();
+  }
+
 
 }
