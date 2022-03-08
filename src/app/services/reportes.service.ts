@@ -167,7 +167,7 @@ export class ReportesService {
         formatoVentasGeneral : [],
         totalPorCobrar: totalPorCobrar1,
         // ..........................
-        formatoVentasTiked: null,
+        formatoVentasTiked: [],
 
         boletasAnuladas: boletasAnuladas1,
         facturasAnuladas: facturasAnuladas1,

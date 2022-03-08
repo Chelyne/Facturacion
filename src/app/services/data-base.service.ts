@@ -391,7 +391,7 @@ export class DataBaseService {
   // obtener producto con medida
   obtenerProductoMedida(sede: string, luna: string, medida: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('lunas',
-    ref => ref.where('material', '==', luna).where('medidaLente', '==', medida))
+    ref => ref.where('material', '==', luna.toLocaleLowerCase()).where('medidaLente', '==', medida))
     .snapshotChanges().pipe(map(changes => {
       const datos: ProductoInterface[] = [];
       changes.map((action: any) => {

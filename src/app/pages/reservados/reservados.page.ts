@@ -254,6 +254,7 @@ export class ReservadosPage implements OnInit {
       detalles: 'Reserva anulada de ' + item.cliente.nombre,
       tipo: 'egreso',
       dniVendedor: this.storage.datosAdmi.dni,
+      idCajaChica: this.datosCaja.id,
       nombreVendedor: this.storage.datosAdmi.nombre
     };
     console.log(item.fechaSinFormato, ingresoEgreso);

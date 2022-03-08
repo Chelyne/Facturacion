@@ -20,6 +20,7 @@ import { Router } from '@angular/router';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
 import { HistorialClienteInterface, ProductosHistorialCliente } from '../../models/historialCliente';
+import { GENERAL_CONFIG } from 'src/config/generalConfig';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -64,26 +65,9 @@ export class ConsultaMedicaPage implements OnInit {
   cilNegativo: any[];
 
   // Datos medida de vista
-  luna: string;
-  listaLuna = ['resina duraquarz', 'cristal', 'policarbonato'];
+  luna;
+  listaLuna = GENERAL_CONFIG.lunas[this.tipo];
   dataLunaSelect: any;
-  datosLuna = {
-    'resina duraquarz': {
-      nombre: 'resina duraquarz',
-      bifocal: 85,
-      multifocal: 112
-    },
-    cristal: {
-      nombre: 'cristal',
-      bifocal: 110,
-      multifocal: 150
-    },
-    policarbonato: {
-      nombre: 'policarbonato',
-      bifocal: 180,
-      multifocal: 220
-    }
-  };
 
   esferaOD = '0.00';
   cilindroOD = '0.00';
@@ -106,6 +90,8 @@ export class ConsultaMedicaPage implements OnInit {
 
   bloqueado = false;
   mensajeSaldo: string;
+
+  listaRegalo = [];
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -122,7 +108,7 @@ export class ConsultaMedicaPage implements OnInit {
     this.menuCtrl.enable(true);
     this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25).reverse();
     this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25);
-    this.esfericoGeneral = this.esfNegativo.concat(this.esfPositivo);
+    this.esfericoGeneral = this.esfPositivo.reverse().concat(this.esfNegativo.reverse());
     this.cilNegativo = this.generarIntervaloNegativo(0, -8, 0.25);
     this.listaAdd = this.generarIntervaloPositivo(0, 6, 0.25);
   }
@@ -176,6 +162,9 @@ export class ConsultaMedicaPage implements OnInit {
 
   changeTipo(newTipo: string) {
     this.tipo = newTipo;
+    this.luna = null;
+    this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+    console.log(this.listaLuna);
   }
 
   async presentModalProductos() {
@@ -208,8 +197,9 @@ export class ConsultaMedicaPage implements OnInit {
     const { data } = await modal.onWillDismiss();
     if (data && data.data) {
       data.data.regalo = true;
-      console.log('DATA: ', data);
-      this.AgregarItemDeVenta(data.data);
+      this.listaRegalo.push(data.data)
+      console.log('DATA: ', data, this.listaRegalo);
+      // this.AgregarItemDeVenta(data.data);
     }
   }
 
@@ -343,7 +333,7 @@ export class ConsultaMedicaPage implements OnInit {
       },
       dataConsulta: {
         tipo: this.tipo,
-        luna: this.luna,
+        luna: this.luna.nombre,
         montura: this.nombreMontura || null,
         medida: {
           esferaOD: this.esferaOD,
@@ -442,6 +432,13 @@ export class ConsultaMedicaPage implements OnInit {
     this.calcularTotalaPagar();
   }
 
+  eliminarRegalo(item) {
+    const i = this.listaRegalo.indexOf(item);
+    console.log(i);
+    if (i !== -1) {
+      this.listaRegalo.splice(i, 1);
+    }
+  }
     // MODAL INGRESOS EGRESOS
     modalIngresoEgreso(accion: string){
       console.log(accion);
@@ -524,37 +521,53 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   async agregarMedidaProducto() {
-    if (this.tipo && this.luna && this.esferaOD && this.cilindroOD && this.esferaOI && this.cilindroOI) {
+    if (this.tipo && this.luna.nombre && this.esferaOD && this.cilindroOD && this.esferaOI && this.cilindroOI) {
       // buscamos el producto y agregamos
       console.log(this.tipo, this.luna, this.esferaOD, this.cilindroOD, this.esferaOI, this.cilindroOI);
       if (this.tipo === 'monofocal') {
         // LUNA OJO DERECHO
-        const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOD).subscribe(res => {
+        const sus = await this.dataApi.obtenerProductoMedida(this.sede, this.luna.nombre, this.esferaOD).subscribe(res => {
           sus.unsubscribe();
           if (res && res.length) {
             res[0].tipo = res[0].nombre;
             // tslint:disable-next-line:max-line-length
             res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + ' /' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
-            res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOD].precio;
+            res[0].precio = res[0].combinacion[this.cilindroOD].precio;
             const producto: ProductoInterface = res[0];
             this.AgregarItemDeVenta(producto);
           } else {
             this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
+            let data: any = {};
+            data.tipo = this.tipo;
+            data.nombre = this.tipo + ' ' + this.luna.nombre + ' ' +  this.esferaOD + ' /' + this.cilindroOD;
+            data.precio = 0;
+            data.cantidad = 1;
+            data.medida = 'unidad';
+            const producto: ProductoInterface = data;
+            this.AgregarItemDeVenta(producto);
           }
         });
 
         // LUNA OJO IZQUIERDO
-        const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.luna, this.esferaOI).subscribe(res => {
+        const sus2 = await this.dataApi.obtenerProductoMedida(this.sede, this.luna.nombre, this.esferaOI).subscribe(res => {
           sus2.unsubscribe();
           if (res && res.length) {
             res[0].tipo = res[0].nombre;
             // tslint:disable-next-line:max-line-length
             res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + '/' + res[0].combinacion[this.cilindroOI].nombreCombinacion;
-            res[0].precio = res[0].precio + res[0].combinacion[this.cilindroOI].precio;
+            res[0].precio = res[0].combinacion[this.cilindroOI].precio;
             const producto: ProductoInterface = res[0];
             this.AgregarItemDeVenta(producto);
           } else {
             this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
+            let data: any = {};
+            data.tipo = this.tipo;
+            data.nombre = this.tipo + ' ' + this.luna.nombre + ' ' +  this.esferaOI + ' /' + this.cilindroOI;
+            data.precio = 0;
+            data.cantidad = 1;
+            data.medida = 'unidad';
+            const producto: ProductoInterface = data;
+            this.AgregarItemDeVenta(producto);
           }
         });
 
@@ -562,10 +575,11 @@ export class ConsultaMedicaPage implements OnInit {
       } else if (this.tipo === 'bifocal' || this.tipo === 'multifocal'){
         const producto: ProductoInterface = {
           // tslint:disable-next-line:max-line-length
-          nombre: this.tipo + ' ' + this.luna + ' ' + this.esferaOD + '/' + this.cilindroOD + ' | ' + this.esferaOI + '/' + this.cilindroOI,
+          nombre: this.tipo + ' ' + this.luna.nombre + ' ' + this.esferaOD + '/' + this.cilindroOD + ' | ' + this.esferaOI + '/' + this.cilindroOI,
           cantidad: 1,
           medida: 'unidad',
-          precio: (this.tipo === 'bifocal') ? this.dataLunaSelect.bifocal : this.dataLunaSelect.multifocal,
+          // precio: (this.tipo === 'bifocal') ? this.dataLunaSelect.bifocal : this.dataLunaSelect.multifocal,
+          precio: this.dataLunaSelect.precioVenta,
           tipo: this.tipo
         };
         this.AgregarItemDeVenta(producto);
@@ -581,7 +595,7 @@ export class ConsultaMedicaPage implements OnInit {
     // resetear todas la variables
 
     // Datos medida de vista
-    this.luna = '';
+    this.luna = null;
     this.esferaOD = '0.00';
     this.cilindroOD = '0.00';
     this.ejeOD = null;
@@ -598,6 +612,8 @@ export class ConsultaMedicaPage implements OnInit {
     this.aCuenta = 0;
     this.fechaEntrega = null;
     this.tipo = 'monofocal';
+    this.listaRegalo = [];
+    this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
   }
 
 
@@ -637,17 +653,23 @@ export class ConsultaMedicaPage implements OnInit {
       if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
         if (this.cajaChica) {
           if (this.seReserva) {
-            const dataConsulta = this.CrearItemDeVentas();
-            console.log('DATOS CONSULTA', dataConsulta);
-            await this.guardarDatosReserva(); // crear funcion
-            await this.guardarHistorialClinico(dataConsulta); // crear funcion
-            await this.imprimirTicketReserva(dataConsulta); // crear funcion
-            this.alertCorrecto();
             // alert de confirmacion
+            await this.servGlobal.crearAlertController('Esta seguro de realizar la reserva?','Aceptar', async() => {
+              const dataConsulta = this.CrearItemDeVentas();
+              console.log('DATOS CONSULTA', dataConsulta);
+              await this.guardarDatosReserva(); // crear funcion
+              await this.guardarHistorialClinico(dataConsulta); // crear funcion
+              await this.imprimirTicketReserva(dataConsulta); // crear funcion
+              this.alertCorrecto();
+            })
           } else {
             // CASO QUE NO SE HAGA LA RESERVA
-            this.confirmarVentaServ.setVenta(this.CrearItemDeVentas());
-            this.router.navigate(['/confirmar-venta']);
+            if (this.importeTotalPagar - this.aCuenta === 0) {
+              this.confirmarVentaServ.setVenta(this.CrearItemDeVentas());
+              this.router.navigate(['/confirmar-venta']);
+            } else {
+              this.servGlobal.presentToast('El saldo debe ser 0.00 para confirma la venta', {color: 'danger'});
+            }
           }
         } else {
           this.servGlobal.presentToast('Por favor aperture su caja chica para vender', {color: 'danger'});
@@ -797,8 +819,9 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   precioLunaBifocalMultifocal(item: any) {
-    console.log(item.detail.value);
-    this.dataLunaSelect = this.datosLuna[item.detail.value];
+    let i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
+    console.log(item);
+    this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
   }
 
 

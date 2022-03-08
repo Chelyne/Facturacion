@@ -199,10 +199,6 @@ export class ModalVentasPage implements OnInit {
     }
     return '';
   }
-  notapedido(venta){
-    this.comprobanteSrv.TiketNotaPedido(venta, this.sede);
-
-  }
   async popoverComprobante(ev: any , venta: VentaInterface){
     // console.log('popover comprobante');
     // this.generarComprobante(venta, typoAccion);
