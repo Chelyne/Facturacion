@@ -28,7 +28,7 @@ export class BuscadorService {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                            función Buscar Luna                             */
+  /*                            función Buscar Montura                          */
   /* -------------------------------------------------------------------------- */
   async BuscarMontura(target: string){
 
@@ -65,20 +65,23 @@ export class BuscadorService {
 
     let listaResultante: ProductoInterface[] = [];
     target = target.toLocaleLowerCase();
+    console.log('buscamos: ', target);
 
     if (target.split(' ').length > 1){
       await this.busquedaPorNombreP(target).then( data => listaResultante = data);
-
+      console.log('resultado de busqueda por nombre');
     } else {
+      console.log('vamos a comprobar si son puras letras o numeros');
 
       const flagFullStrOrNum = this.isFullStringoOrNamber(target);
 
       if (flagFullStrOrNum === 'allString'){
         await this.busquedaPorNombreP(target).then( data => listaResultante = data);
 
+        console.log('LETRAS: resultado de busqueda por nombre');
       }
       else if (flagFullStrOrNum === 'allNumber'){
-        if (target.length <= 5){
+        if (target.length <= 10){
           await this.busquedaPorCodigoProductoExactoP(target).then( data => listaResultante = data);
 
           if (!listaResultante.length){
@@ -91,21 +94,23 @@ export class BuscadorService {
             );
             listaResultante = a.concat(b);
 
-
+            console.log('NUMEROS y lenght<=5: resultado de busqueda por CODIGOP y codBarra');
           }
 
         } else {
           await this.busquedaPorCodigoBarraP(target).then(data => listaResultante = data);
+          console.log('NUMEROS y lenght>5: resultado de busqueda por codBarra');
         }
 
       }
       else{
         // flagFullStrOrNum === 'both'
         // pude ser un codigo de barra o un nombre
+        console.log('IGUALES: ', flagFullStrOrNum);
 
-
-        if (target.length <= 5){
+        if (target.length <= 10){
           await this.busquedaPorCodigoProductoExactoP(target).then( data => listaResultante = data);
+          console.log('IGUALES lenght<=5: resultado de busqueda por CODIGOPEXTACTO');
         }
 
         if (!listaResultante.length){
@@ -118,6 +123,7 @@ export class BuscadorService {
             this.busquedaPorCodigoProductoP(target).then(data => c = data)
           );
           listaResultante = a.concat(b).concat(c);
+          console.log('IGUALES BUSQUEDA POR CODIGOBARRA, NOMBRE, CODIGO PRODCTO');
         }
 
         // let a: any[] = [];

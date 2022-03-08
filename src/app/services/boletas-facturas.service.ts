@@ -496,6 +496,7 @@ export class BoletasFacturasService {
 
       doc.text( '__________________________________________', 22.5, index, {align: 'center'});
       for (const c of venta.productos) {
+        console.log(c);
         index = index + 3;
         if (c.nombreProducto.length > 40) {
           doc.text(c.nombreProducto.toUpperCase().slice(0, 38), 2, index);
@@ -506,7 +507,7 @@ export class BoletasFacturasService {
         }
         // tslint:disable-next-line:max-line-length
         // tslint:disable-next-line:max-line-length
-        doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + ( c.precio ? c.precio.toFixed(2) : c.producto.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
+        doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + ( (c.precio || c.precio === 0)  ? c.precio.toFixed(2) : c.producto.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
         doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
 
         doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});

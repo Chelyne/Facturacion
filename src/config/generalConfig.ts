@@ -50,5 +50,684 @@ export const GENERAL_CONFIG = {
         //         notaVenta: 'NV02'
         //     }
         // }
-    }
+    },
+
+    lunas: {
+        monofocal: [
+            {
+                nombre: 'Resina Duraquarz',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'Resina  BLANCO',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'Resina AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'Resina  BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            }, 
+            {
+                nombre: 'Resina  Blu protec AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'Resina  kamelion',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'Resina  Kamelion Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'Resina Kamelion BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            }, 
+            {
+                nombre: 'Resina Kamelion Blu Protec Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA TRANSITION GEN 8',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA TRANSITION GEN 8 ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA TRANSITION GEN 8  DEVA BLU',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO BLANCO',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO  BLU PROTEC ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            }, 
+            {
+                nombre: 'POLICARBONATO  KAMELION',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO  Kamelion Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO  Kamelion Blu Protec Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO TRANSITION GEN8',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO TRANSITION GEN8 ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO TRANSITION GEN 8 DEVA BLU',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL BLANCO BIFOCAL',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            }, 
+            {
+                nombre: 'CRISTAL BLANCO BIFOCAL ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL PHOTOGRAY',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            }, 
+            {
+                nombre: 'CRISTAL PHOTOGRAY ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL PHOTOBRWON',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL PHOTOBRWON ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+        ],
+        bifocal: [
+            {
+                nombre: 'Resina BifocalFLAP TOP BLANCO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal FLAP TOP AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal FLAP TOP  BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'Resina Bifocal FLAP TOP Blu protec AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal FLAP TOP kamelion',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal  FLAP TOP  Kamelion Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal  FLAP TOPKamelion BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'Resina Bifocal FLAP TOP Kamelion Blu Protec Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA BIFOCAL FLAP TOPS TRANSITION',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'RESINA BIFOCAL FLAP TOP TRANSITION ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA BIFOCAL FLAP TOP TRANSITION  DEVA BLU',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal invisible',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'Resina Bifocal  Invisible AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal Invisible Blu protec AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal  Invisible kamelion',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal Invisible Kamelion Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'Resina Bifocal Invisible Kamelion Blu Protec Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO  Blanco',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO AntiReflex Nox',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO  AntiReflex DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO SKYLINE POLARIZADO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO SKYLINE POLARIZADO ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO SKYLINE POLARIZADO ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO TRANSITIONS GEN 8',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO TRANSITIONS GEN 8 ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR DUO TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH BLANCO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH POLARIZADO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH  POLARIZADO ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH POLARIZADO ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH TRANSITIONS GEN 8',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH TRANSITIONS GEN 8 ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'RESINA SHAMIR AUTOGRAPH INTOUCH TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO BIFOCAL FLAP TOPBLANCO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO BIFOCAL ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO BIFOCAL BLU PROTEC ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'POLICARBONATO BIFOCAL KAMELION',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO  Bifocal Kamelion Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO Bifocal Kamelion Blu Protec Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO  Bifocal invisible',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'POLICARBONATO  Bifocal  Invisible AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO Bifocal Invisible Blu protec AntiReflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO Bifocal  Invisible kamelion',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO Bifocal Invisible Kamelion Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO Bifocal Invisible Kamelion Blu Protec Antireflex',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO Blanco',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO AntiReflex Nox',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO AntiReflex DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO SKYLINE POLARIZADO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO SKYLINE POLARIZADO ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO SKYLINE POLARIZADO ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO TRANSITIONS GEN 8',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO TRANSITIONS GEN 8 ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR DUO TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH BLANCO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH  ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH SKYLINE POLARIZADO',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH SKYLINE POLARIZADO ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH  SKYLINE POLARIZADO ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH TRANSITIONS GEN 8',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH  TRANSITIONS GEN 8 ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'POLICARBONATO SHAMIR AUTOGRAPH INTOUCH  TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'CRISTAL BLANCO BIFOCAL',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'CRISTAL BLANCO BIFOCAL ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'CRISTAL PHOTOGRAY',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            }, 
+            {
+                nombre: 'CRISTAL PHOTOGRAY ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'CRISTAL PHOTOBRWON',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+            {
+                nombre: 'CRISTAL PHOTOBRWON ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 55.00
+            },
+        ],
+        multifocal: [
+            {
+                nombre: 'RESINA MULTIFOCAL BLANCO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL AntiReflex',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  BLU PROTEC',
+                precioCompra: 3.00,
+                precioVenta: 100
+            }, 
+            {
+                nombre: 'RESINA MULTIFOCAL BLU protec AntiReflex',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  kamelion',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  Kamelion Antireflex',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA ULTIFOCAL  Kamelion BLU PROTEC',
+                precioCompra: 3.00,
+                precioVenta: 100
+            }, 
+            {
+                nombre: 'RESINA MULTIFOCAL Kamelion Blu Protec Antireflex',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL TRANSITION',
+                precioCompra: 3.00,
+                precioVenta: 100
+            }, 
+            {
+                nombre: 'RESINA MULTIFOCAL TRANSITION ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  RANSITION  DEVA BLU',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH BLANCO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA  MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH POLARIZADO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  POLARIZADO ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL POLARIZADO ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  TRANSITIONS GEN 8',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA  MULTIFOCAL TRANSITIONS GEN 8 ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'RESINA MULTIFOCAL  TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL BLANCO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL  ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL  BLU PROTEC ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            }, 
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL KAMELION',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL Kamelion Antireflex',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL Kamelion Blu Protec Antireflex',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL BLANCO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL  ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL  ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL POLARIZADO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL POLARIZADO ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL  POLARIZADO ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO TRANSITIONS GEN 8',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO TRANSITIONS GEN 8 ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+        ]
+    },
 };

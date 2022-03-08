@@ -183,10 +183,6 @@ const routes: Routes = [
     loadChildren: () => import('./pages/cobrar/cobrar.module').then( m => m.CobrarPageModule)
   },
   {
-    path: 'generar-comprobante',
-    loadChildren: () => import('./pages/generar-comprobante/generar-comprobante.module').then( m => m.GenerarComprobantePageModule)
-  },
-  {
     path: 'consulta-medica',
     loadChildren: () => import('./pages/consulta-medica/consulta-medica.module').then( m => m.ConsultaMedicaPageModule)
   },
@@ -201,7 +197,8 @@ const routes: Routes = [
   {
     path: 'modal-productos',
     loadChildren: () => import('./modals/modal-productos/modal-productos.module').then( m => m.ModalProductosPageModule)
-  },  {
+  },
+  {
     path: 'modal-multifocal',
     loadChildren: () => import('./modals/modal-multifocal/modal-multifocal.module').then( m => m.ModalMultifocalPageModule)
   },
