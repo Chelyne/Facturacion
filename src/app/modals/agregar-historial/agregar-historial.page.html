@@ -14,6 +14,10 @@
     <ion-card mode="ios" class="cardConsulta">
       <ion-item-divider color="light">
         <ion-label>Datos</ion-label>
+        <ion-item slot="end" lines="none" color="light">
+            <ion-label>Fecha de Atención</ion-label>
+            <ion-input [(ngModel)]="fechaAtencion" [max]="fechaAtencionMaximo" class="fecha" type="date" placeholder="Fecha de atención"></ion-input>
+        </ion-item>
       </ion-item-divider>
       <ion-card-content>
         <ion-row>
@@ -45,7 +49,7 @@
                 <ion-item class="datos" lines="none">
                   <ion-label color="primary" position="stacked">Luna</ion-label>
                   <ion-select (ionChange)="precioLunaBifocalMultifocal($event)" [disabled]="bloqueado" [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
-                    <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item | titlecase}}</ion-select-option>
+                    <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item.nombre | titlecase}}</ion-select-option>
                   </ion-select>
                 </ion-item>
                </ion-col>
@@ -62,10 +66,10 @@
     </ion-card>
     <ion-item-divider mode="ios" color="light">
       <ion-label>Medida</ion-label>
-      <ion-button slot="end" (click)="modalRegalo()" fill="outline" shape="round">
+      <!-- <ion-button slot="end" (click)="modalRegalo()" fill="outline" shape="round">
         <ion-icon color="primary" name="gift-outline"></ion-icon> &nbsp;
         <ion-label>Regalo</ion-label>
-      </ion-button>
+      </ion-button> -->
     </ion-item-divider>
     <ion-card mode="ios" class="cardMedida">
       <ion-row class="rowTitulos ion-justify-content-center ion-align-items-center">
@@ -131,24 +135,23 @@
           </ion-item>
         </ion-col>
         <ion-col size="6">
-          <ion-button [disabled]="bloqueado" color="success" (click)="agregarMedidaProducto()" shape="round">
+          <!-- <ion-button [disabled]="bloqueado" color="success" (click)="agregarMedidaProducto()" shape="round">
             <ion-icon name="add-outline"></ion-icon> &nbsp;
             <ion-label>Agregar medida</ion-label>
-          </ion-button>
-          <ion-button [disabled]="!bloqueado" color="primary" (click)="desbloquearReset()" shape="round">
+          </ion-button> -->
+          <ion-button  color="primary" (click)="desbloquearReset()" shape="round">
             <ion-icon name="refresh-outline"></ion-icon> &nbsp;
           </ion-button>
          </ion-col>
       </ion-row>
     </ion-card>
-    <ion-card mode="ios" class="cardEntrega">
-      <ion-item-divider color="primary">
-        <ion-label>Fecha de Atención</ion-label>
-        <ion-item slot="end" lines="none" color="primary">
-          <ion-input [(ngModel)]="fechaEntrega" [min]="fechaEntregaMinimo" class="fecha" type="date" placeholder="Fecha de entrega"></ion-input>
-        </ion-item>
-      </ion-item-divider>
-    </ion-card>
   </ion-col>
 
 </ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-button (click)="presentAlertConfirm()" expand="block">
+      GUARDAR
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

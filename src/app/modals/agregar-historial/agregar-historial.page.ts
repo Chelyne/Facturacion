@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { ModalController, AlertController } from '@ionic/angular';
+import { GENERAL_CONFIG } from 'src/config/generalConfig';
+import { ModalProductosPage } from '../modal-productos/modal-productos.page';
+import { formatearDateTime } from 'src/app/global/funciones-globales';
+import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-agregar-historial',
@@ -7,13 +11,178 @@ import { ModalController } from '@ionic/angular';
   styleUrls: ['./agregar-historial.page.scss'],
 })
 export class AgregarHistorialPage implements OnInit {
+  tipo = 'monofocal';
+  nombreMontura: string;
 
-  constructor(private modalCtlr: ModalController) { }
+  // datosCaja: CajaChicaInterface;
+
+  esfNegativo: any[];
+  esfPositivo: any[];
+  esfericoGeneral: any [];
+  cilNegativo: any[];
+
+  // Datos medida de vista
+  luna;
+  listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+  dataLunaSelect: any;
+
+  esferaOD = '0.00';
+  cilindroOD = '0.00';
+  ejeOD: string;
+  dipOD: string;
+
+  esferaOI = '0.00';
+  cilindroOI = '0.00';
+  ejeOI: string;
+  dipOI: string;
+
+  add = '0.00';
+  listaAdd: any[];
+  fechaAtencion: string;
+  fechaAtencionMaximo = formatearDateTime('YYYY-MM-DD');
+  dniVendedor = this.storage.datosAdmi.dni;
+  nombreVendedor = this.storage.datosAdmi.nombre;
+
+
+  constructor(private modalCtlr: ModalController,
+              private storage: StorageService,
+              private alertController: AlertController) {
+    this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25).reverse();
+    this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25);
+    this.esfericoGeneral = this.esfPositivo.reverse().concat(this.esfNegativo.reverse());
+    this.cilNegativo = this.generarIntervaloNegativo(0, -8, 0.25);
+    this.listaAdd = this.generarIntervaloPositivo(0, 6, 0.25);
+  }
 
   ngOnInit() {
   }
   salirDeModal(){
     this.modalCtlr.dismiss();
   }
+  generarIntervaloPositivo(desde: number, hasta: number, intervalo: number) {
+    const newArray = [];
+    let contador = 0;
+    for (let index = desde; index <= hasta; index = index + intervalo) {
+      const element = index;
+      newArray[contador] =   ((index > 0) ? '+' : '') + element.toFixed(2);
+      contador++;
+    }
+    return newArray;
+  }
+  generarIntervaloNegativo(desde: number, hasta: number, intervalo: number) {
+    const newArray = [];
+    let contador = 0;
+    for (let index = desde; index >= hasta; index = index - intervalo) {
+      const element = index;
+      newArray[contador] = element.toFixed(2);
+      contador++;
+    }
+    return newArray;
+  }
+  changeTipo(newTipo: string) {
+    this.tipo = newTipo;
+    this.luna = null;
+    this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+    console.log(this.listaLuna);
+  }
+  precioLunaBifocalMultifocal(item: any) {
+    const i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
+    console.log(item);
+    this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
+  }
+  async presentModalProductos() {
+    const modal = await this.modalCtlr.create({
+      component: ModalProductosPage,
+      cssClass: 'modal-fullscreen',
+      mode: 'ios'
+    });
+    await modal.present();
 
+    const { data } = await modal.onWillDismiss();
+    if (data && data.data) {
+      console.log('DATA: ', data);
+      this.nombreMontura = data.data.nombre;
+      // this.AgregarItemDeVenta(data.data);
+    }
+  }
+  desbloquearReset() {
+    // this.bloqueado = false;
+    // resetear todas la variables
+
+    // Datos medida de vista
+    this.luna = null;
+    this.esferaOD = '0.00';
+    this.cilindroOD = '0.00';
+    this.ejeOD = null;
+    this.dipOD = null;
+    this.esferaOI = '0.00';
+    this.cilindroOI = '0.00';
+    this.ejeOI = null;
+    this.dipOI = null;
+    this.add = '0.00';
+
+    this.nombreMontura = '';
+
+    // this.QuitarListaDeVenta();
+    // this.aCuenta = 0;
+    this.fechaAtencion = null;
+    this.tipo = 'monofocal';
+    // this.listaRegalo = [];
+    this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+  }
+
+  CrearItemDeHistorial(): any{
+    return {
+      // dniCliente: this.venta.cliente.numDoc,
+      // nombreCliente: this.venta.cliente.nombre,
+      fechaAtencion: this.fechaAtencion,
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre,
+      dataConsulta: {
+        tipo: this.tipo,
+        luna: this.luna.nombre,
+        montura: this.nombreMontura || null,
+        medida: {
+          esferaOD: this.esferaOD,
+          cilindroOD: this.cilindroOD,
+          dipOD: this.dipOD || 0,
+          ejeOD: this.ejeOD || 0,
+          esferaOI: this.esferaOI,
+          cilindroOI: this.cilindroOI,
+          dipOI: this.dipOI || 0,
+          ejeOI: this.ejeOI || 0,
+          add: this.add,
+        },
+        // fechaAtencion: this.fechaAtencion,
+      }
+      // totalPagarVenta: this.importeTotalPagar // Descuento 0;
+    };
+  }
+  async presentAlertConfirm() {
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'Confirme',
+      message:  'Esta seguro de agregar Historial de cliente?',
+      mode: 'ios',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'Aceptar',
+          handler: () => {
+            console.log('Confirm Okay');
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
 }
+
+
+
