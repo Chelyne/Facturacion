@@ -408,12 +408,12 @@ export class BoletasFacturasService {
   }
    // ............INICIO TICKET DE NOTA DE PEDIDO
    TiketNotaPedido(venta: any, sede: string) {
-      venta.horaAtencion = new Date(moment.unix(venta.fechaAtencion.getSeconds()).format('D MMM YYYY H:mm'));
-      venta.fechaAtencion = new Date(moment.unix(venta.fechaAtencion.getSeconds()).format('D MMM YYYY H:mm'));
-      venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
-      venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
-      venta.verFechaEntrega = venta.dataConsulta.fechaEntrega.split('-').reverse().join('-');
-      console.log(venta);
+     venta.horaAtencion = venta.fechaAtencion.getHours() + ':' + venta.fechaAtencion.getMinutes();
+     venta.fechaAtencion = venta.fechaAtencion.getDate() + '/' + (venta.fechaAtencion.getMonth() + 1) + '/' + venta.fechaAtencion.getFullYear();
+    //  venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
+    //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
+     venta.verFechaEntrega = venta.dataConsulta.fechaEntrega.split('-').reverse().join('-');
+     console.log(venta);
 
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
       // tslint:disable-next-line:prefer-const
@@ -495,27 +495,30 @@ export class BoletasFacturasService {
       doc.text( 'PRODUCTOS', 2 , 52, {align: 'left'});
 
       doc.text( '__________________________________________', 22.5, index, {align: 'center'});
-      for (const c of venta.productos) {
-        console.log(c);
-        index = index + 3;
-        if (c.nombreProducto.length > 40) {
-          doc.text(c.nombreProducto.toUpperCase().slice(0, 38), 2, index);
-          doc.text(c.nombreProducto.toUpperCase().slice(38, -1), 2, index + 2);
-          index = index + 2;
-        } else {
-          doc.text(c.nombreProducto.toUpperCase(), 2, index);
-        }
-        // tslint:disable-next-line:max-line-length
-        // tslint:disable-next-line:max-line-length
-        doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + ( (c.precio || c.precio === 0)  ? c.precio.toFixed(2) : c.producto.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
-        doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
 
-        doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});
-        index = index + 5;
+      if (venta.productos && venta.productos.length) {
+        for (const c of venta.productos) {
+          console.log(c);
+          index = index + 3;
+          if (c.nombreProducto.length > 40) {
+            doc.text(c.nombreProducto.toUpperCase().slice(0, 38), 2, index);
+            doc.text(c.nombreProducto.toUpperCase().slice(38, -1), 2, index + 2);
+            index = index + 2;
+          } else {
+            doc.text(c.nombreProducto.toUpperCase(), 2, index);
+          }
+          // tslint:disable-next-line:max-line-length
+          // tslint:disable-next-line:max-line-length
+          doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + ( (c.precio || c.precio === 0)  ? c.precio.toFixed(2) : c.producto.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
+          doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
+  
+          doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});
+          index = index + 5;
+        }
       }
 
       doc.text('A CUENTA : s/ ', 18, index + 5 , {align: 'left'});
-      doc.text(venta.adelanto.toFixed(2), 43, index + 5 , {align: 'right'});
+      doc.text(venta.adelanto ? venta.adelanto.toFixed(2): '0.00', 43, index + 5 , {align: 'right'});
       doc.text('SALDO:  s/ ', 18, index + 7, {align: 'left'});
       doc.text((venta.montoNeto - venta.adelanto).toFixed(2), 43, index + 7, {align: 'right'});
       doc.text( '_________', 43, index + 7  , {align: 'right'});

@@ -5,6 +5,7 @@ import { AdmiInterface } from '../AdmiInterface';
 
 
 export interface VentaInterface {
+    paginaAnterior?: string;
     idVenta?: string;
     fechaEmision?: string|{seconds?: number, nanoseconds?: number }|Date;
     tipoComprobante?: string;
@@ -37,6 +38,7 @@ export interface VentaInterface {
     extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
     generado?: boolean;
     dataConsulta?: any;
+    listaRegalo?: any[];
 }
 
 export interface CDRAnuladoInteface {

@@ -60,11 +60,6 @@ export const GENERAL_CONFIG = {
                 precioVenta: 25.00
             },
             {
-                nombre: 'Resina  BLANCO',
-                precioCompra: 2.50,
-                precioVenta: 25.00
-            },
-            {
                 nombre: 'Resina AntiReflex',
                 precioCompra: 2.50,
                 precioVenta: 25.00

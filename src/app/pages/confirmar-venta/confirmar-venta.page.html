@@ -4,7 +4,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button color="primary" defaultHref="punto-venta"></ion-back-button>
+      <ion-back-button color="primary" defaultHref="consulta-medica || punto-venta"></ion-back-button>
     </ion-buttons>
     <ion-title color="primary">Confirmar Venta</ion-title>
     <!-- <ion-item lines="none" slot="end" *ngIf="tipoComprobante !== 'n. venta'">
@@ -79,16 +79,16 @@
           <ion-row>
             <ion-col size="5">
               <ion-item *ngIf="venta" lines="none">
-                <ion-button  *ngIf="tipoComprobante!=='factura'" fill="outline" (click)="SeleccionarComprobante('factura')">
+                <ion-button size="lg"  *ngIf="tipoComprobante!=='factura'" fill="outline" (click)="SeleccionarComprobante('factura')">
                   <ion-label color="primary">Factura</ion-label>
                 </ion-button>
-                <ion-button  *ngIf="tipoComprobante==='factura'" (click)="SeleccionarComprobante('factura')">
+                <ion-button size="lg"  *ngIf="tipoComprobante==='factura'" (click)="SeleccionarComprobante('factura')">
                   <ion-label color="light">Factura</ion-label>
                 </ion-button>
-                <ion-button *ngIf="tipoComprobante!=='boleta'" fill="outline" (click)="SeleccionarComprobante('boleta')">
+                <ion-button size="lg" *ngIf="tipoComprobante!=='boleta'" fill="outline" (click)="SeleccionarComprobante('boleta')">
                   <ion-label color="primary">Boleta</ion-label>
                 </ion-button>
-                <ion-button *ngIf="tipoComprobante==='boleta'" (click)="SeleccionarComprobante('boleta')">
+                <ion-button size="lg" *ngIf="tipoComprobante==='boleta'" (click)="SeleccionarComprobante('boleta')">
                   <ion-label color="light">Boleta</ion-label>
                 </ion-button>
                 <!-- <ion-button color="light" *ngIf="tipoComprobante!=='n. venta'" fill="outline" (click)="SeleccionarComprobante('n. venta')">
@@ -395,6 +395,11 @@
             </ion-row>
           </ion-grid>
         </ion-card> -->
+        <ion-card *ngIf="this.venta && this.venta.dataConsulta">
+          <ion-button color="success" (click)="imprimirTicketReserva()" expand="block">
+            <ion-icon name="document-text-outline"></ion-icon> &nbsp; Imprimir Ticket de Reserva
+          </ion-button>
+        </ion-card>
 
         <ion-card style="text-align:center" >
           <ion-grid>

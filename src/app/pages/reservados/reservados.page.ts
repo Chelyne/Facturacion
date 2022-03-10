@@ -190,9 +190,11 @@ export class ReservadosPage implements OnInit {
 
   CrearItemDeVentas(item): any{
     return {
+      paginaAnterior: 'reservados',
       idCajaChica: this.datosCaja.id,
       cliente: item.cliente,
       listaItemsDeVenta: item.productos,
+      listaRegalo: item.listaRegalo || [],
       montoNeto: this.calcularTotalGeneral(item.productos),
       extra: {
         adelanto: item.adelanto,
