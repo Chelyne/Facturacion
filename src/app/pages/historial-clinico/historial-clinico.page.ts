@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController, ModalController } from '@ionic/angular';
+import { MenuController, ModalController, PopoverController } from '@ionic/angular';
 import { DataBaseService } from 'src/app/services/data-base.service';
 import { formatearDateTime } from 'src/app/global/funciones-globales';
 import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
+import { AgregarHistorialPage } from '../../modals/agregar-historial/agregar-historial.page';
+import { PoppoverClientesComponent } from '../../components/poppover-clientes/poppover-clientes.component';
+import { GlobalService } from '../../global/global.service';
 
 @Component({
   selector: 'app-historial-clinico',
@@ -16,7 +19,9 @@ export class HistorialClinicoPage implements OnInit {
   constructor(
     private menuCtrl: MenuController,
     private dataApi: DataBaseService,
-    private modalCtlr: ModalController
+    private modalCtlr: ModalController,
+    private popoverController: PopoverController,
+    private globalSrv: GlobalService
     ) {}
 
   ngOnInit() {
@@ -53,5 +58,52 @@ export class HistorialClinicoPage implements OnInit {
     });
     await modal.present();
   }
+  async abrirModalAgregarHistorial(nombreCliente1: string, dniCliente1: string){
+    const modal =  await this.modalCtlr.create({
+      component: AgregarHistorialPage,
+      componentProps: {
+        dataModal: {
+          nombreCliente: nombreCliente1,
+          dniCliente: dniCliente1
+        }
+      },
+      cssClass: 'modal-fullscreen'
+    });
+    await modal.present();
+  }
+  agregarHistorial(){
+    let dniCliente;
+    let nombreCliente;
+    // console.log('this.dataPaciente', this.dataPaciente);
+    if (this.sinDatos === undefined || this.sinDatos ){
+      this.globalSrv.presentToast('No se pudo obtener datos del cliente', {color: 'danger'});
+    }else {
+      dniCliente = this.dataPaciente[0].dniCliente;
+      nombreCliente = this.dataPaciente[0].nombreCliente;
+      this.abrirModalAgregarHistorial(nombreCliente, dniCliente);
+    }
+    console.log(dniCliente, nombreCliente);
+  }
+  async abrirPoppoverClientes(ev: any) {
+    console.log(ev);
+    const popover = await this.popoverController.create({
+      component: PoppoverClientesComponent,
+      cssClass: 'poppoverCliente',
+      event: ev,
+      translucent: true,
+      mode: 'ios',
+      componentProps: {
+      }
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    if (data && data.cliente) {
+      console.log(data.cliente.nombre, data.cliente.numDoc);
+      this.abrirModalAgregarHistorial(data.cliente.nombre, data.cliente.numDoc);
+
+    }
+  }
+
 
 }

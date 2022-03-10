@@ -1,0 +1,157 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Agregar Historial Clínico</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salirDeModal()">
+        <ion-icon slot="icon-only" name="close-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-col size-lg="8">
+    <ion-card mode="ios" class="cardConsulta">
+      <ion-item-divider color="light">
+        <ion-label>Datos</ion-label>
+        <ion-item slot="end" lines="none" color="light">
+            <ion-label>Fecha de Atención</ion-label>
+            <ion-input [(ngModel)]="fechaAtencion" [max]="fechaAtencionMaximo" class="fecha" type="date" placeholder="Fecha de atención"></ion-input>
+        </ion-item>
+      </ion-item-divider>
+      <ion-card-content>
+        <ion-row>
+          <ion-col size="4">
+            <div class="botonesTipo">
+              <ion-button [disabled]="bloqueado" *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
+                <ion-label>Monofocal</ion-label>
+              </ion-button>
+              <ion-button *ngIf="tipo=='monofocal'" expand="block" shape="round">
+                <ion-label>Monofocal</ion-label>
+              </ion-button>
+              <ion-button [disabled]="bloqueado" *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
+                <ion-label>Bifocal</ion-label>
+              </ion-button>
+              <ion-button *ngIf="tipo=='bifocal'" expand="block" shape="round">
+                <ion-label>Bifocal</ion-label>
+              </ion-button>
+              <ion-button [disabled]="bloqueado" *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
+                <ion-label>Multifocal</ion-label>
+              </ion-button>
+              <ion-button *ngIf="tipo=='multifocal'" expand="block" shape="round">
+                <ion-label>Multifocal</ion-label>
+              </ion-button>
+            </div>
+          </ion-col>
+          <ion-col size="8">
+            <ion-row>
+              <ion-col size="12">
+                <ion-item class="datos" lines="none">
+                  <ion-label color="primary" position="stacked">Luna</ion-label>
+                  <ion-select (ionChange)="precioLunaBifocalMultifocal($event)" [disabled]="bloqueado" [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
+                    <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item.nombre | titlecase}}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+               </ion-col>
+               <ion-col size="12">
+                <ion-item class="montura" lines="none">
+                  <ion-label color="primary" position="stacked">Montura</ion-label>
+                  <ion-input [disabled]="bloqueado" (click)="presentModalProductos()" [value]="nombreMontura" type="text" placeholder="Montura"></ion-input>
+                 </ion-item>
+               </ion-col>
+            </ion-row>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+    <ion-item-divider mode="ios" color="light">
+      <ion-label>Medida</ion-label>
+      <!-- <ion-button slot="end" (click)="modalRegalo()" fill="outline" shape="round">
+        <ion-icon color="primary" name="gift-outline"></ion-icon> &nbsp;
+        <ion-label>Regalo</ion-label>
+      </ion-button> -->
+    </ion-item-divider>
+    <ion-card mode="ios" class="cardMedida">
+      <ion-row class="rowTitulos ion-justify-content-center ion-align-items-center">
+        <ion-col size="2"></ion-col>
+        <ion-col size="3">ESFERA</ion-col>
+        <ion-col size="3">CILINDRO</ion-col>
+        <ion-col size="2">EJE</ion-col>
+        <ion-col size="2">DIP</ion-col>
+      </ion-row>
+      <ion-row class="rowO">
+        <ion-col size="2" class="ojos">OD</ion-col>
+        <ion-col size="3">
+         <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" [(ngModel)]="esferaOD" interface="popover">
+          <ion-select-option *ngFor="let item of esfericoGeneral" [value]="item">{{item}}</ion-select-option>
+        </ion-select>
+        </ion-col>
+        <ion-col size="3">
+          <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" [(ngModel)]="cilindroOD" interface="popover">
+            <ion-select-option *ngFor="let item of cilNegativo" [value]="item">{{item}}</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="2">
+          <ion-item color="light" lines="none">
+          <ion-input [disabled]="bloqueado" [(ngModel)]="ejeOD"  [value]="ejeOD" type="text" placeholder="0"></ion-input>
+         </ion-item>
+        </ion-col>
+        <ion-col size="2">
+          <ion-item color="light" lines="none">
+          <ion-input [disabled]="bloqueado" [(ngModel)]="dipOD"  [value]="dipOD" type="text" placeholder="0"></ion-input>
+         </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row class="rowO">
+       <ion-col size="2" class="ojos">OI</ion-col>
+       <ion-col size="3">
+        <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" cancelText="Salir" mode="ios" [(ngModel)]="esferaOI" interface="popover">
+          <ion-select-option *ngFor="let item of esfericoGeneral" [value]="item">{{item}}</ion-select-option>
+        </ion-select>
+       </ion-col>
+       <ion-col size="3">
+        <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" [(ngModel)]="cilindroOI" interface="popover">
+          <ion-select-option *ngFor="let item of cilNegativo" [value]="item">{{item}}</ion-select-option>
+        </ion-select>
+       </ion-col>
+       <ion-col size="2">
+         <ion-item color="light" lines="none">
+          <ion-input [disabled]="bloqueado" [(ngModel)]="ejeOI" [value]="ejeOI" type="text" placeholder="0"></ion-input>
+         </ion-item>
+       </ion-col>
+       <ion-col size="2">
+         <ion-item color="light" lines="none">
+          <ion-input [disabled]="bloqueado" [(ngModel)]="dipOI"  [value]="dipOI" type="text" placeholder="0"></ion-input>
+         </ion-item>
+       </ion-col>
+      </ion-row>
+      <ion-row class="rowE">
+        <ion-col size="6">
+         <ion-item lines="none">
+           <ion-label position="stacked" color="primary">ADD</ion-label>
+           <ion-select [disabled]="bloqueado" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" [(ngModel)]="add" interface="popover">
+              <ion-select-option *ngFor="let item of listaAdd" [value]="item">{{item}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6">
+          <!-- <ion-button [disabled]="bloqueado" color="success" (click)="agregarMedidaProducto()" shape="round">
+            <ion-icon name="add-outline"></ion-icon> &nbsp;
+            <ion-label>Agregar medida</ion-label>
+          </ion-button> -->
+          <ion-button  color="primary" (click)="desbloquearReset()" shape="round">
+            <ion-icon name="refresh-outline"></ion-icon> &nbsp;
+          </ion-button>
+         </ion-col>
+      </ion-row>
+    </ion-card>
+  </ion-col>
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-button (click)="validadAgregarHistorial()" expand="block">
+      GUARDAR
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

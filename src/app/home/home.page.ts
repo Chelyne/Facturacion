@@ -190,33 +190,38 @@ export class HomePage {
   //   });
   // }
   async subirDatosOpticaCusco() {
-    const combinacion = this.darFormatoCilindroOpticaCusco();
     const data = await this.categorias.getData();
+    // tslint:disable-next-line:prefer-const
     let contador = 0;
     await data.forEach(async (datos: any) => {
       datos.forEach(async element => {
-        element.nombre = element.nombre.toLocaleLowerCase();
-        element.material = element.material.toLocaleLowerCase();
-        element.medidaLente = element.medidaLente;
-        element.medida = element.medida.toLocaleLowerCase();
-        element.subCategoria = element.subCategoria.toLocaleLowerCase();
-        element.sede = element.sede.toLocaleLowerCase();
-        element.cantidad = 1;
-        element.precio = parseFloat(element.precio) || 0;
-        element.combinacion = (await combinacion.then(res => res)).combinacion;
-        if (element.precioCompra) {
-          element.precioCompra = parseFloat(element.precioCompra);
+        const element1: any = {};
+        const combinacion = this.darFormatoCilindroOpticaCusco(element.medidaLente);
+        element1.nombre = element.nombre.toLocaleLowerCase();
+        element1.material = element.material.toLocaleLowerCase();
+        element1.medidaLente = element.medidaLente;
+        element1.medida = element.medida.toLocaleLowerCase();
+        element1.subCategoria = element.subCategoria.toLocaleLowerCase();
+        element1.sede = element.sede.toLocaleLowerCase();
+        element1.cantidad = 1;
+        const dataCombinacion: any = (await combinacion.then(res => res)).combinacion;
+        // if (element.precioCompra) {
+        //   element.precioCompra = parseFloat(element.precioCompra);
+        // }
+        if (JSON.stringify(dataCombinacion) !== '{}') {
+          element1.combinacion = dataCombinacion;
+          // INGRESAR DATOS
+          console.log(element1);
+          // nuevos
+          await this.afs.collection('sedes').doc('andahuaylas').collection('lunas').add(element1).then( resp => {
+            console.log(contador, 'Ingresado', resp);
+            contador++;
+          }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
         }
-        console.log(element);
-        // nuevos
-        await this.afs.collection('sedes').doc('andahuaylas').collection('lunas').add(element).then( resp => {
-          console.log(contador, 'Ingresado', resp);
-          contador++;
-        }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
       });
     });
  }
- async darFormatoCilindroOpticaCusco(){
+ async darFormatoCilindroOpticaCusco(medidaLente: string){
   const dataCilindro = await this.categorias.getDataCilindrosOpticaCusco();
   const objetoCombinacion = {
     ['combinacion']: {
@@ -235,13 +240,17 @@ export class HomePage {
       if (elementCilindro.precioCompra) {
         elementCilindro.precioCompra = parseFloat(elementCilindro.precioCompra);
       }
-      console.log(elementCilindro);
-      objetoCombinacion.combinacion[elementCilindro.nombreCombinacion] = {
+      // console.log(elementCilindro);
+      if (elementCilindro.conjunto === medidaLente){
+        console.log('entra');
+        objetoCombinacion.combinacion[elementCilindro.nombreCombinacion] = {
           nombreCombinacion: elementCilindro.nombreCombinacion,
           precio: elementCilindro.precio,
           precioCompra: elementCilindro.precioCompra,
-          stock: elementCilindro.stock,
+          stock: 10,
         };
+
+      }
     });
 
   // await this.afs.collection('sedes').doc('andahuaylas').collection('productos').add(element).then( resp => {
@@ -250,31 +259,31 @@ export class HomePage {
   // }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
 
   });
-  console.log(objetoCombinacion);
+  // console.log(objetoCombinacion);
   return objetoCombinacion;
  }
- async GenerarProductosBifocal(){
-  const combinacion = await this.darFormatoCilindroOpticaCusco();
-  const data = await this.categorias.getDataBifocal();
-  let contador = 0;
-  const resina = {};
-  await data.forEach(async (datos: any) => {
-    await datos.forEach(async element => {
-      // const aux = {
-      resina[element.medidaLente] = {
-        medidaLente: element.medidaLente,
-        precio: parseFloat(element.precio) || 0,
-        combinacion: combinacion.combinacion
-      };
-      // };
-      console.log(element);
-      // nuevos
-      contador++;
-    });
-    console.log(datos);
-  });
-  console.log('RESINA: ', JSON.stringify(resina));
- }
+//  async GenerarProductosBifocal(){
+//   const combinacion = await this.darFormatoCilindroOpticaCusco();
+//   const data = await this.categorias.getDataBifocal();
+//   let contador = 0;
+//   const resina = {};
+//   await data.forEach(async (datos: any) => {
+//     await datos.forEach(async element => {
+//       // const aux = {
+//       resina[element.medidaLente] = {
+//         medidaLente: element.medidaLente,
+//         precio: parseFloat(element.precio) || 0,
+//         combinacion: combinacion.combinacion
+//       };
+//       // };
+//       console.log(element);
+//       // nuevos
+//       contador++;
+//     });
+//     console.log(datos);
+//   });
+//   console.log('RESINA: ', JSON.stringify(resina));
+//  }
 
   // subirDatos() {
   //     // tslint:disable-next-line:prefer-const
