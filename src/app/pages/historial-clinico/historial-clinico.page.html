@@ -5,6 +5,12 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Historial Clínico</ion-title>
+    <ion-item slot="end" lines="none">
+      <ion-button (click)="abrirPoppoverClientes($event)"  size="small" fill="outline">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Agregar Historial de Cliente
+      </ion-button>
+    </ion-item>
   </ion-toolbar>
 </ion-header>
 
@@ -16,11 +22,16 @@
           <ion-card-content>
             <ion-item lines="none">
               <ion-searchbar #search (ionChange)="buscarPaciente($event)" placeholder="Ingrese DNI o RUC" inputmode="text" debounce="1000" mode="ios"></ion-searchbar>
-              <ion-button (click)="abrirModalAgregarHistorial()" expand="block" >
+              <ion-button *ngIf="sinDatos===false"(click)="agregarHistorial()" expand="block" >
                 <ion-icon slot="start" name="add"></ion-icon>
                 Agregar Historial
               </ion-button>
             </ion-item>
+            <!-- <ion-item style="border-radius: 10px;" lines="none" color="light">
+              <ion-icon slot="start" color="primary" name="person"></ion-icon>
+              <ion-input [value]="cliente?(cliente.nombre | titlecase): null"
+                type="text" placeholder="Cliente"></ion-input>
+            </ion-item> -->
           </ion-card-content>
         </ion-card>
       </ion-col>

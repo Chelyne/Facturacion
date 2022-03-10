@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { ModalController, AlertController } from '@ionic/angular';
 import { GENERAL_CONFIG } from 'src/config/generalConfig';
 import { ModalProductosPage } from '../modal-productos/modal-productos.page';
 import { formatearDateTime } from 'src/app/global/funciones-globales';
 import { StorageService } from '../../services/storage.service';
+import { GlobalService } from 'src/app/global/global.service';
+import { DataBaseService } from 'src/app/services/data-base.service';
 
 @Component({
   selector: 'app-agregar-historial',
@@ -11,6 +13,10 @@ import { StorageService } from '../../services/storage.service';
   styleUrls: ['./agregar-historial.page.scss'],
 })
 export class AgregarHistorialPage implements OnInit {
+  @Input() dataModal: {
+    nombreCliente: any;
+    dniCliente: any;
+  };
   tipo = 'monofocal';
   nombreMontura: string;
 
@@ -46,6 +52,8 @@ export class AgregarHistorialPage implements OnInit {
 
   constructor(private modalCtlr: ModalController,
               private storage: StorageService,
+              private globalSrv: GlobalService,
+              private dataApi: DataBaseService,
               private alertController: AlertController) {
     this.esfNegativo = this.generarIntervaloNegativo(0, -24, 0.25).reverse();
     this.esfPositivo = this.generarIntervaloPositivo(0.25, 8, 0.25);
@@ -55,6 +63,7 @@ export class AgregarHistorialPage implements OnInit {
   }
 
   ngOnInit() {
+    console.log('cliente', this.dataModal);
   }
   salirDeModal(){
     this.modalCtlr.dismiss();
@@ -133,9 +142,9 @@ export class AgregarHistorialPage implements OnInit {
 
   CrearItemDeHistorial(): any{
     return {
-      // dniCliente: this.venta.cliente.numDoc,
-      // nombreCliente: this.venta.cliente.nombre,
-      fechaAtencion: this.fechaAtencion,
+      dniCliente: this.dataModal.dniCliente,
+      nombreCliente: this.dataModal.nombreCliente,
+      fechaAtencion: new Date(this.fechaAtencion),
       dniVendedor: this.storage.datosAdmi.dni,
       nombreVendedor: this.storage.datosAdmi.nombre,
       dataConsulta: {
@@ -158,11 +167,28 @@ export class AgregarHistorialPage implements OnInit {
       // totalPagarVenta: this.importeTotalPagar // Descuento 0;
     };
   }
+  validadAgregarHistorial(){
+    console.log(this.luna);
+    if (this.luna === undefined || this.luna === null){
+      console.log(this.luna);
+      this.globalSrv.presentToast('Complete el campo LUNA correctamente.',
+                                  {color: 'danger', icon: 'alert-circle-outline', position: 'top'});
+
+    }else if (this.fechaAtencion !== undefined && this.luna.nombre !== undefined  && this.nombreMontura !== undefined){
+      console.log('abre modal');
+      this.presentAlertConfirm();
+    }else {
+      console.log('abre toast alerta');
+      this.globalSrv.presentToast('Complete todos los campos correctamente.',
+                                  {color: 'danger', icon: 'alert-circle-outline', position: 'top'});
+    }
+
+  }
   async presentAlertConfirm() {
     const alert = await this.alertController.create({
       cssClass: 'my-custom-class',
       header: 'Confirme',
-      message:  'Esta seguro de agregar Historial de cliente?',
+      message:  'Esta seguro de agregar Historial del client@: <b>' + this.dataModal.nombreCliente.toUpperCase() + '</b>?',
       mode: 'ios',
       buttons: [
         {
@@ -176,11 +202,29 @@ export class AgregarHistorialPage implements OnInit {
           text: 'Aceptar',
           handler: () => {
             console.log('Confirm Okay');
+            this.generarHistorial();
           }
         }
       ]
     });
     await alert.present();
+  }
+  generarHistorial(){
+    const datosIngresar = this.CrearItemDeHistorial();
+    console.log(this.CrearItemDeHistorial());
+    if (this.dataModal.dniCliente){
+      this.dataApi.guardarHistorialClinico(this.dataModal.dniCliente, datosIngresar).then(res => {
+        console.log('guardado correctamente historial');
+        this.salirDeModal();
+        this.globalSrv.presentToast('Historial guardado correctamente', {color: 'success'});
+      }).catch( () => {
+      this.salirDeModal();
+      this.globalSrv.presentToast('No se pudo guardar historialClinico', {color: 'danger'});
+    });
+    }else{
+      this.salirDeModal();
+      this.globalSrv.presentToast('No se pudo obtener datos del cliente', {color: 'danger'});
+    }
   }
 }
 
