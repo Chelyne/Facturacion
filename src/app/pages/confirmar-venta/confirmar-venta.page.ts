@@ -20,6 +20,7 @@ import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { HistorialClienteInterface, ProductosHistorialCliente } from 'src/app/models/historialCliente';
+import { CajaChicaInterface } from 'src/app/models/CajaChica';
 
 @Component({
   selector: 'app-confirmar-venta',
@@ -76,6 +77,8 @@ export class ConfirmarVentaPage implements OnInit {
   fechaMaximo = formatearDateTime('YYYY-MM-DD');
   fechaMinimo = formatearDateTime('YYYY-MM-DD', this.restarDias(2));
   generandoPago: boolean;
+  datosCaja: CajaChicaInterface;
+  cajaChica = false;
   constructor(
     private confirmarVentaServ: ConfirmarVentaService,
     private menuCtrl: MenuController,
@@ -113,6 +116,17 @@ export class ConfirmarVentaPage implements OnInit {
       this.ActualizarMontoEntrante(this.importeTotal);
       this.calcularVuelto();
     }
+  }
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
   }
 
   restarDias(dias){
@@ -338,6 +352,7 @@ export class ConfirmarVentaPage implements OnInit {
                 tipo: 'egreso',
                 idReservaFiado: this.venta.extra.id,
                 dniVendedor: this.dniVendedor,
+                idCajaChica: this.datosCaja.id,
                 nombreVendedor: this.nombreVendedor,
                 noMostrar: true
               };

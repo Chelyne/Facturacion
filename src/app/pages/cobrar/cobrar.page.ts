@@ -4,6 +4,7 @@ import { DataBaseService } from '../../services/data-base.service';
 import { MenuController, LoadingController, AlertController, IonSlides } from '@ionic/angular';
 import { formatearDateTime } from '../../global/funciones-globales';
 import { GlobalService } from '../../global/global.service';
+import { CajaChicaInterface } from 'src/app/models/CajaChica';
 
 @Component({
   selector: 'app-cobrar',
@@ -24,6 +25,8 @@ export class CobrarPage implements OnInit {
 
   valorSegment = 'pendientes';
   NroSlide = 0;
+  datosCaja: CajaChicaInterface;
+  cajaChica = false;
   constructor(
     private storage: StorageService,
     private dataApi: DataBaseService,
@@ -36,6 +39,17 @@ export class CobrarPage implements OnInit {
   ngOnInit() {
     this.consultaPorCobrar();
     this.menuCtrl.enable(true);
+  }
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
   }
 
   segmentChanged(event) {
@@ -163,6 +177,7 @@ export class CobrarPage implements OnInit {
       detalles: item.detalles,
       tipo: 'ingreso',
       dniVendedor: this.storage.datosAdmi.dni,
+      idCajaChica: this.datosCaja.id,
       nombreVendedor: this.storage.datosAdmi.nombre
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {

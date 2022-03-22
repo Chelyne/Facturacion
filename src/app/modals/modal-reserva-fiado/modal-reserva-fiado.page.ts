@@ -5,6 +5,7 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ItemDeVentaInterface } from '../../models/venta/item-de-venta';
+import { CajaChicaInterface } from 'src/app/models/CajaChica';
 
 @Component({
   selector: 'app-modal-reserva-fiado',
@@ -30,6 +31,8 @@ export class ModalReservaFiadoPage implements OnInit {
   fechaEntrega: Date;
   totalGeneral = 0;
   loading;
+  datosCaja: CajaChicaInterface;
+  cajaChica = false;
   constructor(private modalCtrl: ModalController,
               private servGlobal: GlobalService,
               private alertController: AlertController,
@@ -45,6 +48,17 @@ export class ModalReservaFiadoPage implements OnInit {
       this.descripcion = this.dataModal.descripcion;
       this.fechaEntrega = this.dataModal.fechaEntrega;
     }
+  }
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
   }
 
   calcularTotalGeneral() {
@@ -94,7 +108,8 @@ export class ModalReservaFiadoPage implements OnInit {
           tipo: 'ingreso',
           idReservaFiado: id,
           dniVendedor: this.dniVendedor,
-          nombreVendedor: this.nombreVendedor
+          nombreVendedor: this.nombreVendedor,
+          idCajaChica: this.datosCaja.id,
         };
         if (data.adelanto > 0) {
           this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
