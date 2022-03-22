@@ -481,14 +481,14 @@ export class BoletasFacturasService {
       //    ........... O DERECHO......
       doc.text( venta.dataConsulta.medida.esferaOD  , 10 , 43, {align: 'left'});
       doc.text( venta.dataConsulta.medida.cilindroOD, 23 , 43, {align: 'center'});
-      doc.text( venta.dataConsulta.medida.ejeOD + '.00', 33 , 43, {align: 'right'});
-      doc.text( venta.dataConsulta.medida.dipOD + '.00', 39 , 43, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.ejeOD , 33 , 43, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.dipOD , 39 , 43, {align: 'right'});
 
       //    ........... O IZQUIERDO......
       doc.text( venta.dataConsulta.medida.esferaOI, 10 , 45, {align: 'left'});
       doc.text( venta.dataConsulta.medida.cilindroOI, 23 , 45, {align: 'center'});
-      doc.text( venta.dataConsulta.medida.ejeOI + '.00', 33 , 45, {align: 'right'});
-      doc.text( venta.dataConsulta.medida.dipOI + '.00', 39 , 45, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.ejeOI , 33 , 45, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.dipOI , 39 , 45, {align: 'right'});
       doc.text( '____________________________________________', 22.5, 45  , {align: 'center'});
       doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 48, {align: 'left'});
       doc.text( 'ADD: ' + venta.dataConsulta.medida.add, 43 , 48, {align: 'right'});
