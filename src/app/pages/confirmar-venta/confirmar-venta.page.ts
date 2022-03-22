@@ -18,6 +18,8 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
+import { BoletasFacturasService } from '../../services/boletas-facturas.service';
+import { HistorialClienteInterface, ProductosHistorialCliente } from 'src/app/models/historialCliente';
 
 @Component({
   selector: 'app-confirmar-venta',
@@ -81,7 +83,8 @@ export class ConfirmarVentaPage implements OnInit {
     private dataApi: DataBaseService,
     private storage: StorageService,
     private loadingController: LoadingController,
-    private servGlobal: GlobalService
+    private servGlobal: GlobalService,
+    private comprobanteSrv: BoletasFacturasService
   ) {
     this.formPago = this.createFormPago();
     console.log(this.fechaMinimo);
@@ -233,7 +236,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.bolsa = false;
     this.porCobrar = false;
     this.canjeComprobante = false;
-    this.router.navigate(['/punto-venta']);
+    this.router.navigate([this.venta.paginaAnterior]);
   }
 
   SeleccionarComprobante(comprobante: string){
@@ -318,6 +321,15 @@ export class ConfirmarVentaPage implements OnInit {
                 }
               }
             }
+
+            // DECREMENTAR STOCK DE LOS REGALOS
+            if (this.venta.listaRegalo && this.venta.listaRegalo.length) {
+              for (const item of this.venta.listaRegalo) {
+                await this.dataApi.decrementarStockProducto(item.id, this.storage.datosAdmi.sede, item.cantidad);
+                console.log('regalo decrementado: ', item);
+              }
+            }
+
             this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
             if (this.venta.extra && this.venta.extra.adelanto > 0) {
               const ingresoEgreso = {
@@ -366,7 +378,7 @@ export class ConfirmarVentaPage implements OnInit {
             this.canjeComprobante = false;
             this.tipoPago = 'efectivo';
             this.confirmarVentaServ.resetService();
-            this.router.navigate(['/punto-venta']);
+            this.router.navigate([this.venta.paginaAnterior]);
             this.generarComprobante();
             // Actualizar RESERVA O FIADO COMO PAGADO
             if (this.venta.extra) {
@@ -943,4 +955,46 @@ export class ConfirmarVentaPage implements OnInit {
   calcularPrecioTotalItemProducto(itemDeVenta: ItemDeVentaInterface){
     return itemDeVenta.totalxprod;
   }
+
+  // IMPRIMIR TICKET DE RESERVA
+  imprimirTicketReserva(){
+    const datosIngresar = this.darFormatoImprimirTicket(this.venta);
+    console.log('DATOS A IMPRIMIRRRR', datosIngresar);
+    this.comprobanteSrv.TiketNotaPedido(datosIngresar, this.sede);
+  }
+
+  // DAR FORMATO CONSULTA CLINICA
+  darFormatoImprimirTicket(data){
+    // tslint:disable-next-line:prefer-const
+    let dataProductos = [];
+    for (const item of this.venta.listaItemsDeVenta) {
+      console.log('formatea datos');
+      const formato: ProductosHistorialCliente = {
+        cantidad: item.cantidad ,
+        medida: item.medida,
+        nombreProducto: item.producto.nombre ,
+        tipoProducto: item.producto.tipo ? item.producto.tipo : 'sinTipo' ,
+        subCategoriaProducto: item.producto.subCategoria ? item.producto.subCategoria : null ,
+        totalxprod: item.totalxprod ,
+        precio: item.precio ,
+        regalo: item.producto.regalo ? item.producto.regalo : false,
+      };
+      dataProductos.push(formato);
+    }
+    console.log('formateando historialClilnico', data);
+    const aux: any = {
+      dniCliente: this.venta.cliente.numDoc,
+      nombreCliente: this.venta.cliente.nombre,
+      fechaAtencion: new Date(),
+      dniVendedor: this.storage.datosAdmi.dni,
+      nombreVendedor: this.storage.datosAdmi.nombre,
+      dataConsulta: data.dataConsulta,
+      montoNeto: data.montoNeto,
+      productos: dataProductos,
+      adelanto: this.venta.montoNeto || 0,
+
+    };
+    console.log('AUX', aux);
+    return aux;
+ }
 }

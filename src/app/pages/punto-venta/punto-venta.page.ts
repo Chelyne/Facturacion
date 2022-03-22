@@ -107,6 +107,7 @@ export class PuntoVentaPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    console.log('CANCELADOOOOOOO');
     if (this.confirmarVentaServ.getEsCancelado()){
       this.listaItemsDeVenta = [];
       this.confirmarVentaServ.setVenta({});
@@ -414,6 +415,7 @@ export class PuntoVentaPage implements OnInit {
 
   CrearItemDeVentas(): VentaInterface{
     return {
+      paginaAnterior: 'punto-venta',
       cliente: this.cliente,
       listaItemsDeVenta: this.listaItemsDeVenta,
       idVenta: this.CrearVentaId(),

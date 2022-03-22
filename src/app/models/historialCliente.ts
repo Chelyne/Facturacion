@@ -28,7 +28,7 @@ export interface HistorialClienteInterface {
 }
 export interface ProductosHistorialCliente{
     cantidad?: number;
-    medida?: number;
+    medida?: string;
     nombreProducto?: string;
     tipoProducto?: string;
     subCategoriaProducto?: string;

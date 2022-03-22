@@ -49,6 +49,9 @@ export class BuscadorService {
       if (flagFullStrOrNum === 'allString'){
         await this.busquedaPorNombreMontura(target).then( data => listaResultante = data);
 
+      } else {
+        console.log('buscamos por codigo', target);
+        await this.busquedaPorCodigoProductoMontura(target).then(data => listaResultante = data)
       }
     }
     return listaResultante;
@@ -234,7 +237,20 @@ export class BuscadorService {
 
 
   /* -------------------------------------------------------------------------- */
-  // CONSULTA DE BUSQUEDA DE LUNAS
+  // CONSULTA DE BUSQUEDA DE MONTURAS
+  async busquedaPorCodigoProductoMontura(target: string){
+    // BUSQUEDA POR CODIGO DE PRODUCTO
+    return this.afs.collection('sedes').doc(this.sede.toLowerCase()).collection('productos').ref.where('categoria', '==', 'montura').orderBy('codigo')
+    .startAt(target).endAt(target + '\uf8ff').limit(this.LIMIT_SEARCH).get()
+    .then((querySnapshot) => {
+      const resultList: ProductoInterface[] = [];
+      querySnapshot.forEach( (doc) => {
+        resultList.push({id: doc.id, ...doc.data()});
+      });
+      return resultList;
+    });
+
+  }
 
   async busquedaPorNombreMontura(target: string){
     let a: any[] = [];

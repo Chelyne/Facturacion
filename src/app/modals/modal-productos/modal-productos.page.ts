@@ -75,13 +75,13 @@ export class ModalProductosPage implements OnInit {
           this.productos = data;
 
           /** si todo es buscado por codigo de barra agregar */
-          if (this.productos){
-            if (this.productos.length === 1 && this.buscadorService.isFullStringoOrNamber(target) === 'allNumber' && target.length >= 5 ){
-              console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
-              // this.AgregarItemDeVenta(this.productos[0]); // AGREGA A LA LISTA DE VENTA CUANDO EL CODIGO BUSCADO COINCIDE
-              this.focusLimpio();
-            }
-          }
+          // if (this.productos){
+          //   if (this.productos.length === 1 && this.buscadorService.isFullStringoOrNamber(target) === 'allNumber' && target.length >= 5 ){
+          //     console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
+          //     this.AgregarItemDeVenta(this.productos[0]); // AGREGA A LA LISTA DE VENTA CUANDO EL CODIGO BUSCADO COINCIDE
+          //     this.focusLimpio();
+          //   }
+          // }
         } else {
           this.productos = null;
           this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});

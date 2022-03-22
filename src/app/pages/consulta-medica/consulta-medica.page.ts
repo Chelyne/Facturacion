@@ -66,8 +66,9 @@ export class ConsultaMedicaPage implements OnInit {
 
   // Datos medida de vista
   luna;
+  lunaCargada = false;
   listaLuna = GENERAL_CONFIG.lunas[this.tipo];
-  dataLunaSelect: any;
+  // dataLunaSelect: any;
 
   esferaOD = '0.00';
   cilindroOD = '0.00';
@@ -123,6 +124,7 @@ export class ConsultaMedicaPage implements OnInit {
       this.confirmarVentaServ.setEsCancelado(false);
       this.calcularTotalaPagar();
       this.cliente = '';
+      this.desbloquearReset();
     }
   }
 
@@ -323,6 +325,7 @@ export class ConsultaMedicaPage implements OnInit {
 
   CrearItemDeVentas(): VentaInterface{
     return {
+      paginaAnterior: 'consulta-medica',
       cliente: this.cliente,
       listaItemsDeVenta: this.listaItemsDeVenta,
       idVenta: this.CrearVentaId(),
@@ -331,9 +334,10 @@ export class ConsultaMedicaPage implements OnInit {
       vendedor: {
         id: this.storage.datosAdmi.id
       },
+      listaRegalo: this.listaRegalo || [],
       dataConsulta: {
         tipo: this.tipo,
-        luna: this.luna.nombre,
+        luna: this.luna,
         montura: this.nombreMontura || null,
         medida: {
           esferaOD: this.esferaOD,
@@ -521,7 +525,7 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   async agregarMedidaProducto() {
-    if (this.tipo && this.luna.nombre && this.esferaOD && this.cilindroOD && this.esferaOI && this.cilindroOI) {
+    if (this.tipo && this.luna && this.luna.nombre && this.esferaOD && this.cilindroOD && this.esferaOI && this.cilindroOI) {
       // buscamos el producto y agregamos
       console.log(this.tipo, this.luna, this.esferaOD, this.cilindroOD, this.esferaOI, this.cilindroOI);
       if (this.tipo === 'monofocal') {
@@ -579,7 +583,7 @@ export class ConsultaMedicaPage implements OnInit {
           cantidad: 1,
           medida: 'unidad',
           // precio: (this.tipo === 'bifocal') ? this.dataLunaSelect.bifocal : this.dataLunaSelect.multifocal,
-          precio: this.dataLunaSelect.precioVenta,
+          precio: this.luna.precioVenta,
           tipo: this.tipo
         };
         this.AgregarItemDeVenta(producto);
@@ -614,6 +618,8 @@ export class ConsultaMedicaPage implements OnInit {
     this.tipo = 'monofocal';
     this.listaRegalo = [];
     this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+
+    this.lunaCargada = false;
   }
 
 
@@ -659,7 +665,9 @@ export class ConsultaMedicaPage implements OnInit {
               console.log('DATOS CONSULTA', dataConsulta);
               await this.guardarDatosReserva(); // crear funcion
               await this.guardarHistorialClinico(dataConsulta); // crear funcion
-              await this.imprimirTicketReserva(dataConsulta); // crear funcion
+              for (let index = 0; index < 3; index++) {
+                await this.imprimirTicketReserva(dataConsulta); // crear funcion
+              }
               this.alertCorrecto();
             })
           } else {
@@ -764,6 +772,7 @@ export class ConsultaMedicaPage implements OnInit {
       anulado: false,
       dniVendedor: this.dniVendedor,
       nombreVendedor: this.nombreVendedor,
+      listaRegalo: this.listaRegalo || [],
     };
     // opcion de comentarios proximamente
     // if (this.descripcion) {
@@ -818,10 +827,16 @@ export class ConsultaMedicaPage implements OnInit {
     // return HistorialPaciente;
   }
 
+  // creo que ya no sirve a testear
   precioLunaBifocalMultifocal(item: any) {
-    let i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
+    this.luna = item.detail.value;
     console.log(item);
-    this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
+    // let i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
+    // this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
+  }
+
+  cambiarLunaCargada() {
+    this.lunaCargada = false;
   }
 
 
@@ -837,11 +852,17 @@ export class ConsultaMedicaPage implements OnInit {
 
     const {data} = await modal.onWillDismiss();
     if (data && data.data) {
-      this.desbloquearReset();
+      
+      await this.desbloquearReset();
       console.log(data);
       const datos = data.data;
+      // actualizamos la lista de las lunas al que se va a cargar
+      this.listaLuna = GENERAL_CONFIG.lunas[datos.dataConsulta.tipo];
+      console.log(this.listaLuna);
+      
       this.tipo = datos.dataConsulta.tipo;
       this.luna = datos.dataConsulta.luna;
+      this.lunaCargada = true;
 
       // medida
       this.esferaOD = datos.dataConsulta.medida.esferaOD;

@@ -182,9 +182,15 @@
                   <ion-col size="12">
                     <ion-item class="datos" lines="none">
                       <ion-label color="primary" position="stacked">Luna</ion-label>
-                      <ion-select (ionChange)="precioLunaBifocalMultifocal($event)" [disabled]="bloqueado" [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
+                      <ion-select *ngIf="!lunaCargada" (ionChange)="precioLunaBifocalMultifocal($event)" [disabled]="bloqueado" [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
                         <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item.nombre | titlecase}}</ion-select-option>
                       </ion-select>
+                      <ion-item class="lunaCargada" *ngIf="lunaCargada && luna" lines="none">
+                        <ion-input [disabled]="bloqueado" readonly type="text" placeholder="Luna" [value]="luna.nombre"></ion-input>
+                        <ion-button [disabled]="bloqueado" (click)="cambiarLunaCargada()" shape="round" color="warning">
+                          Cambiar
+                        </ion-button>
+                      </ion-item>
                     </ion-item>
                    </ion-col>
                    <ion-col size="12">
