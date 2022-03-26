@@ -177,8 +177,8 @@ export class CobrarPage implements OnInit {
       detalles: item.detalles,
       tipo: 'ingreso',
       dniVendedor: this.storage.datosAdmi.dni,
-      idCajaChica: this.datosCaja.id,
-      nombreVendedor: this.storage.datosAdmi.nombre
+      nombreVendedor: this.storage.datosAdmi.nombre,
+      idCajaChica: this.datosCaja.id
     };
     this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.storage.datosAdmi.sede).then(() => {
       this.dataApi.actualizarPagoPorCobrar(this.sede, item.id, true).then(() => {
