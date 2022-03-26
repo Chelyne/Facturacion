@@ -163,6 +163,7 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   changeTipo(newTipo: string) {
+    this.cambiarLunaCargada();
     this.tipo = newTipo;
     this.luna = null;
     this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
@@ -535,7 +536,7 @@ export class ConsultaMedicaPage implements OnInit {
           if (res && res.length) {
             res[0].tipo = res[0].nombre;
             // tslint:disable-next-line:max-line-length
-            res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + ' /' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
+            res[0].nombre = res[0].nombre + ' ' + res[0].material + ' ' +  res[0].medidaLente + '/' + res[0].combinacion[this.cilindroOD].nombreCombinacion;
             res[0].precio = res[0].combinacion[this.cilindroOD].precio;
             const producto: ProductoInterface = res[0];
             this.AgregarItemDeVenta(producto);
@@ -543,7 +544,7 @@ export class ConsultaMedicaPage implements OnInit {
             this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
             let data: any = {};
             data.tipo = this.tipo;
-            data.nombre = this.tipo + ' ' + this.luna.nombre + ' ' +  this.esferaOD + ' /' + this.cilindroOD;
+            data.nombre = this.tipo + ' ' + this.luna.nombre + ' ' +  this.esferaOD + '/' + this.cilindroOD;
             data.precio = 0;
             data.cantidad = 1;
             data.medida = 'unidad';
@@ -566,7 +567,7 @@ export class ConsultaMedicaPage implements OnInit {
             this.servGlobal.presentToast('No se pudo encontrar la medida seleccionada', {color: 'danger', position: 'bottom'});
             let data: any = {};
             data.tipo = this.tipo;
-            data.nombre = this.tipo + ' ' + this.luna.nombre + ' ' +  this.esferaOI + ' /' + this.cilindroOI;
+            data.nombre = this.tipo + ' ' + this.luna.nombre + ' ' +  this.esferaOI + '/' + this.cilindroOI;
             data.precio = 0;
             data.cantidad = 1;
             data.medida = 'unidad';
