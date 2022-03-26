@@ -18,8 +18,12 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
+<<<<<<< HEAD
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { HistorialClienteInterface, ProductosHistorialCliente } from 'src/app/models/historialCliente';
+=======
+import { CajaChicaInterface } from 'src/app/models/CajaChica';
+>>>>>>> 30fa34b5d16220a63af7654392a520a812488b86
 
 @Component({
   selector: 'app-confirmar-venta',
@@ -76,6 +80,8 @@ export class ConfirmarVentaPage implements OnInit {
   fechaMaximo = formatearDateTime('YYYY-MM-DD');
   fechaMinimo = formatearDateTime('YYYY-MM-DD', this.restarDias(2));
   generandoPago: boolean;
+  datosCaja: CajaChicaInterface;
+  cajaChica = false;
   constructor(
     private confirmarVentaServ: ConfirmarVentaService,
     private menuCtrl: MenuController,
@@ -143,6 +149,17 @@ export class ConfirmarVentaPage implements OnInit {
     this.formPago.setControl('montoIngreso',
       new FormControl(this.importeTotal, [Validators.required, Validators.pattern(DECIMAL_REGEXP_PATTERN)])
     );
+  }
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
   }
 
   createFormPago(){
@@ -339,7 +356,8 @@ export class ConfirmarVentaPage implements OnInit {
                 idReservaFiado: this.venta.extra.id,
                 dniVendedor: this.dniVendedor,
                 nombreVendedor: this.nombreVendedor,
-                noMostrar: true
+                noMostrar: true,
+                idCajaChica: this.datosCaja.id
               };
               this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
                 this.servGlobal.presentToast('Adelanto guardado como egreso');
