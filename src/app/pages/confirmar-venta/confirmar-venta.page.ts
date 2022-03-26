@@ -18,12 +18,9 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
-<<<<<<< HEAD
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { HistorialClienteInterface, ProductosHistorialCliente } from 'src/app/models/historialCliente';
-=======
 import { CajaChicaInterface } from 'src/app/models/CajaChica';
->>>>>>> 30fa34b5d16220a63af7654392a520a812488b86
 
 @Component({
   selector: 'app-confirmar-venta',
