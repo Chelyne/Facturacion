@@ -318,7 +318,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
         snapshot.forEach(doc => {
           contador++;
           if (doc.estadoVenta === 'anulado' && !doc.porCobrar && !doc.canjeComprobante){
-            if (doc.totalSinAdelanto){
+            if (doc.totalSinAdelanto >= 0){
               totalAnulado1 = totalAnulado1 + doc.totalSinAdelanto;
             }else {
               totalAnulado1 = totalAnulado1 + doc.totalPagarVenta;
@@ -326,7 +326,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
 
           }else {
             if ( !doc.porCobrar && !doc.canjeComprobante) {
-              if (doc.totalSinAdelanto){
+              if (doc.totalSinAdelanto >= 0){
                 // totalVentasSinAdelanto1 = totalVentasSinAdelanto1 + doc.totalPagarVenta;
                 totalGeneral1 =  totalGeneral1 + doc.totalSinAdelanto  ;
               }else {
@@ -335,14 +335,14 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
             }
 
             if (doc.tipoPago === 'efectivo' && !doc.porCobrar && !doc.canjeComprobante) {
-              if (doc.totalSinAdelanto){
+              if (doc.totalSinAdelanto >= 0){
                 totalEfectivo1 =  totalEfectivo1 + doc.totalSinAdelanto;
               }else {
                 totalEfectivo1 =  totalEfectivo1 + doc.totalPagarVenta;
               }
             }
             if (doc.tipoPago === 'tarjeta' && !doc.porCobrar && !doc.canjeComprobante) {
-              if (doc.totalSinAdelanto){
+              if (doc.totalSinAdelanto >= 0){
                 totalTargeta1 =  totalTargeta1 + doc.totalSinAdelanto;
               }else {
                 totalTargeta1 =  totalTargeta1 + doc.totalPagarVenta;
@@ -363,7 +363,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
               doc.cliente.numDoc || null,
               this.convertirMayuscula(doc.estadoVenta) || null,
               this.convertirMayuscula(doc.tipoPago) || null,
-              redondeoDecimal( (doc.totalSinAdelanto ? doc.totalSinAdelanto : doc.totalPagarVenta), 2).toFixed(2)
+              redondeoDecimal( ((doc.totalSinAdelanto >= 0) ? doc.totalSinAdelanto : doc.totalPagarVenta), 2).toFixed(2)
             ];
           }else if ( tipo === 'ventasMetodoPago'){
             formato = [
@@ -376,7 +376,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
               doc.tipoPago ? this.convertirMayuscula(doc.tipoPago ) : null,
               this.convertirMayuscula(doc.estadoVenta) || null,
               'PEN',
-              redondeoDecimal( (doc.totalSinAdelanto ? doc.totalSinAdelanto : doc.totalPagarVenta), 2).toFixed(2)
+              redondeoDecimal( ((doc.totalSinAdelanto >= 0) ? doc.totalSinAdelanto : doc.totalPagarVenta), 2).toFixed(2)
 
             ];
 
@@ -522,7 +522,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
                 producto.producto.nombre = venta.canjeComprobante ? producto.producto.nombre + ' * (comprobante Canjeado)' : producto.producto.nombre;
                 produtosformteados.push({
                   serieComprobante: venta.serieComprobante + '-'   + venta.numeroComprobante,
-                  totalSinAdelanto: venta.totalSinAdelanto ? venta.totalSinAdelanto : null,
+                  totalSinAdelanto: venta.totalSinAdelanto ? venta.totalSinAdelanto : 0,
                    ... producto
                 });
               }

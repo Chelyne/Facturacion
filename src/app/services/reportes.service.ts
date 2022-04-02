@@ -197,13 +197,13 @@ export class ReportesService {
           datos.cliente.numDoc || null,
           this.convertirMayuscula(datos.estadoVenta),
           this.convertirMayuscula(datos.tipoPago),
-          redondeoDecimal( (datos.totalSinAdelanto ? datos.totalSinAdelanto : datos.totalPagarVenta), 2).toFixed(2)
+          redondeoDecimal( ((datos.totalSinAdelanto >= 0) ? datos.totalSinAdelanto : datos.totalPagarVenta), 2).toFixed(2)
         ];
         datosReporteVentaGeneral.push(formato);
 
         if (datos.estadoVenta === 'anulado'  && !datos.porCobrar && !datos.canjeComprobante){
           // totalAnulados1 += datos.totalPagarVenta;
-          if (datos.totalSinAdelanto){
+          if (datos.totalSinAdelanto >= 0){
             totalAnulados1 = totalAnulados1 + datos.totalSinAdelanto;
           }else {
             totalAnulados1 = totalAnulados1 + datos.totalPagarVenta;
@@ -223,21 +223,21 @@ export class ReportesService {
           }
         }else {
           if (!datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalVentas1 += datos.totalSinAdelanto;
             }else{
               totalVentas1 += datos.totalPagarVenta;
             }
           }
           if (datos.porCobrar){
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalPorCobrar1 += datos.totalSinAdelanto;
             }else{
               totalPorCobrar1 += datos.totalPagarVenta;
             }
           }
           if (datos.tipoPago === 'efectivo' && !datos.porCobrar && !datos.canjeComprobante) {
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalEfectivo1 += datos.totalSinAdelanto;
             }else{
               totalEfectivo1 += datos.totalPagarVenta;
@@ -245,7 +245,7 @@ export class ReportesService {
             }
           }
           if (datos.tipoPago === 'tarjeta' && !datos.porCobrar && !datos.canjeComprobante) {
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalETarjeta1 += datos.totalSinAdelanto;
             }else{
               totalETarjeta1 += datos.totalPagarVenta;
@@ -255,7 +255,7 @@ export class ReportesService {
         if (datos.tipoComprobante === 'boleta'){
           numBoletas1++;
           if (datos.estadoVenta !== 'anulado' && !datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalBoletas1 += datos.totalSinAdelanto;
             }else{
               totalBoletas1 += datos.totalPagarVenta;
@@ -265,7 +265,7 @@ export class ReportesService {
         if (datos.tipoComprobante === 'factura'){
           numFacturas1++;
           if (datos.estadoVenta !== 'anulado' && !datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalFacturas1 += datos.totalSinAdelanto;
             }else{
               totalFacturas1 += datos.totalPagarVenta;
@@ -275,7 +275,7 @@ export class ReportesService {
         if (datos.tipoComprobante === 'n. venta'){
           numNotas1++;
           if (datos.estadoVenta !== 'anulado' && !datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto){
+            if (datos.totalSinAdelanto >= 0){
               totalNotas1 += datos.totalSinAdelanto;
             }else{
 
@@ -414,16 +414,16 @@ export class ReportesService {
       doc.text('Total Ventas', 2, index + 26 , {align: 'left'});
       doc.text( '' + data.totalVentas.toFixed(2), 43 , index + 26, {align: 'right'});
       doc.text('Ingresos', 2, index + 28 , {align: 'left'});
-      doc.text( '' + data.DatosIngreso.ingresos.toFixed(2), 43 , index + 28, {align: 'right'});
+      doc.text( '' + data.DatosIngreso.ingresoMostrar.toFixed(2), 43 , index + 28, {align: 'right'});
       doc.text('Egresos', 2, index + 30 , {align: 'left'});
-      doc.text( '' + data.DatosIngreso.egresos.toFixed(2), 43 , index + 30, {align: 'right'});
+      doc.text( '' + data.DatosIngreso.egresoMostrar.toFixed(2), 43 , index + 30, {align: 'right'});
       doc.text('Apertura Cajas', 2, index + 32 , {align: 'left'});
       doc.text( '' + data.DatosCajas.totalCajasChicas.toFixed(2), 43 , index + 32, {align: 'right'});
       doc.text( '____________________________________', 22.5, index + 33, {align: 'center'});
       doc.setFontSize(6.5);
       doc.setFont('helvetica', 'bold');
       // tslint:disable-next-line:max-line-length
-      doc.text('TOTAL CAJA: ' + ( data.DatosCajas.totalCajasChicas + data.totalVentas + data.DatosIngreso.ingresos - data.DatosIngreso.egresos).toFixed(2), 2, index + 37 , {align: 'left'});
+      doc.text('TOTAL CAJA: ' + ( data.DatosCajas.totalCajasChicas + data.totalVentas + data.DatosIngreso.ingresoMostrar - data.DatosIngreso.egresoMostrar).toFixed(2), 2, index + 37 , {align: 'left'});
 
       index = index + 38;
 
