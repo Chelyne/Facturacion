@@ -109,7 +109,7 @@ export class BoletasFacturasService {
             index = index + 3;
             if (c.producto.nombre.length > 40) {
               doc.text(c.producto.nombre.toUpperCase().slice(0, 38), 2, index);
-              doc.text(c.producto.nombre.toUpperCase().slice(38, -1), 2, index + 2);
+              doc.text(c.producto.nombre.toUpperCase().slice(38, c.producto.nombre.length), 2, index + 2);
               index = index + 2;
             } else {
               doc.text(c.producto.nombre.toUpperCase(), 2, index);
@@ -214,7 +214,7 @@ export class BoletasFacturasService {
             index = index + 3;
             if (c.producto.nombre.length > 40) {
               doc.text(c.producto.nombre.toUpperCase().slice(0, 38), 2, index);
-              doc.text(c.producto.nombre.toUpperCase().slice(38, -1), 2, index + 2);
+              doc.text(c.producto.nombre.toUpperCase().slice(38, c.producto.nombre.length), 2, index + 2);
               index = index + 2;
             } else {
               doc.text(c.producto.nombre.toUpperCase(), 2, index);
@@ -502,7 +502,7 @@ export class BoletasFacturasService {
           index = index + 3;
           if (c.nombreProducto.length > 40) {
             doc.text(c.nombreProducto.toUpperCase().slice(0, 38), 2, index);
-            doc.text(c.nombreProducto.toUpperCase().slice(38, -1), 2, index + 2);
+            doc.text(c.nombreProducto.toUpperCase().slice(38, c.nombreProducto.length), 2, index + 2);
             index = index + 2;
           } else {
             doc.text(c.nombreProducto.toUpperCase(), 2, index);

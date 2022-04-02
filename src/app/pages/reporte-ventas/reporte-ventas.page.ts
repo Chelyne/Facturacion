@@ -38,7 +38,6 @@ export class ReporteVentasPage implements OnInit {
   fechaInicio;
   fechaFinal;
   listaDeCategorias: CategoriaInterface[] = [{ categoria: 'accesorios' }];
-
   constructor(
                private dataApi: DataBaseService,
                private globalSrv: GlobalService,
