@@ -622,24 +622,6 @@ export class DataBaseService {
       throw String('fail');
     });
   }
-  // -----------------------CELINE------------------------------------ */
-  obtenerListaProductosCategoriaSinLIMITE(sede: string, categoria) {
-    const sede1 = sede.toLocaleLowerCase();
-    return this.afs.collection('sedes').doc(sede1)
-    .collection('productos', ref => ref.where('subCategoria', '==', categoria ).orderBy('fechaRegistro', 'desc'))
-    .snapshotChanges().pipe(map(changes => {
-      const datos: ProductoInterface[] = [];
-
-      changes.map(action => {
-        datos.push({
-          id: action.payload.doc.id,
-          ...action.payload.doc.data()
-        });
-      });
-
-      return datos;
-    }));
-  }
 
   // INGRESO Y EGRESO
   obtenerIngresoEgresoDia(sede: string, fecha: string) {
