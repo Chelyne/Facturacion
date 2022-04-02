@@ -117,6 +117,17 @@ export class ConfirmarVentaPage implements OnInit {
       this.calcularVuelto();
     }
   }
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
+  }
 
   restarDias(dias){
     const fecha = new Date();
@@ -354,6 +365,7 @@ export class ConfirmarVentaPage implements OnInit {
                 tipo: 'egreso',
                 idReservaFiado: this.venta.extra.id,
                 dniVendedor: this.dniVendedor,
+                idCajaChica: this.datosCaja.id,
                 nombreVendedor: this.nombreVendedor,
                 noMostrar: true,
                 idCajaChica: this.datosCaja.id
