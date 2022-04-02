@@ -227,9 +227,11 @@ export class ListaDeVentasPage implements OnInit {
 
   async actualizarStockProductos(lista: any[]) {
     for (const item of lista) {
-      await this.dataApi.decrementarStockProducto(item.idProducto, this.sede, item.cantidad).then(() => {
-        // console.log('Actualizado: ', producto.nombre, ' de ', producto.cantStock, ' a ', cantidad);
-      });
+      if (item.idProducto) {
+        await this.dataApi.decrementarStockProducto(item.idProducto, this.sede, item.cantidad).then(() => {
+          // console.log('Actualizado: ', producto.nombre, ' de ', producto.cantStock, ' a ', cantidad);
+        });
+      }
     }
     console.log('TERMINAMOS DE HOY');
   }

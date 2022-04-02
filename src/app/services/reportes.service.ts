@@ -184,6 +184,14 @@ export class ReportesService {
     } else {
       let contador = 0;
       for (const datos of snapshot) {
+        let auxDecimal = 0;
+          if (datos.totalSinAdelanto === null) {
+            auxDecimal = datos.totalPagarVenta
+          } else if (datos.totalSinAdelanto === 0) {
+            auxDecimal = 0;
+          } else {
+            auxDecimal = datos.totalSinAdelanto;
+          }
         contador++;
         let formato: any;
         formato = [
@@ -197,13 +205,13 @@ export class ReportesService {
           datos.cliente.numDoc || null,
           this.convertirMayuscula(datos.estadoVenta),
           this.convertirMayuscula(datos.tipoPago),
-          redondeoDecimal( ((datos.totalSinAdelanto >= 0) ? datos.totalSinAdelanto : datos.totalPagarVenta), 2).toFixed(2)
+          redondeoDecimal( auxDecimal, 2).toFixed(2)
         ];
         datosReporteVentaGeneral.push(formato);
 
         if (datos.estadoVenta === 'anulado'  && !datos.porCobrar && !datos.canjeComprobante){
           // totalAnulados1 += datos.totalPagarVenta;
-          if (datos.totalSinAdelanto >= 0){
+          if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
             totalAnulados1 = totalAnulados1 + datos.totalSinAdelanto;
           }else {
             totalAnulados1 = totalAnulados1 + datos.totalPagarVenta;
@@ -223,21 +231,21 @@ export class ReportesService {
           }
         }else {
           if (!datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalVentas1 += datos.totalSinAdelanto;
             }else{
               totalVentas1 += datos.totalPagarVenta;
             }
           }
           if (datos.porCobrar){
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalPorCobrar1 += datos.totalSinAdelanto;
             }else{
               totalPorCobrar1 += datos.totalPagarVenta;
             }
           }
           if (datos.tipoPago === 'efectivo' && !datos.porCobrar && !datos.canjeComprobante) {
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalEfectivo1 += datos.totalSinAdelanto;
             }else{
               totalEfectivo1 += datos.totalPagarVenta;
@@ -245,7 +253,7 @@ export class ReportesService {
             }
           }
           if (datos.tipoPago === 'tarjeta' && !datos.porCobrar && !datos.canjeComprobante) {
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalETarjeta1 += datos.totalSinAdelanto;
             }else{
               totalETarjeta1 += datos.totalPagarVenta;
@@ -255,7 +263,7 @@ export class ReportesService {
         if (datos.tipoComprobante === 'boleta'){
           numBoletas1++;
           if (datos.estadoVenta !== 'anulado' && !datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalBoletas1 += datos.totalSinAdelanto;
             }else{
               totalBoletas1 += datos.totalPagarVenta;
@@ -265,7 +273,7 @@ export class ReportesService {
         if (datos.tipoComprobante === 'factura'){
           numFacturas1++;
           if (datos.estadoVenta !== 'anulado' && !datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalFacturas1 += datos.totalSinAdelanto;
             }else{
               totalFacturas1 += datos.totalPagarVenta;
@@ -275,7 +283,7 @@ export class ReportesService {
         if (datos.tipoComprobante === 'n. venta'){
           numNotas1++;
           if (datos.estadoVenta !== 'anulado' && !datos.porCobrar && !datos.canjeComprobante){
-            if (datos.totalSinAdelanto >= 0){
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
               totalNotas1 += datos.totalSinAdelanto;
             }else{
 

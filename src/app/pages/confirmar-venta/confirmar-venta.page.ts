@@ -330,7 +330,9 @@ export class ConfirmarVentaPage implements OnInit {
                     // decrementar luna DISTINTO
                     console.log('DECREMENTARA DISTINTO');
                   } else {
-                    await this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+                    if (itemVenta.producto.id) {
+                      await this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+                    }
                   }
                 }
               }

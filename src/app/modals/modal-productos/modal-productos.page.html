@@ -10,9 +10,22 @@
 </ion-header>
 
 <ion-content>
-  <ion-searchbar *ngIf="!categoriaSelect" class="searchbar-input" (ionFocus)="focusLimpio()" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
-  #search placeholder="Buscar producto" inputmode="text" debounce="800"></ion-searchbar>
-
+  <ion-item lines="none">
+    <ion-searchbar *ngIf="!categoriaSelect" class="searchbar-input" (ionFocus)="focusLimpio()" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
+    #search placeholder="Buscar producto" inputmode="text" debounce="800"></ion-searchbar>
+    <ion-button (click)="activarOtroProducto()" fill="outline" shape="round">
+      Otro producto
+    </ion-button>
+  </ion-item>
+  <div class="otro" *ngIf="otroProducto">
+    <ion-item color="light">
+      <ion-input #nompreOtroProducto type="text" placeholder="Nombre de montura"></ion-input>
+      <ion-input #precioOtroProducto type="number" placeholder="Precio de montura"></ion-input>
+      <ion-button (click)="agregarOtroProducto(nompreOtroProducto, precioOtroProducto)" color="success" shape="round">
+        Agregar
+      </ion-button>
+    </ion-item>
+  </div>
   <ion-grid class="gridPrincipal">
     <ion-row>
       <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">

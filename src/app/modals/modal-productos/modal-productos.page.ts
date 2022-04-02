@@ -25,7 +25,7 @@ export class ModalProductosPage implements OnInit {
   categoria: string;
   categoriaObservador;
   sinResultados: string;
-
+  otroProducto = false;
   constructor(
     private buscadorService: BuscadorService,
     private servGlobal: GlobalService,
@@ -124,6 +124,7 @@ export class ModalProductosPage implements OnInit {
   }
 
   async AgregarItemDeVenta(productoSelect: ProductoInterface){
+    console.log(productoSelect);
     this.modalCtlr.dismiss({
       data: productoSelect
     });
@@ -186,6 +187,29 @@ export class ModalProductosPage implements OnInit {
 
   cerrarModal() {
     this.modalCtlr.dismiss();
+  }
+
+  activarOtroProducto() {
+    this.otroProducto = true;
+  }
+
+  agregarOtroProducto(nombre1: any, precio1: any) {
+    console.log(nombre1.value, precio1.value);
+    const nombre = nombre1.value.toString();
+    const precio = parseFloat(precio1.value);
+    if ((nombre.length > 0) && (precio > 0)) {
+      // agregar
+      const producto = {
+        nombre: nombre,
+        precio: precio,
+        cantidad: 1,
+        medida: 'unidad',
+        sede: this.sede
+      };
+      this.AgregarItemDeVenta(producto);
+    } else {
+      this.servGlobal.presentToast('Completa el nombre y el precio de manera correcta', {color: 'danger', position: 'top'});
+    }
   }
 
 }
