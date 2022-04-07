@@ -8,6 +8,14 @@ import { ConfirmarVentaService } from '../../services/confirmar-venta.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../../global/global.service';
 import { CajaChicaInterface } from '../../models/CajaChica';
+import jsPDF from 'jspdf';
+import { UserOptions } from 'jspdf-autotable';
+import { GENERAL_CONFIG } from 'src/config/generalConfig';
+import { formatDate } from '@angular/common';
+// tslint:disable-next-line:class-name
+interface jsPDFWithPlugin extends jsPDF {
+  autoTable: (options: UserOptions) => jsPDF;
+ }
 
 @Component({
   selector: 'app-reservados',
@@ -30,6 +38,13 @@ export class ReservadosPage implements OnInit {
   datosCaja: CajaChicaInterface;
   valorSegment = 'pendientes';
   NroSlide = 0;
+
+  LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
+  RUC = GENERAL_CONFIG.datosEmpresa.ruc;
+  nombreEmpresa = GENERAL_CONFIG.datosEmpresa.nombreComercial;
+  fechaActualFormateado = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+
+
   constructor(private menuCtrl: MenuController,
               private dataApi: DataBaseService,
               private storage: StorageService,
@@ -284,6 +299,66 @@ export class ReservadosPage implements OnInit {
       duration: 12000
     });
     await this.loading.present();
+  }
+  reporteProductosPendientes(){
+    console.log('reporte de productos de productos pendientes');
+    this.genererarReporteProductosPdf();
+  }
+  genererarReporteProductosPdf(){
+   return this.formatearDatosReporte().then(resp => {
+      const doc = new jsPDF('portrait', 'px', 'a4') as jsPDFWithPlugin;
+
+      doc.setFontSize(18);
+      // doc.setFont('bold');
+      doc.text('Reporte de Productos Reservados Pendientes ', 90, 30);
+      doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 50, 25);
+      doc.setLineWidth(0.5);
+      doc.line(90, 35, 370, 35);
+      doc.rect(30, 50, 387, 30); // empty square
+      doc.setFontSize(12);
+
+      doc.text( 'Empresa: ' + this.nombreEmpresa, 40, 60);
+      doc.text( 'RUC: ' + this.RUC, 40, 70);
+      doc.text( 'Establecimiento: '  + (this.sede.toUpperCase()), 160, 70);
+      doc.text( 'Fecha Reporte: ' + this.fechaActualFormateado, 160, 60);
+
+        // tslint:disable-next-line:max-line-length
+      if (resp.length){
+        doc.autoTable({
+          head: [['#', 'Cliente', 'Producto', 'Fecha Entrega']],
+          body: resp,
+          startY: 90,
+          theme: 'grid',
+        });
+        }
+        else{
+      doc.text( 'No hay productos en reserva' , 20, 90);
+      }
+      window.open(doc.output('bloburl').toString(), '_blank');
+
+    });
+  }
+  async formatearDatosReporte(){
+    // tslint:disable-next-line:prefer-const
+    let datosProductosPendientes = [];
+    let formato: any;
+    let contador = 0;
+    for (const reserva of this.listaPendientes) {
+      for (const  prod of reserva.productos) {
+        contador++;
+        console.log('prod', prod);
+        formato = [
+          contador,
+          reserva.cliente.nombre,
+          prod.producto.nombre,
+          reserva.fechaEntrega ? reserva.fechaEntrega.split('-').reverse().join('-') : null,
+        ];
+        datosProductosPendientes.push(formato);
+      }
+    }
+    console.log(datosProductosPendientes);
+    return datosProductosPendientes;
+
   }
 
 }

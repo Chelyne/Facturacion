@@ -5,6 +5,11 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Reservados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="reporteProductosPendientes()">
+        <ion-icon slot="icon-only" name="document-text-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
   <ion-toolbar color="light">
     <ion-segment color="primary" (ionChange)="segmentChanged($event)" [(ngModel)]="valorSegment">
