@@ -117,6 +117,7 @@ export class ConfirmarVentaPage implements OnInit {
       this.calcularVuelto();
     }
   }
+  
   ionViewDidEnter() {
     this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
       console.log('CAJA, ', data);
@@ -157,17 +158,6 @@ export class ConfirmarVentaPage implements OnInit {
     this.formPago.setControl('montoIngreso',
       new FormControl(this.importeTotal, [Validators.required, Validators.pattern(DECIMAL_REGEXP_PATTERN)])
     );
-  }
-  ionViewDidEnter() {
-    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
-      console.log('CAJA, ', data);
-      if (data && data.length) {
-        this.cajaChica = true;
-        this.datosCaja = data[0];
-      } else {
-        this.cajaChica = false;
-      }
-    });
   }
 
   createFormPago(){
@@ -368,7 +358,6 @@ export class ConfirmarVentaPage implements OnInit {
                 idCajaChica: this.datosCaja.id,
                 nombreVendedor: this.nombreVendedor,
                 noMostrar: true,
-                idCajaChica: this.datosCaja.id
               };
               this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
                 this.servGlobal.presentToast('Adelanto guardado como egreso');

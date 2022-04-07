@@ -160,12 +160,12 @@ export const GENERAL_CONFIG = {
                 precioVenta: 25.00
             },
             {
-                nombre: 'CRISTAL BLANCO BIFOCAL',
+                nombre: 'CRISTAL BLANCO',
                 precioCompra: 2.50,
                 precioVenta: 25.00
             }, 
             {
-                nombre: 'CRISTAL BLANCO BIFOCAL ANTIREFLEX',
+                nombre: 'CRISTAL BLANCO ANTIREFLEX',
                 precioCompra: 2.50,
                 precioVenta: 25.00
             },

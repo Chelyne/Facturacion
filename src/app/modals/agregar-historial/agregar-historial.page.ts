@@ -149,7 +149,7 @@ export class AgregarHistorialPage implements OnInit {
       nombreVendedor: this.storage.datosAdmi.nombre,
       dataConsulta: {
         tipo: this.tipo,
-        luna: this.luna.nombre,
+        luna: this.luna,
         montura: this.nombreMontura || null,
         medida: {
           esferaOD: this.esferaOD,
@@ -174,7 +174,7 @@ export class AgregarHistorialPage implements OnInit {
       this.globalSrv.presentToast('Complete el campo LUNA correctamente.',
                                   {color: 'danger', icon: 'alert-circle-outline', position: 'top'});
 
-    }else if (this.fechaAtencion !== undefined && this.luna.nombre !== undefined  && this.nombreMontura !== undefined){
+    }else if (this.fechaAtencion !== undefined && this.luna.nombre !== undefined){
       console.log('abre modal');
       this.presentAlertConfirm();
     }else {

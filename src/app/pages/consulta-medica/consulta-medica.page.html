@@ -309,6 +309,11 @@
           </ion-card-content>
           <br>
           <ion-item lines="none" color="light">
+            <ion-buttons slot="start">
+              <ion-button (click)="preImpresionTicketReserva()">
+                <ion-icon slot="icon-only" name="document-text-outline" color="success"></ion-icon>
+              </ion-button>
+            </ion-buttons>
             <ion-item lines="none" slot="end" color="light">
               <ion-label>Agregar como reservado</ion-label>
               <ion-checkbox [(ngModel)]="seReserva" color="success" slot="start"></ion-checkbox>
