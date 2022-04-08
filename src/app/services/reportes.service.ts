@@ -185,8 +185,8 @@ export class ReportesService {
       let contador = 0;
       for (const datos of snapshot) {
         let auxDecimal = 0;
-          if (datos.totalSinAdelanto === null) {
-            auxDecimal = datos.totalPagarVenta
+        if (datos.totalSinAdelanto === null) {
+            auxDecimal = datos.totalPagarVenta;
           } else if (datos.totalSinAdelanto === 0) {
             auxDecimal = 0;
           } else {
