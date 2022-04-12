@@ -17,6 +17,8 @@ export class AgregarHistorialPage implements OnInit {
     nombreCliente: any;
     dniCliente: any;
   };
+  @Input() historial;
+
   tipo = 'monofocal';
   nombreMontura: string;
 
@@ -46,10 +48,10 @@ export class AgregarHistorialPage implements OnInit {
   listaAdd: any[];
   fechaAtencion: string;
   fechaAtencionMaximo = formatearDateTime('YYYY-MM-DD');
+  sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
   dniVendedor = this.storage.datosAdmi.dni;
   nombreVendedor = this.storage.datosAdmi.nombre;
-
-
+  modoEdicion = false;
   constructor(private modalCtlr: ModalController,
               private storage: StorageService,
               private globalSrv: GlobalService,
@@ -64,10 +66,34 @@ export class AgregarHistorialPage implements OnInit {
 
   ngOnInit() {
     console.log('cliente', this.dataModal);
+    console.log('historial', this.historial);
+    if (this.historial) {
+      this.cargarDataHistorialEditar();
+      this.modoEdicion = true;
+    }
   }
+
   salirDeModal(){
     this.modalCtlr.dismiss();
   }
+
+  cargarDataHistorialEditar() {
+    this.tipo = this.historial.dataConsulta.tipo;
+    this.luna = this.historial.dataConsulta.luna;
+    this.nombreMontura = this.historial.dataConsulta.montura;
+    // medida
+    this.esferaOD = this.historial.dataConsulta.medida.esferaOD;
+    this.cilindroOD = this.historial.dataConsulta.medida.cilindroOD;
+    this.ejeOD = this.historial.dataConsulta.medida.ejeOD;
+    this.dipOD = this.historial.dataConsulta.medida.dipOD;
+    this.esferaOI = this.historial.dataConsulta.medida.esferaOI;
+    this.cilindroOI = this.historial.dataConsulta.medida.cilindroOI;
+    this.ejeOI = this.historial.dataConsulta.medida.ejeOI;
+    this.dipOI = this.historial.dataConsulta.medida.dipOI;
+    this.add = this.historial.dataConsulta.medida.add;
+    this.fechaAtencion = this.historial.fechaAtencion;
+  }
+
   generarIntervaloPositivo(desde: number, hasta: number, intervalo: number) {
     const newArray = [];
     let contador = 0;
@@ -225,6 +251,31 @@ export class AgregarHistorialPage implements OnInit {
       this.salirDeModal();
       this.globalSrv.presentToast('No se pudo obtener datos del cliente', {color: 'danger'});
     }
+  }
+
+  async editarMedidaHistorial() {
+    const  loading = await this.globalSrv.presentLoading('Actualizando...', {duracion: 5000});
+    const medida = {
+      add: this.add,
+      cilindroOD: this.cilindroOD,
+      cilindroOI: this.cilindroOI,
+      esferaOD: this.esferaOD,
+      esferaOI: this.esferaOI,
+      dipOD: this.dipOD || '0',
+      dipOI: this.dipOI || '0',
+      ejeOD: this.ejeOD || '0',
+      ejeOI: this.ejeOI || '0',
+    };
+    console.log('ACTULIZAR A', medida);
+    this.dataApi.actualizarMedidaHistorialClinico(this.sede, this.historial.dniCliente, this.historial.id, medida).then(res => {
+      if (res === 'exito') {
+        this.globalSrv.presentToast('Actualizado correctamente', {color: 'success'});
+      } else {
+        this.globalSrv.presentToast('No se pudo actualizar los datos', {color: 'danger'});
+      }
+      loading.dismiss();
+      this.salirDeModal();
+    });
   }
 }
 

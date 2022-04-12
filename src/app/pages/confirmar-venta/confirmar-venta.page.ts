@@ -1003,6 +1003,7 @@ export class ConfirmarVentaPage implements OnInit {
     const aux: any = {
       dniCliente: this.venta.cliente.numDoc,
       nombreCliente: this.venta.cliente.nombre,
+      celularCliente: data.cliente.celular,
       fechaAtencion: new Date(),
       dniVendedor: this.storage.datosAdmi.dni,
       nombreVendedor: this.storage.datosAdmi.nombre,

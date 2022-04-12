@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Agregar Historial Clínico</ion-title>
+    <ion-title>{{modoEdicion?'Editar':'Agregar'}} Historial Clínico: {{dataModal?dataModal.nombreCliente:''}}</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="salirDeModal()">
         <ion-icon slot="icon-only" name="close-outline" color="primary"></ion-icon>
@@ -16,29 +16,30 @@
         <ion-label>Datos</ion-label>
         <ion-item slot="end" lines="none" color="light">
             <ion-label>Fecha de Atención</ion-label>
-            <ion-input [(ngModel)]="fechaAtencion" [max]="fechaAtencionMaximo" class="fecha" type="date" placeholder="Fecha de atención"></ion-input>
+            <ion-input *ngIf="!modoEdicion" [(ngModel)]="fechaAtencion" [max]="fechaAtencionMaximo" class="fecha" type="date" placeholder="Fecha de atención"></ion-input>
+            <ion-label readonly *ngIf="modoEdicion" class="fecha">{{historial.fechaAtencion.seconds * 1000 | date: 'dd/MM/yyyy'}}</ion-label>
         </ion-item>
       </ion-item-divider>
       <ion-card-content>
         <ion-row>
           <ion-col size="4">
             <div class="botonesTipo">
-              <ion-button  *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
+              <ion-button [disabled]="modoEdicion"  *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
                 <ion-label>Monofocal</ion-label>
               </ion-button>
-              <ion-button *ngIf="tipo=='monofocal'" expand="block" shape="round">
+              <ion-button [disabled]="modoEdicion" *ngIf="tipo=='monofocal'" expand="block" shape="round">
                 <ion-label>Monofocal</ion-label>
               </ion-button>
-              <ion-button  *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
+              <ion-button [disabled]="modoEdicion"  *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
                 <ion-label>Bifocal</ion-label>
               </ion-button>
-              <ion-button *ngIf="tipo=='bifocal'" expand="block" shape="round">
+              <ion-button [disabled]="modoEdicion" *ngIf="tipo=='bifocal'" expand="block" shape="round">
                 <ion-label>Bifocal</ion-label>
               </ion-button>
-              <ion-button  *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
+              <ion-button [disabled]="modoEdicion"  *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
                 <ion-label>Multifocal</ion-label>
               </ion-button>
-              <ion-button *ngIf="tipo=='multifocal'" expand="block" shape="round">
+              <ion-button [disabled]="modoEdicion" *ngIf="tipo=='multifocal'" expand="block" shape="round">
                 <ion-label>Multifocal</ion-label>
               </ion-button>
             </div>
@@ -48,7 +49,8 @@
               <ion-col size="12">
                 <ion-item class="datos" lines="none">
                   <ion-label color="primary" position="stacked">Luna</ion-label>
-                  <ion-select (ionChange)="precioLunaBifocalMultifocal($event)"  [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
+                  <ion-input *ngIf="modoEdicion" readonly type="text" value="{{historial.dataConsulta.luna.nombre}}"></ion-input>
+                  <ion-select *ngIf="!modoEdicion" (ionChange)="precioLunaBifocalMultifocal($event)"  [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
                     <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item.nombre | titlecase}}</ion-select-option>
                   </ion-select>
                 </ion-item>
@@ -56,7 +58,7 @@
                <ion-col size="12">
                 <ion-item class="montura" lines="none">
                   <ion-label color="primary" position="stacked">Montura</ion-label>
-                  <ion-input  (click)="presentModalProductos()" [value]="nombreMontura" type="text" placeholder="Montura"></ion-input>
+                  <ion-input [disabled]="modoEdicion"  (click)="presentModalProductos()" [value]="nombreMontura" type="text" placeholder="Montura"></ion-input>
                  </ion-item>
                </ion-col>
             </ion-row>
@@ -139,7 +141,7 @@
             <ion-icon name="add-outline"></ion-icon> &nbsp;
             <ion-label>Agregar medida</ion-label>
           </ion-button> -->
-          <ion-button  color="primary" (click)="desbloquearReset()" shape="round">
+          <ion-button [disabled]="modoEdicion"  color="primary" (click)="desbloquearReset()" shape="round">
             <ion-icon name="refresh-outline"></ion-icon> &nbsp;
           </ion-button>
          </ion-col>
@@ -150,8 +152,16 @@
 </ion-content>
 <ion-footer>
   <ion-toolbar>
-    <ion-button (click)="validadAgregarHistorial()" expand="block">
+    <ion-button *ngIf="!modoEdicion" (click)="validadAgregarHistorial()" expand="block">
       GUARDAR
     </ion-button>
+    <ion-item lines="none">
+      <ion-button slot="end" size="lg" color="danger" *ngIf="modoEdicion" (click)="salirDeModal()" expand="block">
+        CANCELAR
+      </ion-button>
+      <ion-button slot="end" size="lg" color="success" *ngIf="modoEdicion" (click)="editarMedidaHistorial()" expand="block">
+        GUARDAR CAMBIOS
+      </ion-button>
+    </ion-item>
   </ion-toolbar>
 </ion-footer>

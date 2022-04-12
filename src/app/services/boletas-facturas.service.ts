@@ -466,7 +466,8 @@ export class BoletasFacturasService {
         doc.text((this.convertirMayuscula(venta.nombreCliente)), 22.5, 31, {align: 'center'});
         }
       // tslint:disable-next-line:max-line-length
-      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 35, {align: 'center'});
+      doc.text('Celular: ' +  (venta.celularCliente?venta.celularCliente:'--'), 22.5, 34, {align: 'center'});
+      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 36, {align: 'center'});
       doc.setFontSize(5);
       doc.text( '____________________________________________', 22.5, 37, {align: 'center'});
 

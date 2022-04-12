@@ -757,6 +757,7 @@ export class ConsultaMedicaPage implements OnInit {
      const aux: HistorialClienteInterface = {
        dniCliente: data.cliente.numDoc,
        nombreCliente: data.cliente.nombre,
+       celularCliente: data.cliente.celular,
        fechaAtencion: new Date(),
        dniVendedor: this.storage.datosAdmi.dni,
        nombreVendedor: this.storage.datosAdmi.nombre,
@@ -764,7 +765,6 @@ export class ConsultaMedicaPage implements OnInit {
        montoNeto: data.montoNeto,
        productos: dataProductos,
        adelanto: this.aCuenta ? this.aCuenta : 0,
-
      };
      console.log('AUX', aux);
      return aux;

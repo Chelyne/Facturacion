@@ -1,6 +1,7 @@
 export interface HistorialClienteInterface {
     dniCliente?: string;
     nombreCliente?: string;
+    celularCliente?: string;
     fechaAtencion?: any;
     dniVendedor?: string;
     nombreVendedor?: string;

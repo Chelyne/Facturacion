@@ -22,10 +22,10 @@
           <ion-card-content>
             <ion-item lines="none">
               <ion-searchbar #search (ionChange)="buscarPaciente($event)" placeholder="Ingrese DNI o RUC" inputmode="text" debounce="1000" mode="ios"></ion-searchbar>
-              <ion-button *ngIf="sinDatos===false"(click)="agregarHistorial()" expand="block" >
+              <!-- <ion-button *ngIf="sinDatos===false"(click)="agregarHistorial()" expand="block" >
                 <ion-icon slot="start" name="add"></ion-icon>
                 Agregar Historial
-              </ion-button>
+              </ion-button> -->
             </ion-item>
             <!-- <ion-item style="border-radius: 10px;" lines="none" color="light">
               <ion-icon slot="start" color="primary" name="person"></ion-icon>
@@ -42,25 +42,51 @@
         <ion-label color="medium">No existen historial del paciente</ion-label> <br> <br>
       </div>
     </div>
-    <ion-row>
-      <ion-col size="12" *ngIf="dataPaciente">
-        <ion-item color="primary" *ngIf="dataPaciente.length">
-          <ion-label>Paciente: </ion-label>
-          <ion-label>Vendedor:  </ion-label>
-          <ion-label>Fecha Atención: </ion-label>
-          <ion-button slot="end" size="small" fill="outline">
-            <ion-label color="light" >Acción</ion-label>
-          </ion-button>
-        </ion-item >
-        <ion-item *ngFor="let historial of dataPaciente">
-          <ion-label>{{historial.nombreCliente}}</ion-label>
-          <ion-label>{{historial.nombreVendedor}}</ion-label>
-          <ion-label>{{historial.fechaAtencion.seconds * 1000 | date: 'dd/MM/yyyy'}}</ion-label>
-          <ion-button slot="end" size="small" fill="outline" (click)="abrirModalDetalleHistorial(historial)">
-            <ion-icon name="add-circle-outline" color="primary"></ion-icon> &nbsp;
-            <ion-label color="primary">Ver Detalles</ion-label>
-          </ion-button>
-        </ion-item >
+    <ion-row *ngIf="dataPaciente">
+      <ion-col size-lg="6"  *ngFor="let historial of dataPaciente">
+        <ion-card mode="ios">
+          <ion-row>
+            <ion-col size-md="7" size-sm="12" size-xs="12" size-lg="7">
+              <ion-item lines="none">
+                <ion-label color="primary" position="floating">Paciente</ion-label>
+                <ion-input class="inputData" readonly type="text" value="{{historial.nombreCliente | titlecase}}"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size-md="5" size-sm="12" size-xs="12" size-lg="5">
+              <ion-item lines="none">
+                <ion-label color="primary" position="floating">Fecha de Atencion</ion-label>
+                <ion-input class="inputData" readonly type="text" value="{{historial.fechaAtencion.seconds * 1000 | date: 'dd/MM/yyyy'}}"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size-lg="5">
+              <ion-item lines="none">
+                <ion-label color="primary" position="floating">Vendedor</ion-label>
+                <ion-input class="inputData" readonly type="text" value="{{historial.nombreVendedor | titlecase}}"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size-lg="7">
+              <ion-item lines="none">
+                <ion-label color="primary" position="stacked">Accion</ion-label>
+                <ion-input readonly>
+                  <ion-button color="primary" slot="end" size="small" fill="outline" (click)="abrirModalDetalleHistorial(historial)">
+                    <ion-icon name="eye-outline"></ion-icon> &nbsp;
+                    Ver
+                  </ion-button>
+                  <ion-button color="success" slot="end" size="small" fill="outline" (click)="editarHistorialClinico(historial)">
+                    <ion-icon name="create-outline"></ion-icon> &nbsp;
+                    Editar
+                  </ion-button>
+                  <ion-button color="danger" slot="end" size="small" fill="outline" (click)="eliminarHistorialClinico(historial)">
+                    <ion-icon name="trash-outline"></ion-icon> &nbsp;
+                    Eliminar
+                  </ion-button>
+                </ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-card>
       </ion-col>
     </ion-row>
   </ion-grid>
