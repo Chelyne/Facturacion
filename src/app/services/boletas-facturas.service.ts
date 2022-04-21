@@ -466,7 +466,8 @@ export class BoletasFacturasService {
         doc.text((this.convertirMayuscula(venta.nombreCliente)), 22.5, 31, {align: 'center'});
         }
       // tslint:disable-next-line:max-line-length
-      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 35, {align: 'center'});
+      doc.text('Celular: ' +  (venta.celularCliente?venta.celularCliente:'--'), 22.5, 34, {align: 'center'});
+      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 36, {align: 'center'});
       doc.setFontSize(5);
       doc.text( '____________________________________________', 22.5, 37, {align: 'center'});
 
@@ -481,14 +482,14 @@ export class BoletasFacturasService {
       //    ........... O DERECHO......
       doc.text( venta.dataConsulta.medida.esferaOD  , 10 , 43, {align: 'left'});
       doc.text( venta.dataConsulta.medida.cilindroOD, 23 , 43, {align: 'center'});
-      doc.text( venta.dataConsulta.medida.ejeOD , 33 , 43, {align: 'right'});
-      doc.text( venta.dataConsulta.medida.dipOD , 39 , 43, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.ejeOD.toString() , 33 , 43, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.dipOD.toString() , 39 , 43, {align: 'right'});
 
       //    ........... O IZQUIERDO......
       doc.text( venta.dataConsulta.medida.esferaOI, 10 , 45, {align: 'left'});
       doc.text( venta.dataConsulta.medida.cilindroOI, 23 , 45, {align: 'center'});
-      doc.text( venta.dataConsulta.medida.ejeOI , 33 , 45, {align: 'right'});
-      doc.text( venta.dataConsulta.medida.dipOI , 39 , 45, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.ejeOI.toString() , 33 , 45, {align: 'right'});
+      doc.text( venta.dataConsulta.medida.dipOI.toString() , 39 , 45, {align: 'right'});
       doc.text( '____________________________________________', 22.5, 45  , {align: 'center'});
       doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 48, {align: 'left'});
       doc.text( 'ADD: ' + venta.dataConsulta.medida.add, 43 , 48, {align: 'right'});

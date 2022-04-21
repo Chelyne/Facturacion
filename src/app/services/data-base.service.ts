@@ -244,7 +244,7 @@ export class DataBaseService {
     }).catch(err => {
       throw String('fail');
     });
-}
+  }
 
   // INGRESO Y EGRESO VENDEDOR
   obtenerIngresoEgresoDiaVendedor(sede: string, fecha: string, dniVendedor: string) {
@@ -1363,6 +1363,15 @@ export class DataBaseService {
     });
   }
 
+  // ACTUALIZAR MEDIDA DE HISTORIAL CLINICO
+  actualizarMedidaHistorialClinico(sede: string,dni: string, id: string, medida: any) {
+    return this.afs
+    .collection('historialClinico').doc(dni).collection('fichaTecnica').doc(id).ref.update({'dataConsulta.medida': medida}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+
 
   // ----------------------------------------------------------- */
   //                         ANCHOR ELIMINAR                           */
@@ -1395,6 +1404,14 @@ export class DataBaseService {
 
   eliminarUsuario(idUsuario: string) {
     return this.afs.doc<ProductoInterface>(`Roles/${idUsuario}`).ref.delete()
+    .then(() => 'exito').catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
+
+  eliminarHistorialClinico(dni: string, idHistorial: string) {
+    return this.afs.doc<any>(`historialClinico/${dni}/fichaTecnica/${idHistorial}`).ref.delete()
     .then(() => 'exito').catch(err => {
       console.log('error', err);
       throw String('fail');

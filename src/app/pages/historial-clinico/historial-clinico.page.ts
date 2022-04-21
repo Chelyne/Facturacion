@@ -44,6 +44,7 @@ export class HistorialClinicoPage implements OnInit {
         this.sinDatos = false;
         // console.log(this.dataProducto);
       } else {
+        this.dataPaciente = data;
         this.sinDatos = true;
       }
     });
@@ -71,6 +72,7 @@ export class HistorialClinicoPage implements OnInit {
     });
     await modal.present();
   }
+
   agregarHistorial(){
     let dniCliente;
     let nombreCliente;
@@ -103,6 +105,35 @@ export class HistorialClinicoPage implements OnInit {
       this.abrirModalAgregarHistorial(data.cliente.nombre, data.cliente.numDoc);
 
     }
+  }
+
+  async editarHistorialClinico(historial: any) {
+    console.log('editar: ', historial);
+    const modal =  await this.modalCtlr.create({
+      component: AgregarHistorialPage,
+      componentProps: {
+        historial: historial,
+        dataModal: {
+          nombreCliente: historial.nombreCliente,
+          dniCliente: historial.dniCliente
+        }
+      },
+      cssClass: 'modal-fullscreen'
+    });
+    await modal.present();
+  }
+
+  eliminarHistorialClinico(historial: any) {
+    console.log('ELIMINAR: ', historial);
+    this.globalSrv.crearAlertController('Esta seguro de eliminar este historial?', 'Aceptar', () => {
+      this.dataApi.eliminarHistorialClinico(historial.dniCliente, historial.id).then(res => {
+        if (res === 'exito') {
+          this.globalSrv.presentToast('Eliminado correctamente', {color: 'success'});
+        } else {
+          this.globalSrv.presentToast('No se pudo eliminar el historial clinico', {color: 'danger'});
+        }
+      });
+    });
   }
 
 

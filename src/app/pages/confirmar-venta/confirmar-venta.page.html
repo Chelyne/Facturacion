@@ -156,15 +156,15 @@
         <ion-card style="text-align: center;">
           <ion-grid>
             <ion-row>
-              <ion-col size="6">
+              <ion-col size="4">
                 <ion-card-header>
                   <ion-card-subtitle>TOTAL</ion-card-subtitle>
                   <ion-card-title>S/. {{importeNeto | number: '1.2'}}</ion-card-title>
                 </ion-card-header>
               </ion-col>
-              <ion-col size="6">
+              <ion-col size="8">
                 <ion-row style="height: 100%;">
-                  <ion-col size="6" style="height: 100%;">
+                  <ion-col size="4" style="height: 100%;">
                     <ion-button (click)="seleccionTipoPago('efectivo')" *ngIf="tipoPago!=='efectivo'" fill="outline" expand="block" style="height: 90%;">
                       <ion-icon name="cash-outline" color="primary"></ion-icon>&nbsp;
                       <ion-label color="primary">Efectivo</ion-label>
@@ -174,7 +174,7 @@
                       <ion-label color="light">Efectivo</ion-label>
                     </ion-button>
                   </ion-col>
-                  <ion-col size="6" style="height: 100%;">
+                  <ion-col size="4" style="height: 100%;">
                     <ion-button (click)="seleccionTipoPago('tarjeta')" *ngIf="tipoPago!=='tarjeta'" fill="outline" expand="block" style="height: 90%;">
                       <ion-icon name="card-outline" color="primary"></ion-icon>&nbsp;
                       <ion-label color="primary">Tarjeta</ion-label>
@@ -182,6 +182,16 @@
                     <ion-button *ngIf="tipoPago==='tarjeta'" expand="block" style="height: 90%;">
                       <ion-icon name="card-outline" color="light"></ion-icon>&nbsp;
                       <ion-label color="light">Tarjeta</ion-label>
+                    </ion-button>
+                  </ion-col>
+                  <ion-col size="4" style="height: 100%;">
+                    <ion-button (click)="seleccionTipoPago('yape')" *ngIf="tipoPago!=='yape'" fill="outline" expand="block" style="height: 90%;">
+                      <ion-icon name="logo-yahoo" color="primary"></ion-icon>&nbsp;
+                      <ion-label color="primary">Yape</ion-label>
+                    </ion-button>
+                    <ion-button *ngIf="tipoPago==='yape'" expand="block" style="height: 90%;">
+                      <ion-icon name="logo-yahoo" color="light"></ion-icon>&nbsp;
+                      <ion-label color="light">Yape</ion-label>
                     </ion-button>
                   </ion-col>
                 </ion-row>
@@ -356,13 +366,14 @@
           </ion-grid>
         </ion-card>
 
-        <!-- <ion-card>
+        <ion-card>
           <ion-item lines="none">
             <ion-checkbox [disabled]="porCobrar" color="primary" [(ngModel)]="canjeComprobante" slot="start"></ion-checkbox>
             <ion-icon slot="end" color="primary" name="receipt-outline"></ion-icon>
             <ion-label>Generar como canje de proforma</ion-label>
           </ion-item>
         </ion-card>
+        <!-- 
         <ion-card style="cursor: pointer;">
           <ion-grid>
             <ion-row>

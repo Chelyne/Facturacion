@@ -161,12 +161,12 @@ export const GENERAL_CONFIG = {
                 precioVenta: 25.00
             },
             {
-                nombre: 'CRISTAL BLANCO BIFOCAL',
+                nombre: 'CRISTAL BLANCO',
                 precioCompra: 2.50,
                 precioVenta: 25.00
             }, 
             {
-                nombre: 'CRISTAL BLANCO BIFOCAL ANTIREFLEX',
+                nombre: 'CRISTAL BLANCO ANTIREFLEX',
                 precioCompra: 2.50,
                 precioVenta: 25.00
             },
@@ -187,6 +187,116 @@ export const GENERAL_CONFIG = {
             },
             {
                 nombre: 'CRISTAL PHOTOBRWON ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE BLU PROTEC ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE KAMELION',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE KEMELIOM ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'RESINA ALTO INDICE KAMELIOM BLU PROTEC ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE BLU PROTEC',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE BLU PROTEC ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE KAMELION',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE KEMELIOM ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'POLICARBONATO ALTO INDICE KAMELIOM BLU PROTEC ANTIREFLEX',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE  1.7',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ANTO INDICE  FACETEADO 1.7',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE ANTIREFLEX  1.7',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE ANTIREFLEX FACETEADO 1.7',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE   1.8',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE FACETEADO 1.8',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE ANTIREFLEX 1.8',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
+                nombre: 'CRISTAL ALTO INDICE ANTIREFLEX FACETEADO 1.8',
                 precioCompra: 2.50,
                 precioVenta: 25.00
             },
@@ -721,6 +831,26 @@ export const GENERAL_CONFIG = {
             },
             {
                 nombre: 'POLICARBONATO TRANSITIONS GEN 8 ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH BLANCO',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO  MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH ANTIREFLEX DEVA BLUE',
+                precioCompra: 3.00,
+                precioVenta: 100
+            },
+            {
+                nombre: 'POLICARBONATO MULTIFOCAL SHAMIR AUTOGRAPH INTOUCH POLARIZADO',
                 precioCompra: 3.00,
                 precioVenta: 100
             },

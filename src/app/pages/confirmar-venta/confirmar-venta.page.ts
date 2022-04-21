@@ -117,6 +117,18 @@ export class ConfirmarVentaPage implements OnInit {
       this.calcularVuelto();
     }
   }
+  
+  ionViewDidEnter() {
+    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
+      console.log('CAJA, ', data);
+      if (data && data.length) {
+        this.cajaChica = true;
+        this.datosCaja = data[0];
+      } else {
+        this.cajaChica = false;
+      }
+    });
+  }
 
   restarDias(dias){
     const fecha = new Date();
@@ -146,17 +158,6 @@ export class ConfirmarVentaPage implements OnInit {
     this.formPago.setControl('montoIngreso',
       new FormControl(this.importeTotal, [Validators.required, Validators.pattern(DECIMAL_REGEXP_PATTERN)])
     );
-  }
-  ionViewDidEnter() {
-    this.dataApi.validarCajaChicaVendedor('Aperturado', this.storage.datosAdmi.dni).then(data => {
-      console.log('CAJA, ', data);
-      if (data && data.length) {
-        this.cajaChica = true;
-        this.datosCaja = data[0];
-      } else {
-        this.cajaChica = false;
-      }
-    });
   }
 
   createFormPago(){
@@ -447,7 +448,7 @@ export class ConfirmarVentaPage implements OnInit {
 
   seleccionTipoPago(tipo: string) {
     this.tipoPago = tipo;
-    if (this.tipoPago === 'tarjeta') {
+    if (this.tipoPago === 'tarjeta' || this.tipoPago === 'yape') {
       this.ponerMontoExactoYCalularVuelto();
     }
   }
@@ -1002,6 +1003,7 @@ export class ConfirmarVentaPage implements OnInit {
     const aux: any = {
       dniCliente: this.venta.cliente.numDoc,
       nombreCliente: this.venta.cliente.nombre,
+      celularCliente: data.cliente.celular,
       fechaAtencion: new Date(),
       dniVendedor: this.storage.datosAdmi.dni,
       nombreVendedor: this.storage.datosAdmi.nombre,

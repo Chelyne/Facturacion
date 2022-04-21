@@ -651,6 +651,27 @@ export class ConsultaMedicaPage implements OnInit {
     this.cliente = null;
   }
 
+  async preImpresionTicketReserva() {
+    if (!this.fechaEntrega) {
+      this.servGlobal.presentToast('Complete la fecha de entrega', {color: 'danger'});
+      return;
+    }
+    if (this.cliente) {
+      if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
+        if (this.cajaChica) {
+          const dataConsulta = this.CrearItemDeVentas();
+          await this.imprimirTicketReserva(dataConsulta); // crear funcion
+        } else {
+          this.servGlobal.presentToast('Por favor aperture su caja chica para vender', {color: 'danger'});
+        }
+      } else {
+        this.servGlobal.presentToast('Por favor agregue productos a vender o verifique que no haya productos con precio S/. 0.00', {color: 'danger', duracion: 3000});
+      }
+    } else {
+      this.servGlobal.presentToast('Por favor seleccione un cliente', {color: 'danger'});
+    }
+  }
+
   async irPagar(){
     if (!this.fechaEntrega) {
       this.servGlobal.presentToast('Complete la fecha de entrega', {color: 'danger'});
@@ -736,6 +757,7 @@ export class ConsultaMedicaPage implements OnInit {
      const aux: HistorialClienteInterface = {
        dniCliente: data.cliente.numDoc,
        nombreCliente: data.cliente.nombre,
+       celularCliente: data.cliente.celular,
        fechaAtencion: new Date(),
        dniVendedor: this.storage.datosAdmi.dni,
        nombreVendedor: this.storage.datosAdmi.nombre,
@@ -743,7 +765,6 @@ export class ConsultaMedicaPage implements OnInit {
        montoNeto: data.montoNeto,
        productos: dataProductos,
        adelanto: this.aCuenta ? this.aCuenta : 0,
-
      };
      console.log('AUX', aux);
      return aux;
