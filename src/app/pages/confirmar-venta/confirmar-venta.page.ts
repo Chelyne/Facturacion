@@ -448,7 +448,7 @@ export class ConfirmarVentaPage implements OnInit {
 
   seleccionTipoPago(tipo: string) {
     this.tipoPago = tipo;
-    if (this.tipoPago === 'tarjeta') {
+    if (this.tipoPago === 'tarjeta' || this.tipoPago === 'yape') {
       this.ponerMontoExactoYCalularVuelto();
     }
   }
