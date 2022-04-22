@@ -1087,7 +1087,10 @@ export class DataBaseService {
   }
 
   async incrementarStockProducto(idProducto: string, sede: string, cantidad: number){
-
+    if (idProducto.length <= 6) {
+      console.log('El id es NUMERICO', idProducto);
+      return;
+    }
     const cantidadStock: any = await this.obtenerProductoPorId(idProducto, sede).then((producto: ProductoInterface) => {
         if (!producto.id){
           return 'PRODUCTO_NO_REGISTRADO';
@@ -1128,7 +1131,10 @@ export class DataBaseService {
   }
 
   async decrementarStockProducto(idProducto: string, sede: string, cantidad: number){
-
+    if (idProducto.length <= 6) {
+      console.log('El id es NUMERICO', idProducto);
+      return;
+    }
     const cantidadStock: any = await this.obtenerProductoPorId(idProducto, sede).then((producto: ProductoInterface) => {
       if (!producto.id){
         return 'PRODUCTO_NO_REGISTRADO';

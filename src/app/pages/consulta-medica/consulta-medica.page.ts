@@ -209,7 +209,7 @@ export class ConsultaMedicaPage implements OnInit {
   
   generarIdProducto() {
     console.log('random')
-    return (Math.random() * (30 - 20 + 1)).toString();
+    return (Math.floor((Math.random() * 999999) + 1)).toString();
   }
 
   async AgregarItemDeVenta(productoSelect: ProductoInterface){
