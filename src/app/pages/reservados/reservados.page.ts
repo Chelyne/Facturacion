@@ -229,6 +229,13 @@ export class ReservadosPage implements OnInit {
       this.servGlobal.presentToast('Aperture su caja para realizar el pago', {position: 'top'});
     }
   }
+  ComprobarCajaParaAnular(ev: any, item: any){
+    if (this.cajaChica) {
+      this.popoverAnularReserva(ev,item);
+    } else {
+      this.servGlobal.presentToast('Aperture su caja para anular la reserva', {position: 'top'});
+    }
+  }
 
   async popoverAnularReserva(ev: any, item: any){
     if (item.adelanto && item.adelanto > 0) {
