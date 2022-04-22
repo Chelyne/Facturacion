@@ -755,7 +755,7 @@ export class DataBaseService {
 
   obtenerVentasDiaTarjeta(sede: string, fecha: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-    .collection('ventasDia').ref.where('tipoPago', '==', 'tarjeta').get()
+    .collection('ventasDia').ref.where('tipoPago', '>', 'efectivo').get()
     .then((querySnapshot) => {
       const datos: any [] = [];
       querySnapshot.forEach((doc) => {

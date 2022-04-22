@@ -309,8 +309,8 @@ export class BoletasFacturasService {
       doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 200, 30, {align: 'center'} );
       doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 200, 37, {align: 'center'} );
       doc.text('Telefono: ' + GENERAL_CONFIG.sedes[sede].telefono, 200, 44, {align: 'center'} );
-      doc.text('Email: mueblesalvaandahuaylas@gmail.com' , 200, 51, {align: 'center'} );
-      doc.text('www.mueblesalva.com' , 200, 58, {align: 'center'} );
+      doc.text('Email:' + GENERAL_CONFIG.datosEmpresa.email  , 200, 51, {align: 'center'} );
+      doc.text(GENERAL_CONFIG.datosEmpresa.email , 200, 58, {align: 'center'} );
       const index = 100;
       doc.setFont('Arial Narrow');
       doc.setFontSize(11);
