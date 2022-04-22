@@ -216,7 +216,7 @@
             <ion-col size="2"></ion-col>
             <ion-col size="3">ESFERA</ion-col>
             <ion-col size="3">CILINDRO</ion-col>
-            <ion-col size="2">EJE</ion-col>
+            <ion-col size="2">{{(luna && luna.nombre) === 'LENTES DE CONTACTO ESTÉTICO PUPILA NEGRA'? 'CODIGO' : 'EJE'}}</ion-col>
             <ion-col size="2">DIP</ion-col>
           </ion-row>
           <ion-row class="rowO">
@@ -233,7 +233,7 @@
             </ion-col>
             <ion-col size="2">
               <ion-item color="light" lines="none">
-              <ion-input [disabled]="bloqueado" [(ngModel)]="ejeOD"  [value]="ejeOD" type="text" placeholder="0"></ion-input>
+              <ion-input [style]="(luna && luna.nombre) === 'LENTES DE CONTACTO ESTÉTICO PUPILA NEGRA'? 'background: red; color: white' : ''" [disabled]="bloqueado" [(ngModel)]="ejeOD"  [value]="ejeOD" type="text" placeholder="0"></ion-input>
              </ion-item>
             </ion-col>
             <ion-col size="2">
@@ -256,7 +256,7 @@
            </ion-col>
            <ion-col size="2">
              <ion-item color="light" lines="none">
-              <ion-input [disabled]="bloqueado" [(ngModel)]="ejeOI" [value]="ejeOI" type="text" placeholder="0"></ion-input>
+              <ion-input [style]="(luna && luna.nombre) === 'LENTES DE CONTACTO ESTÉTICO PUPILA NEGRA'? 'background: red; color: white' : ''" [disabled]="bloqueado" [(ngModel)]="ejeOI" [value]="ejeOI" type="text" placeholder="0"></ion-input>
              </ion-item>
            </ion-col>
            <ion-col size="2">
@@ -301,6 +301,14 @@
               <ion-item lines="none">
                 <ion-label color="primary" position="stacked">Saldo</ion-label>
                 <ion-input readonly type="number" placeholder="0.00" [value]="importeTotalPagar - aCuenta"></ion-input>
+              </ion-item>
+              <ion-item lines="none" *ngIf="seReserva">
+                <ion-label color="primary" position="stacked">Metodo de pago</ion-label>
+                <ion-select interface="popover" placeholder="Seleccione" [(ngModel)]="tipoPago" [interfaceOptions]="{cssClass: 'ionSelects'}">
+                  <ion-select-option value="efectivo">Efectivo</ion-select-option>
+                  <ion-select-option value="tarjeta">Tarjeta</ion-select-option>
+                  <ion-select-option value="yape">Yape</ion-select-option>
+                </ion-select>
               </ion-item>
             </ion-item>
             <div class="mensaje" *ngIf="mensajeSaldo">

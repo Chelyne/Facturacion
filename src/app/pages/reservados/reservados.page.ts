@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MenuController, ModalController, AlertController, LoadingController, IonSlides } from '@ionic/angular';
+import { MenuController, ModalController, AlertController, LoadingController, IonSlides, PopoverController } from '@ionic/angular';
 import { DataBaseService } from '../../services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalReservaFiadoPage } from '../../modals/modal-reserva-fiado/modal-reserva-fiado.page';
@@ -12,6 +12,7 @@ import jsPDF from 'jspdf';
 import { UserOptions } from 'jspdf-autotable';
 import { GENERAL_CONFIG } from 'src/config/generalConfig';
 import { formatDate } from '@angular/common';
+import { PoppoverEditarComponent } from 'src/app/components/poppover-editar/poppover-editar.component';
 // tslint:disable-next-line:class-name
 interface jsPDFWithPlugin extends jsPDF {
   autoTable: (options: UserOptions) => jsPDF;
@@ -53,7 +54,8 @@ export class ReservadosPage implements OnInit {
               private router: Router,
               private alertController: AlertController,
               private servGlobal: GlobalService,
-              private loadingController: LoadingController
+              private loadingController: LoadingController,
+              private popoverCtrl: PopoverController
     ) {
     this.menuCtrl.enable(true);
    }
@@ -228,7 +230,44 @@ export class ReservadosPage implements OnInit {
     }
   }
 
+  async popoverAnularReserva(ev: any, item: any){
+    if (item.adelanto && item.adelanto > 0) {
+      const popover = await this.popoverCtrl.create({
+        component: PoppoverEditarComponent,
+        event: ev,
+        translucent: true,
+        mode: 'ios',
+        componentProps: {
+          devolucion: true
+        }
+      });
+      await popover.present();
+  
+      const { data } = await popover.onWillDismiss();
+      console.log(data);
+      if (data) {
+        switch (data.action) {
+          case 'efectivo': console.log('a4'); 
+            item.tipoPago = 'efectivo';
+            this.confirmeAnular(item);
+            break;
+          case 'tarjeta': console.log('ticked');  
+            item.tipoPago = 'tarjeta';
+            this.confirmeAnular(item);
+            break;
+          case 'yape': console.log('ticked');
+            this.confirmeAnular(item);
+            item.tipoPago = 'yape';
+            break;
+        }
+      }
+    } else {
+      this.confirmeAnular(item);
+    }
+  }
+
   async confirmeAnular(item: any) {
+    console.log('Vamos a anular: ', item);
     const alert = await this.alertController.create({
       cssClass: 'my-custom-class',
       header: 'Confirme',
@@ -272,7 +311,8 @@ export class ReservadosPage implements OnInit {
       tipo: 'egreso',
       dniVendedor: this.storage.datosAdmi.dni,
       idCajaChica: this.datosCaja.id,
-      nombreVendedor: this.storage.datosAdmi.nombre
+      nombreVendedor: this.storage.datosAdmi.nombre,
+      tipoPago: item.tipoPago || 'efectivo'
     };
     console.log(item.fechaSinFormato, ingresoEgreso);
     item.fechaSinFormato =  formatearDateTime('DD-MM-YYYY');

@@ -1,4 +1,4 @@
-<ion-list *ngIf="!exportar && !importarProductosCompuestos && !formato">
+<ion-list *ngIf="!exportar && !importarProductosCompuestos && !formato && !devolucion">
   <ion-item (click)="popAction('Editar')">
     <ion-icon slot="start" name="create-outline" color="primary"></ion-icon>
     <ion-label>Editar</ion-label>
@@ -37,5 +37,23 @@
   <ion-item lines="none" (click)="popAction('DetalleProdCompuesto')">
     <!-- <ion-icon slot="start" name="archive-outline" color="primary"></ion-icon> -->
     <ion-label>2. Detalle Productos Compuestos</ion-label>
+  </ion-item>
+</ion-list>
+
+<ion-list *ngIf="devolucion">
+  <ion-list-header mode="md" color="primary">
+    <ion-label>Devolver Adelanto por</ion-label>
+  </ion-list-header>
+  <ion-item (click)="popAction('efectivo')" lines="none">
+    <ion-icon slot="start"name="cash-outline" color="success"></ion-icon>
+    <ion-label>Efectivo</ion-label>
+  </ion-item>
+  <ion-item lines="none" (click)="popAction('tarjeta')">
+    <ion-icon slot="start" name="card-outline" color="primary"></ion-icon>
+    <ion-label>Tarjeta</ion-label>
+  </ion-item>
+  <ion-item lines="none" (click)="popAction('yape')">
+    <ion-icon slot="start" name="logo-yahoo" color="tertiary"></ion-icon>
+    <ion-label>Yape</ion-label>
   </ion-item>
 </ion-list>

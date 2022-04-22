@@ -72,7 +72,7 @@
                 <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
                   <ion-label color="light">Anulado</ion-label>
                 </ion-button>
-                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="confirmeAnular(item)" color="medium" slot="end" expand="block">
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="popoverAnularReserva($event, item)" color="medium" slot="end" expand="block">
                   <ion-label color="light">Anular Reserva</ion-label>
                 </ion-button>
                 <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">

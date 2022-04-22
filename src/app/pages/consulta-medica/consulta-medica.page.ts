@@ -93,6 +93,7 @@ export class ConsultaMedicaPage implements OnInit {
   mensajeSaldo: string;
 
   listaRegalo = [];
+  tipoPago = 'efectivo';
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -205,8 +206,16 @@ export class ConsultaMedicaPage implements OnInit {
       // this.AgregarItemDeVenta(data.data);
     }
   }
+  
+  generarIdProducto() {
+    console.log('random')
+    return (Math.random() * (30 - 20 + 1)).toString();
+  }
 
   async AgregarItemDeVenta(productoSelect: ProductoInterface){
+    if (!productoSelect.id) {
+      productoSelect.id = this.generarIdProducto();
+    }
     try {
       let varianteSelected: VariantesInterface;
       let idProdItem: string = productoSelect.id;
@@ -217,7 +226,6 @@ export class ConsultaMedicaPage implements OnInit {
           varianteSelected = data.variante;
           console.log('%c⧭', 'color: #bfffc8', varianteSelected);
           idProdItem = `${productoSelect.id}-${varianteSelected.medida}`;
-
           console.log('%c%s', 'color: #731d6d', idProdItem);
         } else {
           return;
@@ -795,6 +803,7 @@ export class ConsultaMedicaPage implements OnInit {
       dniVendedor: this.dniVendedor,
       nombreVendedor: this.nombreVendedor,
       listaRegalo: this.listaRegalo || [],
+      tipoPago: this.tipoPago,
     };
     // opcion de comentarios proximamente
     // if (this.descripcion) {
@@ -813,6 +822,7 @@ export class ConsultaMedicaPage implements OnInit {
           dniVendedor: this.dniVendedor,
           nombreVendedor: this.nombreVendedor,
           idCajaChica: this.datosCaja.id,
+          tipoPago: this.tipoPago,
         };
         if (data.adelanto > 0) {
           this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {

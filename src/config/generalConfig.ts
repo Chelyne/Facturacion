@@ -853,6 +853,11 @@ export const GENERAL_CONFIG = {
                 precioCompra: 3.00,
                 precioVenta: 100
             },
+            {
+                nombre: 'LENTES DE CONTACTO ESTÉTICO PUPILA NEGRA',
+                precioCompra: 3.00,
+                precioVenta: 50
+            },
         ]
     },
 };

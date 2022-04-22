@@ -12,6 +12,7 @@ export class PoppoverEditarComponent implements OnInit {
   @Input() exportar;
   @Input() importarProductosCompuestos;
   @Input() formato;
+  @Input() devolucion;
 
   constructor(private popoverController: PopoverController) { }
 
