@@ -281,6 +281,7 @@ async  ReportePuntoVenta(datosCaja: CajaChicaInterface) {
     doc.text( (TotalGeneralDia + datosCaja.saldoInicial).toFixed(2) , 210, 185, {align: 'right'});
     doc.text( 'TARJETA - YAPE', 326, 124, {align: 'center'});
     doc.text( 'TOTAL TARJETA: ' , 267, 185, {align: 'left'});
+    this.totalEnCaja = TotalGeneralDia + datosCaja.saldoInicial;
     // tslint:disable-next-line:max-line-length
     doc.text( (data.totalTargeta + data.totalYape + data.DatosIngresosEgresos.ingresoTarjeta - data.DatosIngresosEgresos.egresoTarjeta).toFixed(2) , 400, 185, {align: 'right'});
 
@@ -299,7 +300,7 @@ async  ReportePuntoVenta(datosCaja: CajaChicaInterface) {
     });
 
     if (isNullOrUndefined(data.FormatoVentas)) {
-    doc.text( 'No se encontraron registros.', 35, 150);
+    doc.text( 'No se encontraron registros de Ventas.', 35, 330);
     } else {
       doc.autoTable({
         head: [['#', 'Tipo documento', 'Documento', 'Fecha emisión', 'Cliente' , 'N. Documento', 'Estado', 'M. Pago', 'Total']],
@@ -502,7 +503,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
         theme: 'grid',
       });
       if (isNullOrUndefined(data.FormatoVentas)) {
-        doc.text( 'No se encontraron registros.', 35, 260);
+        doc.text( 'No se encontraron registros de Ventas.', 35, 260);
       } else {
         doc.autoTable({
           head: [['#', 'Vendedor', 'Fecha y hora emisión' , 'Tipo documento', 'Documento', 'Método de pago', 'Estado', 'Moneda', 'Monto']],
