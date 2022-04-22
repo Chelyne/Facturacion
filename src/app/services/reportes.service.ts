@@ -40,16 +40,13 @@ export class ReportesService {
       doc.addImage(this.LogoEmpresa, 'JPEG', 370, 20, 30, 15);
       doc.setLineWidth(0.5);
       doc.line(120, 35, 290, 35);
-      doc.rect(30, 40, 395, 115); // empty square
+      doc.rect(30, 40, 395, 160); // empty square
       doc.setFontSize(12);
       doc.text( 'Empresa: ' + this.nombreEmpresa + ' - ' + this.sede.toUpperCase(), 40, 55);
       doc.text( 'RUC: ' + this.RUC, 40, 70);
       doc.setFontSize(12);
       doc.text( 'Fecha reporte: ' + dia, 300, 64);
       doc.text( 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 74);
-      doc.text( 'Ingresos: ' + data.DatosIngreso.ingresoMostrar.toFixed(2) , 40, 145); // data.DatosIngreso.ingresos
-      doc.text( 'Egresos: ' + data.DatosIngreso.egresoMostrar.toFixed(2) , 180, 145); // data.DatosIngreso.egresos
-      doc.text( 'Total Saldo Inicial: ' + data.DatosCajas.totalCajasChicas.toFixed(2) , 300, 130);
       doc.setFont('Arial');
       doc.text( 'Total Venta: ' + data.totalVentas.toFixed(2), 40, 115);
       doc.text( 'Total Anulados: ' + data.totalAnulados.toFixed(2), 180, 115);
@@ -60,21 +57,57 @@ export class ReportesService {
       doc.text( 'Total Facturas: ' + data.totalFacturas.toFixed(2), 40, 100);
       doc.text( 'Total Boletas: ' + data.totalBoletas.toFixed(2), 180, 100);
       doc.text( 'Total N. Venta: ' + data.totalNotas.toFixed(2), 300, 100);
-      doc.text( 'Total Efectivo: ' + data.totalEfectivo.toFixed(2) , 40, 130);
-      doc.text( 'Total Tarjeta: ' + data.totalTarjeta.toFixed(2) , 180, 130);
+      doc.line(30, 118, 425, 118);
+      // doc.setLineWidth(1);
+      doc.line(227.5, 118, 227.5, 200);
+      // EFECTIVO
+      doc.text( 'Total ventas: ' , 80, 140, {align: 'left'});
+      doc.text( 'Ingresos: '  , 80, 150, {align: 'left'}); // data.DatosIngreso.ingresos
+      doc.text( 'Egresos: '  , 80, 160, {align: 'left'}); // data.DatosIngreso.egresos
+      doc.line(170, 162, 210, 162);
+      doc.text( 'Total Saldo Inicial: ', 80, 180, {align: 'left'});
+      doc.line(170, 182, 210, 182);
+
+      doc.text( data.totalEfectivo.toFixed(2) , 210, 140, {align: 'right'});
+      doc.text( data.DatosIngreso.ingresoMostrar.toFixed(2) , 210, 150, {align: 'right'}); // data.DatosIngreso.ingresos
+      doc.text( data.DatosIngreso.egresoMostrar.toFixed(2) , 210, 160, {align: 'right'}); // data.DatosIngreso.egresos
+      doc.text( data.DatosCajas.totalCajasChicas.toFixed(2) , 210, 180, {align: 'right'});
+      // TARJETA YAPE
+      doc.text( 'Total Tarjeta: '  , 267, 140, {align: 'left'});
+      doc.text( 'Total Yape: '  , 267, 150, {align: 'left'});
+      doc.text( 'Ingresos: '  , 267, 160, {align: 'left'}); // data.DatosIngreso.ingresos
+      doc.text( 'Egresos: ' , 267, 170, {align: 'left'}); // data.DatosIngreso.egresos
+      doc.line(360, 182, 400, 182);
+
+      doc.text( data.totalTarjeta.toFixed(2) , 400, 140, {align: 'right'});
+      doc.text( data.totalYape.toFixed(2) , 400, 150, {align: 'right'});
+      doc.text( data.DatosIngreso.ingresoTarjeta.toFixed(2) , 400, 160, {align: 'right'}); // data.DatosIngreso.ingresos
+      doc.text( data.DatosIngreso.egresoTarjeta.toFixed(2) , 400, 170, {align: 'right'}); // data.DatosIngreso.egresos
+
       // tslint:disable-next-line:max-line-length
-      const TotalGeneralDia = data.totalVentas + data.DatosCajas.totalCajasChicas + data.DatosIngreso.ingresoMostrar - data.DatosIngreso.egresoMostrar - data.totalTarjeta;
+      const TotalGeneralDia = data.totalVentas + data.DatosCajas.totalCajasChicas + data.DatosIngreso.ingresoMostrar - data.DatosIngreso.egresoMostrar - data.totalTarjeta - data.totalYape;
 
       // tslint:disable-next-line:max-line-length
       // const TotalGeneralDia = data.totalVentas + data.DatosCajas.totalCajasChicas + data.DatosIngreso.ingresos - data.DatosIngreso.egresos - data.totalTarjeta;
       doc.setFont('Arial', 'bold');
-      doc.text( 'TOTAL GENERAL: ' + (TotalGeneralDia).toFixed(2) , 300, 145);
-      const index = 165;
+
+      doc.text( 'EFECTIVO', 128.5, 130, {align: 'center'});
+      doc.text( 'Total Efectivo: ' , 80, 170, {align: 'left'});
+      doc.text( (data.totalEfectivo + data.DatosIngreso.ingresoMostrar - data.DatosIngreso.egresoMostrar).toFixed(2) , 210, 170, {align: 'right'});
+      doc.text( 'TOTAL GENERAL: ' , 80, 190, {align: 'left'});
+      doc.text( (TotalGeneralDia).toFixed(2) , 210, 190, {align: 'right'});
+
+      doc.text( 'TARJETA - YAPE', 326, 130, {align: 'center'});
+      doc.text( 'TOTAL TARJETA: ' , 267, 190, {align: 'left'});
+      // tslint:disable-next-line:max-line-length
+      doc.text( (data.totalTarjeta + data.totalYape + data.DatosIngreso.ingresoTarjeta - data.DatosIngreso.egresoTarjeta).toFixed(2) , 400, 190, {align: 'right'});
+
+      const index = 220;
       // tslint:disable-next-line:max-line-length
       // if (! data.DatosCajas.datosFormatoCajaChica.length && !data.DatosIngreso.formateadoIngresosGeneral.length && !data.formatoVentasGeneral.length) {
       // tslint:disable-next-line:max-line-length
       if (! data.DatosCajas.datosFormatoCajaChica.length && !data.DatosIngreso.formatoIngresosMostrar.length && !data.formatoVentasGeneral.length) {
-        doc.text( 'No se encontraron registros.', 40, 165);
+        doc.text( 'No se encontraron registros.', 40, 220);
       }
       if ( data.DatosCajas.datosFormatoCajaChica.length){
         doc.autoTable({
@@ -92,7 +125,7 @@ export class ReportesService {
           console.log('no existe');
         }
         doc.autoTable({
-          head: [['#', 'Vendedor', 'Dni', 'Tipo', 'Detalles', 'Monto']],
+          head: [['#', 'Vendedor', 'Dni', 'Tipo', ' Met. Pago', 'Detalles', 'Monto']],
           body: data.DatosIngreso.formatoIngresosMostrar,
           startY: comprobar === true ? index : false,
           theme: 'grid',
@@ -137,6 +170,7 @@ export class ReportesService {
   let totalNotas1 = 0;
   let totalEfectivo1 = 0;
   let totalETarjeta1 = 0;
+  let totalYape1 = 0;
   let totalPorCobrar1 = 0;
   // ............Fin DATOS generales
 
@@ -164,6 +198,7 @@ export class ReportesService {
         totalNotas : totalNotas1,
         totalEfectivo : totalEfectivo1,
         totalTarjeta : totalETarjeta1,
+        totalYape : totalYape1,
         formatoVentasGeneral : [],
         totalPorCobrar: totalPorCobrar1,
         // ..........................
@@ -259,6 +294,13 @@ export class ReportesService {
               totalETarjeta1 += datos.totalPagarVenta;
             }
           }
+          if (datos.tipoPago === 'yape' && !datos.porCobrar && !datos.canjeComprobante) {
+            if (datos.totalSinAdelanto || datos.totalSinAdelanto === 0){
+              totalYape1 += datos.totalSinAdelanto;
+            }else{
+              totalYape1 += datos.totalPagarVenta;
+            }
+          }
         }
         if (datos.tipoComprobante === 'boleta'){
           numBoletas1++;
@@ -331,6 +373,7 @@ export class ReportesService {
           totalNotas : totalNotas1,
           totalEfectivo : totalEfectivo1,
           totalTarjeta : totalETarjeta1,
+          totalYape : totalYape1,
           formatoVentasGeneral: datosReporteVentaGeneral,
           totalPorCobrar: totalPorCobrar1,
 
@@ -359,7 +402,7 @@ export class ReportesService {
       console.log('lista de ventas', data);
       let index = 0;
 
-      const doc = new jsPDF( 'p', 'mm', [45, 31 + (data.formatoVentasTiked.length * 2) + 42]);
+      const doc = new jsPDF( 'p', 'mm', [45, 31 + (data.formatoVentasTiked.length * 2) + 54]);
       doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
       doc.setFontSize(6);
       doc.setFont('helvetica');
@@ -414,26 +457,41 @@ export class ReportesService {
       doc.text('N.Ventas Anuladas', 2, index + 18 , {align: 'left'});
       doc.text( '' + data.numNotas, 22.5 , index + 18, {align: 'center'});
       doc.text( '' + data.notasAnuladas.toFixed(2), 43 , index + 18, {align: 'right'});
-      doc.text( '____________________________________', 22.5, index + 19, {align: 'center'});
-      doc.text('Total Efectivo', 2, index + 22 , {align: 'left'});
-      doc.text( '' + data.totalEfectivo.toFixed(2), 43 , index + 22, {align: 'right'});
-      doc.text('Total Tarjeta', 2, index + 24 , {align: 'left'});
-      doc.text( '' + data.totalTarjeta.toFixed(2), 43 , index + 24, {align: 'right'});
+      doc.text( '____________________________________', 22.5, index + 21, {align: 'center'});
       doc.text('Total Ventas', 2, index + 26 , {align: 'left'});
-      doc.text( '' + data.totalVentas.toFixed(2), 43 , index + 26, {align: 'right'});
+      doc.text( '' + data.totalEfectivo.toFixed(2), 43 , index + 26, {align: 'right'});
       doc.text('Ingresos', 2, index + 28 , {align: 'left'});
       doc.text( '' + data.DatosIngreso.ingresoMostrar.toFixed(2), 43 , index + 28, {align: 'right'});
       doc.text('Egresos', 2, index + 30 , {align: 'left'});
       doc.text( '' + data.DatosIngreso.egresoMostrar.toFixed(2), 43 , index + 30, {align: 'right'});
       doc.text('Apertura Cajas', 2, index + 32 , {align: 'left'});
       doc.text( '' + data.DatosCajas.totalCajasChicas.toFixed(2), 43 , index + 32, {align: 'right'});
-      doc.text( '____________________________________', 22.5, index + 33, {align: 'center'});
-      doc.setFontSize(6.5);
+      doc.text( '____________________________________', 22.5, index + 35, {align: 'center'});
+      doc.text('Ventas Tarjeta', 2, index + 40 , {align: 'left'});
+      doc.text( '' + data.totalTarjeta.toFixed(2), 43 , index + 40, {align: 'right'});
+      doc.text('Ventas Yape', 2, index + 42 , {align: 'left'});
+      doc.text( '' + data.totalYape.toFixed(2), 43 , index + 42, {align: 'right'});
+      doc.text('Ingresos', 2, index + 44 , {align: 'left'});
+      doc.text( '' + data.DatosIngreso.ingresoTarjeta.toFixed(2), 43 , index + 44, {align: 'right'});
+      doc.text('Egresos', 2, index + 46 , {align: 'left'});
+      doc.text( '' + data.DatosIngreso.egresoTarjeta.toFixed(2), 43 , index + 46, {align: 'right'});
+      doc.text( '____________________________________', 22.5, index + 49, {align: 'center'});
       doc.setFont('helvetica', 'bold');
-      // tslint:disable-next-line:max-line-length
-      doc.text('TOTAL CAJA: ' + ( data.DatosCajas.totalCajasChicas + data.totalVentas + data.DatosIngreso.ingresoMostrar - data.DatosIngreso.egresoMostrar).toFixed(2), 2, index + 37 , {align: 'left'});
+      // totalventas
+      doc.text('TOTAL VENTAS', 2, index + 20 , {align: 'left'});
+      doc.text( '' + data.totalVentas.toFixed(2), 43 , index + 20, {align: 'right'});
 
-      index = index + 38;
+      doc.text( 'EFECTIVO', 22.5, index + 24, {align: 'center'});
+      doc.text( 'TARJETA - YAPE', 22.5, index + 38, {align: 'center'});
+      doc.setFontSize(6.5);
+      // tslint:disable-next-line:max-line-length
+      doc.text('Total Efectivo: ' + ( data.DatosCajas.totalCajasChicas + data.totalVentas + data.DatosIngreso.ingresoMostrar - data.DatosIngreso.egresoMostrar - data.totalTarjeta - data.totalYape).toFixed(2), 2, index + 34 , {align: 'left'});
+      // tslint:disable-next-line:max-line-length
+      doc.text('Total Tarjeta: ' + ( data.totalTarjeta + data.totalYape + data.DatosIngreso.ingresoTarjeta - data.DatosIngreso.egresoTarjeta).toFixed(2), 2, index + 48 , {align: 'left'});
+
+
+      // total +1
+      index = index + 50;
 
       }
       else{
@@ -468,14 +526,16 @@ export class ReportesService {
       doc.text( 'Fecha reporte: ' + dia, 300, 70);
       doc.text( 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 80);
       doc.setFont('bold', 'bold');
-      doc.text( 'Ingresos: ' + data.ingresoMostrar.toFixed(2)  , 40, 85); // data.ingresos
-      doc.text( 'Egresos: ' + data.egresoMostrar.toFixed(2) , 180, 85); // data.egresos
+      doc.text( 'Ingresos Efectivo: ' + data.ingresoMostrar.toFixed(2)  , 40, 85); // data.ingresos
+      doc.text( 'Egresos Efectivo: ' + data.egresoMostrar.toFixed(2) , 40, 95); // data.egresos
+      doc.text( 'Ingresos Tarjeta: ' + data.ingresoTarjeta.toFixed(2)  , 180, 85); // data.ingresos
+      doc.text( 'Egresos Tarjeta: ' + data.egresoTarjeta.toFixed(2) , 180, 95); // data.egresos
       // doc.text( dia, 355, 55);
       if (isNullOrUndefined(data.formatoIngresosMostrar) || !data.formatoIngresosMostrar.length) {
         doc.text( 'No se encontraron registros.', 40, 115);
         } else {
           doc.autoTable({
-            head: [['#', 'Dni', 'Nombre', 'Tipo', 'Detalles', 'Monto']],
+            head: [['#', 'Dni', 'Nombre', 'Tipo', 'Met. Pago ' , 'Detalles', 'Monto']],
             body: data.formatoIngresosMostrar,
             startY: 115 ,
             theme: 'grid',
@@ -488,6 +548,8 @@ export class ReportesService {
   async consultaIngresoEgreso(dia) {
     let Ingresos = 0;
     let Egresos = 0;
+    let ingresosTarjetaYapeMostrar = 0;
+    let egresosTarjetaYapeMostrar = 0;
     let ingresoMostrar1 = 0;
     let egresoMostrar1 = 0;
     let datosFormatoIngresoEgreso = [];
@@ -500,6 +562,8 @@ export class ReportesService {
           egresos: 0,
           ingresoMostrar: 0,
           egresoMostrar: 0,
+          ingresoTarjeta: 0,
+          egresoTarjeta: 0,
           formateadoIngresosGeneral: [],
           formatoIngresosMostrar: []
         };
@@ -514,13 +578,24 @@ export class ReportesService {
             Ingresos += parseFloat(datos.monto);
             // console.log(parseFloat(datos.monto));
             if (!datos.noMostrar){
-              ingresoMostrar1 += parseFloat(datos.monto);
+              if (datos.tipoPago && (datos.tipoPago === 'tarjeta' || datos.tipoPago === 'yape')) {
+                ingresosTarjetaYapeMostrar += parseFloat(datos.monto);
+                console.log('entro.......................', ingresosTarjetaYapeMostrar);
+              }else{
+                ingresoMostrar1 += parseFloat(datos.monto);
+              }
             }
           }
           if (datos.tipo === 'egreso'){
             Egresos += parseFloat(datos.monto);
             if (!datos.noMostrar){
-              egresoMostrar1 += parseFloat(datos.monto);
+              if (datos.tipoPago && (datos.tipoPago === 'tarjeta' || datos.tipoPago === 'yape')) {
+                egresosTarjetaYapeMostrar += parseFloat(datos.monto);
+                console.log('entro.......................', egresosTarjetaYapeMostrar);
+              } else{
+                egresoMostrar1 += parseFloat(datos.monto);
+
+              }
             }
           }
           contador++;
@@ -531,6 +606,7 @@ export class ReportesService {
               datos.nombreVendedor ? datos.nombreVendedor.toUpperCase() : null,
               datos.dniVendedor ? datos.dniVendedor.toUpperCase() : null,
               datos.tipo ? datos.tipo.toUpperCase() : null,
+              datos.tipoPago ? datos.tipoPago.toUpperCase() : '*efectivo',
               datos.detalles ? datos.detalles.toUpperCase() : null,
               datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
             ];
@@ -543,6 +619,7 @@ export class ReportesService {
             datos.nombreVendedor ? this.convertirMayuscula(datos.nombreVendedor) : null,
             datos.dniVendedor ? this.convertirMayuscula(datos.dniVendedor) : null,
             datos.tipo ? this.convertirMayuscula(datos.tipo) : null,
+            datos.tipoPago ? datos.tipoPago.toUpperCase() : '',
             datos.detalles ? this.convertirMayuscula(datos.detalles) : null,
             datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
           ];
@@ -554,6 +631,8 @@ export class ReportesService {
           egresos: Egresos,
           ingresoMostrar: ingresoMostrar1,
           egresoMostrar: egresoMostrar1,
+          ingresoTarjeta: ingresosTarjetaYapeMostrar,
+          egresoTarjeta: egresosTarjetaYapeMostrar,
           formateadoIngresosGeneral: datosFormatoIngresoEgreso,
           formatoIngresosMostrar: datosFormatoMostrar
         };
@@ -584,13 +663,15 @@ export class ReportesService {
       doc.text( 'Fecha reporte: ' + dia, 300, 70);
       doc.text( 'Hora: ' + formatDate(new Date(), 'HH:mm aa', 'en'), 300, 80);
       doc.setFont('bold', 'bold');
-      doc.text( 'Ingresos: ' + data.ingresoMostrar.toFixed(2)  , 40, 85);
-      doc.text( 'Egresos: ' +  data.egresoMostrar.toFixed(2) , 180, 85);
+      doc.text( 'Ingreso Efectivo: ' + data.ingresoMostrar.toFixed(2)  , 40, 85);
+      doc.text( 'Egreso Efectivo:  ' +  data.egresoMostrar.toFixed(2) , 40, 93);
+      doc.text( 'Ingreso Tarjeta: ' + data.ingresoTarjeta.toFixed(2)  , 180, 85);
+      doc.text( 'Egreso Tarjeta: ' +  data.egresoTarjeta.toFixed(2) , 180, 93);
       if (isNullOrUndefined(data.formatoMostrarIngresosEgresos) || !data.formatoMostrarIngresosEgresos.length) {
         doc.text( 'No se encontraron registros.', 40, 115);
         } else {
           doc.autoTable({
-            head: [['#', 'Dni', 'Nombre', 'Tipo', 'Detalles', 'Monto']],
+            head: [['#', 'Dni', 'Nombre', 'Tipo', 'Metodo Pago', 'Detalles', 'Monto']],
             body: data.formatoMostrarIngresosEgresos,
             startY: 115 ,
             theme: 'grid',
@@ -605,6 +686,8 @@ export class ReportesService {
     let egresoMostrar1 = 0;
     let IngresosVend = 0;
     let EgresosVend = 0;
+    let ingresosTarjetaYapeMostrar = 0;
+    let egresosTarjetaYapeMostrar = 0;
     // tslint:disable-next-line:prefer-const
     let datosFormatoIngresoEgresoVend = [];
     let datosFormatoMostrar = [];
@@ -616,6 +699,8 @@ export class ReportesService {
           egresos: 0,
           ingresoMostrar: 0,
           egresoMostrar: 0,
+          ingresoTarjeta: 0,
+          egresoTarjeta: 0,
           formateadoIngresosCaja: null,
           formatoMostrarIngresosEgresos: null
         };
@@ -629,22 +714,36 @@ export class ReportesService {
           if (datos.tipo === 'ingreso'){
             IngresosVend += parseFloat(datos.monto);
             if (!datos.noMostrar){
-              ingresoMostrar1 += parseFloat(datos.monto);
+              if (datos.tipoPago && (datos.tipoPago === 'tarjeta' || datos.tipoPago === 'yape')) {
+                ingresosTarjetaYapeMostrar += parseFloat(datos.monto);
+                console.log('entro.......................', ingresosTarjetaYapeMostrar);
+              }else{
+                console.log('EFECTIVOO');
+                ingresoMostrar1 += parseFloat(datos.monto);
+              }
             }
           }
           if (datos.tipo === 'egreso'){
             EgresosVend += parseFloat(datos.monto);
             if (!datos.noMostrar){
-              egresoMostrar1 += parseFloat(datos.monto);
+              if (datos.tipoPago && (datos.tipoPago === 'tarjeta' || datos.tipoPago === 'yape')) {
+                egresosTarjetaYapeMostrar += parseFloat(datos.monto);
+                console.log('entro.......................', egresosTarjetaYapeMostrar);
+              } else{
+                console.log('EFECTIVOO');
+                egresoMostrar1 += parseFloat(datos.monto);
+
+              }
             }
           }
           if (!datos.noMostrar){
             let formato1: any;
             formato1 = [
               contador,
-              datos.nombreVendedor ? this.convertirMayuscula(datos.nombreVendedor) : null,
+              datos.nombreVendedor ? this.convertirMayuscula(datos.nombreVendedor)  : null,
               datos.dniVendedor ? this.convertirMayuscula(datos.dniVendedor ) : null,
               datos.tipo ?  this.convertirMayuscula(datos.tipo) : null,
+              datos.tipoPago ? datos.tipoPago : '*efectivo',
               datos.detalles ?  this.convertirMayuscula(datos.detalles) : null,
               datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
             ];
@@ -657,6 +756,7 @@ export class ReportesService {
             datos.nombreVendedor ?  this.convertirMayuscula(datos.nombreVendedor) : null,
             datos.dniVendedor ?  this.convertirMayuscula(datos.dniVendedor) : null,
             datos.tipo ?  this.convertirMayuscula(datos.tipo) : null,
+            datos.tipoPago ? datos.tipoPago : '',
             datos.detalles ?  this.convertirMayuscula(datos.detalles) : null,
             datos.monto ? parseFloat(datos.monto).toFixed(2) : '0.00',
           ];
@@ -667,6 +767,8 @@ export class ReportesService {
           egresos:  EgresosVend,
           ingresoMostrar: ingresoMostrar1,
           egresoMostrar: egresoMostrar1,
+          ingresoTarjeta: ingresosTarjetaYapeMostrar,
+          egresoTarjeta: egresosTarjetaYapeMostrar,
           formateadoIngresosCaja: datosFormatoIngresoEgresoVend,
           formatoMostrarIngresosEgresos: datosFormatoMostrar
         };
