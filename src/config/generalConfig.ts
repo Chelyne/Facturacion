@@ -56,6 +56,11 @@ export const GENERAL_CONFIG = {
     lunas: {
         monofocal: [
             {
+                nombre: 'Eyezen policarbonato Blu Protec antiReflex de va Blu TD',
+                precioCompra: 2.50,
+                precioVenta: 25.00
+            },
+            {
                 nombre: 'Resina Duraquarz',
                 precioCompra: 2.50,
                 precioVenta: 25.00
