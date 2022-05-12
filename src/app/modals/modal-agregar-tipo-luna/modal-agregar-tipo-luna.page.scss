@@ -17,3 +17,9 @@
     // padding: 5px;
     text-align: center;
 }
+
+ion-input {
+    border: solid 2px var(--ion-color-primary);
+    border-radius: 10px;
+    --padding-start: 12px;
+}

@@ -5,7 +5,7 @@
         <ion-icon color="primary" slot="icon-only" name="close-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title>Agregar Tipo Luna</ion-title>
+    <ion-title>Agregar Tipo de Luna</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -14,6 +14,9 @@
   <ion-card-content>
     <ion-row>
       <ion-col size="4">
+        <ion-item-divider color="light">
+          <ion-label>Tipo de luna</ion-label>
+        </ion-item-divider>
         <div class="botonesTipo">
           <ion-button [disabled]="bloqueado" *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
             <ion-label>Monofocal</ion-label>
@@ -39,7 +42,7 @@
         <ion-row>
           <ion-col size="12">
             <ion-item lines="none">
-              <ion-label>Nombre Luna</ion-label>
+              <ion-label position="stacked" color="primary">Nombre de luna</ion-label>
               <ion-input formControlName="nombre" placeholder="Ingrese Nombre de Luna"></ion-input>
             </ion-item>
             <div class="alertDanger" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
@@ -56,7 +59,7 @@
            </ion-col>
           <ion-col size="6">
             <ion-item lines="none">
-              <ion-label>Precio Compra</ion-label>
+              <ion-label position="stacked" color="primary">Precio de Compra</ion-label>
               <ion-input type="number" formControlName="precioCompra" ></ion-input>
             </ion-item>
             <div class="alertDanger" *ngIf="precioCompra.invalid && (precioCompra.dirty || precioCompra.touched)">
@@ -70,7 +73,7 @@
            </ion-col>
           <ion-col size="6">
             <ion-item lines="none">
-              <ion-label>Precio Venta</ion-label>
+              <ion-label position="stacked" color="primary">Precio de Venta</ion-label>
               <ion-input type="number" formControlName="precioVenta" ></ion-input>
             </ion-item>
             <div class="alertDanger" *ngIf="precioVenta.invalid && (precioVenta.dirty || precioVenta.touched)">
@@ -94,7 +97,5 @@
       {{mensaje}}
     </div>
   </div>
-  <ion-button (click)="GuardarLente()" expand="block" color="primary">
-    Guardar
-  </ion-button>
+  <ion-button (click)="GuardarLente()" expand="block" color="success">Guardar</ion-button>
 </ion-footer>
