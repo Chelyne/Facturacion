@@ -21,6 +21,7 @@ import { BoletasFacturasService } from '../../services/boletas-facturas.service'
 import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-historial/modal-ver-detalle-historial.page';
 import { HistorialClienteInterface, ProductosHistorialCliente } from '../../models/historialCliente';
 import { GENERAL_CONFIG } from 'src/config/generalConfig';
+import { ModalAgregarTipoLunaPage } from 'src/app/modals/modal-agregar-tipo-luna/modal-agregar-tipo-luna.page';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -67,7 +68,7 @@ export class ConsultaMedicaPage implements OnInit {
   // Datos medida de vista
   luna;
   lunaCargada = false;
-  listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+  listaLuna ;
   // dataLunaSelect: any;
 
   esferaOD = '0.00';
@@ -116,6 +117,7 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   ngOnInit() {
+    this.ObtenerListaLunaTipo('monofocal');
   }
 
   ionViewWillEnter() {
@@ -167,10 +169,32 @@ export class ConsultaMedicaPage implements OnInit {
     this.cambiarLunaCargada();
     this.tipo = newTipo;
     this.luna = null;
-    this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+    // // this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+    this.ObtenerListaLunaTipo(newTipo);
     console.log(this.listaLuna);
   }
+  ObtenerListaLunaTipo(newTipo: string){
+    console.log('consultando...');
+    this.dataApi.obtenerListaTipoLuna(this.sede, newTipo).then(res => {
+      this.listaLuna = res;
+    }).catch(err => console.log(err));
+  }
 
+  async presentModalAgregarTipoLunas() {
+    const modal = await this.modalController.create({
+      component: ModalAgregarTipoLunaPage,
+      cssClass: 'modal-fullscreen',
+      mode: 'ios'
+    });
+    await modal.present();
+
+    // const { data } = await modal.onWillDismiss();
+    // if (data && data.data) {
+    //   console.log('DATA: ', data);
+    //   this.nombreMontura = data.data.nombre;
+    //   this.AgregarItemDeVenta(data.data);
+    // }
+  }
   async presentModalProductos() {
     const modal = await this.modalController.create({
       component: ModalProductosPage,
@@ -626,7 +650,8 @@ export class ConsultaMedicaPage implements OnInit {
     this.fechaEntrega = null;
     this.tipo = 'monofocal';
     this.listaRegalo = [];
-    this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+    // this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+    this.ObtenerListaLunaTipo(this.tipo);
 
     this.lunaCargada = false;
   }
@@ -884,14 +909,14 @@ export class ConsultaMedicaPage implements OnInit {
 
     const {data} = await modal.onWillDismiss();
     if (data && data.data) {
-      
+
       await this.desbloquearReset();
       console.log(data);
       const datos = data.data;
       // actualizamos la lista de las lunas al que se va a cargar
-      this.listaLuna = GENERAL_CONFIG.lunas[datos.dataConsulta.tipo];
+      // this.listaLuna = GENERAL_CONFIG.lunas[datos.dataConsulta.tipo];
+      this.ObtenerListaLunaTipo(datos.dataConsulta.tipo);
       console.log(this.listaLuna);
-      
       this.tipo = datos.dataConsulta.tipo;
       this.luna = datos.dataConsulta.luna;
       this.lunaCargada = true;

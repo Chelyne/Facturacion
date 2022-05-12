@@ -89,6 +89,17 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  guardarProductoTipoLuna(sede: string, newLuna: any ) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('tipoLunas').add(newLuna).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
 
   // PUNTO DE VENTA CONFIRMAR VENTA Y GUARDAR
 
@@ -243,6 +254,20 @@ export class DataBaseService {
       }
     }).catch(err => {
       throw String('fail');
+    });
+  }
+  obtenerListaTipoLuna(sede: string, tipo: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('tipoLunas').ref.where('tipoLuna', '==', tipo).orderBy('nombre', 'asc').get()
+    .then((querySnapshot) => {
+      const datos: any[] = [];
+      querySnapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener las lunas', err);
+      throw String ('fail');
     });
   }
 

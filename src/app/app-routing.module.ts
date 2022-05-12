@@ -210,6 +210,10 @@ const routes: Routes = [
     path: 'agregar-historial',
     loadChildren: () => import('./modals/agregar-historial/agregar-historial.module').then( m => m.AgregarHistorialPageModule)
   },
+  {
+    path: 'modal-agregar-tipo-luna',
+    loadChildren: () => import('./modals/modal-agregar-tipo-luna/modal-agregar-tipo-luna.module').then( m => m.ModalAgregarTipoLunaPageModule)
+  },
 
 ];
 

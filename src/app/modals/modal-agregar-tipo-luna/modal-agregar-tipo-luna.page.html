@@ -1,0 +1,100 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">
+        <ion-icon color="primary" slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Agregar Tipo Luna</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="lunaForm">
+  <ion-card-content>
+    <ion-row>
+      <ion-col size="4">
+        <div class="botonesTipo">
+          <ion-button [disabled]="bloqueado" *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
+            <ion-label>Monofocal</ion-label>
+          </ion-button>
+          <ion-button *ngIf="tipo=='monofocal'" expand="block" shape="round">
+            <ion-label>Monofocal</ion-label>
+          </ion-button>
+          <ion-button [disabled]="bloqueado" *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
+            <ion-label>Bifocal</ion-label>
+          </ion-button>
+          <ion-button *ngIf="tipo=='bifocal'" expand="block" shape="round">
+            <ion-label>Bifocal</ion-label>
+          </ion-button>
+          <ion-button [disabled]="bloqueado" *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
+            <ion-label>Multifocal</ion-label>
+          </ion-button>
+          <ion-button *ngIf="tipo=='multifocal'" expand="block" shape="round">
+            <ion-label>Multifocal</ion-label>
+          </ion-button>
+        </div>
+      </ion-col>
+      <ion-col size="8">
+        <ion-row>
+          <ion-col size="12">
+            <ion-item lines="none">
+              <ion-label>Nombre Luna</ion-label>
+              <ion-input formControlName="nombre" placeholder="Ingrese Nombre de Luna"></ion-input>
+            </ion-item>
+            <div class="alertDanger" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
+              <div class="mensajeError" *ngIf="nombre.errors.required">
+                Complete el nombre
+              </div>
+              <div class="mensajeError" *ngIf="nombre.errors.minlength">
+                El nombre debe tener al menos 3 caracteres.
+              </div>
+              <div class="mensajeError" *ngIf="nombre.errors.maxlength">
+                El nombre debe tener máximo 220 caracteres.
+              </div>
+            </div>
+           </ion-col>
+          <ion-col size="6">
+            <ion-item lines="none">
+              <ion-label>Precio Compra</ion-label>
+              <ion-input type="number" formControlName="precioCompra" ></ion-input>
+            </ion-item>
+            <div class="alertDanger" *ngIf="precioCompra.invalid && (precioCompra.dirty || precioCompra.touched)">
+              <div class="mensajeError" *ngIf="precioCompra.errors.required">
+                *Debe ingresar el precio de compra
+              </div>
+              <div class="mensajeError" *ngIf="precioCompra.errors.min">
+                *El el precio de compra debe ser numero positivo
+              </div>
+            </div>
+           </ion-col>
+          <ion-col size="6">
+            <ion-item lines="none">
+              <ion-label>Precio Venta</ion-label>
+              <ion-input type="number" formControlName="precioVenta" ></ion-input>
+            </ion-item>
+            <div class="alertDanger" *ngIf="precioVenta.invalid && (precioVenta.dirty || precioVenta.touched)">
+              <div class="mensajeError" *ngIf="precioVenta.errors.required">
+                *Debe ingresar el precio de venta
+              </div>
+              <div class="mensajeError" *ngIf="precioVenta.errors.min">
+                *El precio de venta debe ser numero positivo
+              </div>
+            </div>
+           </ion-col>
+        </ion-row>
+      </ion-col>
+    </ion-row>
+  </ion-card-content>
+  </form>
+</ion-content>
+<ion-footer>
+  <div class="alertDanger" *ngIf="mensaje">
+    <div class="mensajeError">
+      {{mensaje}}
+    </div>
+  </div>
+  <ion-button (click)="GuardarLente()" expand="block" color="primary">
+    Guardar
+  </ion-button>
+</ion-footer>
