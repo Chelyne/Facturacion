@@ -68,11 +68,11 @@
                       </ion-item>
                       <ion-item class="datos" lines="none">
                         <ion-label color="primary" position="start">Luna: </ion-label>
-                        <ion-input readonly>{{dataHistorial.dataConsulta.luna.nombre | titlecase}}</ion-input>
+                        <ion-input *ngIf="dataHistorial.dataConsulta.luna" readonly>{{dataHistorial.dataConsulta.luna.nombre | titlecase}}</ion-input>
                       </ion-item>
                       <ion-item class="montura" lines="none">
                         <ion-label color="primary" position="start">Montura: </ion-label>
-                        <ion-input readonly>{{dataHistorial.dataConsulta.montura | titlecase}}</ion-input>
+                        <ion-input  *ngIf="dataHistorial.dataConsulta.montura" readonly>{{dataHistorial.dataConsulta.montura | titlecase}}</ion-input>
                        </ion-item>
                     </ion-card-content>
                   </ion-col>
@@ -128,6 +128,21 @@
                   <ion-label>{{dataHistorial.dataConsulta.medida.add}}</ion-label>
                   </ion-item>
                 </ion-col>
+              </ion-row>
+            </ion-card>
+            <ion-item-divider mode="ios" color="primary" *ngIf="dataHistorial.productos &&  dataHistorial.productos.length">
+              <ion-label>Detalles</ion-label>
+            </ion-item-divider>
+            <ion-card mode="ios" class="cardMedida" *ngIf="dataHistorial.productos && dataHistorial.productos.length ">
+              <ion-row class="rowTitulos ion-justify-content-center ion-align-items-center">
+                <ion-col size="1">Cant.</ion-col>
+                <ion-col size="9">NOMBRE</ion-col>
+                <ion-col size="2">TOTAL</ion-col>
+              </ion-row>
+              <ion-row class="ion-justify-content-right ion-align-items-right"  *ngFor="let item of dataHistorial.productos">
+                <ion-col size="1">{{item.cantidad}}</ion-col>
+                <ion-col size="9">{{item.nombreProducto}}</ion-col>
+                <ion-col size="2">{{item.totalxprod.toFixed(2)}}</ion-col>
               </ion-row>
             </ion-card>
           </div>
