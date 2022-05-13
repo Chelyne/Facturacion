@@ -18,19 +18,19 @@
           <ion-label>Tipo de luna</ion-label>
         </ion-item-divider>
         <div class="botonesTipo">
-          <ion-button [disabled]="bloqueado" *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
+          <ion-button  *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
             <ion-label>Monofocal</ion-label>
           </ion-button>
           <ion-button *ngIf="tipo=='monofocal'" expand="block" shape="round">
             <ion-label>Monofocal</ion-label>
           </ion-button>
-          <ion-button [disabled]="bloqueado" *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
+          <ion-button  *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
             <ion-label>Bifocal</ion-label>
           </ion-button>
           <ion-button *ngIf="tipo=='bifocal'" expand="block" shape="round">
             <ion-label>Bifocal</ion-label>
           </ion-button>
-          <ion-button [disabled]="bloqueado" *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
+          <ion-button  *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
             <ion-label>Multifocal</ion-label>
           </ion-button>
           <ion-button *ngIf="tipo=='multifocal'" expand="block" shape="round">
