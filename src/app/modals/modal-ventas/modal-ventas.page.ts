@@ -298,10 +298,11 @@ export class ModalVentasPage implements OnInit {
           // doc.text(this.venta.vendedor.nombre.toUpperCase(), 43, index + 11, {align: 'right'});
 
           doc.text('Forma de Pago: ' + this.convertirMayuscula(venta.tipoPago) , 2, index + 13, {align: 'left'});
+          doc.text('Método de Pago: ' + (venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 15, {align: 'left'});
           // doc.text(this.venta.tipoPago.toUpperCase(), 43, index + 13, {align: 'right'});
 
-          doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
-          index = index + 30;
+          doc.addImage(qr, 'JPEG', 15, index + 16, 15, 15);
+          index = index + 32;
           // doc.text('===== COPIA DE COMPROBANTE =====', 22.5, index + 2, {align: 'center'});
           doc.text(this.generarmensaje(typoAccion, venta.estadoVenta), 22.5, index + 2, {align: 'center'});
           index = index + 2;
@@ -464,8 +465,9 @@ export class ModalVentasPage implements OnInit {
           doc.setFontSize(4);
           doc.text('Vendedor: ' + this.convertirMayuscula(venta.vendedor.nombre), 2, index + 7, {align: 'left'});
           doc.text('Forma de Pago: ' + this.convertirMayuscula(venta.tipoPago) , 2, index + 9, {align: 'left'});
-          doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
-          index = index + 25;
+          doc.text('Método de Pago: ' + (venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 11, {align: 'left'});
+          doc.addImage(qr, 'JPEG', 15, index + 12, 15, 15);
+          index = index + 27;
           doc.text(this.generarmensaje(typoAccion, venta.estadoVenta), 22.5, index + 2, {align: 'center'});
           index = index + 2;
           doc.setFontSize(4);
@@ -570,6 +572,7 @@ export class ModalVentasPage implements OnInit {
           // doc.text(this.venta.vendedor.nombre.toUpperCase(), 43, index + 11, {align: 'right'});
 
           doc.text('Forma de Pago: ' + this.convertirMayuscula(venta.tipoPago) , 2, index + 11, {align: 'left'});
+          doc.text('Método de Pago: ' + (venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 13, {align: 'left'});
 
           doc.setFontSize(5);
           // doc.text('===== COPIA DE COMPROBANTE =====', 22.5, index + 15, {align: 'center'});
@@ -659,6 +662,7 @@ export class ModalVentasPage implements OnInit {
       doc.text(venta.cliente.tipoDoc.toUpperCase(), 20, index - 10);
       doc.text('SR (ES) ', 20, index);
       doc.text('DIRECCIÓN ', 20, index + 10);
+      doc.text('CONDICIÓN ', 20, index + 20 );
       // tslint:disable-next-line:max-line-length
       doc.text(formatearDateTime('DD/MM/YYYY', venta.fechaEmision) + '  '  + formatearDateTime('HH:mm a', venta.fechaEmision), 300, index + 20);
       // DATOS
@@ -666,6 +670,8 @@ export class ModalVentasPage implements OnInit {
       doc.text(venta.cliente.numDoc, 70, index - 10 );
       doc.text(venta.cliente.nombre ? this.convertirMayuscula(venta.cliente.nombre) : '', 70, index);
       doc.text(venta.cliente.direccion ? this.convertirMayuscula(venta.cliente.direccion) : '', 70, index + 10);
+      doc.text((venta.porCobrar ? 'a Crédito' : 'al Contado') , 70, index + 20);
+
       // SEGUNDA COLUMNA
       doc.text('TÉRMINO ', 200, index - 20);
       doc.text('VENDEDOR ', 200, index - 10);

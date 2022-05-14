@@ -46,6 +46,7 @@ export interface ComprobanteInterface {
     valorVenta?: number;
     subTotal?: number;
     formaPago?: PayWayInterface;
+    cuotas?: CuotasInterface[];
 }
 
 export interface NotaDeCreditoInterface {

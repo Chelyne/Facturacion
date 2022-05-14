@@ -502,8 +502,9 @@ export class ConfirmarVentaPage implements OnInit {
         doc.setFontSize(4);
         doc.text('Vendedor: ' + this.convertirMayuscula(this.venta.vendedor.nombre), 2, index + 11, {align: 'left'});
         doc.text('Forma de Pago: ' + this.convertirMayuscula(this.venta.tipoPago) , 2, index + 13, {align: 'left'});
-        doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
-        index = index + 30;
+        doc.text('Método de Pago: ' + (this.venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 15, {align: 'left'});
+        doc.addImage(qr, 'JPEG', 15, index + 16, 15, 15);
+        index = index + 32;
         doc.setFontSize(4);
         doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
@@ -665,10 +666,11 @@ export class ConfirmarVentaPage implements OnInit {
         doc.setFontSize(4);
         doc.text('Vendedor: ' + this.convertirMayuscula(this.venta.vendedor.nombre), 2, index + 7, {align: 'left'});
         doc.text('Forma de Pago: ' + this.convertirMayuscula(this.venta.tipoPago) , 2, index + 9, {align: 'left'});
+        doc.text('Método de Pago: ' + (this.venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 11, {align: 'left'});
 
 
-        doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
-        index = index + 25;
+        doc.addImage(qr, 'JPEG', 15, index + 12, 15, 15);
+        index = index + 26;
         doc.setFontSize(4);
         doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturacionmueblesalva.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
@@ -793,6 +795,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.setFontSize(4);
         doc.text('Vendedor: ' + this.convertirMayuscula(this.venta.vendedor.nombre), 2, index + 9, {align: 'left'});
         doc.text('Forma de Pago: ' + this.convertirMayuscula(this.venta.tipoPago) , 2, index + 11, {align: 'left'});
+        doc.text('Método de Pago: ' + (this.venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 13, {align: 'left'});
 
         doc.setFontSize(5);
         doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 15, {align: 'center'}); // 13
