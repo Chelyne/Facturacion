@@ -26,7 +26,7 @@ export const GENERAL_CONFIG = {
                 provincia: 'ANDAHUAYLAS',
                 distrito: 'ANDAHUAYLAS'
             },
-            telefono: '083 795796',
+            telefono: '083 466046',
             caja1: {
                 boleta: 'B001',
                 factura: 'F001',
