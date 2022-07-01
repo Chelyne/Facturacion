@@ -300,7 +300,15 @@ async  ReportePuntoVenta(datosCaja: CajaChicaInterface) {
     });
 
     if (isNullOrUndefined(data.FormatoVentas)) {
-    doc.text( 'No se encontraron registros de Ventas.', 35, 330);
+      if (!isNullOrUndefined(data.DatosIngresosEgresos.formatoMostrarIngresosEgresos)){
+        doc.autoTable({
+          head: [['#', 'Descripción', 'Acción', 'T. Pago' , 'Monto']],
+          body: data.DatosIngresosEgresos.formatoMostrarIngresosEgresos,
+          startY: false,
+          theme: 'grid',
+        });
+      }
+      doc.text( 'No se encontraron registros de Ventas.', 35, 330);
     } else {
       doc.autoTable({
         head: [['#', 'Tipo documento', 'Documento', 'Fecha emisión', 'Cliente' , 'N. Documento', 'Estado', 'M. Pago', 'Total']],
