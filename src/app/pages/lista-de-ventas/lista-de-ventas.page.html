@@ -273,6 +273,10 @@
                 </ion-button><ion-button *ngIf="venta.cdr" color="warning" (click)="descargarXML(venta)">
                   XML
                 </ion-button>
+                <ion-button (click)="descargarComprobante(venta)"  color="primary">
+                  <ion-icon slot="icon-only" name="cloud-download-outline" ></ion-icon>
+                  Descargar
+              </ion-button>
               </ion-input>
             </ion-item>
           </ion-col>
