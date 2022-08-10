@@ -20,11 +20,11 @@ export class ListaDeVentasPage implements OnInit {
   listaDeVentas: VentaInterface[] = [];
   listaDeProductos = [];
   sede = this.storage.datosAdmi.sede;
-  fechaventas = '02-01-2021';
-  fechaventasReverso = '2021-01-02';
+  // fechaventas = '02-01-2021';
+  // fechaventasReverso = '2021-01-02';
 
-  fechaventaDDMMYYYY = '02-01-2021';
-  fechaventaYYYYMMDD = '2021-01-02';
+  // fechaventaDDMMYYYY = '02-01-2021';
+  fechaventaYYYYMMDD = '2022-07-08';
 
 
   ventasForm: FormGroup;
@@ -394,7 +394,7 @@ export class ListaDeVentasPage implements OnInit {
 
   // NOTE: No envia resumen diario solo formatea.
   enviarResumenDiario(){
-    console.log(this.fechaventas);
+    // console.log(this.fechaventas);
     this.apiPeru.formatearResumenDiario(this.listaDeVentas, this.fechaventaYYYYMMDD);
   }
 
