@@ -12,6 +12,7 @@ export const GENERAL_CONFIG = {
         apisPeruId: 401,
         url: 'https://facturaciontooby.web.app/'
     },
+    listaSedes: ['andahuaylas', 'abancay', 'talavera'],
     sedes: {
         andahuaylas: {
             direccion: {
