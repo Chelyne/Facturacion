@@ -28,6 +28,7 @@ export class ModalVentasPage implements OnInit {
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
+  dominioFac = GENERAL_CONFIG.datosEmpresa.url;
 
   listaVentas: VentaInterface[];
   sede = this.storage.datosAdmi.sede.toLowerCase();
@@ -59,7 +60,7 @@ export class ModalVentasPage implements OnInit {
     //   numero = venta.cliente.celular;
     // }
     // tslint:disable-next-line:max-line-length
-    const url = GENERAL_CONFIG.datosEmpresa.url + 'print/' + venta.vendedor.sede.toLocaleLowerCase() + '/'
+    const url = GENERAL_CONFIG.datosEmpresa.url + '/print/' + venta.vendedor.sede.toLocaleLowerCase() + '/'
     + venta.fechaEmision.split(' ', 1) + '/' + venta.idVenta;
     window.open('https://api.whatsapp.com/send/?phone=51' + numero + '&text=%20Hola,%20puedes%20visualizar%20tu%20comprobante%20electronico%20aqui:%20' + url  + '&app_absent=0', '_blank');
   }
@@ -75,7 +76,7 @@ export class ModalVentasPage implements OnInit {
     const { data } = await popover.onWillDismiss();
     console.log(data);
     if (data && data.data.numero) {
-      this.enviarWhatsapp(venta, data.numero);
+      this.enviarWhatsapp(venta, data.data.numero);
     } else {
       this.servGlobal.presentToast('Complete el numero de whatsapp', {color: 'danger'});
     }
@@ -189,6 +190,11 @@ export class ModalVentasPage implements OnInit {
     return '';
   }
 
+  alertaAnularVenta(venta: VentaInterface, accion: string){
+    this.servGlobal.crearAlertController('¿Está seguro que desea anular este comprobante?', 'Aceptar',
+    () => this.generarComprobante(venta, accion))
+  }
+
   generarComprobante(venta: VentaInterface, typoAccion: string) {
     this.generarQR(this.RUC +  '|'  + '03' +  '|' + venta.serieComprobante +  '|' + venta.numeroComprobante +  '|' +
         venta.totalPagarVenta +  '|' + venta.fechaEmision +  '|' + venta.cliente.numDoc);
@@ -211,16 +217,25 @@ export class ModalVentasPage implements OnInit {
           let index = 39;
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 7 + 30 + 14]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+          doc.setFontSize(5.5);
+          doc.setFont('helvetica');
+          // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+          if (this.nombreEmpresa.length > 28) {
+            doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
+            doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
+          } else {
+            doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+          }
           doc.setFontSize(6);
           doc.setFont('helvetica');
-          doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-          doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-          doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
+          // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 17, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 19, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 22, {align: 'center'});
+          doc.text('Ruc: ' + this.RUC, 22.5, 24, {align: 'center'});
+          doc.text('Boleta de Venta electrónica', 22.5, 27, {align: 'center'});
           // tslint:disable-next-line:max-line-length
-          doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
+          doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 29, {align: 'center'});
           doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
           doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
           doc.text( this.convertirMayuscula(venta.cliente.nombre), 22.5, 35, {align: 'center'});
@@ -251,8 +266,10 @@ export class ModalVentasPage implements OnInit {
           doc.text('Descuento: S/ ', 35, index + 5, {align: 'right'});
           doc.text(venta.descuentoVenta ? venta.descuentoVenta.toFixed(2) : '0.00', 43, index + 5, {align: 'right'});
           index = index + 4;
+          if ( venta.cantidadBolsa > 0 ) {
           doc.text('ICBP(' +  (GLOBAL_FACTOR_ICBPER).toFixed(2) + '): S/ ', 35, index + 3, {align: 'right'});
           doc.text(venta.cantidadBolsa ? (venta.cantidadBolsa * GLOBAL_FACTOR_ICBPER).toFixed(2) : '0.00', 43, index + 3, {align: 'right'});
+          }
           doc.text('Importe Total: S/ ', 35, index + 5, {align: 'right'});
           doc.text(venta.totalPagarVenta.toFixed(2), 43, index + 5, {align: 'right'});
           doc.text('Vuelto: S/ ', 35, index + 7, {align: 'right'});
@@ -274,7 +291,8 @@ export class ModalVentasPage implements OnInit {
           doc.text(this.generarmensaje(typoAccion, venta.estadoVenta), 22.5, index + 2, {align: 'center'});
           index = index + 2;
           doc.setFontSize(4);
-          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.tooby.com\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          // tslint:disable-next-line:max-line-length
+          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.dominioFac + '/buscar \rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           // doc.save('tiket' + '.pdf');
           doc.autoPrint();
@@ -309,16 +327,24 @@ export class ModalVentasPage implements OnInit {
           // tslint:disable-next-line:no-shadowed-variable
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+          doc.setFontSize(5.5);
+          doc.setFont('helvetica');
+          // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+          if (this.nombreEmpresa.length > 28) {
+            doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
+            doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
+          } else {
+            doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+          }
           doc.setFontSize(6);
           doc.setFont('helvetica');
-          doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-          doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-          doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 17, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 19, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 22, {align: 'center'});
+          doc.text('Ruc: ' + this.RUC, 22.5, 24, {align: 'center'});
+          doc.text('Factura de Venta electrónica', 22.5, 27, {align: 'center'});
           // tslint:disable-next-line:max-line-length
-          doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
+          doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 29, {align: 'center'});
           doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
           doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
           doc.text( this.convertirMayuscula(venta.cliente.nombre), 22.5, 35, {align: 'center'});
@@ -358,11 +384,13 @@ export class ModalVentasPage implements OnInit {
           doc.text(venta.descuentoVenta ? (venta.descuentoVenta).toFixed(2) : '0.00', 43, index + 13, {align: 'right'});
           doc.text('I.G.V. (18%)', 2, index + 15, {align: 'left'});
           doc.text( (this.calcularIGVincluido(venta.totalPagarVenta)).toFixed(2), 43, index + 15, {align: 'right'});
-          doc.text('ICBP('  +  (GLOBAL_FACTOR_ICBPER).toFixed(2) + ')', 2, index + 17, {align: 'left'});
+          doc.text('I.S.C.', 2, index + 17, {align: 'left'});
+          doc.text( (0).toFixed(2), 43, index + 17, {align: 'right'});
+          if ( venta.cantidadBolsa > 0 ) {
+          doc.text('ICBP('  +  (GLOBAL_FACTOR_ICBPER).toFixed(2) + ')', 2, index + 19, {align: 'left'});
           // tslint:disable-next-line:max-line-length
-          doc.text(venta.cantidadBolsa ? (venta.cantidadBolsa * GLOBAL_FACTOR_ICBPER).toFixed(2) : '0.00', 43, index + 17, {align: 'right'});
-          doc.text('I.S.C.', 2, index + 19, {align: 'left'});
-          doc.text( (0).toFixed(2), 43, index + 19, {align: 'right'});
+          doc.text(venta.cantidadBolsa ? (venta.cantidadBolsa * GLOBAL_FACTOR_ICBPER).toFixed(2) : '0.00', 43, index + 19, {align: 'right'});
+          }
           doc.text( '__________________________________________', 22.5, index + 19, {align: 'center'});
           index = index + 19;
           doc.text('TOTAL IMPORTE:', 2, index + 3, {align: 'left'});
@@ -378,7 +406,8 @@ export class ModalVentasPage implements OnInit {
           doc.text(this.generarmensaje(typoAccion, venta.estadoVenta), 22.5, index + 2, {align: 'center'});
           index = index + 2;
           doc.setFontSize(4);
-          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.tooby.com\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          // tslint:disable-next-line:max-line-length
+          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r ' + this.dominioFac + '/buscar \rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
           // doc.save('tiket' + '.pdf');
           doc.autoPrint();
@@ -411,16 +440,25 @@ export class ModalVentasPage implements OnInit {
           // tslint:disable-next-line:no-shadowed-variable
           const doc = new jsPDF( 'p', 'mm', [45, index  + (venta.listaItemsDeVenta.length * 7) + 9 + 24 + 12]);
           doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+          doc.setFontSize(5.5);
+          doc.setFont('helvetica');
+          // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+          if (this.nombreEmpresa.length > 28) {
+            doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
+            doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
+          } else {
+            doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+          }
           doc.setFontSize(6);
           doc.setFont('helvetica');
-          doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-          doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-          doc.text('Nota de Venta electrónica', 22.5, 25, {align: 'center'});
+          // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 17, {align: 'center'});
+          doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 19, {align: 'center'});
+          doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 22, {align: 'center'});
+          doc.text('Ruc: ' + this.RUC, 22.5, 24, {align: 'center'});
+          doc.text('Nota de Venta electrónica', 22.5, 27, {align: 'center'});
           // tslint:disable-next-line:max-line-length
-          doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
+          doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 29, {align: 'center'});
           doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
           doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
           doc.text( this.convertirMayuscula(venta.cliente.nombre), 22.5, 35, {align: 'center'});
@@ -488,10 +526,10 @@ export class ModalVentasPage implements OnInit {
           doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
           doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
           index = index + 24;
-          doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-          doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-          doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-          doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+          // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
+          // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
+          // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
+          // doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
 
           doc.autoPrint();
           // doc.output('datauristring');

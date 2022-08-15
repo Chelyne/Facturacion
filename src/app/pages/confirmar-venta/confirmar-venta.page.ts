@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { ConfirmarVentaService } from 'src/app/services/confirmar-venta.service';
@@ -18,6 +18,7 @@ import { GlobalService } from '../../global/global.service';
 import { DataBaseService } from '../../services/data-base.service';
 import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
+import { Observable, timer } from 'rxjs';
 
 
 @Component({
@@ -37,6 +38,7 @@ export class ConfirmarVentaPage implements OnInit {
   RUC = GENERAL_CONFIG.datosEmpresa.ruc;
   LogoEmpresa = GENERAL_CONFIG.datosEmpresa.logo;
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
+  dominioFac = GENERAL_CONFIG.datosEmpresa.url;
 
   tipoComprobante = 'boleta';
   serieComprobante: string;
@@ -71,6 +73,8 @@ export class ConfirmarVentaPage implements OnInit {
 
   numeroWhatsapp: string;
   imprimir = true;
+  @ViewChild('focus', {static: false}) search: any;
+
   constructor(
     private confirmarVentaServ: ConfirmarVentaService,
     private menuCtrl: MenuController,
@@ -81,6 +85,18 @@ export class ConfirmarVentaPage implements OnInit {
     private servGlobal: GlobalService
   ) {
     this.formPago = this.createFormPago();
+  }
+
+  ionViewDidEnter() {
+    timer(500).subscribe(() => {
+      console.log('Set Focus', this.search);
+      this.search.setFocus();
+    });
+  }
+
+  focuss(ev){
+    console.log(ev);
+    ev.target.select();
   }
 
   ionViewWillEnter() {
@@ -188,7 +204,7 @@ export class ConfirmarVentaPage implements OnInit {
   ActualizarMontoEntrante(monto: number){
     console.log('%cMONTOOOOO', 'color:white; background-color:black', monto);
     this.formPago.setControl('montoIngreso',
-    new FormControl(monto.toFixed(2), [Validators.required, Validators.pattern(DECIMAL_REGEXP_PATTERN)]));
+    new FormControl('', [Validators.required, Validators.pattern(DECIMAL_REGEXP_PATTERN)])); // monto.toFixed(2) en ''
   }
 
   calcularVuelto(){
@@ -292,7 +308,7 @@ export class ConfirmarVentaPage implements OnInit {
               this.generarComprobante();
             }
             if (this.numeroWhatsapp) {
-              const url = GENERAL_CONFIG.datosEmpresa.url + 'print/' + this.sede.toLocaleLowerCase() + '/'
+              const url = GENERAL_CONFIG.datosEmpresa.url + '/print/' + this.sede.toLocaleLowerCase() + '/'
               + fecha.split(' ', 1) + '/' + data;
               window.open('https://api.whatsapp.com/send/?phone=51' + this.numeroWhatsapp + '&text=%20Hola,%20puedes%20visualizar%20tu%20comprobante%20electronico%20aqui:%20' + url  + '&app_absent=0', '_blank');
             }
@@ -333,7 +349,7 @@ export class ConfirmarVentaPage implements OnInit {
 
   seleccionTipoPago(tipo: string) {
     this.tipoPago = tipo;
-    if (this.tipoPago === 'tarjeta') {
+    if (this.tipoPago === 'tarjeta' || this.tipoPago === 'appDigital') {
       this.ponerMontoExactoYCalularVuelto();
     }
   }
@@ -361,18 +377,25 @@ export class ConfirmarVentaPage implements OnInit {
         let index = 41;
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 7 + 30 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+        doc.setFontSize(5.5);
+        doc.setFont('helvetica');
+        // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+        if (this.nombreEmpresa.length > 28) {
+          doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
+          doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
+        } else {
+          doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+        }
         doc.setFontSize(6);
         doc.setFont('helvetica');
-        doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-
-        doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-        doc.text('Boleta de Venta electrónica', 22.5, 25, {align: 'center'});
+        // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 17, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 19, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 22, {align: 'center'});
+        doc.text('Ruc: ' + this.RUC, 22.5, 24, {align: 'center'});
+        doc.text('Boleta de Venta electrónica', 22.5, 27, {align: 'center'});
         // tslint:disable-next-line:max-line-length
-        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
+        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 29, {align: 'center'});
         doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 31, {align: 'center'});
         doc.text( 'Cliente: ', 22.5, 33, {align: 'center'});
         if (this.venta.cliente.nombre.length  >= 40){
@@ -428,8 +451,10 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text('Descuento: S/ ', 35, index + 5, {align: 'right'});
         doc.text(this.venta.descuentoVenta.toFixed(2), 43, index + 5, {align: 'right'});
         index = index + 4;
-        doc.text(`ICBP(${this.ICBP_PER.toFixed(2)}): S/`, 35, index + 3, {align: 'right'});
-        doc.text((this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 3, {align: 'right'});
+        if ( this.venta.cantidadBolsa > 0){
+          doc.text(`ICBP(${this.ICBP_PER.toFixed(2)}): S/`, 35, index + 3, {align: 'right'});
+          doc.text((this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 3, {align: 'right'});
+        }
         doc.text('Importe Total: S/ ', 35, index + 5, {align: 'right'});
         doc.text(this.venta.totalPagarVenta.toFixed(2), 43, index + 5, {align: 'right'});
         doc.text('Vuelto: S/ ', 35, index + 7, {align: 'right'});
@@ -442,7 +467,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
         index = index + 30;
         doc.setFontSize(4);
-        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.dominioFac + '/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
@@ -475,18 +500,25 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:no-shadowed-variable
         const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 19 + 25 + 12]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+        doc.setFontSize(5.5);
+        doc.setFont('helvetica');
+        // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+        if (this.nombreEmpresa.length > 28) {
+          doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
+          doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
+        } else {
+          doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+        }
         doc.setFontSize(6);
         doc.setFont('helvetica');
-        doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-        // COMPROBAR DATOS DE LA EMPRESA POR SEDE
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-        doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-        doc.text('Factura de Venta electrónica', 22.5, 25, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 17, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 19, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 22, {align: 'center'});
+        doc.text('Ruc: ' + this.RUC, 22.5, 24, {align: 'center'});
+        doc.text('Factura de Venta electrónica', 22.5, 27, {align: 'center'});
         // tslint:disable-next-line:max-line-length
-        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
-        doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 31, {align: 'center'});
+        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 29, {align: 'center'});
+        doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + + this.venta.cliente.numDoc , 22.5, 31, {align: 'center'});
         doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
         if (this.venta.cliente.nombre.length  >= 40){
           const prue = this.venta.cliente.nombre.split(' ');
@@ -550,10 +582,12 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text( (this.venta.descuentoVenta).toFixed(2), 43, index + 13, {align: 'right'});
         doc.text('I.G.V. (18%)', 2, index + 15, {align: 'left'});
         doc.text( (this.calcularIGVincluido(this.venta.totalPagarVenta)).toFixed(2), 43, index + 15, {align: 'right'});
-        doc.text(`ICBP(${this.ICBP_PER.toFixed(2)}): S/`, 2, index + 17, {align: 'left'});
-        doc.text( (this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 17, {align: 'right'});
-        doc.text('I.S.C.', 2, index + 19, {align: 'left'});
-        doc.text( (0).toFixed(2), 43, index + 19, {align: 'right'});
+        doc.text('I.S.C.', 2, index + 17, {align: 'left'});
+        doc.text( (0).toFixed(2), 43, index + 17, {align: 'right'});
+        if (this.venta.cantidadBolsa > 0){
+          doc.text(`ICBP(${this.ICBP_PER.toFixed(2)}): S/`, 2, index + 19, {align: 'left'});
+          doc.text( (this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 19, {align: 'right'});
+        }
         doc.text( '__________________________________________', 22.5, index + 19, {align: 'center'});
 
         index = index + 19;
@@ -569,7 +603,8 @@ export class ConfirmarVentaPage implements OnInit {
         doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
         index = index + 25;
         doc.setFontSize(4);
-        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r www.facturaciontooby.web.app/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        // tslint:disable-next-line:max-line-length
+        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r ' + this.dominioFac + '/buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
@@ -601,18 +636,27 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:no-shadowed-variable
         let index = 41;
         // tslint:disable-next-line:no-shadowed-variable
-        const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 20 + 12]);
+        const doc = new jsPDF( 'p', 'mm', [45, index  + (this.venta.listaItemsDeVenta.length * 7) + 9 + 22]);
         doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
+        doc.setFontSize(5.5);
+        doc.setFont('helvetica');
+        // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+        if (this.nombreEmpresa.length > 28) {
+          doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
+          doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
+        } else {
+          doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+        }
         doc.setFontSize(6);
         doc.setFont('helvetica');
-        doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
-        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 16, {align: 'center'});
-        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 19, {align: 'center'});
-        doc.text('Ruc: ' + this.RUC, 22.5, 21, {align: 'center'});
-        doc.text('Nota de Venta electrónica', 22.5, 25, {align: 'center'});
+        // doc.text(this.nombreEmpresa, 22.5, 12, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.direccionCorta, 22.5, 17, {align: 'center'});
+        doc.text(GENERAL_CONFIG.sedes[this.sede].direccion.referencia, 22.5, 19, {align: 'center'});
+        doc.text('Telefono: ' + GENERAL_CONFIG.sedes[this.sede].telefono, 22.5, 22, {align: 'center'});
+        doc.text('Ruc: ' + this.RUC, 22.5, 24, {align: 'center'});
+        doc.text('Nota de Venta electrónica', 22.5, 27, {align: 'center'});
         // tslint:disable-next-line:max-line-length
-        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 27, {align: 'center'});
+        doc.text(this.venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - this.venta.numeroComprobante.length)) + this.venta.numeroComprobante, 22.5, 29, {align: 'center'});
         doc.text(this.venta.cliente.tipoDoc.toUpperCase() + ': ' + this.venta.cliente.numDoc , 22.5, 31, {align: 'center'});
         doc.text( 'Cliente:', 22.5, 33, {align: 'center'});
         if (this.venta.cliente.nombre.length  >= 40){
@@ -698,10 +742,10 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text('RECLAME SU COMPROBANTE', 22.5, index + 19, {align: 'center'});
         doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
         index = index + 20;
-        doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-        doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-        doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-        doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+        // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
+        // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
+        // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
+        // doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
 
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
