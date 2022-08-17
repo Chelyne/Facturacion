@@ -133,7 +133,8 @@ export class DataBaseService {
           igv: venta.igv,
           montoBase: venta.montoBase,
           montoPagado: venta.montoPagado,
-          idCajaChica: venta.idCajaChica
+          idCajaChica: venta.idCajaChica,
+          usuarioDespacho: venta.usuarioDespacho
         };
         // tslint:disable-next-line:max-line-length
         this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(id).collection('ventasDia').add(dataVenta).then(ventas => {
@@ -479,7 +480,22 @@ export class DataBaseService {
 
   // CLIENTES
   obtenerListaDeClientes() {
-    return this.afs.collection('clientes', ref => ref.orderBy('fechaRegistro', 'desc'))
+    return this.afs.collection('clientes', ref => ref.orderBy('fechaRegistro', 'desc').limit(50))
+    .snapshotChanges().pipe(map(changes => {
+    const datos: ClienteInterface[] = [];
+    changes.map((action: any) => {
+      datos.push({
+        id: action.payload.doc.id,
+        ...action.payload.doc.data()
+      });
+    });
+    return datos;
+    }));
+  }
+
+  // obtener clientes por dni
+  obtenerClientesDNI(dni: string) {
+    return this.afs.collection('clientes', ref => ref.where('numDoc', '==', dni).limit(50))
     .snapshotChanges().pipe(map(changes => {
     const datos: ClienteInterface[] = [];
     changes.map((action: any) => {
@@ -731,6 +747,23 @@ export class DataBaseService {
     // USUARIOS
     obtenerUsuariosPorSede(sede: string) {
       return this.afs.collection('Roles', ref => ref.where('sede', '==', sede ))
+      .snapshotChanges().pipe(map(changes => {
+        const datos: AdmiInterface[] = [];
+
+        changes.map((action: any) => {
+          datos.push({
+            id: action.payload.doc.id,
+            ...action.payload.doc.data()
+          });
+        });
+
+        return datos;
+      }));
+    }
+
+    // Consulta de usuario con el dni
+    obtenerUsuariosPorDNI(dni: string) {
+      return this.afs.collection('Roles', ref => ref.where('dni', '==', dni ))
       .snapshotChanges().pipe(map(changes => {
         const datos: AdmiInterface[] = [];
 

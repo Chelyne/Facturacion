@@ -54,7 +54,7 @@
                 <ion-label>Anulado</ion-label>
               </ion-badge>
               <ion-badge class="vendedor" *ngIf="item.nombreVendedor" color="primary">
-                <ion-label>{{item.nombreVendedor | titlecase}}</ion-label>
+                <ion-label>{{(item.nombreDespacho?item.nombreDespacho:item.nombreVendedor) | titlecase}}</ion-label>
               </ion-badge>
               <ion-card-content>
                 <ion-card-title class="ion-text-left">{{item.cliente.nombre | titlecase}}</ion-card-title>

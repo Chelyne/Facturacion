@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { ConfirmarVentaService } from 'src/app/services/confirmar-venta.service';
-import { MenuController, LoadingController } from '@ionic/angular';
+import { MenuController, LoadingController, AlertController } from '@ionic/angular';
 import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -79,6 +79,9 @@ export class ConfirmarVentaPage implements OnInit {
   generandoPago: boolean;
   datosCaja: CajaChicaInterface;
   cajaChica = false;
+
+  usuarioDespacho: any;
+  guardarHistorial = true;
   constructor(
     private confirmarVentaServ: ConfirmarVentaService,
     private menuCtrl: MenuController,
@@ -87,7 +90,8 @@ export class ConfirmarVentaPage implements OnInit {
     private storage: StorageService,
     private loadingController: LoadingController,
     private servGlobal: GlobalService,
-    private comprobanteSrv: BoletasFacturasService
+    private comprobanteSrv: BoletasFacturasService,
+    private alertController: AlertController
   ) {
     this.formPago = this.createFormPago();
     console.log(this.fechaMinimo);
@@ -128,6 +132,58 @@ export class ConfirmarVentaPage implements OnInit {
         this.cajaChica = false;
       }
     });
+    this.presentAlertDespacho();
+  }
+
+  async presentAlertDespacho() {
+    const alert = await this.alertController.create({
+      header: 'Ingrese su DNI',
+      backdropDismiss: false,
+      mode: 'ios',
+      inputs: [
+        {
+          name: 'dni',
+          placeholder: 'DNI',
+          attributes: {
+            maxlength: 8,
+          },
+        }
+      ],
+      buttons: [
+        {
+          text: 'Aceptar',
+          handler: data => {
+            if (data.dni.length && data.dni.length === 8) {
+              console.log('tenemos: ', data.dni)
+              let dataDespacho;
+              const sub = this.dataApi.obtenerUsuariosPorDNI(data.dni).subscribe(res => {
+                sub.unsubscribe();
+                if (res.length) {
+                  dataDespacho = res[0];
+                  this.usuarioDespacho = {
+                    nombres: dataDespacho.nombre + ' ' + dataDespacho.apellidos,
+                    dni: dataDespacho.dni,
+                    sede: dataDespacho.sede
+                  };
+                  this.servGlobal.presentToast('Usuario: ' + dataDespacho.nombre.toUpperCase(), {color: 'success', position: 'top'});
+                } else {
+                  this.usuarioDespacho = null;
+                  this.servGlobal.presentToast('Usuario no encontrado', {color: 'danger', position: 'top'});
+                  this.presentAlertDespacho();
+                }
+              })
+              // buscar usuario con el dni ... si no encunetra volver a llamar a funcion de manera recursiva os implemente un if else
+            } else {
+              this.usuarioDespacho = null;
+              this.servGlobal.presentToast('Ingrese su DNI', {color: 'danger'});
+              return false;
+            }
+          },
+        },
+      ],
+    });
+
+    await alert.present();
   }
 
   restarDias(dias){
@@ -301,6 +357,7 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.estadoVenta = 'registrado';
       this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
       this.venta.montoPagado = this.montoEntrante;
+      this.venta.usuarioDespacho = this.usuarioDespacho;
       if (this.tipoComprobante !== 'n. venta') {
         console.log('FF', this.fechaEmision);
         // const fechaForm = this.fechaEmision.split('-').join('/') + ' ' + formatearDateTime('HH:MM:SS');
@@ -382,7 +439,7 @@ export class ConfirmarVentaPage implements OnInit {
                 this.servGlobal.presentToast('Cuenta por cobrar registrado');
               });
             }
-            if (this.venta.dataConsulta) {
+            if (this.venta.dataConsulta && this.guardarHistorial) { //  && !this.canjeComprobante agregado el 16/08/2022
               await this.guardarHistorialClinico(this.venta.dataConsulta);
             }
             // for (const itemVenta of this.venta.listaItemsDeVenta) {

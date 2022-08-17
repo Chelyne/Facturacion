@@ -15,6 +15,8 @@ import { formatearDateTime } from '../../global/funciones-globales';
 import { PoppoverEditarComponent } from '../../components/poppover-editar/poppover-editar.component';
 import { UserOptions } from 'jspdf-autotable';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
+import { GlobalService } from 'src/app/global/global.service';
+import { PopoverWhatsappComponent } from 'src/app/components/popover-whatsapp/popover-whatsapp.component';
 // tslint:disable-next-line:class-name
 interface jsPDFWithPlugin extends jsPDF {
 
@@ -49,7 +51,9 @@ export class ModalVentasPage implements OnInit {
     private storage: StorageService,
     private alertController: AlertController,
     private popoverCtrl: PopoverController,
-    private comprobanteSrv: BoletasFacturasService
+    private comprobanteSrv: BoletasFacturasService,
+    private servGlobal: GlobalService,
+    private popoverController: PopoverController
   ) {}
 
   ngOnInit() {
@@ -58,6 +62,34 @@ export class ModalVentasPage implements OnInit {
 
   ionViewWillEnter() {
     this.generarQR('20331066703' +  '|'  + '03' + 'B001' + '000626' + '40.00' + '2-01-21' + '987654321');
+  }
+
+  enviarWhatsapp(venta: any, numero: string) {
+    // let numero;
+    // if (venta && venta.cliente && venta.cliente.celular) {
+    //   numero = venta.cliente.celular;
+    // }
+    // tslint:disable-next-line:max-line-length
+    const url = GENERAL_CONFIG.datosEmpresa.dominio + '/print/' + venta.vendedor.sede.toLocaleLowerCase() + '/'
+    + venta.fechaEmision.split(' ', 1) + '/' + venta.idVenta;
+    window.open('https://api.whatsapp.com/send/?phone=51' + numero + '&text=%20Hola,%20puedes%20visualizar%20tu%20comprobante%20electronico%20aqui:%20' + url  + '&app_absent=0', '_blank');
+  }
+
+  async presentPopoverWhatsapp(ev: any, venta: any) {
+    const popover = await this.popoverController.create({
+      component: PopoverWhatsappComponent,
+      cssClass: 'popover-whatsapp',
+      event: ev,
+      translucent: true
+    });
+    await popover.present();
+    const { data } = await popover.onWillDismiss();
+    console.log(data);
+    if (data && data.data.numero) {
+      this.enviarWhatsapp(venta, data.data.numero);
+    } else {
+      this.servGlobal.presentToast('Complete el numero de whatsapp', {color: 'danger'});
+    }
   }
 
   generarQR(value: string) {
