@@ -145,6 +145,21 @@
                 <ion-col size="2">{{item.totalxprod.toFixed(2)}}</ion-col>
               </ion-row>
             </ion-card>
+            <ion-item-divider mode="ios" color="primary" *ngIf="dataHistorial.listaRegalo &&  dataHistorial.listaRegalo.length">
+              <ion-label>Regalos</ion-label>
+            </ion-item-divider>
+            <ion-card mode="ios" class="cardMedida" *ngIf="dataHistorial.listaRegalo && dataHistorial.listaRegalo.length ">
+              <ion-row class="rowTitulos ion-justify-content-center ion-align-items-center">
+                <ion-col size="1">Cant.</ion-col>
+                <ion-col size="9">NOMBRE</ion-col>
+                <ion-col size="2">TOTAL</ion-col>
+              </ion-row>
+              <ion-row class="ion-justify-content-right ion-align-items-right"  *ngFor="let item1 of dataHistorial.listaRegalo">
+                <ion-col size="1">{{item1.cantidad}}</ion-col>
+                <ion-col size="9">{{item1.nombreProducto}}</ion-col>
+                <ion-col size="2">Regalo</ion-col>
+              </ion-row>
+            </ion-card>
           </div>
         </ion-content>
       </ion-col>

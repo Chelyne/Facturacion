@@ -225,7 +225,7 @@ export class ConsultaMedicaPage implements OnInit {
     const { data } = await modal.onWillDismiss();
     if (data && data.data) {
       data.data.regalo = true;
-      this.listaRegalo.push(data.data)
+      this.listaRegalo.push(data.data);
       console.log('DATA: ', data, this.listaRegalo);
       // this.AgregarItemDeVenta(data.data);
     }
@@ -367,7 +367,7 @@ export class ConsultaMedicaPage implements OnInit {
       vendedor: {
         id: this.storage.datosAdmi.id
       },
-      listaRegalo: this.listaRegalo || [],
+      listaRegalo: this.listaRegalo.length ? this.listaRegalo : [],
       dataConsulta: {
         tipo: this.tipo,
         luna: this.luna,
@@ -769,11 +769,13 @@ export class ConsultaMedicaPage implements OnInit {
   darFormatoHistorialClinico(data){
      // tslint:disable-next-line:prefer-const
      let dataProductos = [];
+     // tslint:disable-next-line:prefer-const
+     let dataRegalos = [];
      console.log('formateando historialClilnico', data);
     //  const dataProductos
      if (data.listaItemsDeVenta.length) {
-       console.log(' entra a productos');
-       for (const item of data.listaItemsDeVenta) {
+        console.log(' entra a productos');
+        for (const item of data.listaItemsDeVenta) {
         console.log('formatea datos');
         const formato: ProductosHistorialCliente = {
           cantidad: item.cantidad ,
@@ -786,7 +788,23 @@ export class ConsultaMedicaPage implements OnInit {
           regalo: item.producto.regalo ? item.producto.regalo : false,
         };
         dataProductos.push(formato);
-     }}
+        }
+        for (const item of data.listaRegalo) {
+          console.log('formatea regalos', item);
+          const formato2: ProductosHistorialCliente = {
+          cantidad: item.cantidad ,
+          medida: item.medida ,
+          nombreProducto: item.nombre ,
+          tipoProducto: item.tipo ? item.tipo : 'sinTipo' ,
+          subCategoriaProducto: item.subCategoria ? item.subCategoria : null ,
+          totalxprod: 0,
+          precio: item.precio ,
+          regalo: true,
+          };
+          dataRegalos.push(formato2);
+   }
+    }
+
      const aux: HistorialClienteInterface = {
        dniCliente: data.cliente.numDoc,
        nombreCliente: data.cliente.nombre,
@@ -798,6 +816,7 @@ export class ConsultaMedicaPage implements OnInit {
        montoNeto: data.montoNeto,
        productos: dataProductos,
        adelanto: this.aCuenta ? this.aCuenta : 0,
+       listaRegalo: dataRegalos,
      };
      console.log('AUX', aux);
      return aux;
@@ -827,7 +846,7 @@ export class ConsultaMedicaPage implements OnInit {
       anulado: false,
       dniVendedor: this.dniVendedor,
       nombreVendedor: this.nombreVendedor,
-      listaRegalo: this.listaRegalo || [],
+      listaRegalo: this.listaRegalo.length ? this.listaRegalo : [],
       tipoPago: this.tipoPago,
     };
     // opcion de comentarios proximamente

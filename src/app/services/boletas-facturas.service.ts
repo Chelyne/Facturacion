@@ -410,6 +410,7 @@ export class BoletasFacturasService {
    TiketNotaPedido(venta: any, sede: string) {
      venta.horaAtencion = venta.fechaAtencion.getHours() + ':' + venta.fechaAtencion.getMinutes();
      venta.fechaAtencion = venta.fechaAtencion.getDate() + '/' + (venta.fechaAtencion.getMonth() + 1) + '/' + venta.fechaAtencion.getFullYear();
+     venta.productos = venta.productos.concat(venta.listaRegalo);
     //  venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
     //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
      venta.verFechaEntrega = venta.dataConsulta.fechaEntrega.split('-').reverse().join('-');
@@ -510,7 +511,7 @@ export class BoletasFacturasService {
           }
           // tslint:disable-next-line:max-line-length
           // tslint:disable-next-line:max-line-length
-          doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + ( (c.precio || c.precio === 0)  ? c.precio.toFixed(2) : c.producto.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
+          doc.text( c.cantidad.toFixed(2) + '    ' + ( c.regalo ? 'regalo' : c.medida) + '      ' + (  c.regalo ? '0.00':c.precio.toFixed(2)), 2, index + 3, {align: 'justify'});
           doc.text((c.totalxprod).toFixed(2), 43, index + 3, {align: 'right'} );
   
           doc.text( '__________________________________________', 22.5, index +  3, {align: 'center'});

@@ -985,6 +985,8 @@ export class ConfirmarVentaPage implements OnInit {
   darFormatoImprimirTicket(data){
     // tslint:disable-next-line:prefer-const
     let dataProductos = [];
+    // tslint:disable-next-line:prefer-const
+    let dataRegalos = [];
     for (const item of this.venta.listaItemsDeVenta) {
       console.log('formatea datos');
       const formato: ProductosHistorialCliente = {
@@ -999,6 +1001,20 @@ export class ConfirmarVentaPage implements OnInit {
       };
       dataProductos.push(formato);
     }
+    for (const item of data.listaRegalo) {
+      console.log('formatea regalos', item);
+      const formato2: ProductosHistorialCliente = {
+      cantidad: item.cantidad ,
+      medida: item.medida ,
+      nombreProducto: item.nombre ,
+      tipoProducto: item.tipo ? item.tipo : 'sinTipo' ,
+      subCategoriaProducto: item.subCategoria ? item.subCategoria : null ,
+      totalxprod: 0 ,
+      precio: item.precio ,
+      regalo: true,
+      };
+      dataRegalos.push(formato2);
+}
     console.log('formateando historialClilnico', data);
     const aux: any = {
       dniCliente: this.venta.cliente.numDoc,
@@ -1011,6 +1027,7 @@ export class ConfirmarVentaPage implements OnInit {
       montoNeto: data.montoNeto,
       productos: dataProductos,
       adelanto: this.venta.montoNeto || 0,
+      listaRegalo: dataRegalos,
 
     };
     console.log('AUX', aux);

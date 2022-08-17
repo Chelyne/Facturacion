@@ -139,7 +139,7 @@ export class ReportesService {
           console.log('no existe');
         }
         doc.autoTable({
-          head: [['#', 'Vend.', 'Tipo Doc.', 'Num Doc.', 'Fecha emisión', 'Cliente' , 'N. Doc.', 'Estado', 'M pago', 'Total']],
+          head: [['#', 'Vend.', 'Desp.', 'Tipo Doc.', 'Num Doc.', 'Fecha emisión', 'Cliente' , 'N. Doc.', 'Estado', 'M pago', 'Total']],
           body: data.formatoVentasGeneral,
           startY: comprobar === true ? index : false,
           theme: 'grid',
@@ -232,6 +232,7 @@ export class ReportesService {
         formato = [
           contador,
           this.convertirMayuscula(datos.vendedor.nombre) || null,
+          datos.usuarioDespacho && datos.usuarioDespacho.nombres ? datos.usuarioDespacho.nombres.split(' ', 1) : '....',
           this.convertirMayuscula(datos.tipoComprobante) || null,
           datos.serieComprobante + '-' + datos.numeroComprobante,
           // tslint:disable-next-line:max-line-length
