@@ -95,6 +95,8 @@ export class ConsultaMedicaPage implements OnInit {
 
   listaRegalo = [];
   tipoPago = 'efectivo';
+
+  usuarioDespacho: any;
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -141,6 +143,58 @@ export class ConsultaMedicaPage implements OnInit {
         this.cajaChica = false;
       }
     });
+  }
+
+  async presentAlertDespacho() {
+    const alert = await this.alertController.create({
+      header: 'Ingrese su DNI',
+      backdropDismiss: false,
+      mode: 'ios',
+      inputs: [
+        {
+          name: 'dni',
+          placeholder: 'DNI',
+          attributes: {
+            maxlength: 8,
+          },
+        }
+      ],
+      buttons: [
+        {
+          text: 'Aceptar',
+          handler: data => {
+            if (data.dni.length && data.dni.length === 8) {
+              console.log('tenemos: ', data.dni)
+              let dataDespacho;
+              const sub = this.dataApi.obtenerUsuariosPorDNI(data.dni).subscribe(res => {
+                sub.unsubscribe();
+                if (res.length) {
+                  dataDespacho = res[0];
+                  this.usuarioDespacho = {
+                    nombres: dataDespacho.nombre + ' ' + dataDespacho.apellidos,
+                    dni: dataDespacho.dni,
+                    sede: dataDespacho.sede
+                  };
+                  this.servGlobal.presentToast('Usuario: ' + dataDespacho.nombre.toUpperCase(), {color: 'success', position: 'top'});
+                  this.irPagar();
+                } else {
+                  this.usuarioDespacho = null;
+                  this.servGlobal.presentToast('Usuario no encontrado', {color: 'danger', position: 'top'});
+                  this.presentAlertDespacho();
+                }
+              })
+              // buscar usuario con el dni ... si no encunetra volver a llamar a funcion de manera recursiva os implemente un if else
+            } else {
+              this.usuarioDespacho = null;
+              this.servGlobal.presentToast('Ingrese su DNI', {color: 'danger'});
+              return false;
+            }
+          },
+        },
+      ],
+    });
+
+    await alert.present();
   }
 
   generarIntervaloPositivo(desde: number, hasta: number, intervalo: number) {
@@ -714,17 +768,21 @@ export class ConsultaMedicaPage implements OnInit {
       if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
         if (this.cajaChica) {
           if (this.seReserva) {
-            // alert de confirmacion
-            await this.servGlobal.crearAlertController('Esta seguro de realizar la reserva?','Aceptar', async() => {
-              const dataConsulta = this.CrearItemDeVentas();
-              console.log('DATOS CONSULTA', dataConsulta);
-              await this.guardarDatosReserva(); // crear funcion
-              await this.guardarHistorialClinico(dataConsulta); // crear funcion
-              for (let index = 0; index < 3; index++) {
-                await this.imprimirTicketReserva(dataConsulta); // crear funcion
-              }
-              this.alertCorrecto();
-            })
+            if (this.usuarioDespacho) {
+              // alert de confirmacion
+              // await this.servGlobal.crearAlertController('Esta seguro de realizar la reserva?','Aceptar', async() => { //YA NO VUELVE A CONFIRMAR 18/08/2022
+                const dataConsulta = this.CrearItemDeVentas();
+                console.log('DATOS CONSULTA', dataConsulta);
+                await this.guardarDatosReserva(); // crear funcion
+                await this.guardarHistorialClinico(dataConsulta); // crear funcion
+                for (let index = 0; index < 3; index++) {
+                  await this.imprimirTicketReserva(dataConsulta); // crear funcion
+                }
+                this.alertCorrecto();
+              // })
+            } else {
+              this.presentAlertDespacho();
+            }
           } else {
             // CASO QUE NO SE HAGA LA RESERVA
             if (this.importeTotalPagar - this.aCuenta === 0) {
@@ -846,6 +904,7 @@ export class ConsultaMedicaPage implements OnInit {
       anulado: false,
       dniVendedor: this.dniVendedor,
       nombreVendedor: this.nombreVendedor,
+      nombreDespacho: this.usuarioDespacho.nombres,
       listaRegalo: this.listaRegalo.length ? this.listaRegalo : [],
       tipoPago: this.tipoPago,
     };

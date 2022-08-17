@@ -39,6 +39,7 @@ export interface VentaInterface {
     generado?: boolean;
     dataConsulta?: any;
     listaRegalo?: any[];
+    usuarioDespacho?: any;
 }
 
 export interface CDRAnuladoInteface {

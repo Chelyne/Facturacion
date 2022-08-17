@@ -293,7 +293,7 @@
           <ion-item-divider color="primary">
             <ion-label>Fecha de Entrega</ion-label>
             <ion-item slot="end" lines="none" color="primary">
-              <ion-input [(ngModel)]="fechaEntrega" [min]="fechaEntregaMinimo" class="fecha" type="date" placeholder="Fecha de entrega"></ion-input>
+              <ion-input [(ngModel)]="fechaEntrega" [min]="fechaEntregaMinimo" class="fecha" type="datetime-local" placeholder="Fecha de entrega"></ion-input>
             </ion-item>
           </ion-item-divider>
           <ion-card-content>
@@ -318,8 +318,11 @@
             <div class="mensaje" *ngIf="mensajeSaldo">
               <ion-label color="light">{{mensajeSaldo}}</ion-label>
             </div>
+            <div class="mensaje" *ngIf="!listaRegalo.length">
+              <ion-label color="light">RECUERDE SELECCIONAR EL REGALO</ion-label>
+            </div>
           </ion-card-content>
-          <br>
+          <!-- <br> -->
           <ion-item lines="none" color="light">
             <ion-buttons slot="start">
               <ion-button (click)="preImpresionTicketReserva()">

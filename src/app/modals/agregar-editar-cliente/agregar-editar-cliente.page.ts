@@ -51,7 +51,6 @@ export class AgregarEditarClientePage implements OnInit {
 
     if ( this.dataModal.evento === 'actualizar' ){
       this.clienteModalForm = this.formForUpdate();
-
     }
   }
 
@@ -116,6 +115,11 @@ export class AgregarEditarClientePage implements OnInit {
     } else {
       console.log('Documento no valido');
     }
+
+    // reseteas cuando cambia de tipo de documento
+    this.clienteModalForm.get('nombre').reset();
+    this.clienteModalForm.get('direccion').reset();
+    this.clienteModalForm.get('fechaNacimiento').reset();
   }
 
   cerrarModal(){
@@ -127,9 +131,12 @@ export class AgregarEditarClientePage implements OnInit {
     if (event.detail.value.length === 8 || event.detail.value.length === 11){
       this.consultando = true;
       await ConsultarRUC_DNI(event.detail.value, this.typoDocumento).then( (data: any) => {
+        console.log('TENEMOS: ', data);
+        data.fechaNacimiento = data.fechaNacimiento.split('/').reverse().join('-')
         this.encontrado = true;
         this.clienteModalForm.setControl('nombre', new FormControl(data.nombre, [Validators.required, Validators.minLength(3)]));
         this.clienteModalForm.setControl('direccion', new FormControl(data.direccion, [Validators.minLength(3)]));
+        this.clienteModalForm.setControl('fechaNacimiento', new FormControl(data.fechaNacimiento));
         this.consultando = false;
       }).catch(() => {
         this.encontrado = false;

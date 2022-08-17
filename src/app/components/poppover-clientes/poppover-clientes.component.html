@@ -1,12 +1,16 @@
 <ion-content>
-  <ion-searchbar #search (ionChange)="buscarCliente($event)" placeholder="Buscar cliente"></ion-searchbar>
+  <ion-searchbar #search (ionChange)="buscarCliente($event)" placeholder="Buscar cliente por DNI"></ion-searchbar>
   <ion-list *ngIf="listaClientes">
-    <ion-item (click)="popAction(cliente)" *ngFor="let cliente of listaClientes| buscarCliente:textoBuscar" lines="none">
+    <!--VAMOS A OPTIMIZAR | buscarCliente:textoBuscar -->
+    <ion-item (click)="popAction(cliente)" *ngFor="let cliente of listaClientes" lines="none"> 
       <!-- <ion-icon slot="start" name="create-outline" color="primary"></ion-icon> -->
       <ion-label [ngClass]="{'seleccionar': seleccionado && seleccionado.numDoc === cliente.numDoc}">{{cliente.numDoc}} - {{cliente.nombre | titlecase}}</ion-label>
     </ion-item>
   </ion-list>
-  <div class="cargando" *ngIf="listaClientes.length===0">
+  <div class="cargando" *ngIf="cargando">
     <ion-spinner color="primary" name="bubbles"></ion-spinner>
+  </div>
+  <div class="cargando" *ngIf="!listaClientes.length">
+    <ion-label color="danger">No hay datos</ion-label>
   </div>
 </ion-content>

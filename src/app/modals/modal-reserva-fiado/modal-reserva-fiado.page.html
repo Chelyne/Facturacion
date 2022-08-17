@@ -30,7 +30,7 @@
         </ion-item>
         <ion-item *ngIf="!dataModal.readonly ||  dataModal.fechaEntrega">
           <ion-label color="primary" position="stacked">Fecha de entrega</ion-label>
-          <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaEntrega" name="fechaEntrega" type="date" placeholder="Fecha"></ion-input>
+          <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaEntrega" name="fechaEntrega" type="datetime-local" placeholder="Fecha"></ion-input>
         </ion-item>
         <ion-item-divider lines='none'>
           <ion-label color="primary">Productos</ion-label>
