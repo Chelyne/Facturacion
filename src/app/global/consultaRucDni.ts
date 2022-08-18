@@ -14,7 +14,7 @@ export async function ConsultarRUC_DNI(numDoc: string, typoDoc: string) {
             if (data && data.mensaje === 'Encontrado' && data.estado) {
                 // objRespuesta.nombre = data.nombres + ' ' + data.apellidoPaterno + ' ' + data.apellidoMaterno; // ANTERIOR
                 objRespuesta.nombre = data.resultado.nombres + ' ' + data.resultado.apellido_paterno + ' ' + data.resultado.apellido_materno;
-                objRespuesta.fechaNacimiento = data.resultado.fecha_nacimiento;
+                objRespuesta.fechaNacimiento = data.resultado.fecha_nacimiento ? data.resultado.fecha_nacimiento : '';
             }
         });
       }
