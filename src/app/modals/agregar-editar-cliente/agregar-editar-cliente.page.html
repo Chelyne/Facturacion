@@ -133,7 +133,8 @@
 </ion-content>
 <ion-footer>
   <ion-item>
-    <ion-button slot="end" (click)="execFun()" [disabled]="clienteModalForm.invalid">
+    <ion-badge *ngIf="clienteExiste" color="danger" mode="ios">{{clienteExiste.nombre | titlecase}} YA SE ENCUENTRA REGISTRADO</ion-badge>
+    <ion-button slot="end" (click)="execFun()" [disabled]="clienteModalForm.invalid || clienteExiste">
       <ion-label color="light">{{dataModal.evento}}</ion-label>
     </ion-button>
   </ion-item>

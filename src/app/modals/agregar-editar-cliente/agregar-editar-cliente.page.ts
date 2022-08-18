@@ -33,6 +33,7 @@ export class AgregarEditarClientePage implements OnInit {
   fechaMaximo = formatearDateTime('YYYY-MM-DD');
   fechaMinimo = formatearDateTime('YYYY-MM-DD', this.restarDias(36500));
 
+  clienteExiste: ClienteInterface;
   constructor(
     private modalCtlr: ModalController,
     private dataApi: DataBaseService,
@@ -120,6 +121,7 @@ export class AgregarEditarClientePage implements OnInit {
     this.clienteModalForm.get('nombre').reset();
     this.clienteModalForm.get('direccion').reset();
     this.clienteModalForm.get('fechaNacimiento').reset();
+    this.clienteExiste = null;
   }
 
   cerrarModal(){
@@ -130,17 +132,33 @@ export class AgregarEditarClientePage implements OnInit {
   async consultaApiDniRuc(event) {
     if (event.detail.value.length === 8 || event.detail.value.length === 11){
       this.consultando = true;
-      await ConsultarRUC_DNI(event.detail.value, this.typoDocumento).then( (data: any) => {
-        console.log('TENEMOS: ', data);
-        data.fechaNacimiento = data.fechaNacimiento.split('/').reverse().join('-')
-        this.encontrado = true;
-        this.clienteModalForm.setControl('nombre', new FormControl(data.nombre, [Validators.required, Validators.minLength(3)]));
-        this.clienteModalForm.setControl('direccion', new FormControl(data.direccion, [Validators.minLength(3)]));
-        this.clienteModalForm.setControl('fechaNacimiento', new FormControl(data.fechaNacimiento));
-        this.consultando = false;
-      }).catch(() => {
-        this.encontrado = false;
-        this.consultando = false;
+      let obs = await this.dataApi.obtenerClientesDNI(event.detail.value).subscribe (async data => {
+        obs.unsubscribe();
+        if (data.length) {
+          console.log('CLIENTE EXISTE', data);
+          this.clienteExiste = data[0];
+          this.encontrado = false;
+          this.consultando = false;
+
+          this.clienteModalForm.get('nombre').reset();
+          this.clienteModalForm.get('direccion').reset();
+          this.clienteModalForm.get('fechaNacimiento').reset();
+          return;
+        } else {
+          this.clienteExiste = null;
+          await ConsultarRUC_DNI(event.detail.value, this.typoDocumento).then( (data: any) => {
+            console.log('TENEMOS: ', data);
+            data.fechaNacimiento = data.fechaNacimiento.split('/').reverse().join('-')
+            this.encontrado = true;
+            this.clienteModalForm.setControl('nombre', new FormControl(data.nombre, [Validators.required, Validators.minLength(3)]));
+            this.clienteModalForm.setControl('direccion', new FormControl(data.direccion, [Validators.minLength(3)]));
+            this.clienteModalForm.setControl('fechaNacimiento', new FormControl(data.fechaNacimiento));
+            this.consultando = false;
+          }).catch(() => {
+            this.encontrado = false;
+            this.consultando = false;
+          });
+        }
       });
     }
   }
