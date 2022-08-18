@@ -413,7 +413,7 @@ export class BoletasFacturasService {
      venta.productos = venta.productos.concat(venta.listaRegalo);
     //  venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
     //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
-     venta.verFechaEntrega = venta.dataConsulta.fechaEntrega.split('-').reverse().join('-');
+     venta.verFechaEntrega = venta.dataConsulta.fechaEntrega; // .split('-').reverse().join('-'); COMENTADO EL 17/08/2022
      console.log(venta);
 
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
@@ -436,6 +436,7 @@ export class BoletasFacturasService {
       // tslint:disable-next-line:max-line-length
       // doc.text(venta.serieComprobante + '-' + this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) + venta.numeroComprobante, 22.5, 27, {align: 'center'});
       // doc.text(venta.cliente.tipoDoc.toUpperCase() + ': ' + venta.cliente.numDoc , 22.5, 31, {align: 'center'});
+      doc.text( 'Num. Doc: ' + venta.dniCliente, 22.5, 27, {align: 'center'});
       doc.text( 'Cliente: ', 22.5, 29, {align: 'center'});
       if (venta.nombreCliente.length  >= 40){
         const prue = venta.nombreCliente.split(' ');
