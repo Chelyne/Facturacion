@@ -164,7 +164,7 @@ export class ConsultaMedicaPage implements OnInit {
           text: 'Aceptar',
           handler: data => {
             if (data.dni.length && data.dni.length === 8) {
-              console.log('tenemos: ', data.dni)
+              console.log('tenemos: ', data.dni);
               let dataDespacho;
               const sub = this.dataApi.obtenerUsuariosPorDNI(data.dni).subscribe(res => {
                 sub.unsubscribe();
@@ -284,7 +284,7 @@ export class ConsultaMedicaPage implements OnInit {
       // this.AgregarItemDeVenta(data.data);
     }
   }
-  
+
   generarIdProducto() {
     console.log('random')
     return (Math.floor((Math.random() * 999999) + 1)).toString();
