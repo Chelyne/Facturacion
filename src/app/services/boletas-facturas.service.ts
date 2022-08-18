@@ -410,7 +410,7 @@ export class BoletasFacturasService {
    TiketNotaPedido(venta: any, sede: string) {
      venta.horaAtencion = venta.fechaAtencion.getHours() + ':' + venta.fechaAtencion.getMinutes();
      venta.fechaAtencion = venta.fechaAtencion.getDate() + '/' + (venta.fechaAtencion.getMonth() + 1) + '/' + venta.fechaAtencion.getFullYear();
-     venta.productos = venta.productos.concat(venta.listaRegalo);
+    //  venta.productos = venta.productos.concat(venta.listaRegalo); // CONCATENAR CON LISTA DE REGALOS
     //  venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
     //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
      venta.verFechaEntrega = venta.dataConsulta.fechaEntrega; // .split('-').reverse().join('-'); COMENTADO EL 17/08/2022
