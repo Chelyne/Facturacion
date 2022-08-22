@@ -778,6 +778,7 @@ export class ConsultaMedicaPage implements OnInit {
                 for (let index = 0; index < 3; index++) {
                   await this.imprimirTicketReserva(dataConsulta); // crear funcion
                 }
+                this.usuarioDespacho = null;
                 this.alertCorrecto();
               // })
             } else {
