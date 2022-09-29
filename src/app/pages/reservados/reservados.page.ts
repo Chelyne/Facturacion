@@ -190,7 +190,10 @@ export class ReservadosPage implements OnInit {
           adelanto: datos.adelanto,
           descripcion: datos.descripcion,
           fechaEntrega: datos.fechaEntrega,
-          readonly: true
+          readonly: true,
+          listaAdelantos: datos.listaAdelantos || [],
+          idReserva: datos.id,
+          idCajaChica: this.datosCaja ? this.datosCaja.id : null
         }
       }
     });

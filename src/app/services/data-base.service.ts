@@ -1336,6 +1336,14 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  // ACTUALIZAR Reserva Fiado Agregar nuevo adelanto
+  actualizarPagoReservaFiadoAdelanto(sede: string, id: string, adelanto1: number, listaAdelantos1: any[]) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({adelanto: adelanto1, listaAdelantos: listaAdelantos1}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
   // -------------------------------LIBIO---------------------------- */
   async actualizarCompra(idCompra: string, datosCompra: CompraInterface, sede: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras').doc(idCompra).ref
@@ -1427,8 +1435,17 @@ export class DataBaseService {
     });
   }
 
+  // ACTUALIZAR LUNAS DEL HISTORIAL; CLINICO
+  actualizarLunasHistorialClinico(dni: string, id: string, dataLuna: any) {
+    return this.afs
+    .collection('historialClinico').doc(dni).collection('fichaTecnica').doc(id).ref.update({'dataConsulta.tipo': dataLuna.tipo, 'dataConsulta.luna': dataLuna.luna}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+
   // ACTUALIZAR MEDIDA DE HISTORIAL CLINICO
-  actualizarMedidaHistorialClinico(sede: string,dni: string, id: string, medida: any) {
+  actualizarMedidaHistorialClinico(sede: string, dni: string, id: string, medida: any) {
     return this.afs
     .collection('historialClinico').doc(dni).collection('fichaTecnica').doc(id).ref.update({'dataConsulta.medida': medida}).then(() => 'exito')
     .catch(err => {

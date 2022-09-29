@@ -21,8 +21,17 @@
           <ion-input readonly type="text" placeholder="Cliente" value="{{dataModal.cliente.nombre | titlecase}}"></ion-input>
         </ion-item>
         <ion-item>
-          <ion-label color="primary" position="stacked">Adelanto</ion-label>
+          <ion-label color="primary" position="stacked">Adelanto Inicial</ion-label>
           <ion-input [readonly]="dataModal.readonly" [(ngModel)]="adelanto" name="adelanto" type="number" placeholder="S/. 0.00"></ion-input>
+          <ion-item color="light" slot="end" lines="none" *ngIf="dataModal.readonly">
+            <ion-label position="stacked" color="primary">Agregar adelanto</ion-label>
+            <ion-input [(ngModel)]="nuevoAdelanto" name="nuevoAdelanto" type="number" placeholder="Adelanto"></ion-input>
+            <ion-buttons slot="end">
+              <ion-button (click)="addAdelanto()">
+                <ion-icon slot="icon-only" name="add-circle" color="success"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item>
         </ion-item>
         <ion-item *ngIf="!dataModal.readonly ||  dataModal.descripcion">
           <ion-label color="primary" position="stacked">Descripción</ion-label>
@@ -32,6 +41,16 @@
           <ion-label color="primary" position="stacked">Fecha de entrega</ion-label>
           <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaEntrega" name="fechaEntrega" type="datetime-local" placeholder="Fecha"></ion-input>
         </ion-item>
+        <ion-card *ngIf="dataModal.listaAdelantos && dataModal.listaAdelantos.length" mode="ios" class="ion-no-border ion-no-padding">
+          <ion-item-divider>
+            <ion-label>Lista de adelantos</ion-label>
+          </ion-item-divider>
+          <ion-item lines="none" *ngFor="let ade of dataModal.listaAdelantos; index as i">
+            <ion-badge color="primary" mode="ios">{{i+1}}</ion-badge> &nbsp; &nbsp;
+            <ion-label>S/. {{ade.monto.toFixed(2)}}</ion-label>
+            <ion-label class="ion-text-right">{{ade.fecha.seconds*1000 | date: 'short'}}</ion-label>
+          </ion-item>
+        </ion-card>
         <ion-item-divider lines='none'>
           <ion-label color="primary">Productos</ion-label>
           <ion-badge slot="end">
