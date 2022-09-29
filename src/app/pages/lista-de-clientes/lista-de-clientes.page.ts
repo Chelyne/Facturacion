@@ -14,6 +14,7 @@ import { GlobalService } from '../../global/global.service';
 export class ListaDeClientesPage implements OnInit {
 
   listaDeclientes: ClienteInterface[];
+  clientesStock: ClienteInterface[];
   obsClientes: any;
   clienteItem: ClienteInterface;
   sinDatos: boolean;
@@ -24,6 +25,7 @@ export class ListaDeClientesPage implements OnInit {
   };
 
   textoBuscar = '';
+  cargando: boolean;
 
   constructor(
     private dataApi: DataBaseService,
@@ -38,10 +40,32 @@ export class ListaDeClientesPage implements OnInit {
   ngOnInit() {
     this.menuCtrl.enable(true);
   }
+  // SE USABA PARA BSUCAR CON PIPE
+  // buscarCliente(event) {
+  //   const texto = event.target.value;
+    // this.textoBuscar = texto;
+
+  // }
 
   buscarCliente(event) {
+    // console.log(event);
     const texto = event.target.value;
-    this.textoBuscar = texto;
+    // this.textoBuscar = texto;
+    if (texto.length === 8) {
+      this.cargando = true;
+      let obs = this.dataApi.obtenerClientesDNI(texto).subscribe(res => {
+        obs.unsubscribe();
+        if (res.length) {
+          this.listaDeclientes = res;
+        } else {
+          this.listaDeclientes = [];
+          this.servGlobal.presentToast('Cliente no encontrado', {color: 'danger', position: 'top'})
+        }
+        this.cargando = false
+      })
+    } else {
+      this.listaDeclientes = this.clientesStock;
+    }
   }
 
   ObtenerClientes(){
@@ -50,6 +74,7 @@ export class ListaDeClientesPage implements OnInit {
       if (data.length) {
         this.sinDatos = false;
         this.listaDeclientes = data;
+        this.clientesStock = this.listaDeclientes;
       } else {
         this.sinDatos = true;
       }

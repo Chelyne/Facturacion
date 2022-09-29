@@ -31,7 +31,7 @@ export class AgregarHistorialPage implements OnInit {
 
   // Datos medida de vista
   luna;
-  listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+  listaLuna;
   dataLunaSelect: any;
 
   esferaOD = '0.00';
@@ -52,6 +52,8 @@ export class AgregarHistorialPage implements OnInit {
   dniVendedor = this.storage.datosAdmi.dni;
   nombreVendedor = this.storage.datosAdmi.nombre;
   modoEdicion = false;
+  lunaCargada = false;
+  habilitarLunas = false;
   constructor(private modalCtlr: ModalController,
               private storage: StorageService,
               private globalSrv: GlobalService,
@@ -71,10 +73,15 @@ export class AgregarHistorialPage implements OnInit {
       this.cargarDataHistorialEditar();
       this.modoEdicion = true;
     }
+    this.ObtenerListaLunaTipo('monofocal');
   }
 
   salirDeModal(){
     this.modalCtlr.dismiss();
+  }
+
+  habilitarCambiarLuna() {
+    this.habilitarLunas = true;
   }
 
   cargarDataHistorialEditar() {
@@ -114,16 +121,39 @@ export class AgregarHistorialPage implements OnInit {
     }
     return newArray;
   }
+  // changeTipo(newTipo: string) {
+  //   this.tipo = newTipo;
+  //   this.luna = null;
+  //   this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+  //   console.log(this.listaLuna);
+  // }
+
+  cambiarLunaCargada() {
+    this.lunaCargada = false;
+  }
+
   changeTipo(newTipo: string) {
+    this.cambiarLunaCargada();
     this.tipo = newTipo;
     this.luna = null;
-    this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+    // // this.listaLuna = GENERAL_CONFIG.lunas[newTipo];
+    this.ObtenerListaLunaTipo(newTipo);
     console.log(this.listaLuna);
   }
+
+  ObtenerListaLunaTipo(newTipo: string){
+    console.log('consultando...');
+    this.dataApi.obtenerListaTipoLuna(this.sede, newTipo).then(res => {
+      this.listaLuna = res;
+    }).catch(err => console.log(err));
+  }
+
   precioLunaBifocalMultifocal(item: any) {
-    const i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
+    this.luna = item.detail.value;
     console.log(item);
-    this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
+    // const i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
+    // console.log(item);
+    // this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
   }
   async presentModalProductos() {
     const modal = await this.modalCtlr.create({
@@ -267,6 +297,17 @@ export class AgregarHistorialPage implements OnInit {
       ejeOI: this.ejeOI || '0',
     };
     console.log('ACTULIZAR A', medida);
+    if (this.habilitarLunas) {
+      const dataLuna = {
+        tipo: this.tipo,
+        luna: this.luna,
+      }
+      console.log("LUNAS: ", dataLuna);
+      this.dataApi.actualizarLunasHistorialClinico(this.historial.dniCliente, this.historial.id, dataLuna).then(res => {
+        console.log('Actualizamos las lunas OK');
+      })
+
+    }
     this.dataApi.actualizarMedidaHistorialClinico(this.sede, this.historial.dniCliente, this.historial.id, medida).then(res => {
       if (res === 'exito') {
         this.globalSrv.presentToast('Actualizado correctamente', {color: 'success'});

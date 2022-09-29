@@ -760,6 +760,10 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   async irPagar(){
+    if (!this.listaRegalo.length) {
+      this.servGlobal.presentToast('Seleccione un regalo', {color: 'danger'});
+      return;
+    }
     if (!this.fechaEntrega) {
       this.servGlobal.presentToast('Complete la fecha de entrega', {color: 'danger'});
       return;
@@ -879,6 +883,7 @@ export class ConsultaMedicaPage implements OnInit {
     const data: any = {
       evento: 'reservar',
       adelanto: this.aCuenta || 0,
+      listaAdelantos: [{monto: this.aCuenta|| 0, fecha: new Date()}],
       cliente: this.cliente,
       productos: this.listaItemsDeVenta,
       fecha: new Date(),

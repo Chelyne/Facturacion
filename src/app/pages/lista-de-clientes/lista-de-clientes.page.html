@@ -40,7 +40,8 @@
       </div>
     </div>
     <ion-row>
-      <ion-col size-lg="2.4" size-md="3" size-sm="4" size-xs="6" *ngFor="let cliente of listaDeclientes| buscarCliente:textoBuscar">
+      <!-- | buscarCliente:textoBuscar // ANTES BUSCABA DEL TOTAL CON UN PIPE -->
+      <ion-col size-lg="2.4" size-md="3" size-sm="4" size-xs="6" *ngFor="let cliente of listaDeclientes">
         <ion-card class="cliente" mode="ios">
           <div class="img">
             <img src="../../../assets/img/usuario_cliente_default.jpg" alt="">

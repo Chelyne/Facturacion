@@ -24,22 +24,22 @@
         <ion-row>
           <ion-col size="4">
             <div class="botonesTipo">
-              <ion-button [disabled]="modoEdicion"  *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
+              <ion-button [disabled]="modoEdicion && !habilitarLunas"  *ngIf="tipo!=='monofocal'" (click)="changeTipo('monofocal')" expand="block" fill="outline" shape="round">
                 <ion-label>Monofocal</ion-label>
               </ion-button>
-              <ion-button [disabled]="modoEdicion" *ngIf="tipo=='monofocal'" expand="block" shape="round">
+              <ion-button [disabled]="modoEdicion && !habilitarLunas" *ngIf="tipo=='monofocal'" expand="block" shape="round">
                 <ion-label>Monofocal</ion-label>
               </ion-button>
-              <ion-button [disabled]="modoEdicion"  *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
+              <ion-button [disabled]="modoEdicion && !habilitarLunas"  *ngIf="tipo!=='bifocal'" (click)="changeTipo('bifocal')" expand="block" fill="outline" shape="round">
                 <ion-label>Bifocal</ion-label>
               </ion-button>
-              <ion-button [disabled]="modoEdicion" *ngIf="tipo=='bifocal'" expand="block" shape="round">
+              <ion-button [disabled]="modoEdicion && !habilitarLunas" *ngIf="tipo=='bifocal'" expand="block" shape="round">
                 <ion-label>Bifocal</ion-label>
               </ion-button>
-              <ion-button [disabled]="modoEdicion"  *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
+              <ion-button [disabled]="modoEdicion && !habilitarLunas"  *ngIf="tipo!=='multifocal'" (click)="changeTipo('multifocal')" expand="block" fill="outline" shape="round">
                 <ion-label>Multifocal</ion-label>
               </ion-button>
-              <ion-button [disabled]="modoEdicion" *ngIf="tipo=='multifocal'" expand="block" shape="round">
+              <ion-button [disabled]="modoEdicion && !habilitarLunas" *ngIf="tipo=='multifocal'" expand="block" shape="round">
                 <ion-label>Multifocal</ion-label>
               </ion-button>
             </div>
@@ -49,10 +49,13 @@
               <ion-col size="12">
                 <ion-item class="datos" lines="none">
                   <ion-label color="primary" position="stacked">Luna</ion-label>
-                  <ion-input *ngIf="modoEdicion" readonly type="text" value="{{historial.dataConsulta.luna.nombre}}"></ion-input>
-                  <ion-select *ngIf="!modoEdicion" (ionChange)="precioLunaBifocalMultifocal($event)"  [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
+                  <ion-input *ngIf="modoEdicion && !habilitarLunas" readonly type="text" value="{{historial.dataConsulta.luna.nombre}}"></ion-input>
+                  <ion-select *ngIf="!modoEdicion || habilitarLunas" (ionChange)="precioLunaBifocalMultifocal($event)"  [(ngModel)]="luna" [interfaceOptions]="{cssClass: 'ionSelects'}" mode="ios" interface="popover">
                     <ion-select-option *ngFor="let item of listaLuna" [value]="item">{{item.nombre | titlecase}}</ion-select-option>
                   </ion-select>
+                  <ion-button slot="end" color="success" *ngIf="!habilitarLunas" (click)="habilitarCambiarLuna()" shape="round">
+                    Modificar
+                  </ion-button>
                 </ion-item>
                </ion-col>
                <ion-col size="12">

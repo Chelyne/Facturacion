@@ -23,10 +23,14 @@ export class ModalReservaFiadoPage implements OnInit {
     adelanto?: number,
     descripcion?: string,
     fechaEntrega?: Date,
-    readonly?: boolean
+    readonly?: boolean,
+    idCajaChica?: string,
+    listaAdelantos?: any[],
+    idReserva?: string,
   };
 
   adelanto = 0;
+  nuevoAdelanto = 0;
   descripcion: string;
   fechaEntrega: Date;
   totalGeneral = 0;
@@ -168,5 +172,68 @@ export class ModalReservaFiadoPage implements OnInit {
       ]
     });
     await alert.present();
+  }
+
+  async addAdelanto() {
+    if (!this.dataModal.idCajaChica) {
+      return this.servGlobal.presentToast('Por favor aperture su caja chica', {color: 'danger'});
+    }
+    if (this.nuevoAdelanto && this.nuevoAdelanto > 0) {
+      if ((this.dataModal.adelanto + this.nuevoAdelanto) > this.totalGeneral) {
+        this.servGlobal.presentToast('No puedese agregar un monto mayor al total', {color: 'danger'});
+      } else {
+        const alert = await this.alertController.create({
+          cssClass: 'my-custom-class',
+          header: 'Confirme',
+          message: 'Esta seguro de agregar <strong>S/. ' + this.nuevoAdelanto + '</strong> al adelanto inicial?',
+          mode: 'ios',
+          buttons: [
+            {
+              text: 'Cancelar',
+              role: 'cancel',
+              cssClass: 'secondary',
+              handler: (blah) => {
+                console.log('Confirm Cancel: blah');
+              }
+            }, {
+              text: 'Agregar',
+              handler: async () => {
+                console.log('Confirm Okay');
+                this.presentLoading('Agregando nuevo adelanto...');
+                const adelanto: number = this.dataModal.adelanto + this.nuevoAdelanto;
+                this.dataModal.listaAdelantos.push({monto: this.nuevoAdelanto, fecha: new Date()});
+                // tslint:disable-next-line:max-line-length
+                await this.dataApi.actualizarPagoReservaFiadoAdelanto(this.sede, this.dataModal.idReserva, adelanto, this.dataModal.listaAdelantos)
+                .then(async res => {
+                  console.log('RES', res);
+                  if (res === 'exito') {
+                    this.servGlobal.presentToast('Se agrego el nuevo adelanto');
+                    const ingresoEgreso = {
+                      monto: this.nuevoAdelanto,
+                      detalles: 'NUEVO ADELANTO' + ' de ' + ' productos para ' + this.dataModal.cliente.nombre,
+                      tipo: 'ingreso',
+                      idReservaFiado: this.dataModal.idReserva,
+                      dniVendedor: this.dniVendedor,
+                      nombreVendedor: this.nombreVendedor,
+                      idCajaChica: this.dataModal.idCajaChica
+                    };
+                    await this.dataApi.guardarIngresoEgreso(ingresoEgreso, this.sede).then(() => {
+                      this.servGlobal.presentToast('Adelanto guardado como ingreso');
+                    });
+                    this.cerrarModal();
+                  } else {
+                    this.servGlobal.presentToast('No se pudo agregar el nuevo adelanto', {color: 'danger'});
+                  }
+                });
+                this.loading.dismiss();
+              }
+            }
+          ]
+        });
+        await alert.present();
+      }
+    } else {
+      this.servGlobal.presentToast('Agregue un monto para agregar nuevo adelanto');
+    }
   }
 }

@@ -547,6 +547,8 @@ export class ConfirmarVentaPage implements OnInit {
       fechaAtencion: new Date(),
       dniVendedor: this.storage.datosAdmi.dni,
       nombreVendedor: this.storage.datosAdmi.nombre,
+      nombreDespacho: this.usuarioDespacho.nombres,
+      fechaEntrega: new Date(),
       dataConsulta: data,
     };
  }
