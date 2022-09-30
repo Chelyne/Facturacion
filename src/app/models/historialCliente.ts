@@ -27,6 +27,7 @@ export interface HistorialClienteInterface {
 
     };
     listaRegalo?: ProductosHistorialCliente[];
+    nombreDespacho?: string;
 }
 export interface ProductosHistorialCliente{
     cantidad?: number;

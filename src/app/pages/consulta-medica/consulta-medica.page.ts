@@ -880,6 +880,7 @@ export class ConsultaMedicaPage implements OnInit {
        productos: dataProductos,
        adelanto: this.aCuenta ? this.aCuenta : 0,
        listaRegalo: dataRegalos,
+       nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? this.usuarioDespacho.nombres.split(' ', 1) : '.... '
      };
      console.log('AUX', aux);
      return aux;

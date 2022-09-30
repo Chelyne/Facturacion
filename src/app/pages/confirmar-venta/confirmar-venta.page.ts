@@ -1087,6 +1087,7 @@ export class ConfirmarVentaPage implements OnInit {
       productos: dataProductos,
       adelanto: this.venta.montoNeto || 0,
       listaRegalo: dataRegalos,
+      nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? this.usuarioDespacho.nombres.split(' ', 1) : '....'
 
     };
     console.log('AUX', aux);

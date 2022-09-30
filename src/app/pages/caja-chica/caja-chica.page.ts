@@ -311,7 +311,7 @@ async  ReportePuntoVenta(datosCaja: CajaChicaInterface) {
       doc.text( 'No se encontraron registros de Ventas.', 35, 330);
     } else {
       doc.autoTable({
-        head: [['#', 'Tipo documento', 'Documento', 'Fecha emisión', 'Cliente' , 'N. Documento', 'Estado', 'M. Pago', 'Total']],
+        head: [['#', 'Comprob.', 'Desp.', 'Doc.', 'Fecha emisión', 'Cliente' , 'Num. Doc.', 'Estado', 'M. Pago', 'Total']],
         body: data.FormatoVentas,
         startY: false,
         theme: 'grid',
@@ -418,6 +418,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
             formato = [
               contador,
               this.convertirMayuscula(doc.tipoComprobante) || null,
+              doc.usuarioDespacho && doc.usuarioDespacho.nombres ? doc.usuarioDespacho.nombres.split(' ', 1) : '....',
               doc.serieComprobante + '-' + doc.numeroComprobante,
               doc.fechaEmision ? this.datePipe.transform(new Date(moment.unix(doc.fechaEmision.seconds)
                                                                   .format('D MMM YYYY H:mm')), 'short') : null,

@@ -410,6 +410,14 @@ export class BoletasFacturasService {
    TiketNotaPedido(venta: any, sede: string) {
      venta.horaAtencion = venta.fechaAtencion.getHours() + ':' + venta.fechaAtencion.getMinutes();
      venta.fechaAtencion = venta.fechaAtencion.getDate() + '/' + (venta.fechaAtencion.getMonth() + 1) + '/' + venta.fechaAtencion.getFullYear();
+     var regalos = '';
+     if (venta.listaRegalo.length){
+      venta.listaRegalo.forEach(element => {
+        regalos += element.nombreProducto + ', ';
+        console.log('.............MOSTRAR REGALOS........................',regalos);
+      });
+
+     }
     //  venta.productos = venta.productos.concat(venta.listaRegalo); // CONCATENAR CON LISTA DE REGALOS
     //  venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
     //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
@@ -469,7 +477,7 @@ export class BoletasFacturasService {
         }
       // tslint:disable-next-line:max-line-length
       doc.text('Celular: ' +  (venta.celularCliente?venta.celularCliente:'--'), 22.5, 34, {align: 'center'});
-      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 36, {align: 'center'});
+      // doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 36, {align: 'center'});
       doc.setFontSize(5);
       doc.text( '____________________________________________', 22.5, 37, {align: 'center'});
 
@@ -519,7 +527,9 @@ export class BoletasFacturasService {
           index = index + 5;
         }
       }
-
+      if (venta.listaRegalo.length){
+      doc.text( 'Obsequio: ' + regalos, 2, index +  2, {align: 'left'});
+      }
       doc.text('A CUENTA : s/ ', 18, index + 5 , {align: 'left'});
       doc.text(venta.adelanto ? venta.adelanto.toFixed(2): '0.00', 43, index + 5 , {align: 'right'});
       doc.text('SALDO:  s/ ', 18, index + 7, {align: 'left'});
@@ -527,6 +537,9 @@ export class BoletasFacturasService {
       doc.text( '_________', 43, index + 7  , {align: 'right'});
       doc.text('TOTAL: s/ ', 18, index + 9, {align: 'left'});
       doc.text(venta.montoNeto.toFixed(2), 43, index + 9, {align: 'right'});
+
+      doc.text(venta.fechaAtencion + '  ' + venta.horaAtencion , 2, index+5, {align: 'left'});
+      doc.text(venta.nombreDespacho , 2, index+7, {align: 'left'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
       // else{
