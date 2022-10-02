@@ -55,7 +55,7 @@
                         <ion-label color="primary" position="start">Vendedor: </ion-label>
                         <ion-input readonly>{{dataHistorial.nombreVendedor | titlecase}}</ion-input >
                       </ion-item>
-                      <ion-item class="datos" lines="none">
+                      <ion-item class="datos" lines="none" *ngIf="dataHistorial.nombreDespacho">
                         <ion-label color="primary" position="start">Despachado por: </ion-label>
                         <ion-input readonly>{{dataHistorial.nombreDespacho | titlecase}}</ion-input >
                       </ion-item>
@@ -78,7 +78,7 @@
                         <ion-label color="primary" position="start">Montura: </ion-label>
                         <ion-input  *ngIf="dataHistorial.dataConsulta.montura" readonly>{{dataHistorial.dataConsulta.montura | titlecase}}</ion-input>
                       </ion-item>
-                      <ion-item class="montura" lines="none">
+                      <ion-item class="montura" lines="none" *ngIf="dataHistorial.fechaEntrega">
                         <ion-label color="primary" position="start">Fecha de entrega/venta: </ion-label>
                         <ion-input  *ngIf="dataHistorial.dataConsulta.fechaEntrega" readonly>{{dataHistorial.fechaEntrega.seconds*1000 | date: 'medium'}}</ion-input>
                       </ion-item>

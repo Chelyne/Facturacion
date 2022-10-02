@@ -880,7 +880,7 @@ export class ConsultaMedicaPage implements OnInit {
        productos: dataProductos,
        adelanto: this.aCuenta ? this.aCuenta : 0,
        listaRegalo: dataRegalos,
-       nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? this.usuarioDespacho.nombres.split(' ', 1) : '.... '
+       nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? (this.usuarioDespacho.nombres.split(' ', 1).join()) : '.... '
      };
      console.log('AUX', aux);
      return aux;
@@ -903,7 +903,7 @@ export class ConsultaMedicaPage implements OnInit {
     const data: any = {
       evento: 'reservar',
       adelanto: this.aCuenta || 0,
-      listaAdelantos: [{monto: this.aCuenta|| 0, fecha: new Date()}],
+      listaAdelantos: [{monto: this.aCuenta || 0, fecha: new Date()}],
       cliente: this.cliente,
       productos: this.listaItemsDeVenta,
       fecha: new Date(),
