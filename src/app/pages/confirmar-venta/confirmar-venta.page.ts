@@ -541,6 +541,41 @@ export class ConfirmarVentaPage implements OnInit {
       // DAR FORMATO CONSULTA CLINICA
   darFormatoHistorialClinico(data){
     console.log('formateando historialClilnico', data);
+    // tslint:disable-next-line:prefer-const //AGREGADO EL 09 DE OCTUBRE PORQUE SOLO HACIA EN RESERVAR
+    let dataProductos = [];
+    // tslint:disable-next-line:prefer-const
+    let dataRegalos = [];
+    if (this.venta.listaItemsDeVenta.length) {
+      console.log(' entra a productos');
+      for (const item of this.venta.listaItemsDeVenta) {
+      console.log('formatea datos');
+      const formato: ProductosHistorialCliente = {
+        cantidad: item.cantidad ,
+        medida: item.medida ,
+        nombreProducto: item.producto.nombre ,
+        tipoProducto: item.producto.tipo ? item.producto.tipo : 'sinTipo' ,
+        subCategoriaProducto: item.producto.subCategoria ? item.producto.subCategoria : null ,
+        totalxprod: item.totalxprod ,
+        precio: item.precio ,
+        regalo: item.producto.regalo ? item.producto.regalo : false,
+      };
+      dataProductos.push(formato);
+      }
+      for (const item of this.venta.listaRegalo) {
+        console.log('formatea regalos', item);
+        const formato2: ProductosHistorialCliente = {
+        cantidad: item.cantidad ,
+        medida: item.medida ,
+        nombreProducto: item.nombre ,
+        tipoProducto: item.tipo ? item.tipo : 'sinTipo' ,
+        subCategoriaProducto: item.subCategoria ? item.subCategoria : null ,
+        totalxprod: 0,
+        precio: item.precio ,
+        regalo: true,
+        };
+        dataRegalos.push(formato2);
+      }
+        }
     return  {
       dniCliente: this.venta.cliente.numDoc,
       nombreCliente: this.venta.cliente.nombre,
@@ -549,6 +584,8 @@ export class ConfirmarVentaPage implements OnInit {
       nombreVendedor: this.storage.datosAdmi.nombre,
       nombreDespacho: this.usuarioDespacho.nombres,
       fechaEntrega: new Date(),
+      productos: dataProductos,
+       listaRegalo: dataRegalos,
       dataConsulta: data,
     };
  }
