@@ -865,8 +865,8 @@ export class ConsultaMedicaPage implements OnInit {
           regalo: true,
           };
           dataRegalos.push(formato2);
-   }
-    }
+        }
+          }
 
      const aux: HistorialClienteInterface = {
        dniCliente: data.cliente.numDoc,
