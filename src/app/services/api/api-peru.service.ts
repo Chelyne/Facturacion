@@ -504,7 +504,7 @@ export class ApiPeruService {
 
     const totalaPagar = venta.totalPagarVenta - icb;
     // const totalaPagar = venta.montoNeto - icbr;
-    const MontoBase = totalaPagar / 1.18;
+    const MontoBase = totalaPagar / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     const igv = totalaPagar - MontoBase;
     const montoOperGravadas = MontoBase;
 
@@ -582,7 +582,7 @@ export class ApiPeruService {
       mtoValorGratuito: costoBolsa,
       mtoValorVenta: redondeoDecimal(montoBase, 2),
       mtoBaseIgv: redondeoDecimal(montoBase, 2),
-      porcentajeIgv: 18,
+      porcentajeIgv: GENERAL_CONFIG.datosEmpresa.porcentajeIgv,
       igv: redondeoDecimal(igvTotal, 2),
       // ! tipAfeIGV number or not number
       tipAfeIgv: '13', /** catalog: 07, Codigo afectacion gratuito */
@@ -613,7 +613,7 @@ export class ApiPeruService {
     // const precioUnit = itemDeVenta.producto.precio; /** montoBase + IGV */
     const precioUnit = itemDeVenta.precio; /** montoBase + IGV */
 
-    const precioUnitarioBase = precioUnit / 1.18;
+    const precioUnitarioBase = precioUnit / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     const igvUnitario = precioUnit - precioUnitarioBase;
 
     const montoBase = cantidadItems * precioUnitarioBase;
@@ -625,7 +625,7 @@ export class ApiPeruService {
       descripcion: itemDeVenta.producto.nombre ?? '',
       cantidad: itemDeVenta.cantidad,
       mtoBaseIgv: redondeoDecimal(montoBase, 2),
-      porcentajeIgv: 18,
+      porcentajeIgv: GENERAL_CONFIG.datosEmpresa.porcentajeIgv,
       igv: redondeoDecimal(igvTotal, 2),
       tipAfeIgv: '10', // OperacionOnerosa: 10
       totalImpuestos: redondeoDecimal(igvTotal, 2), // suma de todos los impuestos que hubiesen
@@ -941,7 +941,7 @@ export class ApiPeruService {
     }
 
     const totalaPagar = venta.totalPagarVenta - icb;
-    const MontoBase = totalaPagar / 1.18;
+    const MontoBase = totalaPagar / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     const igv = totalaPagar - MontoBase;
     const montoOperGravadas = MontoBase;
 
@@ -1033,7 +1033,7 @@ export class ApiPeruService {
     }
 
     const totalaPagar = venta.totalPagarVenta - icbr;
-    const MontoBase = totalaPagar / 1.18;
+    const MontoBase = totalaPagar / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     const igv = totalaPagar - MontoBase;
     const montoOperGravadas = MontoBase;
 

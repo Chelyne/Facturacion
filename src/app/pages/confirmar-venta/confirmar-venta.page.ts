@@ -127,7 +127,7 @@ export class ConfirmarVentaPage implements OnInit {
       if (Object.entries(this.venta).length !== 0){
         this.importeNeto = this.venta.montoNeto;
         this.importeTotal = this.importeNeto;
-        this.importeBase = this.importeTotal / 1.18;
+        this.importeBase = this.importeTotal / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
         this.igvImporteBase = this.importeTotal - this.importeBase;
 
       } else {
@@ -209,7 +209,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.importeDescuento = this.descuentoDeVentaMonto;
     this.importeTotal = this.importeNeto - this.importeDescuento;
 
-    this.importeBase = this.importeTotal / 1.18;
+    this.importeBase = this.importeTotal / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     this.igvImporteBase = this.importeTotal - this.importeBase;
 
     // modificar el campo: montoEntrante
@@ -228,7 +228,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.importeDescuento = (this.importeNeto * this.descuentoDeVentaPorcentaje / 100);
 
     this.importeTotal = this.importeNeto - this.importeDescuento;
-    this.importeBase = this.importeTotal / 1.18;
+    this.importeBase = this.importeTotal / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     this.igvImporteBase = this.importeTotal - this.importeBase;
 
     this.ActualizarMontoEntrante(this.importeTotal);
@@ -584,7 +584,8 @@ export class ConfirmarVentaPage implements OnInit {
           index = index + 3;
         }
         doc.text('OP. GRAVADAS:', 2, index + 3, {align: 'left'});
-        doc.text( (this.venta.totalPagarVenta / 1.18).toFixed(2), 43, index + 3, {align: 'right'});
+        // tslint:disable-next-line:max-line-length
+        doc.text( (this.venta.totalPagarVenta / GENERAL_CONFIG.datosEmpresa.igvcalculo).toFixed(2), 43, index + 3, {align: 'right'}); /** 1.18 CAMBIAR IGV A 18% */
         doc.text('OP. INAFECTA:', 2, index + 5, {align: 'left'});
         doc.text( (0).toFixed(2), 43, index + 5, {align: 'right'});
         doc.text('OP. EXONERADA:', 2, index + 7, {align: 'left'});
@@ -595,7 +596,7 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text( (0).toFixed(2), 43, index + 11, {align: 'right'});
         doc.text('DESCUENTO', 2, index + 13, {align: 'left'});
         doc.text( (this.venta.descuentoVenta).toFixed(2), 43, index + 13, {align: 'right'});
-        doc.text('I.G.V. (18%)', 2, index + 15, {align: 'left'});
+        doc.text('I.G.V. (' + GENERAL_CONFIG.datosEmpresa.igvEstablecido + ')', 2, index + 15, {align: 'left'});
         doc.text( (this.calcularIGVincluido(this.venta.totalPagarVenta)).toFixed(2), 43, index + 15, {align: 'right'});
         doc.text(`ICBP(${this.ICBP_PER.toFixed(2)}): S/`, 2, index + 17, {align: 'left'});
         doc.text( (this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 17, {align: 'right'});
@@ -792,7 +793,7 @@ export class ConfirmarVentaPage implements OnInit {
   }
 
   calcularIGVincluido(montoTotalPagar: number){
-    const montoBase = montoTotalPagar / 1.18;
+    const montoBase = montoTotalPagar / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     return(montoTotalPagar - montoBase);
   }
 

@@ -226,7 +226,8 @@ export class BoletasFacturasService {
               index = index + 3;
             }
             doc.text('OP. GRAVADAS:', 2, index + 3, {align: 'left'});
-            doc.text( (venta.totalPagarVenta / 1.18).toFixed(2), 43, index + 3, {align: 'right'});
+            // tslint:disable-next-line:max-line-length
+            doc.text( (venta.totalPagarVenta / GENERAL_CONFIG.datosEmpresa.igvcalculo).toFixed(2), 43, index + 3, {align: 'right'}); /** 1.18 CAMBIAR IGV A 18% */
             doc.text('OP. INAFECTA:', 2, index + 5, {align: 'left'});
             doc.text( (0).toFixed(2), 43, index + 5, {align: 'right'});
             doc.text('OP. EXONERADA:', 2, index + 7, {align: 'left'});
@@ -237,7 +238,7 @@ export class BoletasFacturasService {
             doc.text( (0).toFixed(2), 43, index + 11, {align: 'right'});
             doc.text('DESCUENTO', 2, index + 13, {align: 'left'});
             doc.text( (venta.descuentoVenta).toFixed(2), 43, index + 13, {align: 'right'});
-            doc.text('I.G.V. (18%)', 2, index + 15, {align: 'left'});
+            doc.text('I.G.V. (' + GENERAL_CONFIG.datosEmpresa.igvEstablecido + ')', 2, index + 15, {align: 'left'});
             doc.text( (this.calcularIGVincluido(venta.totalPagarVenta)).toFixed(2), 43, index + 15, {align: 'right'});
             doc.text('ICBP(0.30)', 2, index + 17, {align: 'left'});
             doc.text( (venta.cantidadBolsa * 0.30).toFixed(2), 43, index + 17, {align: 'right'});
@@ -292,7 +293,7 @@ export class BoletasFacturasService {
   }
 
   calcularIGVincluido(montoTotalPagar: number){
-    const montoBase = montoTotalPagar / 1.18;
+    const montoBase = montoTotalPagar / GENERAL_CONFIG.datosEmpresa.igvcalculo; /** 1.18 CAMBIAR IGV A 18% */
     return(montoTotalPagar - montoBase);
   }
 
