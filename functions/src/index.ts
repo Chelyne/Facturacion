@@ -1237,7 +1237,7 @@ class ApiPeruService {
   obtenerDetalleBolsaGratuita(cantidaBolsas: number): SaleDetailInterface {
     const costoBolsa = 0.05;
     const montoBase = costoBolsa * cantidaBolsas;
-    const igvTotal = montoBase * 0.18;
+    const igvTotal = montoBase * (GENERAL_CONFIG.datosEmpresa.igvcalculo - 1); // 0.18 antes
 
     const detailBolsa = {
       // codProducto: 'P002',
