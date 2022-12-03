@@ -129,8 +129,8 @@ export class BuscadorService {
   // BUSCADOR CON ALGOLIA
   async Buscar(palabra) {
     let listaResultante: ProductoInterface[] = [];
-    const cliente = algoliasearch('DJPS8EKAPC','9309b597608b3ddd1b683a58146c9971');
-    const index = cliente.initIndex('productosBuscador');
+    const cliente = algoliasearch('WJ7VKG6K2F','592063e8a482382d9d92eb5b96cb3f55');
+    const index = cliente.initIndex('chankaStore');
     let resultados: any = (await index.search(palabra)).hits;
     for (const item of resultados) {
       if (item.sede === this.sede) {

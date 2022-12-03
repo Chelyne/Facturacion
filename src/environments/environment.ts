@@ -16,18 +16,18 @@
 //   }
 // };
 
-/** FACTURACION MIMARKET */
+/** FACTURACION CHANKA STORE */
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: 'AIzaSyDMLm-PkxgfTS7FK0xgqQ8mWLp2l8IG5QE',
-    authDomain: 'facturacionmimarket.firebaseapp.com',
-    projectId: 'facturacionmimarket',
-    storageBucket: 'facturacionmimarket.appspot.com',
-    messagingSenderId: '508872189781',
-    appId: '1:508872189781:web:53eb94cfc26a992d89b1dc',
-    measurementId: 'G-FW307GQBMF'
-  }
+    apiKey: "AIzaSyDolZ5lUWiaUR70GdDi-UgBaLhXbs-_NQ0",
+    authDomain: "chanka-store.firebaseapp.com",
+    projectId: "chanka-store",
+    storageBucket: "chanka-store.appspot.com",
+    messagingSenderId: "1046966698942",
+    appId: "1:1046966698942:web:3571b0a96bda277178afef",
+    measurementId: "G-WKLF69FY23"
+  },
 };
 
 /*
