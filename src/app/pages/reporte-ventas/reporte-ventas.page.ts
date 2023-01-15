@@ -16,6 +16,7 @@ import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from 'src/app/global/global.service';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { formatearDateTime } from 'src/app/global/funciones-globales';
+import { CategoriaInterface } from 'src/app/models/CategoriaInterface';
 
 @Component({
   selector: 'app-reporte-ventas',
