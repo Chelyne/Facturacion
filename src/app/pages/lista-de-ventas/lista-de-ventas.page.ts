@@ -24,7 +24,7 @@ export class ListaDeVentasPage implements OnInit {
   // fechaventasReverso = '2021-01-02';
 
   // fechaventaDDMMYYYY = '02-01-2021';
-  fechaventaYYYYMMDD = '2022-07-08';
+  fechaventaYYYYMMDD = '2023-01-02';
 
 
   ventasForm: FormGroup;
