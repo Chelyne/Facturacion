@@ -8,14 +8,15 @@ import { PipesModule } from '../pipes/pipes.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { PopoverWhatsappComponent } from './popover-whatsapp/popover-whatsapp.component';
+import { PopoverMetodosPagoComponent } from './popover-metodos-pago/popover-metodos-pago.component';
 
 
 
 @NgModule({
   imports: [CommonModule, PipesModule, FormsModule, ReactiveFormsModule, IonicModule],
-  declarations: [PopoverVariantesComponent, ProductoVentaComponent, PoppoverClientesComponent, PopoverWhatsappComponent],
+  declarations: [PopoverVariantesComponent, ProductoVentaComponent, PoppoverClientesComponent, PopoverWhatsappComponent, PopoverMetodosPagoComponent],
   exports: [
-    PopoverVariantesComponent, ProductoVentaComponent, PoppoverClientesComponent, PopoverWhatsappComponent
+    PopoverVariantesComponent, ProductoVentaComponent, PoppoverClientesComponent, PopoverWhatsappComponent, PopoverMetodosPagoComponent
   ]
 })
 export class ComponentesModule { }

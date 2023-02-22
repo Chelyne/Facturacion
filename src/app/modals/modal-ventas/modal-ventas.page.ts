@@ -17,6 +17,7 @@ import { UserOptions } from 'jspdf-autotable';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { GlobalService } from 'src/app/global/global.service';
 import { PopoverWhatsappComponent } from 'src/app/components/popover-whatsapp/popover-whatsapp.component';
+import { PopoverMetodosPagoComponent } from 'src/app/components/popover-metodos-pago/popover-metodos-pago.component';
 // tslint:disable-next-line:class-name
 interface jsPDFWithPlugin extends jsPDF {
 
@@ -255,6 +256,67 @@ export class ModalVentasPage implements OnInit {
         case 'ticked': console.log('ticked');  this.generarComprobante(venta, 'copia'); break;
       }
     }
+  }
+  async popoverCambiarMetodoPago(ev: any , venta: VentaInterface){
+    console.log('popover comprobante');
+    // this.generarComprobante(venta, typoAccion);
+    const popover = await this.popoverCtrl.create({
+      component: PopoverMetodosPagoComponent,
+      event: ev,
+      translucent: true,
+      mode: 'ios',
+      componentProps: {
+        formato: true
+      }
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    console.log(data);
+    if (data) {
+      switch (data.action.tipo) {
+        case 'yape': console.log('yape'); this.confirmarMetodoPago(venta,data.action.tipo) ; break;
+        case 'tarjeta': console.log('tarjeta'), this.confirmarMetodoPago(venta,data.action.tipo);  break;
+        case 'efectivo': console.log('efectivo'), this.confirmarMetodoPago(venta,data.action.tipo);  break;
+      }
+    }
+  }
+  async confirmarMetodoPago(venta: VentaInterface, typoAccion: string) {
+    console.log('venta', venta)
+    const alert = await this.alertController.create({
+      cssClass: 'my-custom-class',
+      header: 'Confirme',
+      message: 'Esta seguro de  cambiar <strong>'+ venta.serieComprobante + '- '+ venta.numeroComprobante
+      +'</strong>  con monto de s/. <strong>'+venta.montoPagado.toFixed(2) +'</strong>  en <strong>'+ venta.tipoPago+ '</strong> a <strong>'+typoAccion.toUpperCase()+ '</strong> ?',
+      mode: 'ios',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'Aceptar',
+          handler: () => {
+            console.log('Confirm Okay');
+            this.UpdateMetodoPago(venta,typoAccion);
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+  async UpdateMetodoPago(venta: VentaInterface, New_metPago: string){
+    const fecha  = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+    await this.dataApi.actualizarVentaMetodoPago( this.sede,fecha,venta.idVenta, New_metPago ).then(() => {
+      console.log('se actualizó bien');
+      this.servGlobal.presentToast('Se actualizó correctamente los datos',{color:'success'})
+      // console.log('Actualizado: ', producto.nombre, ' de ', producto.cantStock, ' a ', cantidad);
+    }).catch(err => this.servGlobal.presentToast('No se pudo actualizar  los datos',{color:'danger'}));
+
   }
 
   generarComprobante(venta: VentaInterface, typoAccion: string) {

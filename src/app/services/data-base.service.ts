@@ -1452,6 +1452,13 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  actualizarVentaMetodoPago(sede: string,dia: string, idVenta: string, newMetPago: string){
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ventas').doc(dia).collection('ventasDia').doc(idVenta).update({tipoPago: newMetPago}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail' + err);
+    });
+  }
 
 
   // ----------------------------------------------------------- */
