@@ -694,7 +694,7 @@ export class DataBaseService {
   }
   obtenerVentasBoletasFacturasPorDia(sede: string, fecha: string) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(fecha)
-    .collection('ventasDia').ref.where('tipoComprobante', '<', 'n. venta').get()
+    .collection('ventasDia').ref.get()
     .then((querySnapshot) => {
       const datos: any [] = [];
       querySnapshot.forEach((doc) => {

@@ -167,11 +167,13 @@ export class ReporteVentasPage implements OnInit {
           console.log('datos de dia', contador );
           console.log('datos ', res );
           for (const venta of res) {
-            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura'){
-              // this.arrayMes = [...this.arrayMes, ...res];
-              this.arrayMes = [...this.arrayMes, venta];
+            this.arrayMes = [...this.arrayMes, venta];
 
-              }
+            // if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura'){
+            //   // this.arrayMes = [...this.arrayMes, ...res];
+            //   this.arrayMes = [...this.arrayMes, venta];
+
+            //   }
           }
         }
         if (contador === 31) {
@@ -309,10 +311,10 @@ export class ReporteVentasPage implements OnInit {
 
           for (const venta of this.arrayMes) {
             contadorarray++;
-            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura') {
-              ContadorBoletas++ ;
-              await this.comprobanteSrv.generarComprobante(venta, this.sede);
-            }
+            ContadorBoletas++ ;
+            await this.comprobanteSrv.generarComprobante(venta, this.sede);
+            // if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura') {
+            // }
             if (contadorarray === this.arrayMes.length) {
               console.log(this.arrayMes);
               console.log('BOLEEETAS: ', ContadorBoletas);
@@ -378,7 +380,7 @@ export class ReporteVentasPage implements OnInit {
     const lista = [];
     this.arrayMes.forEach(element => {
       // tslint:disable-next-line:max-line-length
-      if ((element.tipoComprobante === 'boleta' || element.tipoComprobante === 'factura') && element.cdr && (element.cdr.sunatResponse.success === true)) {
+      if ((element.tipoComprobante === 'boleta' || element.tipoComprobante === 'factura' || element.tipoComprobante === 'n. venta') && element.cdr && (element.cdr.sunatResponse.success === true)) {
         lista.push(element);
       }
     });
