@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title  color="primary">Ingresos y Egresos</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary" menu="primerMenu">
+      </ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding"> 
+  <ion-grid>
+    <ion-row *ngIf="listaIngresoEgreso && listaIngresoEgreso.length !== 0" class="headerVentas">
+      <ion-col size-lg="8"><ion-label>Descripción</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>Tipo</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>M. Pago</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>Monto</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>Acciones</ion-label></ion-col>
+    </ion-row>
+    <div class="sinDatosVenta" *ngIf="!listaIngresoEgreso || listaIngresoEgreso.length === 0">
+      <div class="textoSindatos">
+        <ion-icon class="icono" name="alert-circle-outline" color="medium"></ion-icon> <br><br>
+        <ion-label color="medium">Aún no hay Ingresos / Egresos</ion-label>
+      </div>
+    </div>
+    <ion-row class="ion-justify-content-center ion-align-items-center" *ngFor="let venta of listaIngresoEgreso" [class]="venta.estadoVenta == 'anulado'? 'red' : 'green'">
+      <ion-col size-lg="8"><ion-label>{{venta.detalles}}</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>{{venta.tipo}}</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>{{venta.tipoPago ||'Efectivo'}}</ion-label></ion-col>
+      <ion-col size-lg="1"><ion-label>{{venta.monto.toFixed(2)}}</ion-label></ion-col>
+      <ion-col size-lg="1">
+        <ion-item lines="none">
+          <ion-buttons>
+            <!-- && (this.cajaChica === true) -->
+            <ion-button *ngIf= '(venta.tipoPago) ' (click)="CambiarTipoPago($event,venta)"> 
+              <ion-icon slot="icon-only" name="create"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

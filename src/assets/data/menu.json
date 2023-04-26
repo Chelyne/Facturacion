@@ -24,6 +24,11 @@
                 "icon": "receipt-outline",
                 "name": "Caja chica POS",
                 "redirecTo": "/caja-chica"
+            },
+            {
+                "icon": "receipt-outline",
+                "name": "Ingresos Egresos",
+                "redirecTo": "/lista-ingreso-egreso"
             }
         ]
     },

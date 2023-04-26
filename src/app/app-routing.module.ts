@@ -213,7 +213,11 @@ const routes: Routes = [
   {
     path: 'modal-agregar-tipo-luna',
     loadChildren: () => import('./modals/modal-agregar-tipo-luna/modal-agregar-tipo-luna.module').then( m => m.ModalAgregarTipoLunaPageModule)
+  },  {
+    path: 'lista-ingreso-egreso',
+    loadChildren: () => import('./pages/lista-ingreso-egreso/lista-ingreso-egreso.module').then( m => m.ListaIngresoEgresoPageModule)
   },
+
 
 ];
 
