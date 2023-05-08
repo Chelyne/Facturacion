@@ -18,6 +18,7 @@ export class ListaIngresoEgresoPage implements OnInit {
   datosCaja: CajaChicaInterface;
   fechaActualFormateado = formatDate(new Date(), 'dd-MM-yyyy', 'en');
   listaIngresoEgreso = [];
+  rol = this.storage.datosAdmi.rol;
 
   constructor( private menuCtrl: MenuController,
     private storage: StorageService,

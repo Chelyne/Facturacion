@@ -30,7 +30,7 @@
       <ion-col size-lg="1"><ion-label>{{venta.monto.toFixed(2)}}</ion-label></ion-col>
       <ion-col size-lg="1">
         <ion-item lines="none">
-          <ion-buttons>
+          <ion-buttons *ngIf="rol === 'Administrador'">
             <!-- && (this.cajaChica === true) -->
             <ion-button *ngIf= '(venta.tipoPago) ' (click)="CambiarTipoPago($event,venta)"> 
               <ion-icon slot="icon-only" name="create"></ion-icon>

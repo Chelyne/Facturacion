@@ -40,6 +40,7 @@ export class ModalVentasPage implements OnInit {
 
   listaVentas: VentaInterface[];
   sede = this.storage.datosAdmi.sede.toLowerCase();
+  rol = this.storage.datosAdmi.rol;
 
   elementType = NgxQrcodeElementTypes.CANVAS;
   correctionLevel = NgxQrcodeErrorCorrectionLevels.HIGH;
