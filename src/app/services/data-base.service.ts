@@ -1058,7 +1058,7 @@ export class DataBaseService {
 
   obtenerReservasPendientesSinAnular(sede: string, tipo: 'reservar', estado: boolean) {
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
-    ref.where('evento', '==', tipo).where('pagado', '==', estado).where('anulado', '==', false).orderBy('fecha', 'desc').limit(150))
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).where('anulado', '==', false).orderBy('fecha', 'desc').limit(300))
     .snapshotChanges().pipe(map(changes => {
       const datos: any[] = [];
       changes.map((action: any) => {

@@ -421,7 +421,9 @@ export class BoletasFacturasService {
     //  venta.productos = venta.productos.concat(venta.listaRegalo); // CONCATENAR CON LISTA DE REGALOS
     //  venta.fechaAtencion = formatDate(venta.fechaAtencion, 'dd/MM/yyyy', 'en');
     //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
-     venta.verFechaEntrega = venta.dataConsulta.fechaEntrega; // .split('-').reverse().join('-'); COMENTADO EL 17/08/2022
+     const auxiliarFecha = venta.dataConsulta.fechaEntrega.substr(0, 10);
+     const auxiliarHora = venta.dataConsulta.fechaEntrega.substr(11, 16);
+     venta.verFechaEntrega = auxiliarFecha.split('-').reverse().join('-'); // COMENTADO EL 17/08/2022
      console.log(venta);
 
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
@@ -477,7 +479,7 @@ export class BoletasFacturasService {
         }
       // tslint:disable-next-line:max-line-length
       doc.text('Celular: ' +  (venta.celularCliente?venta.celularCliente:'--'), 22.5, 34, {align: 'center'});
-      // doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 36, {align: 'center'});
+      doc.text('Fecha: ' +  venta.fechaAtencion + '  ' + 'Hora: ' + venta.horaAtencion, 22.5, 36, {align: 'center'});
       doc.setFontSize(5);
       doc.text( '____________________________________________', 22.5, 37, {align: 'center'});
 
@@ -501,7 +503,7 @@ export class BoletasFacturasService {
       doc.text( venta.dataConsulta.medida.ejeOI.toString() , 33 , 45, {align: 'right'});
       doc.text( venta.dataConsulta.medida.dipOI.toString() , 39 , 45, {align: 'right'});
       doc.text( '____________________________________________', 22.5, 45  , {align: 'center'});
-      doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 48, {align: 'left'});
+      // doc.text( 'Fecha de Entrega: ' + venta.verFechaEntrega, 2 , 48, {align: 'left'});
       doc.text( 'ADD: ' + venta.dataConsulta.medida.add, 43 , 48, {align: 'right'});
       doc.text( 'PRODUCTOS', 2 , 52, {align: 'left'});
 
@@ -538,7 +540,7 @@ export class BoletasFacturasService {
       doc.text('TOTAL: s/ ', 18, index + 9, {align: 'left'});
       doc.text(venta.montoNeto.toFixed(2), 43, index + 9, {align: 'right'});
 
-      doc.text(venta.fechaAtencion + '  ' + venta.horaAtencion , 2, index+5, {align: 'left'});
+      doc.text(venta.verFechaEntrega + ' ' + auxiliarHora, 2, index+5, {align: 'left'});
       doc.text(venta.nombreDespacho , 2, index+7, {align: 'left'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
