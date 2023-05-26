@@ -663,10 +663,12 @@ export class ConfirmarVentaPage implements OnInit {
           index = index + 3;
         }
         doc.text('SubTotal: S/ ', 35, index + 3, {align: 'right'});
-        doc.text(this.venta.montoNeto.toFixed(2), 43, index + 3, {align: 'right'});
+        doc.text(this.venta.montoBase.toFixed(2), 43, index + 3, {align: 'right'});
         doc.text('Descuento: S/ ', 35, index + 5, {align: 'right'});
         doc.text(this.venta.descuentoVenta.toFixed(2), 43, index + 5, {align: 'right'});
-        index = index + 4;
+        doc.text('I.G.V.: S/ ', 35, index + 7, {align: 'right'});
+        doc.text(this.venta.igv ? this.venta.igv.toFixed(2) : '0.00', 43, index + 7, {align: 'right'});
+        index = index + 6;
         doc.text(`ICBP(${this.ICBP_PER.toFixed(2)}): S/`, 35, index + 3, {align: 'right'});
         doc.text((this.venta.cantidadBolsa * this.ICBP_PER).toFixed(2), 43, index + 3, {align: 'right'});
         doc.text('Importe Total: S/ ', 35, index + 5, {align: 'right'});

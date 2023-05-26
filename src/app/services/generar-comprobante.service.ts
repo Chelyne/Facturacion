@@ -122,10 +122,12 @@ export class GenerarComprobanteService {
             index = index + 3;
           }
           doc.text('SubTotal: S/ ', 35, index + 3, {align: 'right'});
-          doc.text(venta.montoNeto.toFixed(2), 43, index + 3, {align: 'right'});
+          doc.text(venta.montoBase.toFixed(2), 43, index + 3, {align: 'right'});
           doc.text('Descuento: S/ ', 35, index + 5, {align: 'right'});
           doc.text(venta.descuentoVenta.toFixed(2), 43, index + 5, {align: 'right'});
-          index = index + 4;
+          doc.text('I.G.V.: S/ ', 35, index + 7, {align: 'right'});
+          doc.text(venta.igv ? venta.igv.toFixed(2) : '0.00', 43, index + 7, {align: 'right'});
+          index = index + 6; 
           doc.text('ICBP(0.30): S/ ', 35, index + 3, {align: 'right'});
           doc.text((venta.cantidadBolsa * 0.3).toFixed(2), 43, index + 3, {align: 'right'});
           doc.text('Importe Total: S/ ', 35, index + 5, {align: 'right'});
