@@ -54,7 +54,7 @@ export class PoppoverClientesComponent implements OnInit, AfterViewInit {
     // console.log(event);
     const texto = event.target.value;
     this.textoBuscar = texto;
-    if (texto.length === 8) {
+    if (texto.length === 8 || texto.length === 11) {
       this.cargando = true;
       let obs = this.dataApi.obtenerClientesDNI(texto).subscribe(res => {
         obs.unsubscribe();
