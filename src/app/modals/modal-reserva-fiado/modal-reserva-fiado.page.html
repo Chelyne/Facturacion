@@ -41,6 +41,10 @@
           <ion-label color="primary" position="stacked">Fecha de entrega</ion-label>
           <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaEntrega" name="fechaEntrega" type="datetime-local" placeholder="Fecha"></ion-input>
         </ion-item>
+        <ion-item *ngIf="!dataModal.readonly ||  dataModal.fechaProximaCita">
+          <ion-label color="primary" position="stacked">Fecha de próxima Cita</ion-label>
+          <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaProximaCita" name="fechaProximaCita" type="datetime-local" placeholder="Fecha proxima cita"></ion-input>
+        </ion-item>
         <ion-card *ngIf="dataModal.listaAdelantos && dataModal.listaAdelantos.length" mode="ios" class="ion-no-border ion-no-padding">
           <ion-item-divider>
             <ion-label>Lista de adelantos</ion-label>

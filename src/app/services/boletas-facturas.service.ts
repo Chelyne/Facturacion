@@ -153,8 +153,8 @@ export class BoletasFacturasService {
           }
           doc.setFontSize(4);
           // tslint:disable-next-line:max-line-length
-          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + '/buscar \rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
-          doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + '/buscar \rPasado los 30 días, no hay lugar a reclamos\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
           doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
           // doc.autoPrint();
           // window.open(doc.output('bloburl').toString(), '_blank');
@@ -264,8 +264,8 @@ export class BoletasFacturasService {
           }
           doc.setFontSize(4);
           // tslint:disable-next-line:max-line-length
-          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r  ' + this.urlFacturacion + ' /buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
-          doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r  ' + this.urlFacturacion + ' /buscar\rPasado los 30 días, no hay lugar a reclamos\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
           // doc.save('tiket' + '.pdf');
           // doc.autoPrint();
           // window.open(doc.output('bloburl').toString(), '_blank');
@@ -425,7 +425,7 @@ export class BoletasFacturasService {
     //  venta.horaAtencion = formatDate(venta.horaAtencion, 'HH:mm aa', 'en');
      const auxiliarFecha = venta.dataConsulta.fechaEntrega.substr(0, 10);
      const auxiliarHora = venta.dataConsulta.fechaEntrega.substr(11, 16);
-     venta.verFechaEntrega = auxiliarFecha.split('-').reverse().join('-'); // COMENTADO EL 17/08/2022
+     venta.verFechaEntrega = auxiliarFecha.split('-').reverse().join('/'); // COMENTADO EL 17/08/2022
      console.log(venta);
 
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
@@ -544,6 +544,7 @@ export class BoletasFacturasService {
 
       doc.text(venta.verFechaEntrega + ' ' + auxiliarHora, 2, index+5, {align: 'left'});
       doc.text(venta.nombreDespacho , 2, index+7, {align: 'left'});
+      doc.text(venta.tipoPago , 2, index+9, {align: 'left'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
       // else{

@@ -684,9 +684,8 @@ export class ConfirmarVentaPage implements OnInit {
         index = index + 30;
         doc.setFontSize(4);
         // tslint:disable-next-line:max-line-length
-        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + ' /buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
-        doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
-        doc.autoPrint();
+        doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + ' /buscar\r Pasado los 30 días, no hay lugar a reclamos\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
         // window.open(doc.output('bloburl').toString(), '_blank');
         // const canvas = document.getElementById('pdf');
         // IMPRIME EN LA MISMA PAGINA
@@ -850,8 +849,8 @@ export class ConfirmarVentaPage implements OnInit {
         index = index + 25;
         doc.setFontSize(4);
         // tslint:disable-next-line:max-line-length
-        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r ' + this.urlFacturacion + ' /buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
-        doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
+        doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r ' + this.urlFacturacion + ' /buscar\rPasado los 30 días, no hay lugar a reclamos \rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+        doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
         // IMPRIME EN LA MISMA PAGINA
@@ -978,8 +977,9 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 15, {align: 'center'}); // 13
         doc.text('DOCUMENTO NO VALIDO PARA SUNAT', 22.5, index + 17, {align: 'center'});
         doc.text('RECLAME SU COMPROBANTE', 22.5, index + 19, {align: 'center'});
-        doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
-        index = index + 20;
+        doc.text('Pasado los 30 días, no hay lugar a reclamos', 22.5, index + 21, {align: 'center'});
+        doc.text( '__________________________________________', 22.5, index + 22, {align: 'center'});
+        index = index + 22;
         // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
         // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
         // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});

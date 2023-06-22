@@ -153,8 +153,8 @@ export class GenerarComprobanteService {
           }
           doc.setFontSize(4);
           // tslint:disable-next-line:max-line-length
-          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r  ' + this.urlFacturacion + ' /buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
-          doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
+          doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r  ' + this.urlFacturacion + ' /buscar\rPasado los 30 días, no hay lugar a reclamos\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+          doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
           doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
           // doc.autoPrint();
           // window.open(doc.output('bloburl').toString(), '_blank');
@@ -278,8 +278,8 @@ export class GenerarComprobanteService {
             }
             doc.setFontSize(4);
             // tslint:disable-next-line:max-line-length
-            doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + ' /buscar\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
-            doc.text('GRACIAS POR SU COMPRA', 22.5, index + 10, {align: 'center'});
+            doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + ' /buscar\rPasado los 30 días, no hay lugar a reclamos\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
+            doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
             // doc.save('tiket' + '.pdf');
             doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
 

@@ -190,6 +190,7 @@ export class ReservadosPage implements OnInit {
           adelanto: datos.adelanto,
           descripcion: datos.descripcion,
           fechaEntrega: datos.fechaEntrega,
+          fechaProximaCita: datos.fechaProximaCita,
           readonly: true,
           listaAdelantos: datos.listaAdelantos || [],
           idReserva: datos.id,

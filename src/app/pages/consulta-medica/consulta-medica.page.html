@@ -291,10 +291,15 @@
         </ion-card>
         <ion-card mode="ios" class="cardEntrega">
           <ion-item-divider color="primary">
-            <ion-label>Fecha de Entrega</ion-label>
-            <ion-item slot="end" lines="none" color="primary">
+            <ion-col size="5.75">
+              <ion-label>Fecha de Entrega</ion-label>
               <ion-input [(ngModel)]="fechaEntrega" [min]="fechaEntregaMinimo" class="fecha" type="datetime-local" placeholder="Fecha de entrega"></ion-input>
-            </ion-item>
+            </ion-col>
+            <ion-col size="0.5"></ion-col>
+            <ion-col size="5.75">
+              <ion-label>Próxima Cita</ion-label>
+              <ion-input [(ngModel)]="fechaProximaCita" [min]="fechaEntregaMinimo" class="fecha" type="datetime-local" placeholder="próxima cita"></ion-input>
+            </ion-col>
           </ion-item-divider>
           <ion-card-content>
             <ion-item lines="none">

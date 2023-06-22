@@ -85,6 +85,7 @@ export class ConsultaMedicaPage implements OnInit {
   listaAdd: any[];
 
   fechaEntrega: string;
+  fechaProximaCita: string;
   fechaEntregaMinimo = formatearDateTime('YYYY-MM-DD');
 
   aCuenta = 0;
@@ -438,6 +439,7 @@ export class ConsultaMedicaPage implements OnInit {
           add: this.add,
         },
         fechaEntrega: this.fechaEntrega,
+        fechaProximaCita: this.fechaProximaCita,
       }
       // totalPagarVenta: this.importeTotalPagar // Descuento 0;
     };
@@ -702,6 +704,7 @@ export class ConsultaMedicaPage implements OnInit {
     this.QuitarListaDeVenta();
     this.aCuenta = 0;
     this.fechaEntrega = null;
+    this.fechaProximaCita= null;
     this.tipo = 'monofocal';
     this.listaRegalo = [];
     // this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
@@ -743,6 +746,10 @@ export class ConsultaMedicaPage implements OnInit {
       this.servGlobal.presentToast('Complete la fecha de entrega', {color: 'danger'});
       return;
     }
+    if (!this.fechaProximaCita) {
+      this.servGlobal.presentToast('Complete la fecha de la próxima cita', {color: 'danger'});
+      return;
+    }
     if (this.cliente) {
       if (this.listaItemsDeVenta.length > 0 && !this.hayProductosVentaCero()) {
         if (this.cajaChica) {
@@ -766,6 +773,10 @@ export class ConsultaMedicaPage implements OnInit {
     }
     if (!this.fechaEntrega) {
       this.servGlobal.presentToast('Complete la fecha de entrega', {color: 'danger'});
+      return;
+    }
+    if (!this.fechaProximaCita) {
+      this.servGlobal.presentToast('Complete la fecha de próxima cita', {color: 'danger'});
       return;
     }
     if (this.cliente) {
@@ -880,7 +891,8 @@ export class ConsultaMedicaPage implements OnInit {
        productos: dataProductos,
        adelanto: this.aCuenta ? this.aCuenta : 0,
        listaRegalo: dataRegalos,
-       nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? (this.usuarioDespacho.nombres.split(' ', 1).join()) : '.... '
+       nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? (this.usuarioDespacho.nombres.split(' ', 1).join()) : '.... ',
+       tipoPago: this.tipoPago
      };
      console.log('AUX', aux);
      return aux;
@@ -921,6 +933,9 @@ export class ConsultaMedicaPage implements OnInit {
     // }
     if (this.fechaEntrega) {
       data.fechaEntrega = this.fechaEntrega;
+    }
+    if (this.fechaProximaCita) {
+      data.fechaProximaCita = this.fechaProximaCita;
     }
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {

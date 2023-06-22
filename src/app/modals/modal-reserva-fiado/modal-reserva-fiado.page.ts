@@ -23,6 +23,7 @@ export class ModalReservaFiadoPage implements OnInit {
     adelanto?: number,
     descripcion?: string,
     fechaEntrega?: Date,
+    fechaProximaCita?: Date,
     readonly?: boolean,
     idCajaChica?: string,
     listaAdelantos?: any[],
@@ -33,6 +34,7 @@ export class ModalReservaFiadoPage implements OnInit {
   nuevoAdelanto = 0;
   descripcion: string;
   fechaEntrega: Date;
+  fechaProximaCita: Date;
   totalGeneral = 0;
   loading;
   datosCaja: CajaChicaInterface;
@@ -51,6 +53,7 @@ export class ModalReservaFiadoPage implements OnInit {
       this.adelanto = this.dataModal.adelanto;
       this.descripcion = this.dataModal.descripcion;
       this.fechaEntrega = this.dataModal.fechaEntrega;
+      this.fechaProximaCita = this.dataModal.fechaProximaCita;
     }
   }
   ionViewDidEnter() {
@@ -103,6 +106,9 @@ export class ModalReservaFiadoPage implements OnInit {
     }
     if (this.fechaEntrega) {
       data.fechaEntrega = this.fechaEntrega;
+    }
+    if (this.fechaProximaCita) {
+      data.fechaProximaCita = this.fechaProximaCita;
     }
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {

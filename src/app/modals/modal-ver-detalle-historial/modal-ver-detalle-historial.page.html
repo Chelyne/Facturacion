@@ -82,6 +82,10 @@
                         <ion-label color="primary" position="start">Fecha de entrega/venta: </ion-label>
                         <ion-input  *ngIf="dataHistorial.dataConsulta.fechaEntrega" readonly>{{dataHistorial.fechaEntrega.seconds*1000 | date: 'medium'}}</ion-input>
                       </ion-item>
+                      <ion-item class="montura" lines="none" *ngIf="dataHistorial.dataConsulta.fechaProximaCita">
+                        <ion-label color="primary" position="start">Próxima Cita: </ion-label>
+                        <ion-input  *ngIf="dataHistorial.dataConsulta.fechaProximaCita" readonly>{{dataHistorial.dataConsulta.fechaProximaCita | date: 'medium'}}</ion-input>
+                      </ion-item>
                     </ion-card-content>
                   </ion-col>
                 </ion-row>
