@@ -1126,6 +1126,7 @@ export class ConfirmarVentaPage implements OnInit {
       productos: dataProductos,
       adelanto: this.venta.montoNeto || 0,
       listaRegalo: dataRegalos,
+      tipoPago: this.tipoPago? this.tipoPago : ' ',
       nombreDespacho: (this.usuarioDespacho && this.usuarioDespacho.nombres) ? this.usuarioDespacho.nombres.split(' ', 1) : '....'
 
     };
