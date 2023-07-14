@@ -12,17 +12,17 @@
 //   }
 // };
 
-// // PRODUCCION OPTICA CUSCO
+// // PRODUCCION OPTICA LATINO
 export const environment = {
   production: true,
-  firebaseConfig: {
-    apiKey: 'AIzaSyBYahE10EBXfm61Vge95xkhmI0ILe0XSbM',
-    authDomain: 'facturacionopticacusco.firebaseapp.com',
-    projectId: 'facturacionopticacusco',
-    storageBucket: 'facturacionopticacusco.appspot.com',
-    messagingSenderId: '1053580482151',
-    appId: '1:1053580482151:web:709b84a3b06ac269dba6c2',
-    measurementId: 'G-HC5Y3LVJ05'
+  firebaseConfig : {
+    apiKey: "AIzaSyDHVU6gyB-MxSFuzfeEJ_V60F6-WVwxPFI",
+    authDomain: "facturacionopticalatino.firebaseapp.com",
+    projectId: "facturacionopticalatino",
+    storageBucket: "facturacionopticalatino.appspot.com",
+    messagingSenderId: "391708307741",
+    appId: "1:391708307741:web:f806bdad43ad2fd77b31f4"
   }
+  
 };
 
