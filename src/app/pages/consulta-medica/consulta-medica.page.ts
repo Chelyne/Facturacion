@@ -22,6 +22,7 @@ import { ModalVerDetalleHistorialPage } from '../../modals/modal-ver-detalle-his
 import { HistorialClienteInterface, ProductosHistorialCliente } from '../../models/historialCliente';
 import { GENERAL_CONFIG } from 'src/config/generalConfig';
 import { ModalAgregarTipoLunaPage } from 'src/app/modals/modal-agregar-tipo-luna/modal-agregar-tipo-luna.page';
+import { NumberOnlyValidation } from 'src/app/global/validadores';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -32,6 +33,7 @@ export class ConsultaMedicaPage implements OnInit {
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
   dniVendedor = this.storage.datosAdmi.dni;
   nombreVendedor = this.storage.datosAdmi.nombre;
+  numberOnlyValidation = NumberOnlyValidation;
 
   cliente;
 
@@ -98,6 +100,7 @@ export class ConsultaMedicaPage implements OnInit {
   tipoPago = 'efectivo';
 
   usuarioDespacho: any;
+  celularCliente;
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -1043,6 +1046,27 @@ export class ConsultaMedicaPage implements OnInit {
     } else {
       this.mensajeSaldo = 'No puede ser mayor al total';
     }
+  }
+  alertGuardarCelularCliente(cliente){
+    console.log(this.celularCliente,cliente);
+    if(cliente!==undefined){
+      this.servGlobal.crearAlertController("Esta seguro de cambiar el celular de: <b>" + cliente.nombre.toUpperCase() +" <b>","Aceptar",
+      ()=>{
+        console.log(cliente.id, this.celularCliente);
+    this.dataApi.actualizarCelularCliente(cliente.id,this.celularCliente).then(() => {
+      this.servGlobal.presentToast('Se actualizó el celular correctamente',{position:"top",color:"success"});
+    }).catch(() =>{
+      this.servGlobal.presentToast('No se pudo Actualizar los datos',{position:"top",color:"danger"});
+    })
+      }
+      )
+
+    }else{
+      this.servGlobal.presentToast('Elija un cliente',{position: "top", color: "danger"})
+    }
+  }
+  cambiarCelularCliente(idCliente, celular){
+    
   }
 
 }

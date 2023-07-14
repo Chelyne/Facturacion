@@ -431,7 +431,7 @@ export class BoletasFacturasService {
     // return this.consultaVentaReporteGeneral2(dia).then((data: any) => {
       // tslint:disable-next-line:prefer-const
       let index = 54;
-      const doc = new jsPDF( 'p', 'mm', [45, 54 + 11 + (venta.nombreCliente.length * 7)]);
+      const doc = new jsPDF( 'p', 'mm', [45, 54 + 14 + (venta.nombreCliente.length * 7)]);
       doc.addImage(this.LogoEmpresa, 'JPEG', 11, 1, 22, 8);
       doc.setFont('helvetica');
       // doc.setFontSize(5.4);
@@ -542,9 +542,13 @@ export class BoletasFacturasService {
       doc.text('TOTAL: s/ ', 18, index + 9, {align: 'left'});
       doc.text(venta.montoNeto.toFixed(2), 43, index + 9, {align: 'right'});
 
-      doc.text(venta.verFechaEntrega + ' ' + auxiliarHora, 2, index+5, {align: 'left'});
-      doc.text(venta.nombreDespacho , 2, index+7, {align: 'left'});
-      doc.text(venta.tipoPago , 2, index+9, {align: 'left'});
+      doc.text('Fecha de entrega', 2, index+5, {align: 'left'});
+      doc.text(venta.verFechaEntrega + ' ' + auxiliarHora, 2, index+7, {align: 'left'});
+      doc.text(venta.nombreDespacho , 2, index+9, {align: 'left'});
+      doc.text(venta.tipoPago , 2, index+11, {align: 'left'});
+
+      doc.text( '__________________________________________', 22.5, index +  12, {align: 'center'});
+      doc.text('GRACIAS POR SU PREFERENCIA\r verifique su compra antes de retirarse,\r No se acepta devoluciones.' , 22.5, index + 14,{align: 'center'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
       // else{

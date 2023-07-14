@@ -372,6 +372,10 @@
             <ion-icon slot="end" color="primary" name="receipt-outline"></ion-icon>
             <ion-label>Generar como canje de proforma</ion-label>
           </ion-item>
+          <ion-item *ngIf="canjeComprobante">
+            <ion-label color="primary" position="stacked">Motivo de Canje</ion-label>
+            <ion-textarea rows="1.5" cols="20" [(ngModel)]="motivoCanje" maxlength="100"></ion-textarea>
+          </ion-item>
         </ion-card>
         <!-- 
         <ion-card style="cursor: pointer;">

@@ -130,7 +130,7 @@ const routes: Routes = [
   {
     path: 'categorias',
     loadChildren: () => import('./pages/categorias/categorias.module').then( m => m.CategoriasPageModule),
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard,NoVendedorGuard]
   },
   {
     path: 'modal-agregar-categorias',
@@ -213,7 +213,8 @@ const routes: Routes = [
   {
     path: 'modal-agregar-tipo-luna',
     loadChildren: () => import('./modals/modal-agregar-tipo-luna/modal-agregar-tipo-luna.module').then( m => m.ModalAgregarTipoLunaPageModule)
-  },  {
+  },
+  {
     path: 'lista-ingreso-egreso',
     loadChildren: () => import('./pages/lista-ingreso-egreso/lista-ingreso-egreso.module').then( m => m.ListaIngresoEgresoPageModule)
   },

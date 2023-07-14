@@ -26,14 +26,18 @@
     <ion-row>
       <ion-col size-lg="3" size-md="4" size-sm="6" size-xs="6" *ngFor="let producto of listaProductos">
         <!-- (click)="presentModalDetalles('frutas', fruta.id)" -->
-        <ion-card (click)="verDetallesProducto(producto.id)"> 
-          <img *ngIf="producto.img" src="{{producto.img}}" alt="">
-          <img *ngIf="!producto.img" src="../../../assets/img/producto_default.png" alt="">
-          <ion-card-title>{{producto.nombre | titlecase}}
+        <ion-card> 
+          <img *ngIf="producto.img" src="{{producto.img}}" alt="" (click)="verDetallesProducto(producto.id)">
+          <img *ngIf="!producto.img" src="../../../assets/img/producto_default.png" alt="" (click)="verDetallesProducto(producto.id)">
+          <ion-card-title (click)="verDetallesProducto(producto.id)">{{producto.nombre | titlecase}}
           </ion-card-title>
-          <ion-badge color="secondary" mode="ios">Stock: {{producto.cantStock}}</ion-badge>
+          <ion-badge color="secondary" mode="ios" (click)="verDetallesProducto(producto.id)">Stock: {{producto.cantStock}}</ion-badge>
           <!-- <ion-card-subtitle>{{producto.cantStock}} {{producto.medida}}</ion-card-subtitle> -->
-          <ion-card-subtitle *ngIf="producto.precio" class="precio">S/. {{producto.precio  | number: '1.2'}}</ion-card-subtitle>
+          <ion-card-subtitle (click)="verDetallesProducto(producto.id)" *ngIf="producto.precio" class="precio">S/. {{producto.precio  | number: '1.2'}}</ion-card-subtitle>
+              <ion-button mode="ios" fill="outline" size="small" color="danger" (click)="alertEliminarProducto(producto)">
+                <ion-icon name="trash-outline"></ion-icon> &nbsp;
+                <ion-label>Eliminar</ion-label>
+              </ion-button>
         </ion-card>
       </ion-col>
     </ion-row>

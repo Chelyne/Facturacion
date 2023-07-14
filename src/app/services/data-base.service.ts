@@ -123,6 +123,7 @@ export class DataBaseService {
           bolsa: venta.bolsa,
           porCobrar: venta.porCobrar,
           canjeComprobante: venta.canjeComprobante,
+          motivoCanje: venta.canjeComprobante ? venta.motivoCanje : null,
           cantidadBolsa: venta.cantidadBolsa,
           tipoPago: venta.tipoPago,
           estadoVenta: venta.estadoVenta,
@@ -1274,6 +1275,13 @@ export class DataBaseService {
         throw String('fail');
       });
   }
+   // ACTUALIZAR CELULAR CLIENTE
+   actualizarCelularCliente(idCliente: string, celularCliente) {
+    return this.afs.collection('clientes').doc(idCliente).ref.update({celular:celularCliente}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+}
 
   // ACTUALIZAR CORRELACION
   actualizarCorrelacion(id: string, sede: string, correlacion1: number){

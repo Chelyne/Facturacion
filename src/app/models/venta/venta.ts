@@ -21,6 +21,7 @@ export interface VentaInterface {
     bolsa?: boolean;
     porCobrar?: boolean;
     canjeComprobante?: boolean;
+    motivoCanje?: string;
     cantidadBolsa?: number;
     tipoPago?: string;
     totalPagarVenta?: number; /** importe obtenido en la venta */

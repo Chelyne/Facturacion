@@ -54,6 +54,13 @@
               <ion-label color="primary"><b>Procedencia: </b></ion-label>&nbsp;&nbsp;<ion-label>{{cliente?(cliente.direccion | titlecase): null}}</ion-label>
               <ion-label color="primary"><b>Edad: </b></ion-label>&nbsp;&nbsp;<ion-label>{{cliente?(cliente.edad): null}}</ion-label>
             </ion-item>
+            <ion-item style="border-radius: 10px;" lines="none" color="light">
+              <ion-icon slot="start" color="primary" name="call"></ion-icon>
+              <ion-input [value]="cliente?(cliente.celular | titlecase): null"   [(ngModel)]="celularCliente"  maxlength="9" type="text" (keypress)="numberOnlyValidation($event)"></ion-input>
+              <ion-button (click)="alertGuardarCelularCliente(cliente)" color="primary">
+                <ion-label>Actualizar</ion-label>
+              </ion-button>
+            </ion-item>
           </ion-card-content>
         </ion-card>
         <ion-header class="ion-no-border">

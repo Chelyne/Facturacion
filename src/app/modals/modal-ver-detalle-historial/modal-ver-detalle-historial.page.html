@@ -59,6 +59,10 @@
                         <ion-label color="primary" position="start">Despachado por: </ion-label>
                         <ion-input readonly>{{dataHistorial.nombreDespacho | titlecase}}</ion-input >
                       </ion-item>
+                      <ion-item class="datos" lines="none" *ngIf="dataHistorial.canjeComprobante">
+                        <ion-label color="primary" position="start">Canje: </ion-label>
+                        <ion-input readonly>{{dataHistorial.motivoCanje| titlecase}}</ion-input >
+                      </ion-item>
                     </ion-card-content>
                   </ion-col>
                   <ion-col size-lg="6">

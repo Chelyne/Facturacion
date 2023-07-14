@@ -227,6 +227,10 @@ export class ReportesService {
           } else {
             auxDecimal = datos.totalSinAdelanto;
           }
+          if(datos.canjeComprobante){
+            datos.tipoPago= '*CANJE';
+            auxDecimal=0.00
+          }
         contador++;
         let formato: any;
         formato = [

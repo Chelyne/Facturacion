@@ -66,6 +66,7 @@ export class ConfirmarVentaPage implements OnInit {
   bolsa = false;
   porCobrar = false;
   canjeComprobante = false;
+  motivoCanje
   cantidadBolsa = 0;
 
   loading;
@@ -307,6 +308,7 @@ export class ConfirmarVentaPage implements OnInit {
     this.bolsa = false;
     this.porCobrar = false;
     this.canjeComprobante = false;
+    this.motivoCanje= '';
     this.router.navigate([this.venta.paginaAnterior]);
   }
 
@@ -347,6 +349,7 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.bolsa = this.bolsa;
       this.venta.porCobrar = this.porCobrar;
       this.venta.canjeComprobante = this.canjeComprobante;
+      this.venta.motivoCanje = this.motivoCanje;
       this.venta.cantidadBolsa = this.cantidadBolsa;
       this.venta.tipoPago = this.tipoPago;
       this.venta.montoNeto = this.importeNeto;
@@ -451,6 +454,7 @@ export class ConfirmarVentaPage implements OnInit {
             this.bolsa = false;
             this.porCobrar = false;
             this.canjeComprobante = false;
+            this.motivoCanje='';
             this.tipoPago = 'efectivo';
             this.confirmarVentaServ.resetService();
             this.router.navigate([this.venta.paginaAnterior]);
@@ -585,8 +589,10 @@ export class ConfirmarVentaPage implements OnInit {
       nombreDespacho: this.usuarioDespacho.nombres,
       fechaEntrega: new Date(),
       productos: dataProductos,
-       listaRegalo: dataRegalos,
+      listaRegalo: dataRegalos,
       dataConsulta: data,
+      canjeComprobante: this.canjeComprobante,
+      motivoCanje: this.canjeComprobante?this.motivoCanje:null
     };
  }
 

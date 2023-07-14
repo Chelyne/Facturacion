@@ -4,6 +4,9 @@ import { StorageService } from '../../services/storage.service';
 import { Subscription } from 'rxjs';
 import { PaginationProductosService } from '../../services/pagination-productos.service';
 import { MenuController } from '@ionic/angular';
+import { ProductoInterface } from 'functions/src';
+import { GlobalService } from 'src/app/global/global.service';
+import { DataBaseService } from 'src/app/services/data-base.service';
 
 @Component({
   selector: 'app-productos-lista',
@@ -22,6 +25,8 @@ export class ProductosListaPage implements OnInit, OnDestroy {
   constructor(private pagination: PaginationProductosService,
               private route: ActivatedRoute,
               private storage: StorageService,
+              private srvGlobal: GlobalService,
+              private dataApi: DataBaseService,
               private router: Router,
               private menuCtrl: MenuController) {
     this.menuCtrl.enable(true);
@@ -66,5 +71,32 @@ export class ProductosListaPage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.suscripcionProducto.unsubscribe();
   }
+  async alertEliminarProducto(producto: ProductoInterface) {
+
+    this.srvGlobal.crearAlertController(
+      `¿Está seguro que desea eliminar el producto: <strong> ${producto.nombre} </strong> ?`,
+      'Eliminar',
+      () => this.eliminarProducto(producto)
+    );
+
+  }
+
+  async eliminarProducto(producto: ProductoInterface) {
+    const newLoading =  await this.srvGlobal.presentLoading('Eliminando producto...', {duracion: 10000});
+
+    if (producto.img){
+      await this.srvGlobal.ElimarImagen(producto.img);
+    }
+
+    await this.dataApi.eliminarProducto(producto.id, producto.sede).then(() => {
+      this.srvGlobal.presentToast('El producto fue eliminado exitosamente', {position: 'top', color: 'success'} );
+    }).catch(() => {
+      this.srvGlobal.presentToast('El producto no se pudo eliminar', {position: 'top', color: 'danger'} );
+    });
+    newLoading.dismiss();
+  }
+
+
+
 
 }

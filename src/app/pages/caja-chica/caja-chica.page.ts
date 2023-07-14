@@ -413,6 +413,10 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
           } else {
             auxDecimal = doc.totalSinAdelanto;
           }
+          if(doc.canjeComprobante){
+            doc.tipoPago= '*CANJE';
+            auxDecimal=0.00
+          }
           if (tipo === 'ventas'){
             //  Tipo Documento/Documento/fechaemision/cliente/nrodoccliente/estado/tipopago/total
             formato = [
@@ -594,6 +598,9 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
                 producto.producto.nombre = venta.porCobrar ? producto.producto.nombre + ' * (por cobrar)' : producto.producto.nombre;
                 // tslint:disable-next-line:max-line-length
                 producto.producto.nombre = venta.canjeComprobante ? producto.producto.nombre + ' * (comprobante Canjeado)' : producto.producto.nombre;
+                if(venta.canjeComprobante){
+                  producto.totalxprod = 0.00;
+                }
                 produtosformteados.push({
                   serieComprobante: venta.serieComprobante + '-'   + venta.numeroComprobante,
                   totalSinAdelanto: venta.totalSinAdelanto ? venta.totalSinAdelanto : 0,
@@ -653,6 +660,7 @@ async ConsultaPuntoVentaVendedor(dia: string, idCajaChica: string, tipo: string)
           }
         }
       }
+      
       productos.forEach(datos => {
         contador++ ;
         // tslint:disable-next-line:no-shadowed-variable

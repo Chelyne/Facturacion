@@ -2,6 +2,10 @@
   <ion-toolbar>
     <ion-title color="primary">Lista de Ventas</ion-title>
     <ion-buttons slot="end">
+      <ion-label>Notas</ion-label>
+      <ion-toggle mode="md" slot="end" (ionChange)="verNotas($event)" color="primary"></ion-toggle>
+    </ion-buttons>
+    <ion-buttons slot="end">
       <ion-button (click)="cerrarModal()">
         <ion-icon slot="icon-only" color="primary" name="close-outline"></ion-icon>
       </ion-button>

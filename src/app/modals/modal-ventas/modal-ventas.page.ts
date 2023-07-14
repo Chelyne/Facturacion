@@ -59,7 +59,8 @@ export class ModalVentasPage implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.consultaVentas();
+    // this.consultaVentas();
+    this.consultaVentasFacturaBoleta();
   }
 
   ionViewWillEnter() {
@@ -101,11 +102,31 @@ export class ModalVentasPage implements OnInit {
   cerrarModal() {
     this.modalCtrl.dismiss();
   }
+  verNotas(event: any) {
+    const estado = event.detail.checked;
+    console.log(estado);
+    if (estado === true) {
+      this.consultaVentas();
+    } else {
+      this.consultaVentasFacturaBoleta();
+    }
+  }
 
   consultaVentas() {
     const fecha  = formatDate(new Date(), 'dd-MM-yyyy', 'en');
     console.log(fecha);
     this.dataApi.obtenerVentasPorDiaObs(this.storage.datosAdmi.sede, fecha).subscribe(datos => {
+      console.log(datos);
+      if (datos.length > 0) {
+        this.listaVentas = datos;
+        this.convertirFecha(this.listaVentas);
+      }
+    });
+  }
+  consultaVentasFacturaBoleta() {
+    const fecha  = formatDate(new Date(), 'dd-MM-yyyy', 'en');
+    console.log(fecha);
+    this.dataApi.obtenerVentasPorDiaBoletaFacturaObs(this.storage.datosAdmi.sede, fecha).subscribe(datos => {
       console.log(datos);
       if (datos.length > 0) {
         this.listaVentas = datos;
