@@ -703,7 +703,7 @@ export class ModalVentasPage implements OnInit {
           doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 19, {align: 'center'}); // 13
           doc.text('DOCUMENTO NO VALIDO PARA SUNAT', 22.5, index + 21, {align: 'center'});
           doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
-          doc.text('Pasado los 30 días, no hay lugar a reclamos', 22.5, index + 25, {align: 'center'});
+          doc.text('VERIFIQUE SU COMPRA \r NO SE ACEPTAN DEVOLUCIONES', 22.5, index + 25, {align: 'center'});
           doc.text( '__________________________________________', 22.5, index + 26, {align: 'center'});
           index = index + 26;
           // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});

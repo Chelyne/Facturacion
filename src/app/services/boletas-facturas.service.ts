@@ -548,7 +548,7 @@ export class BoletasFacturasService {
       doc.text(venta.tipoPago , 2, index+11, {align: 'left'});
 
       doc.text( '__________________________________________', 22.5, index +  12, {align: 'center'});
-      doc.text('GRACIAS POR SU PREFERENCIA\r verifique su compra antes de retirarse,\r No se acepta devoluciones.' , 22.5, index + 14,{align: 'center'});
+      doc.text('GRACIAS POR SU PREFERENCIA\r VERIFIQUE SU COMPRA ANTES DE RETIRARSE,\r NO SE ACEPTA DEVOLUCIONES.' , 22.5, index + 14,{align: 'center'});
       // if (!isNullOrUndefined(data.formatoVentasTiked) || data.formatoVentasTiked.length) {
       // }
       // else{
