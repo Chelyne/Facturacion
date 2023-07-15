@@ -436,8 +436,8 @@ export class BoletasFacturasService {
       doc.setFont('helvetica');
       // doc.setFontSize(5.4);
       doc.setFontSize(5);
-      doc.text('Av. Tupac Amaru - Uripa', 22.5, 10, {align: 'center'});
-      doc.text('Jr. Ramon Castilla N° 435 - Andahuaylas', 22.5, 12, {align: 'center'});
+      // doc.text('Av. Tupac Amaru - Uripa', 22.5, 10, {align: 'center'});
+      // doc.text('Jr. Ramon Castilla N° 435 - Andahuaylas', 22.5, 12, {align: 'center'});
       doc.text(GENERAL_CONFIG.sedes[sede].direccion.direccionCorta, 22.5, 14, {align: 'center'});
       doc.setFontSize(5.4);
       doc.text(GENERAL_CONFIG.sedes[sede].direccion.referencia, 22.5, 17, {align: 'center'});
