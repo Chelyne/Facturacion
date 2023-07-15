@@ -704,7 +704,7 @@ export class ModalVentasPage implements OnInit {
           doc.text('DOCUMENTO NO VALIDO PARA SUNAT', 22.5, index + 21, {align: 'center'});
           doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
           doc.text('VERIFIQUE SU COMPRA \r NO SE ACEPTAN DEVOLUCIONES', 22.5, index + 25, {align: 'center'});
-          doc.text( '__________________________________________', 22.5, index + 26, {align: 'center'});
+          doc.text( '__________________________________________', 22.5, index + 28, {align: 'center'});
           index = index + 26;
           // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
           // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
