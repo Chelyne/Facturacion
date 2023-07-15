@@ -4,9 +4,9 @@ import { StorageService } from '../../services/storage.service';
 import { Subscription } from 'rxjs';
 import { PaginationProductosService } from '../../services/pagination-productos.service';
 import { MenuController } from '@ionic/angular';
-import { ProductoInterface } from 'functions/src';
 import { GlobalService } from 'src/app/global/global.service';
 import { DataBaseService } from 'src/app/services/data-base.service';
+import { ProductoInterface } from 'src/app/models/ProductoInterface';
 
 @Component({
   selector: 'app-productos-lista',
