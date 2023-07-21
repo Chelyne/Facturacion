@@ -185,6 +185,11 @@
 
 <ion-footer *ngIf="listaHistorial">
   <ion-toolbar color="light">
+    <ion-buttons slot="end">
+      <ion-button (click)="printHistorial()">
+        <ion-icon slot="icon-only" color="primary" name="print-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
     <ion-button color="danger" slot="end" (click)="cerrarModal()" shape="round">
       Cerrar
     </ion-button>

@@ -13,7 +13,8 @@
   <ion-item lines="none">
     <ion-searchbar *ngIf="!categoriaSelect" class="searchbar-input" (ionFocus)="focusLimpio()" (ionClear)="limpiarBuscador()" (ionChange)="buscador($event)"
     #search placeholder="Buscar producto" inputmode="text" debounce="800"></ion-searchbar>
-    <ion-button (click)="activarOtroProducto()" fill="outline" shape="round">
+    <!-- no dejamos en regalo que se agregue otro producto   *ngIf="!categoriaSelect"-->
+    <ion-button *ngIf="!categoriaSelect" (click)="activarOtroProducto()" fill="outline" shape="round">
       Otro producto
     </ion-button>
   </ion-item>

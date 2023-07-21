@@ -537,7 +537,7 @@ export class BoletasFacturasService {
       doc.text('A CUENTA : s/ ', 18, index + 5 , {align: 'left'});
       doc.text(venta.adelanto ? venta.adelanto.toFixed(2): '0.00', 43, index + 5 , {align: 'right'});
       doc.text('SALDO:  s/ ', 18, index + 7, {align: 'left'});
-      doc.text((venta.montoNeto - venta.adelanto).toFixed(2), 43, index + 7, {align: 'right'});
+      doc.text((venta.montoNeto - (venta.adelanto?venta.adelanto:0)).toFixed(2), 43, index + 7, {align: 'right'});
       doc.text( '_________', 43, index + 7  , {align: 'right'});
       doc.text('TOTAL: s/ ', 18, index + 9, {align: 'left'});
       doc.text(venta.montoNeto.toFixed(2), 43, index + 9, {align: 'right'});

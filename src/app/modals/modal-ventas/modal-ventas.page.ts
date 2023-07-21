@@ -41,6 +41,7 @@ export class ModalVentasPage implements OnInit {
   listaVentas: VentaInterface[];
   sede = this.storage.datosAdmi.sede.toLowerCase();
   rol = this.storage.datosAdmi.rol;
+  verNotasVenta = false;
 
   elementType = NgxQrcodeElementTypes.CANVAS;
   correctionLevel = NgxQrcodeErrorCorrectionLevels.HIGH;
@@ -102,13 +103,14 @@ export class ModalVentasPage implements OnInit {
   cerrarModal() {
     this.modalCtrl.dismiss();
   }
-  verNotas(event: any) {
-    const estado = event.detail.checked;
-    console.log(estado);
-    if (estado === true) {
+  verNotas() {
+    if (this.verNotasVenta === false) {
+      console.log('inicia')
       this.consultaVentas();
+      this.verNotasVenta = true;
     } else {
       this.consultaVentasFacturaBoleta();
+      this.verNotasVenta = false;
     }
   }
 
@@ -127,7 +129,7 @@ export class ModalVentasPage implements OnInit {
     const fecha  = formatDate(new Date(), 'dd-MM-yyyy', 'en');
     console.log(fecha);
     this.dataApi.obtenerVentasPorDiaBoletaFacturaObs(this.storage.datosAdmi.sede, fecha).subscribe(datos => {
-      console.log(datos);
+      console.log('sin formatear ', datos);
       if (datos.length > 0) {
         this.listaVentas = datos;
         this.convertirFecha(this.listaVentas);
@@ -433,6 +435,9 @@ export class ModalVentasPage implements OnInit {
           doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r ' + this.urlFacturacion + ' /buscar \r Pasado los 30 días, no hay lugar a reclamos  \r NO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
           // doc.save('tiket' + '.pdf');
+          if (typoAccion === 'descargar' ) {
+            doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
+          }
           doc.autoPrint();
           // window.open(doc.output('bloburl').toString(), '_blank');
           // doc.output('dataurlnewwindow');
@@ -597,6 +602,9 @@ export class ModalVentasPage implements OnInit {
           doc.text('Representación impresa del comprobante de pago\r de Factura Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + '/buscar \r Pasado los 30 días, no hay lugar a reclamos \r NO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
           doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
           // doc.save('tiket' + '.pdf');
+          if (typoAccion === 'descargar' ) {
+            doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
+          }
           doc.autoPrint();
           // window.open(doc.output('bloburl').toString(), '_blank');
           // doc.output('dataurlnewwindow');
@@ -710,6 +718,9 @@ export class ModalVentasPage implements OnInit {
           // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
           // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
           // doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+          if (typoAccion === 'descargar' ) {
+            doc.save(venta.serieComprobante + '-' + venta.numeroComprobante + '.pdf');
+          }
 
           doc.autoPrint();
           // doc.output('datauristring');
@@ -858,6 +869,11 @@ export class ModalVentasPage implements OnInit {
       window.open(doc.output('bloburl').toString(), '_blank');
     });
 
+  }
+  descargarComprobante(venta){
+    console.log('venta', venta.fechaEmision);
+    // venta.fechaEmision =;
+    this.generarComprobante(venta, 'descargar');
   }
 
 

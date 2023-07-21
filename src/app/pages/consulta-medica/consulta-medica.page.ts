@@ -34,6 +34,7 @@ export class ConsultaMedicaPage implements OnInit {
   dniVendedor = this.storage.datosAdmi.dni;
   nombreVendedor = this.storage.datosAdmi.nombre;
   numberOnlyValidation = NumberOnlyValidation;
+  rolDatosAdmi = this.storage.datosAdmi.rol.toLocaleLowerCase();
 
   cliente;
 
@@ -98,9 +99,11 @@ export class ConsultaMedicaPage implements OnInit {
 
   listaRegalo = [];
   tipoPago = 'efectivo';
+  citaProxima = '3 meses'
 
   usuarioDespacho: any;
   celularCliente;
+  cambiarEliminarLuna= false;
   constructor(
     private menuCtrl: MenuController,
     private popoverController: PopoverController,
@@ -120,6 +123,11 @@ export class ConsultaMedicaPage implements OnInit {
     this.esfericoGeneral = this.esfPositivo.reverse().concat(this.esfNegativo.reverse());
     this.cilNegativo = this.generarIntervaloNegativo(0, -8, 0.25);
     this.listaAdd = this.generarIntervaloPositivo(0, 6, 0.25);
+    //asignando la fecha de proxima cita por defecto
+    var e1 = new Date()
+    e1.setMonth(e1.getMonth() + 3);
+    this.fechaProximaCita = formatearDateTime('YYYY-MM-DDTHH:mm',e1 );
+    console.log(this.fechaProximaCita);
   }
 
   ngOnInit() {
@@ -224,6 +232,8 @@ export class ConsultaMedicaPage implements OnInit {
   }
 
   changeTipo(newTipo: string) {
+    this.cambiarEliminarLuna= false;
+    console.log('ver tacho', this.cambiarEliminarLuna)
     this.cambiarLunaCargada();
     this.tipo = newTipo;
     this.luna = null;
@@ -712,6 +722,7 @@ export class ConsultaMedicaPage implements OnInit {
     this.listaRegalo = [];
     // this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
     this.ObtenerListaLunaTipo(this.tipo);
+    this.citaProxima = '3 meses';
 
     this.lunaCargada = false;
   }
@@ -991,6 +1002,7 @@ export class ConsultaMedicaPage implements OnInit {
   precioLunaBifocalMultifocal(item: any) {
     this.luna = item.detail.value;
     console.log(item);
+    this.cambiarEliminarLuna = true;
     // let i = GENERAL_CONFIG.lunas[this.tipo].indexOf( this.luna );
     // this.dataLunaSelect = GENERAL_CONFIG.lunas[this.tipo][i];
   }
@@ -1068,5 +1080,45 @@ export class ConsultaMedicaPage implements OnInit {
   cambiarCelularCliente(idCliente, celular){
     
   }
+  cambioFechaCita(ev){
+    console.log(ev.detail.value);
+    if(ev.detail.value == '3 meses'){
+      var e1 = new Date()
+      e1.setMonth(e1.getMonth() + 3);
+      this.fechaProximaCita = formatearDateTime('YYYY-MM-DDTHH:mm',e1 );
+      console.log(this.fechaProximaCita)
+    }else if(ev.detail.value == '6 meses'){
+      var e2 = new Date()
+      e2.setMonth(e2.getMonth() + 6);
+      this.fechaProximaCita = formatearDateTime('YYYY-MM-DDTHH:mm',e2 );
+      console.log(this.fechaProximaCita)
+      
+    }
+    if(ev.detail.value =='12 meses'){
+      var e3 = new Date()
+      e3.setMonth(e3.getMonth() + 12);
+      this.fechaProximaCita = formatearDateTime('YYYY-MM-DDTHH:mm',e3 );
+      console.log(this.fechaProximaCita)
+    }
+  }
+  alertEliminarTipoLuna(){
+    console.log('vamos a eliminar');
+    console.log(this.luna);
+    if(this.luna){
+      this.servGlobal.crearAlertController('Estas seguro de eliminar <b>' +  this.luna.nombre + '</b> del tipo: <b>'+  this.luna.tipoLuna.toUpperCase(),
+      'Eliminar', ()=>{
+        console.log('vamos a eliminar yupi');
+        this.dataApi.eliminarTipoLunaSede(this.sede, this.luna.id).then((data)=> {
+          this.servGlobal.presentToast('Se eliminó la luna correctamente', {position:'top', color:'success'});
+          this.luna = null;
+          console.log('eliminando.....')
+        })
+        .catch((err) => {this.servGlobal.presentToast('No se pudo eliminar la luna', {position:'top', color:'danger'});})
+      })
+    }else{
+      this.servGlobal.presentToast('Elija un tipo de luna', {position:'top', color:'danger'});
+    }
+  }
+
 
 }

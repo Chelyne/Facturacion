@@ -1520,6 +1520,13 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  eliminarTipoLunaSede(sede: string, idLuna: string) {
+    return this.afs.doc<any>(`sedes/${sede}/tipoLunas/${idLuna}`).ref.delete()
+    .then(() => 'exito').catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
   // -----------------------------LIBIO------------------------------ */
   eliminarProveedor(idProveedor: string) {
     return this.afs.doc<ProductoInterface>(`proveedores/${idProveedor}`).ref.delete()
