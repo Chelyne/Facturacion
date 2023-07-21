@@ -157,12 +157,17 @@
       </ion-col>
       <ion-col size-lg="8">
         <ion-card mode="ios" class="cardConsulta">
-          <ion-item-divider color="light">
+          <ion-item-divider color="light" *ngIf ="rolDatosAdmi === 'administrador'">
             <ion-label>Datos</ion-label>
             <ion-button (click)="presentModalAgregarTipoLunas()" slot="end" fill="outline" shape="round">
               <ion-icon slot="start" name="add"></ion-icon>
               Agregar Tipo Luna
             </ion-button>
+            <ion-buttons slot="end" *ngIf="cambiarEliminarLuna === true && luna">
+              <ion-button (click)="alertEliminarTipoLuna()">
+                <ion-icon slot="icon-only" name="trash-outline" color="danger"></ion-icon>
+              </ion-button>
+            </ion-buttons>
           </ion-item-divider>
           <ion-card-content>
             <ion-row>
@@ -305,7 +310,12 @@
             <ion-col size="0.5"></ion-col>
             <ion-col size="5.75">
               <ion-label>Próxima Cita</ion-label>
-              <ion-input [(ngModel)]="fechaProximaCita" [min]="fechaEntregaMinimo" class="fecha" type="datetime-local" placeholder="próxima cita"></ion-input>
+              <ion-select interface="popover" placeholder="Seleccione" [(ngModel)]="citaProxima" [interfaceOptions]="{cssClass: 'ionSelects'}" (ionChange)="cambioFechaCita($event)">
+                <ion-select-option value="3 meses">3 meses</ion-select-option>
+                <ion-select-option value="6 meses">6 meses</ion-select-option>
+                <ion-select-option value="12 meses">12 meses</ion-select-option>
+              </ion-select>
+              <!-- <ion-input [(ngModel)]="fechaProximaCita" [min]="fechaEntregaMinimo" class="fecha" type="datetime-local" placeholder="próxima cita"></ion-input> -->
             </ion-col>
           </ion-item-divider>
           <ion-card-content>

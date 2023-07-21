@@ -586,11 +586,14 @@ export class ConfirmarVentaPage implements OnInit {
       fechaAtencion: new Date(),
       dniVendedor: this.storage.datosAdmi.dni,
       nombreVendedor: this.storage.datosAdmi.nombre,
-      nombreDespacho: this.usuarioDespacho.nombres,
+      nombreDespacho:  (this.usuarioDespacho && this.usuarioDespacho.nombres) ? (this.usuarioDespacho.nombres.split(' ', 1).join()) : '.... ',
       fechaEntrega: new Date(),
       productos: dataProductos,
       listaRegalo: dataRegalos,
       dataConsulta: data,
+      montoNeto: this.venta.montoNeto?this.venta.montoNeto:0,
+      tipoPago: this.tipoPago,
+
       canjeComprobante: this.canjeComprobante,
       motivoCanje: this.canjeComprobante?this.motivoCanje:null
     };

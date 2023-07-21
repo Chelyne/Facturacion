@@ -2,8 +2,9 @@
   <ion-toolbar>
     <ion-title color="primary">Lista de Ventas</ion-title>
     <ion-buttons slot="end">
-      <ion-label>Notas</ion-label>
-      <ion-toggle mode="md" slot="end" (ionChange)="verNotas($event)" color="primary"></ion-toggle>
+      <ion-button  class="notaVenta" fill="clear" (click)="verNotas()">
+        <ion-label> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</ion-label>
+      </ion-button>
     </ion-buttons>
     <ion-buttons slot="end">
       <ion-button (click)="cerrarModal()">
@@ -29,7 +30,7 @@
         <ion-label color="medium">Aún no hay ventas</ion-label>
       </div>
     </div>
-    <ion-row class="ion-justify-content-center ion-align-items-center" *ngFor="let venta of listaVentas" [class]="venta.estadoVenta == 'anulado'? 'red' : 'green'">
+    <ion-row class="ion-justify-content-center ion-align-items-center" *ngFor="let venta of listaVentas ; index as i" [class]="venta.estadoVenta == 'anulado'? 'red' : 'green'">
       <ion-col size-lg="1"><ion-label>{{venta.serieComprobante}}</ion-label></ion-col>
       <ion-col size-lg="1"><ion-label>{{venta.numeroComprobante}}</ion-label></ion-col>
       <ion-col size-lg="4"><ion-label>{{venta.cliente.nombre | titlecase}}</ion-label></ion-col>
@@ -46,6 +47,11 @@
           <ion-buttons *ngIf="rol === 'Administrador'">
             <ion-button (click)="popoverCambiarMetodoPago($event , venta)" color="tertiary">
               <ion-icon slot="icon-only" name="create"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-buttons >
+            <ion-button (click)="descargarComprobante(venta)" color="tertiary">
+              <ion-icon slot="icon-only" name="download-outline"></ion-icon>
             </ion-button>
           </ion-buttons>
           <ion-buttons *ngIf="venta.tipoComprobante !== 'n. venta'">
