@@ -513,8 +513,9 @@ export class ApiPeruService {
       valorVenta: redondeoDecimal(montoOperGravadas, 2),
       mtoImpVenta: redondeoDecimal(venta.totalPagarVenta, 2),
       subTotal: redondeoDecimal(venta.totalPagarVenta, 2),
-      formaPago: this.formatearFormaDePago(),
+      formaPago: this.formatearFormaDePago(venta),
       details: productFormat,
+      cuotas: this.formatearCuotasDePago(venta),
       legends: [
         {
           code: '1000',
@@ -671,11 +672,34 @@ export class ApiPeruService {
     };
   }
 
-  formatearFormaDePago(){
-    return {
-      moneda: 'PEN',
-      tipo: 'Contado'
-    };
+  formatearFormaDePago(venta: VentaInterface){
+    if (venta.porCobrar){
+      return {
+        moneda: 'PEN',
+        tipo: 'Credito',
+        monto: redondeoDecimal(venta.totalPagarVenta, 2),
+      };
+    } else{
+      return {
+        moneda: 'PEN',
+        tipo: 'Contado'
+      };
+
+    }
+  }
+  formatearCuotasDePago(venta: VentaInterface){
+    if (venta.porCobrar){
+      return [{
+        moneda: 'PEN',
+        monto: redondeoDecimal(venta.totalPagarVenta, 2),
+        fechaPago: formatearDateTime('YYYY-MM-DDTHH:mm:ss-05:00', this.SumarDias(30))
+      }];
+    } else{ return []; }
+  }
+  SumarDias(dias){
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() + dias);
+    return fecha;
   }
 
 

@@ -36,7 +36,7 @@ export const GENERAL_CONFIG = {
                 ubigueo: '030216',
                 direccion : 'Av.28 de julio Talavera s/n (a media cuadra de la plaza de talavera) APURIMAC - ANDAHUAYLAS - TALAVERA',
                 direccionCorta: 'Av.28 de julio Talavera s/n  Apurimac',
-                referencia: 'A media cuadra de la plaza de talavera',
+                referencia: 'A media cuadra de la plaza de Talavera',
                 codigoPais: 'PE',
                 departamento: 'APURIMAC',
                 provincia: 'ANDAHUAYLAS',

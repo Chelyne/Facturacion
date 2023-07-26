@@ -215,8 +215,8 @@ export class EditarProductoPage implements OnInit {
   }
 
   get nombre() {return this.updateForm.get('nombre'); }
-  get cantidad() {return this.updateForm.get('cantidad'); }
-  get medida() {return this.updateForm.get('medida'); }
+  // get cantidad() {return this.updateForm.get('cantidad'); }
+  // get medida() {return this.updateForm.get('medida'); }
   get marca() {return this.updateForm.get('marca'); }
   get codigo() {return this.updateForm.get('codigo'); }
   get codigoBarra() {return this.updateForm.get('codigoBarra'); }

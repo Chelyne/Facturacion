@@ -139,6 +139,7 @@ export class GenerarComprobanteService {
           // doc.text(this.venta.vendedor.nombre.toUpperCase(), 43, index + 11, {align: 'right'});
 
           doc.text('Forma de Pago: ' + this.convertirMayuscula(venta.tipoPago) , 2, index + 13, {align: 'left'});
+          doc.text('Metodo de Pago: ' + (venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 15, {align: 'left'});
           // doc.text(this.venta.tipoPago.toUpperCase(), 43, index + 13, {align: 'right'});
 
           // doc.addImage(qr, 'JPEG', 15, index + 14, 15, 15);
@@ -265,6 +266,7 @@ export class GenerarComprobanteService {
             doc.setFontSize(4);
             doc.text('Vendedor: ' + this.convertirMayuscula(venta.vendedor.nombre), 2, index + 7, {align: 'left'});
             doc.text('Forma de Pago: ' + this.convertirMayuscula(venta.tipoPago) , 2, index + 9, {align: 'left'});
+            doc.text('Metodo de Pago: ' + (venta.porCobrar ? 'a Crédito' :  'al Contado' ), 2, index + 11, {align: 'left'});
 
             // doc.addImage(qr, 'JPEG', 15, index + 10, 15, 15);
             index = index + 25;
