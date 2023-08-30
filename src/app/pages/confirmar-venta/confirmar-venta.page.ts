@@ -695,6 +695,7 @@ export class ConfirmarVentaPage implements OnInit {
         // tslint:disable-next-line:max-line-length
         doc.text('Representación impresa del comprobante de pago\r de Venta Electrónica, esta puede ser consultada en\r' + this.urlFacturacion + ' /buscar\r Pasado los 30 días, no hay lugar a reclamos\rNO ACEPTAMOS DEVOLUCIONES', 22.5, index + 3, {align: 'center'});
         doc.text('GRACIAS POR SU COMPRA', 22.5, index + 12, {align: 'center'});
+        doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
         // const canvas = document.getElementById('pdf');
         // IMPRIME EN LA MISMA PAGINA
