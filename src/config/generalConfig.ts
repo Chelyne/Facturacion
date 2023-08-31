@@ -14,6 +14,7 @@ export const GENERAL_CONFIG = {
         dominio: 'https://facturacionopticacusco.web.app',
         email: 'opticacusco@gmail.com'
     },
+    listaSedes: ['andahuaylas', 'ramoncastilla'],
     sedes: {
         andahuaylas: {
             direccion: {
