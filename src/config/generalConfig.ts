@@ -33,6 +33,24 @@ export const GENERAL_CONFIG = {
                 notaVenta: 'NV01'
             }
         },
+        ramoncastilla: {
+            direccion: {
+                ubigueo: '030201',
+                direccion : 'Jr Ramon Castilla N° 435    APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
+                direccionCorta: 'Jr Ramon Castilla N° 435 - Andahuaylas',
+                referencia: 'Cel: 945196683 - 984674700',
+                codigoPais: 'PE',
+                departamento: 'APURIMAC',
+                provincia: 'ANDAHUAYLAS',
+                distrito: 'ANDAHUAYLAS'
+            },
+            telefono: '083 466046',
+            caja1: {
+                boleta: 'B003',
+                factura: 'F003',
+                notaVenta: 'NV03'
+            }
+        },
         // pacucha: {
         //     direccion: {
         //         ubigueo: '030101',
