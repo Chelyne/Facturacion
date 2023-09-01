@@ -252,4 +252,47 @@ export class HomePage implements OnInit {
   //       });
   //     } );
   //   }
+  // async generarporDefectoSerie(){
+  //   const datos = [
+  //     {
+  //       correlacion:0,
+  //       disponible: true,
+  //       serie: 'B001',
+  //       tipoComprobante: 'boleta'
+  //     },
+  //     {
+  //       correlacion:0,
+  //       disponible: true,
+  //       serie: 'F001',
+  //       tipoComprobante: 'factura'
+  //     },
+  //     {
+  //       correlacion:0,
+  //       disponible: true,
+  //       serie: 'NV01',
+  //       tipoComprobante: 'nota de venta'
+  //     },
+  //     {
+  //       correlacion:0,
+  //       disponible: true,
+  //       serie: 'FC01',
+  //       tipoComprobante: 'n.credito.factura'
+  //     },
+  //     {
+  //       correlacion:0,
+  //       disponible: true,
+  //       serie: 'BC01',
+  //       tipoComprobante: 'n.credito.boleta'
+  //     }
+  //   ]
+  //   let contador = 0;
+  //   datos.forEach( async (data) => {
+  //     console.log(data);
+  //     // nuevos
+  //       await this.afs.collection('sedes').doc('andahuaylas').collection('serie').add(data).then( resp => {
+  //         console.log(contador, 'Ingresado', resp);
+  //         contador++;
+  //       }).catch(error => {console.error('No se  pudo ingresar la serie', error); });
+  //   })
+  // }
 }

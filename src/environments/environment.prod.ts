@@ -12,17 +12,17 @@
 //   }
 // };
 
-/** PRODUCCION FACTURACION TOBBY */
+/**PRODUCCION FACTURACION VETERINARIA ANDAHUAYLAS Y */
 export const environment = {
   production: true,
   firebaseConfig: {
-    apiKey: 'AIzaSyBOGG8rAAF6Vbh8acFNKZRVsgK5BPRpFwo',
-    authDomain: 'facturaciontooby.firebaseapp.com',
-    projectId: 'facturaciontooby',
-    storageBucket: 'facturaciontooby.appspot.com',
-    messagingSenderId: '881542252579',
-    appId: '1:881542252579:web:c7e95e674367d6ff9ec996',
-    measurementId: 'G-KQ9E3XQ5KS'
+    apiKey: "AIzaSyCrNFRyPpDZ1RgcPNmtpr0Ofsre03qRurE",
+    authDomain: "veterinariaandahuaylas.firebaseapp.com",
+    projectId: "veterinariaandahuaylas",
+    storageBucket: "veterinariaandahuaylas.appspot.com",
+    messagingSenderId: "559054709897",
+    appId: "1:559054709897:web:9a13da556cb05611e7d258",
+    measurementId: "G-CV8R41C1F4"
   }
 };
 

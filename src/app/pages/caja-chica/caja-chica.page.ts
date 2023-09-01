@@ -33,7 +33,7 @@ interface jsPDFWithPlugin extends jsPDF {
 })
 export class CajaChicaPage implements OnInit {
   sede =  this.storage.datosAdmi.sede;
-  rolDatosAdmi = this.storage.datosAdmi.rol;
+  rolDatosAdmi = this.storage.datosAdmi.rol.toLowerCase();
   dniAdmi = this.storage.datosAdmi.dni;
 
   nombreVendedor: string;
