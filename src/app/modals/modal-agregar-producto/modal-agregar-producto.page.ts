@@ -226,7 +226,7 @@ export class ModalAgregarProductoPage implements OnInit {
   get nombre() {return this.productoForm.get('nombre'); }
   get subCategoria() {return this.productoForm.get('subCategoria'); }
   // get cantidad() {return this.productoForm.get('cantidad'); }
-  // get medida() {return this.productoForm.get('medida'); }
+  get medida() {return this.productoForm.get('medida'); }
   get marca() {return this.productoForm.get('marca'); }
   get codigo() {return this.productoForm.get('codigo'); }
   get codigoBarra() {return this.productoForm.get('codigoBarra'); }
