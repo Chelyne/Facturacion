@@ -20,13 +20,12 @@
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: 'AIzaSyBYahE10EBXfm61Vge95xkhmI0ILe0XSbM',
-    authDomain: 'facturacionopticacusco.firebaseapp.com',
-    projectId: 'facturacionopticacusco',
-    storageBucket: 'facturacionopticacusco.appspot.com',
-    messagingSenderId: '1053580482151',
-    appId: '1:1053580482151:web:709b84a3b06ac269dba6c2',
-    measurementId: 'G-HC5Y3LVJ05'
+    apiKey: "AIzaSyB4DLPhezUl5tWN-z4eOLgXlOAYsp6Yuyk",
+    authDomain: "opticacuscoprincipal.firebaseapp.com",
+    projectId: "opticacuscoprincipal",
+    storageBucket: "opticacuscoprincipal.appspot.com",
+    messagingSenderId: "462288750183",
+    appId: "1:462288750183:web:e29115dd041e5fa8dcb6c2"
   }
 };
 
