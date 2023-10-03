@@ -4,12 +4,12 @@
 /** Ionic CSS Variables **/
 :root {
   /** primary **/
-  --ion-color-primary: #ff8b40;
-	--ion-color-primary-rgb: 255,139,64;
-	--ion-color-primary-contrast: #000000;
-	--ion-color-primary-contrast-rgb: 0,0,0;
-	--ion-color-primary-shade: #e07a38;
-	--ion-color-primary-tint: #ff9753;
+  --ion-color-primary: #269c7e;
+	--ion-color-primary-rgb: 38,156,126;
+	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-contrast-rgb: 255,255,255;
+	--ion-color-primary-shade: #21896f;
+	--ion-color-primary-tint: #3ca68b;
 
   /** secondary **/
   --ion-color-secondary: #ffa469;
@@ -83,13 +83,12 @@
    */
 
   body {
-    --ion-color-primary: #ff8b40;
-    --ion-color-primary-rgb: 255,139,64;
-    --ion-color-primary-contrast: #000000;
-    --ion-color-primary-contrast-rgb: 0,0,0;
-    --ion-color-primary-shade: #e07a38;
-    --ion-color-primary-tint: #ff9753;
-
+    --ion-color-primary: #269c7e;
+    --ion-color-primary-rgb: 38,156,126;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255,255,255;
+    --ion-color-primary-shade: #21896f;
+    --ion-color-primary-tint: #3ca68b;
 
     --ion-color-secondary: #ffa469;
     --ion-color-secondary-rgb: 255,164,105;
