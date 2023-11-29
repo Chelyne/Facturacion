@@ -28,15 +28,27 @@
 
 
 // FACTURACION GATTTOP
+// export const environment = {
+//   production: false,
+//   firebaseConfig: {
+//     apiKey: 'AIzaSyBTrOGcfU7sEcFFDTP9phsp0KUlfCRfMyc',
+//     authDomain: 'facturaciongattop.firebaseapp.com',
+//     projectId: 'facturaciongattop',
+//     storageBucket: 'facturaciongattop.appspot.com',
+//     messagingSenderId: '919624378286',
+//     appId: '1:919624378286:web:528f3a949862f7bd2eca3f',
+//     measurementId: 'G-WFVVZ3623N'
+//   }
+// };
+// FACTURACION SILUETA Y CORSE
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: 'AIzaSyBTrOGcfU7sEcFFDTP9phsp0KUlfCRfMyc',
-    authDomain: 'facturaciongattop.firebaseapp.com',
-    projectId: 'facturaciongattop',
-    storageBucket: 'facturaciongattop.appspot.com',
-    messagingSenderId: '919624378286',
-    appId: '1:919624378286:web:528f3a949862f7bd2eca3f',
-    measurementId: 'G-WFVVZ3623N'
+    apiKey: 'AIzaSyCOc0MfZ4z5AGWXKjAkkpMgliNJLlSfKRk',
+    authDomain: 'siluetaycorse.firebaseapp.com',
+    projectId: 'siluetaycorse',
+    storageBucket: 'siluetaycorse.appspot.com',
+    messagingSenderId: '473068945750',
+    appId: '1:473068945750:web:a9848507d70bcd1b0a56f7'
   }
 };
