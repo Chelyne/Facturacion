@@ -31,6 +31,10 @@
 * {
     font-family: Nunito;
 }
+ //SOLUCIONAR POR QUE NO QUERIA ABRIR EL INTERFACE POPOVER
+ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
+  display: contents;
+}
 
 .action-sheet-icon.sc-ion-action-sheet-md {
     color: #00AFEF;
