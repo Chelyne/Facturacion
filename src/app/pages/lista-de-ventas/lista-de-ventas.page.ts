@@ -10,6 +10,7 @@ import { ProductoInterface } from '../../models/ProductoInterface';
 import * as FileSaver from 'file-saver';
 import { MostrarPorcentaje, formatearDateTime } from 'src/app/global/funciones-globales';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
+import { CategoriasService } from 'src/app/services/categorias.service';
 
 @Component({
   selector: 'app-lista-de-ventas',
@@ -57,7 +58,8 @@ export class ListaDeVentasPage implements OnInit {
     private toastController: ToastController,
     private loadingController: LoadingController,
     private servGlobal: GlobalService,
-    private comprobanteSrv: BoletasFacturasService
+    private comprobanteSrv: BoletasFacturasService,
+    private categorias: CategoriasService
   ) {
     this.ventasForm = this.createFormGroup();
     this.setEnviroment();
@@ -439,6 +441,54 @@ export class ListaDeVentasPage implements OnInit {
     console.log(this.fechaventas);
     this.apiPeru.formatearResumenDiario(this.listaDeVentas, this.fechaventaYYYYMMDD);
   }
+  async FormatearResumenDiario(){
+
+    console.log(this.fechaventas);
+   const  datosObtenidos = await this.compararArreglos();
+    console.log(datosObtenidos);
+    
+    
+    this.apiPeru.formatearResumenDiario(datosObtenidos, this.fechaventaYYYYMMDD);
+  }
+
+
+
+  //----------- SACAR LOS QUE SON IGUALES EN DOS ARREGLOS OBTENIDOS DE GETDATA()-----------
+  async  compararArreglos() {
+    const constFacturacion  = await this.categorias.getData() ; // OBTENIDOS DEL DIA
+    const constSunat = await this.categorias.getSunat() ; //LISTA DE SUNAT OBTENIDOS DE LOS QUE FALTAN
+    var arregloPrincipal;
+    var arregloSecundario;
+   // const arregloSecundario = await this.categorias.getSunat() ;
+   await constSunat.forEach(async (datosSunat: any) => {
+    console.log('Sunat', datosSunat)
+    arregloPrincipal = datosSunat;
+});
+await constFacturacion.forEach(async (datosFacturacion: any) => {
+    console.log('Facturacion', datosFacturacion)
+    arregloSecundario= datosFacturacion;
+     });
+   
+     console.log(' princpal' + arregloPrincipal, 'Secundario'+ arregloSecundario)
+    const elementosDiferentes = this.obtenerElementosDiferentes(arregloPrincipal, arregloSecundario);
+
+    console.log('Elementos diferentes:', elementosDiferentes);
+    return elementosDiferentes;
+  }
+
+  obtenerElementosDiferentes(arregloPrincipal: any[], arregloSecundario: any[]): any[] {
+    // Filtrar los elementos que no están en el arreglo principal
+    const elementosDiferentes = arregloSecundario.filter(elementoSecundario =>      arregloPrincipal.some(elementoPrincipal => this.sonObjetosIguales(elementoPrincipal, elementoSecundario))
+    );
+    return elementosDiferentes;
+  }
+
+  private sonObjetosIguales(obj1: any, obj2: any): boolean {
+    // console.log(obj1,obj2);
+    // Compara los objetos por sus propiedades
+    return (obj1.nroDocFacturacion === obj2.numeroComprobante);
+  }
+  //----------------------
 
   async descargarZIP(venta: VentaInterface) {
     await this.presentLoading('Descargando...');
