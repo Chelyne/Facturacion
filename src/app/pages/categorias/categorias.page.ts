@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuController, ModalController, AlertController } from '@ionic/angular';
+import { MenuController, ModalController, AlertController, LoadingController } from '@ionic/angular';
 import { DbDataService } from 'src/app/services/db-data.service';
 import { CategoriaInterface } from '../../models/CategoriaInterface';
 import { StorageService } from '../../services/storage.service';
@@ -8,6 +8,7 @@ import { DataBaseService } from '../../services/data-base.service';
 import { GlobalService } from '../../global/global.service';
 import { ModalAgregarCategoriasPage } from '../../modals/modal-agregar-categorias/modal-agregar-categorias.page';
 import { GENERAL_CONFIG } from '../../../config/apiPeruConfig';
+import { EditarCategoriaPage } from 'src/app/modals/editar-categoria/editar-categoria.page';
 
 @Component({
   selector: 'app-categorias',
@@ -18,8 +19,10 @@ export class CategoriasPage implements OnInit {
   logo = GENERAL_CONFIG.datosEmpresa.logo;
   sede = this.storage.datosAdmi.sede;
   listaDeCategorias: CategoriaInterface[] = [];
+  listaProductosBorrar = [];
   sinDatos: boolean;
   textoBuscar = '';
+  loading;
   constructor(
     private menuCtrl: MenuController,
     private dataApi: DataBaseService,
@@ -27,7 +30,9 @@ export class CategoriasPage implements OnInit {
     private router: Router,
     private modalCtlr: ModalController,
     private servGlobal: GlobalService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private loadingController: LoadingController
+  
     ) {
     this.menuCtrl.enable(true);
    }
@@ -49,6 +54,7 @@ export class CategoriasPage implements OnInit {
       }
     });
   }
+ 
 
   irListaProductos(categoria: string) {
     console.log('ojo', categoria, this.sede);
@@ -75,10 +81,11 @@ export class CategoriasPage implements OnInit {
   }
 
   async alertEliminarCategoria(categoria: CategoriaInterface) {
+    this.obtenerProductos(categoria.categoria);
     const alert = await this.alertController.create({
       cssClass: 'my-custom-class',
-      header: 'Confirmar',
-      message: '¿Está seguro que desea eliminar la categoria?',
+      header: 'Alerta',
+      message: '¿Está seguro que desea eliminar la categoria? Recordarle que tambien se borrarán los productos que son de la Categoria',
       mode: 'ios',
       buttons: [
         {
@@ -92,6 +99,8 @@ export class CategoriasPage implements OnInit {
           text: 'Eliminar',
           handler: () => {
             this.eliminarCat(categoria.id);
+            this.eliminarProductos();
+
           }
         }
       ]
@@ -108,6 +117,56 @@ export class CategoriasPage implements OnInit {
     }).catch(err => {
       this.servGlobal.presentToast('No se pudo eliminar la categoria, error: ' + err, {color: 'danger', duracion: 2000});
     });
+  }
+  async presentModalEditarCategoria(cat) {
+    const modal = await this.modalCtlr.create({
+      component: EditarCategoriaPage,
+      cssClass: 'modal-fullscreen'  ,
+
+      componentProps: {
+        sede: this.sede,
+        dataCat: cat,
+      }
+    });
+    await modal.present();
+
+    // const { data } =  await modal.onWillDismiss();
+    // if (data) {
+    //   this.dataApi2.actualizarProducto(data.producto).then(() => {
+    //     this.srvGlobal.presentToast('Producto se actualizó correctamente', {color: 'success'});
+    //   }).catch(() => {
+    //     this.srvGlobal.presentToast('Producto no se actualizó', {color: 'danger'});
+
+    //   });
+    // }
+  }
+  obtenerProductos(categoria: string){
+    this.dataApi.ObtenerProductosCategoria(this.sede, categoria).subscribe(datos => {
+      console.log(datos);
+      this.listaProductosBorrar =  datos;
+   
+    });
+  }
+  async eliminarProductos(){
+    await this.presentLoading('Eliminando los productos de la categoria');
+    for (const item of this.listaProductosBorrar) {
+      console.log('eliminando',item);
+      this.dataApi.eliminarProducto(item.id, this.sede).then(res => {
+        console.log(res);
+      }).catch(err => {
+      });
+      
+    }
+    this.loading.dismiss();
+    this.servGlobal.presentToast('Se borraron  la categoría y los productos', {color: 'success', position: 'top'});
+  }
+  async presentLoading(mensaje: string) {
+    this.loading = await this.loadingController.create({
+      cssClass: 'my-custom-class',
+      message: mensaje,
+      duration: 10000
+    });
+    await this.loading.present();
   }
 
 }

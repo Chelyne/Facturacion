@@ -188,7 +188,11 @@ const routes: Routes = [
   {
     path: 'print/:sede/:fecha/:id',
     loadChildren: () => import('./pages/print/print.module').then( m => m.PrintPageModule)
+  },  {
+    path: 'editar-categoria',
+    loadChildren: () => import('./modals/editar-categoria/editar-categoria.module').then( m => m.EditarCategoriaPageModule)
   }
+
 ];
 
 @NgModule({

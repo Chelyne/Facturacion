@@ -59,6 +59,7 @@ export class EditarProductoPage implements OnInit {
   }
 
   ngOnInit() {
+    console.log(this.dataProducto)
     this.updateForm = this.createFormGroup();
     this.imagenUrl = this.dataProducto.img;
 

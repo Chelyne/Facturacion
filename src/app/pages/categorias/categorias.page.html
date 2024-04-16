@@ -50,10 +50,18 @@
           <ion-item color="light" lines="none">
             <ion-label class="ion-text-wrap">{{cat.categoria | titlecase}}</ion-label>
           </ion-item>
-          <ion-button size="small" expand="block" fill="clear" color="danger" (click)="alertEliminarCategoria(cat)">
-            <ion-icon name="trash-outline"></ion-icon> &nbsp;
-            <ion-label>Eliminar</ion-label>
-          </ion-button>
+          <ion-item lines="none" color="light">
+            <ion-button size="small" expand="block" fill="clear" color="success" (click)="presentModalEditarCategoria(cat)">
+              <ion-icon name="create-outline"></ion-icon> &nbsp;
+              <ion-label>Editar</ion-label>
+            </ion-button>
+            <ion-button size="small" expand="block" fill="clear" color="danger" (click)="alertEliminarCategoria(cat)">
+              <ion-icon name="trash-outline"></ion-icon> &nbsp;
+              <ion-label>Eliminar</ion-label>
+            </ion-button>
+          </ion-item>
+         
+         
         </ion-card>
       </ion-col>
     </ion-row>

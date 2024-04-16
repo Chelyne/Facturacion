@@ -46,6 +46,24 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+    // ACTUALIZAR CATEGORIA
+    actualizarCategoria(idCat: string, sede: string, dataCat: any) {
+      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('categorias')
+      .doc(idCat).ref.update({categoria: dataCat.categoria})
+      .then(() => 'exito').catch(err => {
+        console.log('error', err);
+        throw String('fail');
+      });
+    }
+    // ACTUALIZAR SubCATEGORIA
+    actualizarSubCategoriaProducto(idproducto: string, sede: string, subCat: string) {
+      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos')
+      .doc(idproducto).ref.update({subCategoria: subCat})
+      .then(() => 'exito').catch(err => {
+        console.log('error', err);
+        throw String('fail');
+      });
+    }
 
   // GUARDAR CLIENTE
   guardarCliente(newCliente: ClienteInterface) {
