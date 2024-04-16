@@ -20,4 +20,5 @@ export interface ProductoInterface {
     fechaRegistro?: string|{seconds?: number, nanoseconds?: number }|Date;
     fechaTimeRegistro?: string|{seconds?: number, nanoseconds?: number }|Date;
     fechaDeVencimiento?: string|{seconds?: number, nanoseconds?: number }|Date;
+    variantes?: any
 }

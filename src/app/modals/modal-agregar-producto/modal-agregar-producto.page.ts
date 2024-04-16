@@ -44,6 +44,7 @@ export class ModalAgregarProductoPage implements OnInit {
 
   medidas = MEDIDAS;
   decimalOnlyValidation = DecimalOnlyValidation;
+  listaDeVariantes:[]; //VariantesInterface[] = [];
 
   /** ambos son la misma imagen */
   imagenBin64: string | ArrayBuffer = '';
@@ -469,6 +470,7 @@ export class ModalAgregarProductoPage implements OnInit {
       codigo: refProdForm.codigo,
       codigoBarra: refProdForm.codigoBarra,
       fechaRegistro: new Date(),
+      variantes: this.listaDeVariantes
     };
     if (refProdForm.precioCompra) {
       producto.precioCompra = parseFloat(refProdForm.precioCompra) || 0;
@@ -554,6 +556,31 @@ export class ModalAgregarProductoPage implements OnInit {
     await this.loading.present();
   }
 
+  
+  agregarVariante(medida, factor, precio) {
+
+    if (!medida.value || !factor.value || !precio.value) {
+      this.globalservice.presentToast('Completa todos los campos', { position: 'middle' });
+    } else {
+      const item = {
+        medida: medida.value,
+        factor: factor.value,
+        precio: parseFloat(precio.value)
+      };
+      medida.value = '';
+      factor.value = '';
+      precio.value = '';
+      medida.setFocus();
+      // console.log(item);
+      this.listaDeVariantes.push(item);
+    }
+  }
+  quitarVariante(item) {
+    const i = this.listaDeVariantes.indexOf(item);
+    if (i !== -1) {
+      this.listaDeVariantes.splice(i, 1);
+    }
+  }
   cerrarModal() {
     this.modalController.dismiss();
   }
