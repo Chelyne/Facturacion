@@ -10,7 +10,7 @@ import { GlobalService } from 'src/app/global/global.service';
 
 import { MEDIDAS } from 'src/app/configs/medidasConfig';
 import { DecimalOnlyValidation } from 'src/app/global/validadores';
-import { ProductoInterface } from 'src/app/models/ProductoInterface';
+import { ProductoInterface, VariantesInterface } from 'src/app/models/ProductoInterface';
 
 
 
@@ -44,7 +44,7 @@ export class ModalAgregarProductoPage implements OnInit {
 
   medidas = MEDIDAS;
   decimalOnlyValidation = DecimalOnlyValidation;
-  listaDeVariantes:[]; //VariantesInterface[] = [];
+  listaDeVariantes: VariantesInterface[] = [];
 
   /** ambos son la misma imagen */
   imagenBin64: string | ArrayBuffer = '';

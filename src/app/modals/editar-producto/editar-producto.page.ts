@@ -10,7 +10,7 @@ import { CategoriaInterface } from 'src/app/models/CategoriaInterface';
 import { DataBaseService } from 'src/app/services/data-base.service';
 import { StorageService } from '../../services/storage.service';
 import { GlobalService } from '../../global/global.service';
-import { ProductoInterface } from 'src/app/models/ProductoInterface';
+import { ProductoInterface, VariantesInterface } from 'src/app/models/ProductoInterface';
 import { DecimalOnlyValidation } from 'src/app/global/validadores';
 
 
@@ -25,6 +25,7 @@ export class EditarProductoPage implements OnInit {
   obsCategoria: any;
   medidas = MEDIDAS;
   decimalOnlyValidation = DecimalOnlyValidation;
+  listaDeVariantes: VariantesInterface[] = [];
 
   @Input()dataProducto;
 
@@ -64,6 +65,11 @@ export class EditarProductoPage implements OnInit {
     this.imagenUrl = this.dataProducto.img;
 
     this.listaDeCategorias.push({categoria: this.dataProducto.subCategoria});
+    if (this.dataProducto.variantes && this.dataProducto.variantes.length) {
+      this.listaDeVariantes = [...this.dataProducto.variantes];
+    } else {
+      this.listaDeVariantes = [];
+    }
   }
 
   /** obtener lista de categorias */
@@ -444,6 +450,7 @@ export class EditarProductoPage implements OnInit {
       marca:  refProdForm.marca ? refProdForm.marca.toLowerCase() : null,
       codigo: refProdForm.codigo,
       codigoBarra: refProdForm.codigoBarra,
+      variantes: this.listaDeVariantes
     };
 
     console.log('producto a guardar', producto);
@@ -502,5 +509,31 @@ export class EditarProductoPage implements OnInit {
       duration: 5000
     });
     await this.loading.present();
+  }
+  agregarVariante(medida, factor, precio) {
+    console.log(medida);
+    if (!medida.value || !factor.value || !precio.value) {
+      this.globalservice.presentToast('Completa todos los campos', {position: 'middle'});
+    } else {
+      const item = {
+        medida: medida.value,
+        factor: factor.value,
+        precio: precio.value
+      };
+      medida.value = '';
+      factor.value = '';
+      precio.value = '';
+      medida.setFocus();
+      console.log(item);
+      this.listaDeVariantes.push(item);
+      console.log(this.listaDeVariantes);
+    }
+  }
+
+  quitarVariante(item) {
+    const i = this.listaDeVariantes.indexOf( item );
+    if ( i !== -1 ) {
+      this.listaDeVariantes.splice( i, 1 );
+    }
   }
 }

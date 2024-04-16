@@ -840,24 +840,24 @@ export class DataBaseService {
   }
 
   actualizarProducto(productoObtenido: ProductoInterface) {
-    const arrayNombre1 = productoObtenido.nombre.toLocaleLowerCase().split(' ');
-    const producto = {
-      img: productoObtenido.img ? productoObtenido.img : null,
-      nombre: productoObtenido.nombre,
-      arrayNombre: productoObtenido.nombre.toLowerCase().split(' '),
-      cantidad: productoObtenido.cantidad,
-      medida: productoObtenido.medida,
-      marca: productoObtenido.marca,
-      codigo: productoObtenido.codigo,
-      codigoBarra: productoObtenido.codigoBarra,
-      precio: productoObtenido.precio,
-      precioCompra: productoObtenido.precioCompra,
-      cantStock: productoObtenido.cantStock,
-      descripcionProducto: productoObtenido.descripcionProducto
-    };
-    console.log(producto);
+    // const arrayNombre1 = productoObtenido.nombre.toLocaleLowerCase().split(' ');
+    // const producto = {
+    //   img: productoObtenido.img ? productoObtenido.img : null,
+    //   nombre: productoObtenido.nombre,
+    //   arrayNombre: productoObtenido.nombre.toLowerCase().split(' '),
+    //   cantidad: productoObtenido.cantidad,
+    //   medida: productoObtenido.medida,
+    //   marca: productoObtenido.marca,
+    //   codigo: productoObtenido.codigo,
+    //   codigoBarra: productoObtenido.codigoBarra,
+    //   precio: productoObtenido.precio,
+    //   precioCompra: productoObtenido.precioCompra,
+    //   cantStock: productoObtenido.cantStock,
+    //   descripcionProducto: productoObtenido.descripcionProducto
+    // };
+    console.log(productoObtenido);
     return this.afs.collection('sedes').doc(productoObtenido.sede.toLocaleLowerCase()).collection('productos')
-    .doc(productoObtenido.id).ref.update(producto)
+    .doc(productoObtenido.id).ref.update(productoObtenido)
     .then(() => 'exito').catch(err => {
       console.log('error', err);
       throw String('fail');
