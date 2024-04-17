@@ -13,6 +13,7 @@ export class PopoverVariantesComponent implements OnInit {
   constructor(private popoverCtrl: PopoverController) { }
 
   ngOnInit() {
+    console.log('producto')
   }
 
   seleccionVariante(varianteSelect: VariantesInterface) {

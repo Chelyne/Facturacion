@@ -32,11 +32,12 @@ import { PipesModule } from './pipes/pipes.module';
 
 import { NgxQRCodeModule } from '@techiediaries/ngx-qrcode';
 import { PoppoverEditarComponent } from './components/poppover-editar/poppover-editar.component';
+import { PopoverVariantesComponent } from './components/popover-variantes/popover-variantes.component';
 registerLocaleData(localeEs);
 
 @NgModule({
-  declarations: [AppComponent, PoppoverEditarComponent, ModalDetallesServiciosPage],
-  entryComponents: [ModalDetallesServiciosPage, PoppoverEditarComponent],
+  declarations: [AppComponent, PoppoverEditarComponent,PopoverVariantesComponent, ModalDetallesServiciosPage],
+  entryComponents: [ModalDetallesServiciosPage, PopoverVariantesComponent, PoppoverEditarComponent],
   imports: [BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
