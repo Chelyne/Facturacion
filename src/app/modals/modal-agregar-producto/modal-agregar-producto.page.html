@@ -36,7 +36,7 @@
             <ion-col>
               <ion-item lines="none">
                 <ion-label color="primary" position="floating">Nombre del producto o servicio (*)</ion-label>
-                <ion-input maxLength="60" formControlName="nombre" class="nombre" placeholder="Ingrese nombre"></ion-input>
+                <ion-input maxLength="90" formControlName="nombre" class="nombre" placeholder="Ingrese nombre"></ion-input>
               </ion-item>
               <div class="alertDanger" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
                 <div class="mensajeError" *ngIf="nombre.errors.required">
@@ -46,7 +46,7 @@
                   El nombre debe tener al menos 3 caracteres.
                 </div>
                 <div class="mensajeError" *ngIf="nombre.errors.maxlength">
-                  El nombre debe tener máximo 60 caracteres.
+                  El nombre debe tener máximo 90 caracteres.
                 </div>
               </div>
             </ion-col>
@@ -194,7 +194,7 @@
                 El marca debe tener al menos 3 caracteres.
               </div>
               <div class="mensajeError" *ngIf="marca.errors.maxlength">
-                El marca debe tener máximo 35 caracteres.
+                El marca debe tener máximo 90 caracteres.
               </div>
             </div>
           </ion-col>

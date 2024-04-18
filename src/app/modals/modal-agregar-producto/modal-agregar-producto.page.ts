@@ -229,7 +229,7 @@ export class ModalAgregarProductoPage implements OnInit {
 
   createFormAgregarProducto() {
     return new FormGroup({
-      nombre: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(60)]),
+      nombre: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(90)]),
       cantidad: new FormControl('', [Validators.required, Validators.min(1)]),
       medida: new FormControl('unidad', [Validators.required]),
       marca: new FormControl('', [Validators.minLength(3), Validators.maxLength(65)]),
