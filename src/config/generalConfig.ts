@@ -5,67 +5,31 @@ export const GENERAL_CONFIG = {
     },
     datosEmpresa: {
         logo: '../../../assets/img/logo_app.png',
-        ruc: '20601831032',
-        razon_social: 'CLÍNICA VETERINARIA TOOBY E.I.R.L',
-        nombreComercial: 'VETERINARIAS TOBBY',
-        token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE2MDk2MTUzMDAsInVzZXJuYW1lIjoiZnJpZW5kc2NvZGUiLCJjb21wYW55IjoiMjA2MDE4MzEwMzIiLCJleHAiOjQ3NjMyMTUzMDB9.JIikuy-l6I74EB5-DNMlFjdqtIhIwR4CDDc10LLuiUuwt3AdxSbpQlgZbIHsGA7cMFAGkhP0trdZVFp40Z35Ayr9fL-JA4NX6Scd6VdnlIBkf2FT32irpGwkY71bEUnjDxGARWGtFnZwhK3MMLWAdjemGrTP25AqtGK8IjkiFZSKQ90toFxpd1Ije6zigRxrkFl0vS6WsFWwHXG-vmCyBqw_i_qE8MVT1zVemas1RZxaDH3UIhCB7mXxZqEUO8QqcmUB8L9OY6tCFOYm_whDjOdkz4GrxdfWMoAQHwDhEhI85k4fwrdynbGyonH1Invcv5xejz0u99geEJmTns9TdqV0dDjhvE4Prqtb53PwRSpJ6Bpo9lIq_YFoMcJk9duXqS2iVNgFDEc3oa35OeM75x0xfrv5i7uIr_JajjQ1-LLz36hJpc1lt9dwAEPrtGoEoSwImGByBZA7yU19cw_3r429-bHMAjnvdF9tPBPJCfVFfW0SYsLfR_UVXoZNzWk1gYDLUvvQw5PtLh6GVGtphy4sSTElZ1-fZ1Q2lmf8Jh8XSdeE4qDfXhW9YHIBUwn99K_9H80Hd8mi2rqJzig4ftudNZtAU0YqLHq6WohTXWNwf9Fob7b66vlwXHawQ6HGoN046kAebuWKBQeYwJFYzfQJOznEtkw5aiJ2wo9hcaU',
-        apisPeruId: 401,
+        ruc: '10311211761',
+        razon_social: 'APARCO ANDRADA VDA DE GUTIERREZ PAULINA',
+        nombreComercial: 'BODEGA PAULINA',
+        token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ1c2VybmFtZSI6ImZyaWVuZHNjb2RlIiwiY29tcGFueSI6IjEwMzExMjExNzYxIiwiaWF0IjoxNzEzNDYwMjYwLCJleHAiOjgwMjA2NjAyNjB9.rsFx2wBwVzEH5yw2sj8P6eO6Dprm2MFgoo5os6iX_a1LlsmwfTE4Mfen99ryCOyyWkP52_cVxhnPa-KBkudJy0zBlXUOY6-BroJ0cWQkaVy87Q21UadiqanHLF33wlkYBSmbiXx3oNi4fgotfhwmwpuJ_1TlOD4wN7i5CcjHqDn_973oic8OuWyQlmBSvWOzb9PShj-d0_iMO_0sLYXDUoFLzoJX1nzKwjuR0_HIdfpzOJHuRukxg85qeyDBLLjAc1NKpRrdgK4hDAZBWPCAKqoRES3ngs4Y0LcR2tDrik1_zy7P8fKtQ31GKHaH7PuvCvOEFBf7RLeQuME_ZsWboAdCw-zNSYjARAToExCkCQYrta-8yU0L6J1vJhuX_F2Ul2G2b3WvQ6kd_5QkOA5M3ilIHudd7ReVbEIvK4tgTFJazCv5qH1Ha6oYy6htKY00vEd6iCP0pZzfe5iFt8glLTbKE5PDVo1-QRlU-KoO542wMuJ8OuaUFcqOreIpCroirS2ReuJ7GyadMF_ViQ8BKCHvx1daCFb8mQzQjhhE9LgBxQ7svg4_IGLCJAwPzUxj-OaX8RnKO8itt-Gg2oj4JNTPbzDiNIWIZcMbJon-bVd2Jj4mPGG_y0_ecMT-0MkMY30xjgfla7SdOJjNgbueM2CYy5RZVramfU0z1T4eIw0',
+        apisPeruId: 2785,
         url: 'https://facturaciontooby.web.app/'
     },
-    listaSedes: ['andahuaylas', 'abancay', 'talavera'],
+    listaSedes: ['plaza'],
     sedes: {
-        andahuaylas: {
+        plaza: {
             direccion: {
                 ubigueo: '030201',
-                direccion : 'AV. PERU NRO. 236 (FRENTE Al PARQUE LAMPA DE ORO) APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
-                direccionCorta: 'Av. Peru 236 Andahuaylas Apurimac',
-                referencia: 'Parque Lampa de Oro',
+                direccion : 'JR. CONSTITUCION NRO. 565 (PLAZA ANDAHUAYLAS) APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
+                direccionCorta: 'Jr. Constitución Nro. 565 Andahuaylas Apurimac',
+                referencia: 'Plaza  de Andaahuaylas',
                 codigoPais: 'PE',
                 departamento: 'APURIMAC',
                 provincia: 'ANDAHUAYLAS',
                 distrito: 'ANDAHUAYLAS'
             },
-            telefono: '983905066',
+            telefono: '958160942',
             caja1: {
                 boleta: 'B001',
                 factura: 'F001',
                 notaVenta: 'NV01'
-            }
-        },
-        abancay: {
-            direccion: {
-                ubigueo: '030101',
-                direccion : 'AV. SEOANE NRO. 100 (PARQUE EL OLIVO) APURIMAC - ABANCAY - ABANCAY',
-                direccionCorta: 'Av. Seoane 100 Abancay Apurimac',
-                referencia: 'Parque el Olivo',
-                codigoPais: 'PE',
-                departamento: 'APURIMAC',
-                provincia: 'ABANCAY',
-                distrito: 'ABANCAY'
-            },
-            telefono: '988907777',
-            caja1: {
-                boleta: 'B002',
-                factura: 'F002',
-                notaVenta: 'NV02'
-            }
-        },
-        talavera: {
-            direccion: {
-                ubigueo: '030101',
-                direccion : 'AV. MANCO CAPAC NRO. 305 APURIMAC - ANDAHUAYLAS - TALAVERA',
-                direccionCorta: 'Av. Manco Capac 305 Talavera Apurimac',
-                referencia: 'A 1 cuadra de la plaza de Talavera',
-                codigoPais: 'PE',
-                departamento: 'APURIMAC',
-                provincia: 'ANDAHUAYLAS',
-                distrito: 'TALAVERA'
-            },
-            telefono: '970066627',
-            caja1: {
-                boleta: 'B003',
-                factura: 'F003',
-                notaVenta: 'NV03'
             }
         }
     }

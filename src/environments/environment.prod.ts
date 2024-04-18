@@ -16,13 +16,12 @@
 export const environment = {
   production: true,
   firebaseConfig: {
-    apiKey: 'AIzaSyBOGG8rAAF6Vbh8acFNKZRVsgK5BPRpFwo',
-    authDomain: 'facturaciontooby.firebaseapp.com',
-    projectId: 'facturaciontooby',
-    storageBucket: 'facturaciontooby.appspot.com',
-    messagingSenderId: '881542252579',
-    appId: '1:881542252579:web:c7e95e674367d6ff9ec996',
-    measurementId: 'G-KQ9E3XQ5KS'
+    apiKey: 'AIzaSyDh4RO6r8Eidw7fz9AsQOIZZLgFvVoCTZU',
+    authDomain: 'bodegapaulina-a4c85.firebaseapp.com',
+    projectId: 'bodegapaulina-a4c85',
+    storageBucket: 'bodegapaulina-a4c85.appspot.com',
+    messagingSenderId: '474674551466',
+    appId: '1:474674551466:web:5418aad4b1caf583b14ed3'
   }
 };
 
