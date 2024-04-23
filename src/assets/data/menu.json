@@ -100,6 +100,11 @@
                 "icon": "receipt-outline",
                 "name": "Ventas",
                 "redirecTo": "reporte-ventas"
+            },
+            {
+                "icon": "receipt-outline",
+                "name": "Compras",
+                "redirecTo": "reporte-compras"
             }
         ]
     }

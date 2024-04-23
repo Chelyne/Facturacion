@@ -765,6 +765,22 @@ export class DataBaseService {
       throw String ('fail');
     });
   }
+  obtenerComprasPorDia(sede: string, fecha: string) {
+    console.log(sede, fecha);
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('compras',ref => ref.where('fechaDeEmision', '==', fecha))
+      .snapshotChanges().pipe(map(changes => {
+        const datos= [];
+  
+        changes.map(action => {
+          datos.push({
+            id: action.payload.doc.id,
+            ...action.payload.doc.data() 
+          });
+        });
+  
+        return datos;
+      }));
+  }
   // ----------------------------------------------------------- */
 
 

@@ -197,11 +197,13 @@ export class AgregarEditarProveedorPage implements OnInit {
             'Authorization': 'token k4d2956bd531ab61d44f4fa07304b20e13913815'
           })
         };
-        this.http.get('https://dni.optimizeperu.com/api/persons/' + event.detail.value).subscribe((data: any) => {
+        this.http.get('https://dniruc.apisperu.com/api/v1/dni/' + event.detail.value + '?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImFpaXp4Ym92c2dxcnRpZ2J3cEBuaXdnaHguY29tIn0.BwArIEbkSUE_GuXwPjETGTLvl88rhANKTsVcA7NY-WE').subscribe((data: any) => {
           console.log(data);
-          if (!isNullOrUndefined(data) && data !== 'Peticiones diarias excedidas' && data.name) {
-            this.encontrado = true;
-            this.proveedorModalForm.value.nombre = data.name + ' ' + data.first_name + ' ' + data.last_name;
+          if (!isNullOrUndefined(data) && data !== 'Peticiones diarias excedidas' && data.nombres) {
+            //this.encontrado = true;
+           // this.proveedorModalForm.value.nombre = data.nombres + ' ' + data.apellidoPaterno + ' ' + data.apellidoMaterno;
+            this.proveedorModalForm.setControl('nombre', new FormControl(data.nombres + ' ' + data.apellidoPaterno + ' ' + data.apellidoMaterno, [Validators.minLength(3)]));
+           // this.proveedorModalForm.setControl('direccion', new FormControl(data.direccion, [Validators.minLength(3)]));
             this.consultando = false;
           } else {
             this.encontrado = false;
@@ -223,7 +225,7 @@ export class AgregarEditarProveedorPage implements OnInit {
         };
         const url = 'https://dni.optimizeperu.com/api/company/';
         this.http.get('https://dniruc.apisperu.com/api/v1/ruc/' + event.detail.value + '?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImFpaXp4Ym92c2dxcnRpZ2J3cEBuaXdnaHguY29tIn0.BwArIEbkSUE_GuXwPjETGTLvl88rhANKTsVcA7NY-WE').subscribe((data: any) => {
-          if (!isNullOrUndefined(data) && data !== 'Peticiones diarias excedidas' && data.razonSocial && data.direccion) {
+          if (!isNullOrUndefined(data) && data !== 'Peticiones diarias excedidas' && data.razonSocial) {
             this.encontrado = true;
             console.log(data);
             this.proveedorModalForm.setControl('nombre', new FormControl(data.razonSocial, [Validators.minLength(3)]));

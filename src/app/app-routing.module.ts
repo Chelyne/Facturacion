@@ -191,6 +191,10 @@ const routes: Routes = [
   },  {
     path: 'editar-categoria',
     loadChildren: () => import('./modals/editar-categoria/editar-categoria.module').then( m => m.EditarCategoriaPageModule)
+  },
+  {
+    path: 'reporte-compras',
+    loadChildren: () => import('./pages/reporte-compras/reporte-compras.module').then( m => m.ReporteComprasPageModule)
   }
 
 ];

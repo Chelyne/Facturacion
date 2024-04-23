@@ -1,0 +1,174 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary" menu="primerMenu">
+      </ion-menu-button>
+    </ion-buttons>
+    <ion-title color="primary">Reporte de Compras</ion-title>
+    <!-- <ion-item lines="none" slot="end">
+      <ion-button (click)="ReporteProoductosSede()" size="small" fill="outline">
+        <ion-icon name="trending-up-outline"></ion-icon> &nbsp;
+        <ion-label>R. Productos</ion-label>
+      </ion-button>
+      <ion-button (click)="ObtenerVentasMes()" size="small" fill="outline">
+        <ion-icon name="trending-up-outline"></ion-icon> &nbsp;
+        <ion-label>Ventas del Mes</ion-label>
+      </ion-button>
+      <ion-button (click)="ReporteVentaMes($event)" size="small" fill="outline">
+        <ion-icon slot="start" name="albums-outline"></ion-icon>
+        <ion-label>Reporte Mes</ion-label>
+        <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+      </ion-button>
+    </ion-item> -->
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- <form [formGroup]="ventasDiaForm">
+    <ion-item>
+      <ion-label>Fecha de Reporte</ion-label>
+      <ion-input slot="end" type="date" formControlName="fechadeventa" formatDate="dd-mm-yyyy" value="1994-12-1">
+      </ion-input>
+      <ion-button slot="end" (click)="ObtenerVentasDia($event)">
+        <ion-label color="light">Consultar</ion-label>
+      </ion-button>
+    </ion-item>
+  </form> -->
+
+  <ion-grid>
+    <ion-row>
+      <!-- <ion-col size-lg="6">
+        <ion-card (click)="ReporteProoductosSede()" style="cursor: pointer;" mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="cloud-download-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte de productos</ion-card-title>
+              <ion-buttons slot="end">
+                <ion-button>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col> -->
+      <ion-col size-lg="6">
+        <ion-card (click)="ObtenerComprasMes()" style="cursor: pointer;" mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="bar-chart-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte de compras de {{mesActual}}</ion-card-title>
+              <ion-buttons slot="end">
+                <ion-button>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size-lg="6">
+        <ion-card mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="calendar-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte de compras del mes</ion-card-title> &nbsp;&nbsp;&nbsp;
+            </ion-item>
+            <ion-button expand="block" (click)="ReporteCompraMes($event)" size="small" fill="outline">
+              <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
+              <ion-label>Seleccionar mes</ion-label>
+              <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      
+      <ion-col size-lg="6">
+        <ion-card mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="stats-chart-outline"></ion-icon>
+            </ion-item>
+            <form [formGroup]="comprasDiaForm">
+              <ion-item color="transparent" lines="none">
+                <ion-card-title>Reporte de compras de fecha</ion-card-title> &nbsp;&nbsp;&nbsp;
+                <ion-input style="border: solid 1px var(--ion-color-primary); border-radius: 5px; --padding-start: 12px" type="date" formControlName="fechadecompra" formatDate="dd-mm-yyyy" max="{{fechaActual}}"></ion-input>
+              </ion-item>
+            </form>
+            <ion-button size="small" fill="outline" expand="block" (click)="ObtenerComprasDiaV2($event)">
+              <ion-label>Consultar</ion-label>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size-lg="6">
+        <ion-card mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="stats-chart-outline"></ion-icon>
+            </ion-item>
+            <form [formGroup]="comprasDiaForm">
+              <ion-item color="transparent" lines="none">
+                <ion-card-title>Reporte de Ingresos Egresos de fecha</ion-card-title> &nbsp;&nbsp;&nbsp;
+                <ion-input style="border: solid 1px var(--ion-color-primary); border-radius: 5px; --padding-start: 12px" type="date" formControlName="fechadeingresos" formatDate="dd-mm-yyyy" max="{{fechaActual}}"></ion-input>
+              </ion-item>
+            </form>
+            <ion-button size="small" fill="outline" expand="block" (click)="ObtenerIngresosEgresos($event)">
+              <ion-label>Consultar</ion-label>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <!-- <ion-col size-lg="6">
+        <ion-card (click)="ReporteUtilidades()" style="cursor: pointer;" mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="document-text-outline"></ion-icon>
+            </ion-item>
+            <ion-item class="ion-no-margin ion-no-padding" color="transparent" lines="none">
+              <ion-card-title>Reporte de Utilidades</ion-card-title>
+              <ion-buttons slot="end">
+                <ion-button>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+            <ion-card-subtitle>De los ultimos 7 dias</ion-card-subtitle>
+          </ion-card-content>
+        </ion-card>
+      </ion-col> -->
+      <!-- <ion-col size-lg="6">
+        <ion-card (click)="ObtenerVentasMes()" style="cursor: pointer;" mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="bar-chart-outline"></ion-icon>
+            </ion-item>
+            <ion-item color="transparent" lines="none">
+              <ion-card-title>Reporte de ventas de {{mesActual}}</ion-card-title>
+              <ion-buttons slot="end">
+                <ion-button>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col> -->
+    </ion-row>
+    
+  </ion-grid>
+
+  <!-- <ion-button expand="block" (click)="obtenerLista()">LISTA</ion-button>
+<ion-button expand="block" (click)="saveZip()">zip</ion-button> -->
+  <!-- <ion-button expand="block" (click)="obtenerZipXml(1, 2021)">ZIP XML MES</ion-button> -->
+
+
+</ion-content>

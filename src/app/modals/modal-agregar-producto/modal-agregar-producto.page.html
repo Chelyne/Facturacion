@@ -149,7 +149,7 @@
             <ion-col size="12 " size-xs="12" size-sm="12" size-md="6" size-lg="6">
               <ion-item lines="none">
                 <ion-label color="primary" position="floating">Ingrese la codigo de barras</ion-label>
-                <ion-input maxLength="15" formControlName="codigoBarra" placeholder="Ingrese codigo de barras"></ion-input>
+                <ion-input maxLength="25" formControlName="codigoBarra" placeholder="Ingrese codigo de barras"></ion-input>
               </ion-item>
               <div class="alertDanger" *ngIf="codigoBarra.invalid && (codigoBarra.dirty || codigoBarra.touched)">
                 <div class="mensajeError" *ngIf="codigoBarra.errors.minlength">
