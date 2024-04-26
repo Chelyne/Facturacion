@@ -22,6 +22,7 @@ export class CatalogoPage implements OnInit {
 
   buscando = false;
   ordenarStock =  false;
+  buscarPorBarras : boolean = false;
   sinDatos: boolean;
   constructor(
     private dataApi2: DataBaseService,
@@ -76,13 +77,26 @@ export class CatalogoPage implements OnInit {
     const target = ev.detail.value;
 
     if (target.length) {
-      this.buscadorService.Buscar(target).then( data => {
-        if (data.length) {
-          this.listaDeProductos = data;
-        } else {
-          this.srvGlobal.presentToast('No se encontro resultados de la busqueda', {position: 'top', color: 'danger'});
-        }
-      });
+      if(this.buscarPorBarras){
+        this.buscadorService.busquedaPorCodigoBarraP(target).then( data => {
+          if (data.length) {
+            this.listaDeProductos = data;
+          } else {
+            this.srvGlobal.presentToast('No se encontro resultados de la busqueda', {position: 'top', color: 'danger'});
+          }
+        });
+
+      }else{
+        this.buscadorService.Buscar(target).then( data => {
+          if (data.length) {
+            this.listaDeProductos = data;
+          } else {
+            this.srvGlobal.presentToast('No se encontro resultados de la busqueda', {position: 'top', color: 'danger'});
+          }
+        });
+
+      }
+      
     } else  {
       this.listaDeProductos = this.listaDeProductosObservada;
     }
@@ -177,6 +191,17 @@ export class CatalogoPage implements OnInit {
 
     //   });
     // }
+  }
+  verPorCodigoBarras(event: any) {
+    const estado = event.detail.checked;
+    console.log(estado);
+    if (estado === true) {
+      this.buscarPorBarras= true;
+      console.log('ís true');
+    } else {
+      this.buscarPorBarras= false;
+      console.log('ís false');
+    }
   }
 
 }

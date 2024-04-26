@@ -36,6 +36,7 @@ export class PuntoVentaPage implements OnInit {
   @ViewChild('search', {static: false}) search: any;
   productos: ProductoInterface[];
   buscando: boolean;
+  buscarPorBarras : boolean = true;
 
   sinResultados: string;
 
@@ -506,21 +507,37 @@ export class PuntoVentaPage implements OnInit {
     const target = ev.detail.value;
 
     if (target.length) {
-      this.buscadorService.Buscar(target).then( data => {
-        if (data.length){
-          this.productos = data;
-        } else {
-          this.productos = null;
-          this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
-        }
-        this.buscando = false;
-      });
+      if(this.buscarPorBarras){
+        this.buscadorService.Buscar(target).then( data => {
+          if (data.length){
+            this.productos = data;
+          } else {
+            this.productos = null;
+            this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
+          }
+          this.buscando = false;
+        });
+
+
+      }else {
+        this.buscadorService.BuscarCodigoBarra(target).then( data => {
+          if (data.length){
+            this.productos = data;
+          } else {
+            this.productos = null;
+            this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
+          }
+          this.buscando = false;
+        });
+
+      }
+      
     } else {
       this.productos = null;
       this.buscando = null;
     }
   }
-
+  
   // limpia el buscador
   limpiarBuscador() {
     this.buscando = null;
@@ -653,6 +670,17 @@ export class PuntoVentaPage implements OnInit {
       }
     });
     return await modal.present();
+  }
+  verPorCodigoBarras(event: any) {
+    const estado = event.detail.checked;
+    console.log(estado);
+    if (estado === true) {
+      this.buscarPorBarras= true;
+      console.log('ís true');
+    } else {
+      this.buscarPorBarras= false;
+      console.log('ís false');
+    }
   }
 }
 

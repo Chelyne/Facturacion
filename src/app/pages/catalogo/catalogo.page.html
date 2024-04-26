@@ -19,15 +19,30 @@
           <ion-label>Nuevo Producto</ion-label>
         </ion-button>
       </ion-item>
-      <ion-item lines="none" color="light">
-        <ion-toggle mode="md" slot="end" (ionChange)="verPorStock($event)" color="primary"></ion-toggle>
-        <ion-label>Ordenar por Stock</ion-label>
-      </ion-item>
-      <ion-item lines="none">
-        <ion-searchbar (ionClear)="limpiarBuscador()" (ionChange)="Search($event)" #search placeholder="Buscar"
-          inputmode="text" debounce="1000" mode="ios">
-        </ion-searchbar>
-      </ion-item>
+      <ion-row size="12">
+        <ion-col size="1.5">
+          <ion-item lines="none" color="light">
+            <ion-icon color="primary" name="barcode-outline"></ion-icon> &nbsp;
+            <ion-toggle mode="ios" slot="end" (ionChange)="verPorCodigoBarras($event)" color="primary"></ion-toggle>
+          </ion-item>
+        </ion-col>
+        <ion-col size="2.5">
+          <ion-item lines="none" color="light">
+            <ion-toggle mode="md" slot="end" (ionChange)="verPorStock($event)" color="primary"></ion-toggle>
+            <ion-label>Ordenar por Stock</ion-label>
+          </ion-item>          
+        </ion-col>
+        <ion-col size="8">
+          <ion-item lines="none">
+            <ion-searchbar (ionClear)="limpiarBuscador()" (ionChange)="Search($event)" #search placeholder="Buscar"
+              inputmode="text" debounce="1000" mode="ios">
+            </ion-searchbar>
+          </ion-item>
+          
+        </ion-col>
+        
+      </ion-row>
+      
     </ion-card-content>
   </ion-card>
 
