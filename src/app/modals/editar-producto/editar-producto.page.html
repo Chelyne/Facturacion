@@ -163,7 +163,7 @@
             <ion-col>
               <ion-item lines="none">
                 <ion-label color="primary" position="floating">Ingrese la codigo de barras</ion-label>
-                <ion-input maxLength="25" formControlName="codigoBarra" placeholder="Ingrese codigo de barras del producto"
+                <ion-input maxLength="32" formControlName="codigoBarra" placeholder="Ingrese codigo de barras del producto"
                   value="{{dataProducto.codigoBarra}}"></ion-input>
               </ion-item>
               <div class="alertDanger" *ngIf="codigoBarra.invalid && (codigoBarra.dirty || codigoBarra.touched)">
@@ -171,7 +171,7 @@
                   El codigo de barras debe tener al menos 3 caracteres.
                 </div>
                 <div class="mensajeError" *ngIf="codigoBarra.errors.maxlength">
-                  El codigo de barras debe tener máximo 15 caracteres.
+                  El codigo de barras debe tener máximo 32 caracteres.
                 </div>
               </div>
             </ion-col>
