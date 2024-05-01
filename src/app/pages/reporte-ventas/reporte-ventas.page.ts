@@ -274,6 +274,7 @@ export class ReporteVentasPage implements OnInit {
           'Estado Comprobante': datos.estadoVenta,
           'Descuento ': datos.descuentoVenta ? datos.descuentoVenta : null ,
           'Nota de Crédito ': datos.cdrAnulado ? datos.cdrAnulado.serie + '-' + datos.cdrAnulado.correlacion : null ,
+          'Fecha Nota de Crédito Enviado ': datos.cdrAnulado ? datos.cdrAnulado.fechaDeAnulacion.slice(0,15) : null ,
           'Servicio / Producto ': datos.productos ? datos.productos : null ,
         };
         dataExcel.push(formato);
@@ -585,6 +586,85 @@ export class ReporteVentasPage implements OnInit {
 
     }
 
+  }
+  //---------------------------------------nuevas funciones para ambas sedes
+  async ReporteGeneralVentaMes(ev: any){
+    console.log(ev);
+    const popover = await this.popoverCtrl.create({
+      component: PopoverMesesComponent,
+      event: ev,
+      translucent: true,
+      mode: 'ios',
+      componentProps: {
+        mes: true
+      }
+    });
+    await popover.present();
+
+    const { data } = await popover.onWillDismiss();
+    console.log(data);
+    if (data) {
+     //this.presentLoading('Por favor espere....');
+      const d = new Date();
+      const mes = data.action;
+      const anio = d.getFullYear();
+      this.ObtenerVentasMesAnioSede(mes, anio).then(() =>console.log() );//this.loading.dismiss()
+    }
+
+  }
+  async obtenerVentasSedes(mes,anio){
+    var arrayMesJuntos = [];
+    const sedes=['andahuaylas', 'plaza'];
+    for (const item of sedes) {
+      console.log(item,mes, anio); 
+      var datos = await this.ObtenerVentasMesAnioSede(mes,anio)
+      arrayMesJuntos = [...arrayMesJuntos,datos]
+
+      //this.exelVentas(arrayMesJuntos, mes, anio);
+    }
+    console.log(arrayMesJuntos)
+    
+  }
+  async ObtenerVentasMesAnioSede(mes: number, anio: number) {
+    this.arrayMes = [];
+    let formato: string;
+    const sedes=['andahuaylas', 'plaza'];
+    for (const item of sedes) {
+      console.log(item,mes, anio); 
+      //this.exelVentas(arrayMesJuntos, mes, anio);
+   
+    for (let contador = 1 ; contador <= 31; contador++) {
+      formato = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
+      await this.dataApi.obtenerVentasBoletasFacturasPorDia(item.toLocaleLowerCase(), formato).then(async (res: any) => {
+        if (res.length === 0) {
+          console.log('no hay datos de dia', contador, item );
+        }else {
+          console.log('datos de dia', contador ,item);
+          console.log('datos ', res );
+          for (const venta of res) {
+            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura'){
+              // this.arrayMes = [...this.arrayMes, ...res];
+              this.arrayMes = [...this.arrayMes, venta];
+
+              }
+          }
+        }
+        if (contador === 31) {
+        console.log('boletas y facturas ', this.arrayMes);
+        
+        }
+      });
+    }
+  }
+  if (!this.arrayMes.length) {
+    this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
+
+
+  } else {
+    // tslint:disable-next-line:no-shadowed-variable
+    let contador = 0;
+    console.log('total ', this.arrayMes);
+  }
   }
 
 }
