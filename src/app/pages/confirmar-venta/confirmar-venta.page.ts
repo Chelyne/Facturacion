@@ -740,12 +740,12 @@ export class ConfirmarVentaPage implements OnInit {
         doc.text('GRACIAS POR SU PREFERENCIA', 22.5, index + 15, {align: 'center'}); // 13
         doc.text('DOCUMENTO NO VALIDO PARA SUNAT', 22.5, index + 17, {align: 'center'});
         doc.text('RECLAME SU COMPROBANTE', 22.5, index + 19, {align: 'center'});
-        doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
+        // doc.text( '__________________________________________', 22.5, index + 20, {align: 'center'});
         index = index + 20;
-        doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-        doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-        doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-        doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+        // doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
+        // doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
+        // doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
+        // doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
 
         doc.autoPrint();
         // window.open(doc.output('bloburl').toString(), '_blank');
