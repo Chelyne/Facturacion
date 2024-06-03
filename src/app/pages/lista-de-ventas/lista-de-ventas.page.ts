@@ -73,7 +73,8 @@ export class ListaDeVentasPage implements OnInit {
         value:  this.fechaConsulta
       }
     };
-    this.ObtenerVentas(event);
+    //this.ObtenerVentas(event);
+    this.ObtenerVentasConNotasIncluidas(event)
   }
 
   createFormGroup() {

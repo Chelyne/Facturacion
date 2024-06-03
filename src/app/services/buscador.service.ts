@@ -127,24 +127,24 @@ export class BuscadorService {
 
 
   // BUSCADOR CON ALGOLIA
-  async Buscar(palabra) {
-    let listaResultante: ProductoInterface[] = [];
-    const cliente = algoliasearch('DJPS8EKAPC','9309b597608b3ddd1b683a58146c9971');
-    const index = cliente.initIndex('productosBuscador');
-    let resultados: any = (await index.search(palabra)).hits;
-    for (const item of resultados) {
-      if (item.sede === this.sede) {
-        await this.dataApi.obtenerProductoPorId(item.id, item.sede).then(res => {
-          if (res) {
-            listaResultante.push(res);
-          }
-        });
-      }
-    }
-    console.log('RESULTADO> ', resultados);
-    console.log('LISTA RESULTADO> ', listaResultante);
-    return listaResultante;
-  }
+  // async Buscar(palabra) {
+  //   let listaResultante: ProductoInterface[] = [];
+  //   const cliente = algoliasearch('DJPS8EKAPC','9309b597608b3ddd1b683a58146c9971');
+  //   const index = cliente.initIndex('productosBuscador');
+  //   let resultados: any = (await index.search(palabra)).hits;
+  //   for (const item of resultados) {
+  //     if (item.sede === this.sede) {
+  //       await this.dataApi.obtenerProductoPorId(item.id, item.sede).then(res => {
+  //         if (res) {
+  //           listaResultante.push(res);
+  //         }
+  //       });
+  //     }
+  //   }
+  //   console.log('RESULTADO> ', resultados);
+  //   console.log('LISTA RESULTADO> ', listaResultante);
+  //   return listaResultante;
+  // }
 
   /* -------------------------------------------------------------------------- */
   /* -------------------------------------------------------------------------- */

@@ -107,28 +107,28 @@ export class DataBaseService {
     });
   }
 
-  async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string) { // , correlacionActual: number
-    console.log('%c%s', 'color: #aa00ff', newProducto);
-    console.log( newProducto);
+  // async guardarProductoIncrementaCodigo(newProducto: ProductoInterface, sede: string) { // , correlacionActual: number
+  //   console.log('%c%s', 'color: #aa00ff', newProducto);
+  //   console.log( newProducto);
 
 
-    // const correlacion = parseInt(newProducto.codigo, 10);
-    const arrayNombre = newProducto.nombre.toLowerCase().split(' ');
-    newProducto.arrayNombre = arrayNombre;
-    console.log('GYARDAR: ', newProducto);
-    if (newProducto.id) {
-      this.guardarProductoID(newProducto, sede, newProducto.id);
-      this.agregarProductoBusqueda(newProducto, newProducto.id);
-    } else {
-      const id =  this.guardarProducto(newProducto, sede).then(async (idProducto) => idProducto);
-      let idP;
-      await id.then(ii => {
-        idP = ii;
-      });
-      await this.agregarProductoBusqueda(newProducto, idP);
-      return id;
-    }
-  }
+  //   // const correlacion = parseInt(newProducto.codigo, 10);
+  //   const arrayNombre = newProducto.nombre.toLowerCase().split(' ');
+  //   newProducto.arrayNombre = arrayNombre;
+  //   console.log('GYARDAR: ', newProducto);
+  //   if (newProducto.id) {
+  //     this.guardarProductoID(newProducto, sede, newProducto.id);
+  //     this.agregarProductoBusqueda(newProducto, newProducto.id);
+  //   } else {
+  //     const id =  this.guardarProducto(newProducto, sede).then(async (idProducto) => idProducto);
+  //     let idP;
+  //     await id.then(ii => {
+  //       idP = ii;
+  //     });
+  //     await this.agregarProductoBusqueda(newProducto, idP);
+  //     return id;
+  //   }
+  // }
 
   guardarProducto(newProducto: ProductoInterface, sede: string) {
     const arrayNombre = newProducto.nombre.toLocaleLowerCase().split(' ');
@@ -1058,7 +1058,7 @@ export class DataBaseService {
 
     console.log('producto obtenido', productoObtenido);
 
-    this.actualizarProductoBuscador(productoObtenido);
+    //this.actualizarProductoBuscador(productoObtenido);
     
     return this.afs.collection('sedes').doc(productoObtenido.sede.toLowerCase()).collection('productos')
     .doc(productoObtenido.id).ref.update(producto)
@@ -1093,7 +1093,7 @@ export class DataBaseService {
 
     console.log('producto obtenido', productoObtenido);
 
-    this.actualizarProductoBuscador(productoObtenido);
+    //this.actualizarProductoBuscador(productoObtenido);
     
     return this.afs.collection('sedes').doc(productoObtenido.sede.toLowerCase()).collection('productos')
     .doc(productoObtenido.id).ref.update(productoObtenido)
@@ -1260,7 +1260,7 @@ export class DataBaseService {
 
   eliminarProducto(idProducto: string, sede: string) {
     const sede1 = sede.toLocaleLowerCase();
-    this.eliminarProductoBuscador(idProducto, sede);
+    //this.eliminarProductoBuscador(idProducto, sede);
     return this.afs.doc<ProductoInterface>(`sedes/${sede1}/productos/${idProducto}`).ref.delete()
     .then(() => 'exito').catch(err => {
       console.log('error', err);
@@ -1316,31 +1316,31 @@ export class DataBaseService {
   // --------- FUNCIONES PRODUCTOS BUSQUEDA - ALGOLIA ---------- */
   // ----------------------------------------------------------- */
 
-  agregarProductoBusqueda(newProducto: ProductoInterface, id: string) {
-    const producto = {
-      id: id,
-      nombre: newProducto.nombre,
-      marca: newProducto.marca,
-      sede: newProducto.sede,
-      codigo: newProducto.codigo,
-      codigoBarra: newProducto.codigoBarra
-    }
-    return this.afs.collection('productosBuscador').doc(producto.id + producto.sede).ref.set(producto).then(() => 'exito')
-    .catch(err => {
-      throw String('fail');
-    });
-  }
+  // agregarProductoBusqueda(newProducto: ProductoInterface, id: string) {
+  //   const producto = {
+  //     id: id,
+  //     nombre: newProducto.nombre,
+  //     marca: newProducto.marca,
+  //     sede: newProducto.sede,
+  //     codigo: newProducto.codigo,
+  //     codigoBarra: newProducto.codigoBarra
+  //   }
+  //   return this.afs.collection('productosBuscador').doc(producto.id + producto.sede).ref.set(producto).then(() => 'exito')
+  //   .catch(err => {
+  //     throw String('fail');
+  //   });
+  // }
 
-  async actualizarProductoBuscador(productoObtenido: ProductoInterface) {
-    let idP = productoObtenido.id + productoObtenido.sede;
-    console.log("VAMOS A ACTULIZAR ID: ", idP);
-    return this.afs.collection('productosBuscador')
-    .doc(idP).ref.update({nombre: productoObtenido.nombre, marca: productoObtenido.marca, codigo: productoObtenido.codigo, codigoBarra: productoObtenido.codigoBarra})
-    .then(() => 'exito').catch(err => {
-      console.log('error', err);
-      throw String('fail');
-    });
-  }
+  // async actualizarProductoBuscador(productoObtenido: ProductoInterface) {
+  //   let idP = productoObtenido.id + productoObtenido.sede;
+  //   console.log("VAMOS A ACTULIZAR ID: ", idP);
+  //   return this.afs.collection('productosBuscador')
+  //   .doc(idP).ref.update({nombre: productoObtenido.nombre, marca: productoObtenido.marca, codigo: productoObtenido.codigo, codigoBarra: productoObtenido.codigoBarra})
+  //   .then(() => 'exito').catch(err => {
+  //     console.log('error', err);
+  //     throw String('fail');
+  //   });
+  // }
 
   // obtenerIdProductoBuscador(producto: ProductoInterface) {
   //   return this.afs.collection('productosBuscador').ref.where('id', '==', producto.id).where('sede', '==', producto.sede).get()
@@ -1356,11 +1356,11 @@ export class DataBaseService {
   //   });
   // }
 
-  eliminarProductoBuscador(id: string, sede: string) {
-    return this.afs.doc<MarcaInterface>(`productosBuscador/${id+sede}`).ref.delete()
-    .then(() => 'exito').catch(err => {
-      console.log('error', err);
-      throw String('fail');
-    });
-  }
+//   eliminarProductoBuscador(id: string, sede: string) {
+//     return this.afs.doc<MarcaInterface>(`productosBuscador/${id+sede}`).ref.delete()
+//     .then(() => 'exito').catch(err => {
+//       console.log('error', err);
+//       throw String('fail');
+//     });
+//   }
 }

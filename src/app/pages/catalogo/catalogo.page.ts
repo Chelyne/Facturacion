@@ -77,7 +77,7 @@ export class CatalogoPage implements OnInit {
     const target = ev.detail.value;
 
     if (target.length) {
-      this.buscadorService.Buscar(target).then( data => {
+      this.buscadorService.BuscarV1(target).then( data => {
         if (data.length) {
           this.listaDeProductos = data;
         } else {

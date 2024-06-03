@@ -268,7 +268,7 @@ export class PuntoVentaPage implements OnInit {
         const productoCreado = this.CrearItemDeVenta(productoSelect, varianteSelected);
         if (productoCreado){
           this.listaItemsDeVenta.unshift(productoCreado);
-          this.guardarRegistroAgregarQuitaritemsDeVenta(productoCreado, 'agregado');// guardar registro de agregar a lista de venta
+          //this.guardarRegistroAgregarQuitaritemsDeVenta(productoCreado, 'agregado');// guardar registro de agregar a lista de venta
         }
       }
 
@@ -397,7 +397,7 @@ export class PuntoVentaPage implements OnInit {
 
       for (const itemDeVenta of this.listaItemsDeVenta) {
         if (idProdItem === itemDeVenta.idProducto){
-          this.guardarRegistroAgregarQuitaritemsDeVenta(itemDeVenta, 'quitado'); // guardar registro de agregar a lista de venta
+          //this.guardarRegistroAgregarQuitaritemsDeVenta(itemDeVenta, 'quitado'); // guardar registro de agregar a lista de venta
             // console.log('quitar producto', index);
             this.listaItemsDeVenta.splice(index, 1);
             break;
@@ -485,7 +485,7 @@ export class PuntoVentaPage implements OnInit {
 
   QuitarListaDeVenta(){
     for (const venta of this.listaItemsDeVenta) {
-      this.guardarRegistroAgregarQuitaritemsDeVenta(venta, 'quitado'); // guardar registro de agregar a lista de venta
+      //this.guardarRegistroAgregarQuitaritemsDeVenta(venta, 'quitado'); // guardar registro de agregar a lista de venta
     }
     this.listaItemsDeVenta = [];
     this.importeTotalPagar = 0;
@@ -555,7 +555,7 @@ export class PuntoVentaPage implements OnInit {
           this.buscando = false;
         });
       } else {
-        this.buscadorService.Buscar(target).then( data => {
+        this.buscadorService.BuscarV1(target).then( data => {
           console.log(data);
           if (data.length){
             this.productos = data;

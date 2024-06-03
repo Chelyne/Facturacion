@@ -40,7 +40,7 @@ export class ConfirmarVentaPage implements OnInit {
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
   dominioFac = GENERAL_CONFIG.datosEmpresa.url;
 
-  tipoComprobante = 'boleta';
+  tipoComprobante = 'n. venta';
   serieComprobante: string;
   tipoPago = 'efectivo';
 
@@ -645,7 +645,7 @@ export class ConfirmarVentaPage implements OnInit {
           doc.text(this.nombreEmpresa.toUpperCase().slice(0, 27), 22.5, 12, {align: 'center'});
           doc.text(this.nombreEmpresa.toUpperCase().slice(27, -1), 22.5, 14, {align: 'center'});
         } else {
-          doc.text(this.nombreEmpresa.toUpperCase(), 2, 12);
+          doc.text(this.nombreEmpresa.toUpperCase(), 22.5, 12, {align: 'center'});
         }
         doc.setFontSize(6);
         doc.setFont('helvetica');

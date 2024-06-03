@@ -17,12 +17,12 @@
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: 'AIzaSyDMLm-PkxgfTS7FK0xgqQ8mWLp2l8IG5QE',
-    authDomain: 'facturacionmimarket.firebaseapp.com',
-    projectId: 'facturacionmimarket',
-    storageBucket: 'facturacionmimarket.appspot.com',
-    messagingSenderId: '508872189781',
-    appId: '1:508872189781:web:53eb94cfc26a992d89b1dc',
-    measurementId: 'G-FW307GQBMF'
+    apiKey: "AIzaSyBx7iwVk1vHX5VL6s0_UXwFNhXAgcc_Drg",
+    authDomain: "delvallesport.firebaseapp.com",
+    projectId: "delvallesport",
+    storageBucket: "delvallesport.appspot.com",
+    messagingSenderId: "588106587671",
+    appId: "1:588106587671:web:73d9578a6b83628aa84652",
+    measurementId: "G-18SW7BRQRT"
   }
 };

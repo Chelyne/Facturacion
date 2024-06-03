@@ -160,18 +160,19 @@ export class ReporteVentasPage implements OnInit {
     let formato: string;
     for (let contador = 1 ; contador <= 31; contador++) {
       formato = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
-      await this.dataApi.obtenerVentasBoletasFacturasPorDia(this.sede.toLocaleLowerCase(), formato).then(async (res: any) => {
+      await this.dataApi.obtenerVentasPorDia(this.sede.toLocaleLowerCase(), formato).then(async (res: any) => {
         if (res.length === 0) {
           console.log('no hay datos de dia', contador );
         }else {
           console.log('datos de dia', contador );
           console.log('datos ', res );
           for (const venta of res) {
-            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura'){
-              // this.arrayMes = [...this.arrayMes, ...res];
-              this.arrayMes = [...this.arrayMes, venta];
+            this.arrayMes = [...this.arrayMes, venta];
+            // if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura' || venta.tipoComprobante === 'n.venta'){
+            //   // this.arrayMes = [...this.arrayMes, ...res];
+            //   this.arrayMes = [...this.arrayMes, venta];
 
-              }
+            //   }
           }
         }
         if (contador === 31) {
@@ -311,7 +312,7 @@ export class ReporteVentasPage implements OnInit {
 
           for (const venta of this.arrayMes) {
             contadorarray++;
-            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura') {
+            if (venta.tipoComprobante === 'boleta' || venta.tipoComprobante === 'factura' || venta.tipoComprobante === 'n. venta') {
               ContadorBoletas++ ;
               await this.comprobanteSrv.generarComprobante(venta, this.sede);
             }

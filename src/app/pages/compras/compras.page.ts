@@ -113,7 +113,7 @@ export class ComprasPage implements OnInit {
     this.palabraBuscar =  target;
 
     if (target.length) {
-      this.buscadorService.Buscar(target).then( data => this.listaDeProductos = data);
+      this.buscadorService.BuscarV1(target).then( data => this.listaDeProductos = data);
     } else  {
       this.listaDeProductos = this.listaDeProductosObservada;
     }

@@ -5,7 +5,7 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Lista de Ventas</ion-title>
-    <ion-item slot="end" [color]="(activoNotas && activoNotas=== true ) ? 'success' : 'medium'">
+    <!-- <ion-item slot="end" [color]="(activoNotas && activoNotas=== true ) ? 'success' : 'medium'">
       <ion-label >Agregar Notas de venta</ion-label>
       <ion-toggle color="light" (ionChange)="cambiarNotas($event)" [(ngModel)]="activoNotas"></ion-toggle>
     </ion-item>
@@ -14,7 +14,7 @@
       <ion-spinner color="light" *ngIf="!enviroment" name="crescent"></ion-spinner>
       <ion-label *ngIf="enviroment">{{enviroment | titlecase}}</ion-label>
       <ion-toggle [disabled]="!enviroment" color="light" (click)="cambiarBetaProduccion()" [(ngModel)]="activo"></ion-toggle>
-    </ion-item>
+    </ion-item> -->
   </ion-toolbar>
 </ion-header>
 
@@ -60,14 +60,14 @@
     <!-- <ion-button color="success" slot="start" (click)="actualizarStockDelDia()">
               <ion-label color="light">Actualizar stock del dia</ion-label>
           </ion-button> -->
-    <ion-item *ngIf="listaDeVentas.length > 0">
+    <!-- <ion-item *ngIf="listaDeVentas.length > 0">
       <ion-button slot="end" (click)="enviarComprobantesDelDia()">
         <ion-label color="light">Enviar todos los comprobantes</ion-label>
       </ion-button>
       <ion-button slot="start" (click)="formatearNotaCredito()">
         <ion-label color="light">Formatear comprobantes</ion-label>
       </ion-button>
-    </ion-item>
+    </ion-item> -->
 
   <form [formGroup]="ventasForm">
     <ion-card mode="ios" *ngIf="listaDeVentas.length > 0">
@@ -87,7 +87,7 @@
               <ion-badge color="secondary">{{totalFacturas}}</ion-badge>
             </ion-item>
           </ion-col>
-          <ion-col  *ngIf="activoNotas && activoNotas=== true ">
+          <ion-col >
             <ion-item lines="none" color="light">
               <ion-icon color="secondary" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
               <ion-label>Total Notas</ion-label>
@@ -102,7 +102,7 @@
             </ion-item>
           </ion-col>
         </ion-row>
-        <ion-row>
+        <!-- <ion-row>
           <ion-col>
             <ion-item>
               <ion-icon color="success" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
@@ -131,7 +131,7 @@
               <ion-badge color="warning">{{notasCDRAnulado.length}}</ion-badge>
             </ion-item>
           </ion-col>
-        </ion-row>
+        </ion-row> -->
       </ion-grid>
     </ion-card>
     <!-- <ion-grid>
