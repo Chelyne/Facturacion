@@ -312,7 +312,7 @@ export class ModalAgregarProductoPage implements OnInit {
       sede: this.sede,
       medida: refProdForm.medida.toLowerCase(),
       cantStock: parseFloat(refProdForm.cantStock) || 0,
-      categoria: 'petshop',
+      //categoria: 'petshop',
       subCategoria: refProdForm.subCategoria.toLowerCase(),
       descripcionProducto: refProdForm.descripcionProducto,
       marca: refProdForm.marca ? refProdForm.marca.toLowerCase() : null,
@@ -354,10 +354,8 @@ export class ModalAgregarProductoPage implements OnInit {
           /** guardar producto */
         producto.sede = sede.toLocaleLowerCase();
         if (idProducto) {producto.id = idProducto};
-        await this.dataApi.guardarProductoIncrementaCodigo(producto, sede) // , this.correlacionActual
+        await this.dataApi.guardarProductoIncrementaCodigo(producto, sede,  this.correlacionActual) // , this.correlacionActual
         .then(res => {
-          console.log(res); // dar valor del id a idProducto
-          idProducto = res;
           console.log('%c%s', 'color: #069230', 'que paso aquí', 'se guardo el producto con exito');
           this.cerrarModal();
           // this.loading.dismiss();
@@ -378,7 +376,7 @@ export class ModalAgregarProductoPage implements OnInit {
         }
       } else {
         /** guardar producto */
-        this.dataApi.guardarProductoIncrementaCodigo(producto, this.sede) // , this.correlacionActual
+        this.dataApi.guardarProductoIncrementaCodigo(producto, this.sede, this.correlacionActual) // , this.correlacionActual
         .then(() => {
           console.log('%c%s', 'color: #069230', 'que paso aquí', 'se guardo el producto con exito');
           this.cerrarModal();

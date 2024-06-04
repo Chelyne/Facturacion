@@ -424,15 +424,16 @@ export class EditarProductoPage implements OnInit {
   }
 
 
-  formatearProducto(): ProductoInterface{
-
+  formatearProducto(): ProductoInterface{   
     const refProdForm = this.updateForm.value;
+    const arrayNombre1 = refProdForm.nombre.toLowerCase().split(' ');
     console.log('subCategoria', refProdForm.subCategoria);
 
     const producto: ProductoInterface = {
       id: this.dataProducto.id,
       img: this.imagenUrl || null,
       nombre: refProdForm.nombre.toLowerCase(),
+      arrayNombre: arrayNombre1,
       cantidad: parseFloat(refProdForm.cantidad),
       precio: parseFloat(refProdForm.precio),
       precioCompra: parseFloat(refProdForm.precioCompra),
