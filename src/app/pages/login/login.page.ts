@@ -80,7 +80,7 @@ export class LoginPage implements OnInit {
         });
       }).catch((error) => {
         console.log(error);
-        if (error.code === 'auth/user-not-found') {
+        if (error.code === 'auth/user-not-found' || error.code === 'auth/internal-error') {
           console.log('Usuario no encontrado');
           this.dataApi.obtenerUnAdministrador(this.LoginForm.value.email).subscribe(user => {
             if (isNullOrUndefined(user)) {
