@@ -268,7 +268,7 @@ export class ConfirmarVentaPage implements OnInit {
           this.dataApi.confirmarVenta(this.venta, this.storage.datosAdmi.sede).then(data => {
             if (!this.venta.extra || this.venta.extra.evento !== 'fiar') {
               for (const itemVenta of this.venta.listaItemsDeVenta) {
-                this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede, itemVenta.cantidad);
+                this.dataApi.decrementarStockProducto(itemVenta.producto.id, this.storage.datosAdmi.sede,  itemVenta.cantidad * itemVenta.factor);
               }
             }
             this.dataApi.actualizarCorrelacion(numero[0].id, this.storage.datosAdmi.sede, numero[0].correlacion + 1);
