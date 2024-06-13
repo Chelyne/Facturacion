@@ -31,7 +31,7 @@ export class EditarProductoPage implements OnInit {
   medidas = MEDIDAS;
 
   @Input() dataProducto: ProductoInterface;
-  listaDeCategorias: CategoriaInterface[] = [{categoria: 'accesorios'}];
+  listaDeCategorias: CategoriaInterface[] = [{categoria: 'zapatillas'}];
   obsCategoria: any;
   listaDeVariantes: VariantesInterface[] = [];
 

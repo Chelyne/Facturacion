@@ -167,18 +167,18 @@
       </ion-row>
       <ion-row>
         <ion-col size-lg="6" sz-md="6" size-sm="12" size-xs="12">
-          <ion-item-divider>
+          <!-- <ion-item-divider> -->
             <!-- Datos extra
             <ion-buttons slot="end">
               <ion-button>
                 <ion-icon slot="icon-only" color="medium" name="chevron-down-outline"></ion-icon>
               </ion-button>
             </ion-buttons> -->
-          </ion-item-divider>
-          <ion-item lines="none" color="light">
+          <!-- </ion-item-divider> -->
+          <!-- <ion-item lines="none" color="light">
             <ion-label class="ion-text-wrap">Agregar producto para todas las sedes</ion-label>
             <ion-checkbox slot="end" color="success" [(ngModel)]="AgregarTodoSedes" [ngModelOptions]="{standalone: true}"></ion-checkbox>
-          </ion-item>
+          </ion-item> -->
           <div class="sedes" *ngIf="AgregarTodoSedes">
             <ion-badge *ngFor="let sede of listaSedes">{{sede | titlecase}}</ion-badge> &nbsp;
           </div>

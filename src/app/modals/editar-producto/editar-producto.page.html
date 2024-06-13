@@ -189,13 +189,13 @@
               </ion-button>
             </ion-buttons>
           </ion-item-divider> -->
-          <ion-item lines="none" color="light">
+          <!-- <ion-item lines="none" color="light">
             <ion-label class="ion-text-wrap">Editar producto para todas las sedes</ion-label>
             <ion-checkbox (ionChange)="comprobarProductoEnSedes($event)" slot="end" color="success" [(ngModel)]="EditarTodoSedes" [ngModelOptions]="{standalone: true}"></ion-checkbox>
           </ion-item>
           <div class="sedes" *ngIf="EditarTodoSedes">
             <ion-button color="success" mode="ios" size="small" shape="round" *ngFor="let sede of sedesDisponible">{{sede | titlecase}}</ion-button> &nbsp;
-          </div>
+          </div> -->
           <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="stacked">Precio de compra: <ion-badge *ngIf="updateForm.value.precio && updateForm.value.precioCompra" color="success" mode="ios">Margen: {{(updateForm.value.precio/updateForm.value.precioCompra).toFixed(2)}}</ion-badge></ion-label>

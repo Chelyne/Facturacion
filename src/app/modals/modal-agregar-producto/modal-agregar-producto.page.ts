@@ -29,7 +29,7 @@ export class ModalAgregarProductoPage implements OnInit {
 
   sede = this.storage.datosAdmi.sede;
 
-  listaDeCategorias: CategoriaInterface[] = [{ categoria: 'accesorios' }];
+  listaDeCategorias: CategoriaInterface[] = [{ categoria: 'zapatillas' }];
   listaDeVariantes: VariantesInterface[] = [];
 
   // processing: boolean;
