@@ -623,4 +623,20 @@ export class HomePage implements OnInit {
   //       });
   //     } );
   //   }
+  ActualizarStock(){
+    let data = this.categorias.getData();
+    //     // console.log(this.datos);
+        data.forEach( (obj: []) => {
+          console.log(obj);
+          let contador = 0;
+          obj.forEach( (res: any) => {
+            console.log(res.stock_nuevo);
+            this.afs.collection('sedes').doc('andahuaylas').collection('productos')
+            .doc(res.uid).update({cantStock: res.stock_nuevo}).then(() => {
+              contador++;
+              console.log(contador, ' Actualizado ' + res.uid + ' : ' + res.precioCompra);
+            });
+          })})
+
+  }
 }

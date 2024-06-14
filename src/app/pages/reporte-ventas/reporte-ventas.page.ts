@@ -123,9 +123,12 @@ export class ReporteVentasPage implements OnInit {
               'Nombre Producto': datos.nombre.toUpperCase(),
               Codigo: datos.codigo ? datos.codigo : null,
               'Codigo Barra': datos.codigoBarra ? datos.codigoBarra : null,
+              precioCompra: datos.precioCompra ? datos.precioCompra : 0,
+              precioVenta: datos.precio ? datos.precio : 0,
               Stock: datos.cantStock ? datos.cantStock  : null,
               Categoria: datos.subCategoria ? datos.subCategoria : null,
-              Estado: null
+              Estado: null,
+
             };
             this.loading.dismiss();
             dataExcel.push(formato);
