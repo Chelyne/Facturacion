@@ -10,8 +10,8 @@ export async function ConsultarRUC_DNI(numDoc: string, typoDoc: string) {
       if (numDoc.length === 8) {
         await consultarDni(numDoc).then( (data: any) => {
             console.log('consultarDNI', data);
-            if (data && data !== 'Peticiones diarias excedidas' && data.nombres) {
-                objRespuesta.nombre = data.nombres + ' ' + data.apellidoPaterno + ' ' + data.apellidoMaterno;
+            if (data && data.resultado.nombre_completo) { //con otra api
+                objRespuesta.nombre = data.resultado.nombre_completo;
             }
         });
       }
@@ -30,6 +30,7 @@ export async function ConsultarRUC_DNI(numDoc: string, typoDoc: string) {
       }
     }
 
+    console.log(objRespuesta);
     return objRespuesta;
 }
 
@@ -42,9 +43,12 @@ function consultarDni(numDoc: string) {
     };
 
     // return fetch('https://dni.optimizeperu.com/api/persons/' + numDoc, requestOptions)
-    return fetch('https://dniruc.apisperu.com/api/v1/dni/' + numDoc + '?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImFpaXp4Ym92c2dxcnRpZ2J3cEBuaXdnaHguY29tIn0.BwArIEbkSUE_GuXwPjETGTLvl88rhANKTsVcA7NY-WE')
-        .then(response => response.json())
-        .catch(error => console.log('error', error));
+    // return fetch('https://dniruc.apisperu.com/api/v1/dni/' + numDoc + '?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImFpaXp4Ym92c2dxcnRpZ2J3cEBuaXdnaHguY29tIn0.BwArIEbkSUE_GuXwPjETGTLvl88rhANKTsVcA7NY-WE')
+    //     .then(response => response.json())
+    //     .catch(error => console.log('error', error));
+    return fetch('https://api.perudevs.com/api/v1/dni/complete?document=' + numDoc + '&key=cGVydWRldnMucHJvZHVjdGlvbi5maXRjb2RlcnMuNjJmZDUwZmE4ZGI5OTcxZGFkYmY2ZTVl')
+      .then(response => response.json())
+      .catch(error => console.log('error', error));
 }
 
 function consultarRuc(numDoc: string) {
