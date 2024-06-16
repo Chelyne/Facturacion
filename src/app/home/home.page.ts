@@ -151,6 +151,8 @@ export class HomePage implements OnInit {
     let contador = 0;
     await data.forEach(async (datos: any) => {
       datos.forEach(async element => {
+        
+
         element.nombre = element.nombre.toLocaleLowerCase();
         const arrayNombre = element.nombre.toLowerCase().split(' ');
         element.arrayNombre = arrayNombre;
@@ -514,6 +516,43 @@ export class HomePage implements OnInit {
       }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
       console.log(el);
     });
+  }
+  async subirProductos(){
+    const data = await this.categorias.getData();
+    let contador = 0;
+    await data.forEach(async (datos: any) => {
+      datos.forEach(async element => {
+        
+        const arrayNombre = element.producto.toLowerCase().split(' ');
+        const formato: any  ={
+        nombre : element.producto.toLocaleLowerCase(),
+        arrayNombre : arrayNombre,
+        subCategoria : element.categoria.toLocaleLowerCase(),
+        precio : parseFloat(element.precio_Venta),
+        cantStock : parseFloat(element.cant_stock),
+        cantidad : 1,
+        medida : 'unidad',
+        fechaRegistro : new Date(),
+        sede : 'andahuaylas',
+        codigoBarra : element.codigo_Barras.toString(),
+       precioCompra : parseFloat(element.precio_Compra),
+
+        }
+
+        
+        
+        // contador ++ ;
+        // console.log(contador, formato);
+        // nuevos
+        await this.afs.collection('sedes').doc('andahuaylas').collection('productos').add(formato).then( resp => {
+          console.log(contador, 'Ingresado', resp);
+          contador++;
+        }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+
+        
+      });
+    });
+
   }
   async subirSeriePorDefecto(){
     const series = [
