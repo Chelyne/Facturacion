@@ -27,7 +27,7 @@
         <ion-item slot="end" lines="none">
           <ion-label>Selecciona la fecha</ion-label>
           <!-- <ion-input (ionChange)="ObtenerVentas()" type="date" formatDate="dd-MM-yyyy" slot="end" [(ngModel)]="fechaActual"></ion-input> -->
-          <ion-input class="inputFecha" (ionChange)="ObtenerVentas($event)" slot="end" type="date" [(ngModel)]="fechaConsulta" formatDate="dd-mm-yyyy" value="{{fechaConsulta}}"></ion-input>
+          <ion-input class="inputFecha" (ionChange)="ObtenerVentasConNotasIncluidas($event)" slot="end" type="date" [(ngModel)]="fechaConsulta" formatDate="dd-mm-yyyy" value="{{fechaConsulta}}"></ion-input>
         </ion-item>
       </ion-item>
     </ion-card-content>
@@ -73,7 +73,7 @@
     <ion-card mode="ios" *ngIf="listaDeVentas.length > 0">
       <ion-grid>
         <ion-row>
-          <ion-col>
+          <!-- <ion-col>
             <ion-item lines="none" color="light">
               <ion-icon color="secondary" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
               <ion-label>Total Boletas</ion-label>
@@ -86,7 +86,7 @@
               <ion-label>Total Facturas</ion-label>
               <ion-badge color="secondary">{{totalFacturas}}</ion-badge>
             </ion-item>
-          </ion-col>
+          </ion-col> -->
           <ion-col >
             <ion-item lines="none" color="light">
               <ion-icon color="secondary" name="checkmark-circle-sharp"></ion-icon> &nbsp;&nbsp;
