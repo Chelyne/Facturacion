@@ -183,7 +183,11 @@ const routes: Routes = [
     path: 'marcas',
     loadChildren: () => import('./pages/marcas/marcas.module').then( m => m.MarcasPageModule),
     canActivate: [AuthGuard, NoVendedorGuard]
+  },  {
+    path: 'cambios-devoluciones',
+    loadChildren: () => import('./pages/cambios-devoluciones/cambios-devoluciones.module').then( m => m.CambiosDevolucionesPageModule)
   },
+
 
 
   // {

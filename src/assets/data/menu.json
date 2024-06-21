@@ -18,6 +18,11 @@
                 "icon": "receipt-outline",
                 "name": "Caja chica POS",
                 "redirecTo": "/caja-chica"
+            },
+            {
+                "icon": "sync-outline",
+                "name": "Cambiar Producto",
+                "redirecTo": "/cambios-devoluciones"
             }
         ]
     },
