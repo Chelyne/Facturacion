@@ -85,6 +85,19 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  guardarCambioProducto(newCambio, sede: string) {
+    // const sede1 =  sede.toLocaleLowerCase();
+    console.log('agregando cambios')
+    return this.afs.collection('sedes').doc(sede.toLowerCase()).collection('cambioProducto').ref.add(newCambio).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
   guardarCategoriaconID(newCategoria: CategoriaInterface, sede: string, id: string) {
     // const sede1 =  sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede.toLowerCase()).collection('categorias').doc(id).set(newCategoria)
@@ -511,6 +524,23 @@ export class DataBaseService {
       return datos;
     }));
   }
+  obtenerListaCambios(sede: string) {
+    const sede1 = sede.toLocaleLowerCase();
+    return this.afs.collection('sedes').doc(sede1).collection('cambioProducto', ref => ref.orderBy('fechaRegistro', 'desc').limit(20))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: ProductoInterface[] = [];
+
+      changes.map(action => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+
+      return datos;
+    }));
+  }
+  
 
   async obtenerProductoPorId(idProducto: string, sede: string){
     return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())

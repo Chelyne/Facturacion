@@ -1,9 +1,11 @@
+import { formatDate } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MenuController } from '@ionic/angular';
 import { GlobalService } from 'src/app/global/global.service';
 import { ProductoInterface } from 'src/app/models/ProductoInterface';
 import { BuscadorService } from 'src/app/services/buscador.service';
 import { DataBaseService } from 'src/app/services/data-base.service';
+import { StorageService } from 'src/app/services/storage.service';
 
 @Component({
   selector: 'app-cambios-devoluciones',
@@ -11,10 +13,12 @@ import { DataBaseService } from 'src/app/services/data-base.service';
   styleUrls: ['./cambios-devoluciones.page.scss'],
 })
 export class CambiosDevolucionesPage implements OnInit {
+  sedes = this.storage.datosAdmi.sede;
   productos: ProductoInterface[] = null;
   producto1: any;
   producto2: any;
-
+  sinDatos = false;
+  listaDeCambios: any = [];
   buscando: boolean;
   buscarCodigoBarra = false;
   @ViewChild('search', {static: false}) search: any;
@@ -24,11 +28,25 @@ export class CambiosDevolucionesPage implements OnInit {
               private servGlobal: GlobalService,
               private buscadorService: BuscadorService,
               private dataApi: DataBaseService,
+              private storage: StorageService,
   ) { 
     this.menuCtrl.enable(true);
   }
 
   ngOnInit() {
+    this.ObtenerCambios();
+  }
+  ObtenerCambios(){
+    console.log('cambios....')
+    this.dataApi.obtenerListaCambios(this.sedes).subscribe(data => {
+      console.log(data)
+      if (data.length) {
+        this.listaDeCambios = data;
+        this.sinDatos = false;
+      } else {
+        this.sinDatos = true;
+      }
+    });
   }
   limpiarProducto(num){
     if(num == 1){
@@ -150,13 +168,34 @@ export class CambiosDevolucionesPage implements OnInit {
     if(this.producto1 || this.producto2){
       console.log(this.producto1); 
       console.log(this.producto2); 
-      await this.dataApi.incrementarStockProducto(this.producto1.id,'andahuaylas',1).then(res => {
-        this.servGlobal.presentToast('Se incrementó el stock', {color: 'success'});
-      }).catch(err => this.servGlobal.presentToast('No se pudo incrementar el stock', {color: 'danger'}));
-
-      await this.dataApi.decrementarStockProducto(this.producto2.id,'andahuaylas',1).then(res => {
-        this.servGlobal.presentToast('Se redujo el stock', {color: 'success'});
-      }).catch(err => this.servGlobal.presentToast('No se pudo incrementar el stock', {color: 'danger'}));
+      const formato = {
+        producto: {
+          id: this.producto1.id,
+          nombre: this.producto1.nombre
+        },
+        cambio: {
+          id: this.producto2.id,
+          nombre: this.producto2.nombre
+        },
+        fechaRegistro: formatDate(new Date(), 'dd-MM-yyyy', 'en')
+        
+       }
+      await this.dataApi.guardarCambioProducto(formato, this.sedes).then(async resp => {
+        console.log('guardando cambios');
+        this.servGlobal.presentToast('Se guardó cambio', {color: 'success'});
+        })
+        await this.dataApi.incrementarStockProducto(this.producto1.id,'andahuaylas',1).then(res => {
+          this.servGlobal.presentToast('Se incrementó el stock', {color: 'success'});
+        }).catch(err => this.servGlobal.presentToast('No se pudo incrementar el stock', {color: 'danger'}));
+  
+        await this.dataApi.decrementarStockProducto(this.producto2.id,'andahuaylas',1).then(res => {
+          this.servGlobal.presentToast('Se redujo el stock', {color: 'success'});
+        }).catch(err => this.servGlobal.presentToast('No se pudo incrementar el stock', {color: 'danger'}));
+        this.focusLimpio();
+        this.focusLimpio1();
+        this.producto1 = null;
+        this.producto2 = null;
+      
     }
     else{
       this.servGlobal.presentToast('Ingrese producto', {color: 'danger'});

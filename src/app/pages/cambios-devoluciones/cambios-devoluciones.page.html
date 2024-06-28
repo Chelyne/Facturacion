@@ -110,4 +110,22 @@
         </ion-button>
       </ion-col>
     </ion-row>
+    <!-- Diseño en lista -->
+    <ion-grid>
+      <ion-row *ngIf='listaDeCambios.length'>
+        <ion-col size-lg="12">
+          <ion-row class="headerPROD">
+            <ion-col size="2"><ion-label color="light">Fecha</ion-label></ion-col>
+            <ion-col size="5"><ion-label color="light">Producto</ion-label></ion-col>
+            <ion-col size="5"><ion-label color="light">Cambio</ion-label></ion-col>
+          </ion-row>
+          <ion-row class="contentPROD"   *ngFor="let item of listaDeCambios; let i = index">
+             <ion-col size="2"><ion-label color="light">{{item.fechaRegistro}}</ion-label></ion-col>
+            <ion-col size="5"><ion-label color="light">{{item.producto.nombre}}</ion-label></ion-col>
+            <ion-col size="5"><ion-label color="light">{{item.cambio.nombre}}</ion-label></ion-col>
+          </ion-row>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
 </ion-content>
