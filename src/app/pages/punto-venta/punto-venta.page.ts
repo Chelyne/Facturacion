@@ -22,6 +22,7 @@ import { GENERAL_CONFIG } from '../../../config/generalConfig';
 import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/modal-ingresos-egresos.page';
 import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
 import { CajaChicaInterface } from '../../models/CajaChica';
+import { AgregarMensajeComprobantePage } from 'src/app/modals/agregar-mensaje-comprobante/agregar-mensaje-comprobante.page';
 
 @Component({
   selector: 'app-punto-venta',
@@ -145,6 +146,13 @@ export class PuntoVentaPage implements OnInit {
       numDoc: '00000000',
       tipoDoc: 'dni'
     }
+  }
+  async abrirModalMensaje(){
+    const modal = await this.modalCtlr.create({
+      component: AgregarMensajeComprobantePage,
+      cssClass: 'modal-fullscreen'      
+    });
+    await modal.present();
   }
 
   toggleMenu() {

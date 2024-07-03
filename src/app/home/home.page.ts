@@ -252,4 +252,46 @@ export class HomePage implements OnInit {
   //       });
   //     } );
   //   }
+
+  async subirSeriePorDefecto(){
+    const series = [
+       {
+        correlacion:0,
+        disponible: true,
+        tipoComprobante: 'boleta',
+        serie: 'B004'
+        },
+       {
+        correlacion:0,
+        disponible: true,
+        tipoComprobante: 'factura',
+        serie: 'F004'
+        },
+       {
+        correlacion:0,
+        disponible: true,
+        tipoComprobante: 'nota de venta ',
+        serie: 'NV04'
+        },
+       {
+        correlacion:0,
+        disponible: true,
+        tipoComprobante: 'n.credito.boleta',
+        serie: 'BC04'
+        },
+       {
+        correlacion:0,
+        disponible: true,
+        tipoComprobante: 'n.credito.boleta',
+        serie: 'FC04'
+        },
+    ];
+    let contador = 0;
+    for (const serie of series) {
+        await this.afs.collection('sedes').doc('hospital').collection('serie').add(serie).then( resp => {
+            console.log(contador, 'Ingresado', resp);
+            contador++;
+          }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+    }
+  }
 }

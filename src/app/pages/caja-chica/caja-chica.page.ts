@@ -33,7 +33,7 @@ interface jsPDFWithPlugin extends jsPDF {
 })
 export class CajaChicaPage implements OnInit {
   sede =  this.storage.datosAdmi.sede;
-  rolDatosAdmi = this.storage.datosAdmi.rol;
+  rolDatosAdmi = this.storage.datosAdmi.rol.toLocaleLowerCase();
   dniAdmi = this.storage.datosAdmi.dni;
 
   nombreVendedor: string;
@@ -65,6 +65,7 @@ export class CajaChicaPage implements OnInit {
     private modalController: ModalController) {
       this.listaCajaChicaSede(this.sede);
       this.nombreVendedor = this.storage.datosAdmi.nombre;
+      console.log(this.rolDatosAdmi)
     }
 
   ngOnInit() {

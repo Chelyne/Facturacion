@@ -11,6 +11,10 @@
     </ion-buttons> -->
     <ion-title color="primary">Punto de Venta</ion-title>
     <ion-item lines="none" slot="end">
+      <ion-button (click)="abrirModalMensaje()" size="small" fill="outline">
+        <ion-icon name="mail-outline"></ion-icon> &nbsp;
+        <ion-label>Mensaje</ion-label>
+      </ion-button>
       <ion-button (click)="modalIngresoEgreso('Ingreso')" size="small" fill="outline">
         <ion-icon name="trending-up-outline"></ion-icon> &nbsp;
         <ion-label>Ingresos</ion-label>

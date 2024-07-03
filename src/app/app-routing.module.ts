@@ -178,7 +178,11 @@ const routes: Routes = [
     path: 'reporte-intentos-venta',
     loadChildren: () => import('./pages/reporte-intentos-venta/reporte-intentos-venta.module').then( m => m.ReporteIntentosVentaPageModule),
     canActivate: [AuthGuard, NoVendedorGuard]
+  },  {
+    path: 'agregar-mensaje-comprobante',
+    loadChildren: () => import('./modals/agregar-mensaje-comprobante/agregar-mensaje-comprobante.module').then( m => m.AgregarMensajeComprobantePageModule)
   },
+
 
   // {
   //   path: 'agregar-editar-producto',

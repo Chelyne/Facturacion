@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title color="primary">Mensaje Comprobante</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">
+          <ion-icon slot="icon-only" name="close-outline" color="primary"></ion-icon>
+      </ion-button>
+  </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <form [formGroup]="mensajeForm" autocomplete="off">
+        <ion-item>
+          <ion-label color="primary" position="stacked">Linea 1 </ion-label>
+          <ion-input type="text" formControlName="linea" ></ion-input>
+        </ion-item>
+        <div class="alertDanger" *ngIf="linea.invalid && (linea.dirty || linea.touched)">
+          <div class="mensajeError" *ngIf="linea.errors.required">
+            Complete el campo
+          </div>
+          <div class="mensajeError" *ngIf="linea.errors.minlength">
+            El campo debe tener al menos 5 caracteres.
+          </div>
+          <div class="mensajeError" *ngIf="linea.errors.maxlength">
+            El campo debe tener máximo 39 caracteres.
+          </div>
+        </div>
+        <ion-item>
+          <ion-label color="primary" position="stacked">Linea 2 </ion-label>
+          <ion-input type="text" formControlName="linea1"></ion-input>
+        </ion-item>
+        <div class="alertDanger" *ngIf="linea1.invalid && (linea.dirty || linea1.touched)">
+          <div class="mensajeError" *ngIf="linea1.errors.required">
+            Complete el campo
+          </div>
+          <div class="mensajeError" *ngIf="linea1.errors.minlength">
+            El campo debe tener al menos 5 caracteres.
+          </div>
+          <div class="mensajeError" *ngIf="linea1.errors.maxlength">
+            El campo debe tener máximo 39 caracteres.
+          </div>
+        </div>
+        <ion-item>
+          <ion-label color="primary" position="stacked">Linea 3 </ion-label>
+          <ion-input type="text" formControlName="linea2" ></ion-input>
+        </ion-item>
+        <div class="alertDanger" *ngIf="linea2.invalid && (linea.dirty || linea2.touched)">
+          <div class="mensajeError" *ngIf="linea2.errors.required">
+            Complete el campo
+          </div>
+          <div class="mensajeError" *ngIf="linea2.errors.minlength">
+            El campo debe tener al menos 5 caracteres.
+          </div>
+          <div class="mensajeError" *ngIf="linea2.errors.maxlength">
+            El campo debe tener máximo 39 caracteres.
+          </div>
+        </div>
+        <ion-item>
+          <ion-label color="primary" position="stacked">Linea 4 </ion-label>
+          <ion-input type="text" formControlName="linea3" ></ion-input>
+        </ion-item>
+        <div class="alertDanger" *ngIf="linea3.invalid && (linea3.dirty || linea3.touched)">
+          <div class="mensajeError" *ngIf="linea.errors.required">
+            Complete el campo
+          </div>
+          <div class="mensajeError" *ngIf="linea3.errors.minlength">
+            El campo debe tener al menos 5 caracteres.
+          </div>
+          <div class="mensajeError" *ngIf="linea3.errors.maxlength">
+            El campo debe tener máximo 39 caracteres.
+          </div>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-footer>
+  <ion-item>
+    <ion-button slot="end" (click)="GuardarMensaje()" [disabled]="mensajeForm.invalid">
+      <ion-label color="light">Registrar</ion-label>
+    </ion-button>
+  </ion-item>
+</ion-footer>

@@ -32,6 +32,7 @@ export class ModalVentasPage implements OnInit {
 
   listaVentas: VentaInterface[];
   sede = this.storage.datosAdmi.sede.toLowerCase();
+  dataMensajeComprobante = null;
 
   elementType = NgxQrcodeElementTypes.CANVAS;
   correctionLevel = NgxQrcodeErrorCorrectionLevels.HIGH;
@@ -48,10 +49,25 @@ export class ModalVentasPage implements OnInit {
 
   ngOnInit() {
     this.consultaVentas();
+    this.getDataMensajeComprobante();
   }
 
   ionViewWillEnter() {
     this.generarQR('20331066703' +  '|'  + '03' + 'B001' + '000626' + '40.00' + '2-01-21' + '987654321');
+  }
+  getDataMensajeComprobante() {
+    this.dataMensajeComprobante = {};
+    this.dataApi.obtenerMensajeComprobante(this.storage.datosAdmi.sede).then( data => {
+      console.log(data);
+      if (data.id) {
+        this.dataMensajeComprobante = data;
+        //this.sinDatos = false;
+        console.log(this.dataMensajeComprobante);
+      } else {
+        this.dataMensajeComprobante = null;
+        //this.sinDatos = true;
+      }
+    });
   }
 
   enviarWhatsapp(venta: any, numero: string) {
@@ -209,7 +225,7 @@ export class ModalVentasPage implements OnInit {
         this.anularItemsDeVenta(venta.listaItemsDeVenta);
       }
       const tipoComprobante = this.obtenerTipoComprobante(venta.serieComprobante);
-      console.log(tipoComprobante);
+      console.log(tipoComprobante,'SI FUNCIONA', this.dataMensajeComprobante);
       console.log(venta);
       const qr = this.getImage();
       switch (tipoComprobante) {
@@ -526,10 +542,10 @@ export class ModalVentasPage implements OnInit {
           doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
           doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
           index = index + 24;
-          doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-          doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-          doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-          doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+          doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje.toUpperCase():'', 2, index + 3, {align: 'left'});
+          doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje1:'', 2, index + 6, {align: 'left'});
+          doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje2:'', 2, index + 8, {align: 'left'});
+          doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje3:'', 2, index + 10, {align: 'left'});
 
           doc.autoPrint();
           // doc.output('datauristring');

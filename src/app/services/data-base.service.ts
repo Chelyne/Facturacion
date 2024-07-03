@@ -254,6 +254,31 @@ export class DataBaseService {
         throw String('fail');
       });
   }
+  // INGRESO Y EGRESO
+  guardarMensajeComprobante(mensaje: any, sede: string) {
+      return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+      .collection('MensajeComprobantes').doc('notaVenta').set(mensaje)
+      .then( () => 'exito' )
+      .catch(  error => {
+        console.log('Los datos no se guardaron correctamente', error);
+        throw String('fail');
+      })
+  }
+  async obtenerMensajeComprobante( sede: string){
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('MensajeComprobantes').doc('notaVenta').ref.get()
+    .then((doc: any) => {
+      if (doc.exists) {
+        return {id: doc.id, ...doc.data()};
+      } else {
+        console.log('mensaje no encontrado!');
+        return {};
+      }
+    }).catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
 
   // GUARDAR CLIENTE
   guardarCongelarVenta(sede: string, venta: VentaInterface) {

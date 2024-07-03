@@ -23,11 +23,26 @@ export class BoletasFacturasService {
   dominioFac = GENERAL_CONFIG.datosEmpresa.url;
   valueQR;
   sede;
+  dataMensajeComprobante =null;
 
 
   constructor(  private dataApi: DataBaseService, private storage: StorageService) {
   // this.sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
+  this.getDataMensajeComprobante()
 
+  }
+  getDataMensajeComprobante() {
+    this.dataMensajeComprobante = {};
+    this.dataApi.obtenerMensajeComprobante(this.storage.datosAdmi.sede).then( data => {
+      console.log(data);
+      if (data.id) {
+        this.dataMensajeComprobante = data;
+        //this.sinDatos = false;
+        console.log(this.dataMensajeComprobante);
+      } else {
+        this.dataMensajeComprobante = null;
+      }
+    });
   }
   // getImage() {
   //   const canvas = document.querySelector('canvas') as HTMLCanvasElement;
@@ -384,10 +399,10 @@ export class BoletasFacturasService {
             doc.text('RECLAME SU COMPROBANTE', 22.5, index + 23, {align: 'center'});
             doc.text( '__________________________________________', 22.5, index + 24, {align: 'center'});
             index = index + 24;
-            doc.text('EL VETERINARIO TE RECUERDA:', 2, index + 3, {align: 'left'});
-            doc.text('-Desparasitar a tu mascota cada 2 meses', 2, index + 6, {align: 'left'});
-            doc.text('-Completar todas sus vacunas', 2, index + 8, {align: 'left'});
-            doc.text('-Cuida el aseo e higiene de tu engreido', 2, index + 10, {align: 'left'});
+            doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje.toUpperCase():'', 2, index + 3, {align: 'left'});
+            doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje1:'', 2, index + 6, {align: 'left'});
+            doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje2:'', 2, index + 8, {align: 'left'});
+            doc.text(this.dataMensajeComprobante? this.dataMensajeComprobante.mensaje3:'', 2, index + 10, {align: 'left'});
 
             doc.autoPrint();
             // doc.output('datauristring');

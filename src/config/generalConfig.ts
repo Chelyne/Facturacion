@@ -12,7 +12,7 @@ export const GENERAL_CONFIG = {
         apisPeruId: 401,
         url: 'https://facturaciontooby.web.app/'
     },
-    listaSedes: ['andahuaylas', 'abancay', 'talavera'],
+    listaSedes: ['andahuaylas', 'abancay', 'talavera', 'hospital'],
     sedes: {
         andahuaylas: {
             direccion: {
@@ -66,6 +66,24 @@ export const GENERAL_CONFIG = {
                 boleta: 'B003',
                 factura: 'F003',
                 notaVenta: 'NV03'
+            }
+        },
+        hospital: {
+            direccion: {
+                ubigueo: '030101',
+                direccion : 'PASAJE LOS CELAJES NRO. 263 APURIMAC - ANDAHUAYLAS',
+                direccionCorta: 'Pje. Los Celajes 263 Andahuaylas Apurimac',
+                referencia: 'Frente al Hospital de Andahuaylas',
+                codigoPais: 'PE',
+                departamento: 'APURIMAC',
+                provincia: 'ANDAHUAYLAS',
+                distrito: 'ANDAHUAYLAS'
+            },
+            telefono: '970066627',
+            caja1: {
+                boleta: 'B004',
+                factura: 'F004',
+                notaVenta: 'NV04'
             }
         }
     }
