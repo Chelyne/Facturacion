@@ -14,7 +14,7 @@ import { StorageService } from 'src/app/services/storage.service';
 })
 export class CambiosDevolucionesPage implements OnInit {
   sedes = this.storage.datosAdmi.sede;
-  productos: ProductoInterface[] = null;
+  //productos: ProductoInterface[] = null;
   producto1: any;
   producto2: any;
   sinDatos = false;
@@ -55,7 +55,6 @@ export class CambiosDevolucionesPage implements OnInit {
     if(num == 2){
       this.producto2= null;
     }
-
   }
   toggleMenu() {
     const splitPane = document.querySelector('ion-split-pane');
@@ -75,8 +74,8 @@ export class CambiosDevolucionesPage implements OnInit {
   }
   //BUSCADOR
   
-  async buscador(ev,num){
-    console.log(num)
+  
+  async buscador(ev){
     this.buscando = true;
 
     const target = ev.detail.value;
@@ -86,27 +85,12 @@ export class CambiosDevolucionesPage implements OnInit {
         this.buscadorService.BuscarV1(target).then( data => {
           console.log(data);
           if (data.length){
-            this.productos = data;
-  
-            /** si todo es buscado por codigo de barra agregar */
-            if (this.productos){
-              if (this.productos.length){ //  && this.buscadorService.isFullStringoOrNamber(target) === 'allNumber' && target.length >= 5 
-                console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
+            console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
                 //this.AgregarItemDeVenta(this.productos[0]);
-                if(num==1){
-                  this.producto1 = this.productos[0];                  
-                  this.focusLimpio();
-                }if(num ==2){
-                  this.producto2 = this.productos[0];
-                  this.focusLimpio1();
-                }
-                console.log(this.productos[0])
-              }
-            }
+                this.producto1 = data[0]; 
           } else {
             this.focusLimpio();
-            this.focusLimpio1();
-            this.productos = null;
+            this.producto1 = null;
             this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
           }
           this.buscando = false;
@@ -115,40 +99,65 @@ export class CambiosDevolucionesPage implements OnInit {
         this.buscadorService.BuscarV1(target).then( data => {
           console.log(data);
           if (data.length){
-            this.productos = data;
-  
-            /** si todo es buscado por codigo de barra agregar */
-            if (this.productos){
-              if (this.productos.length){ //  && this.buscadorService.isFullStringoOrNamber(target) === 'allNumber' && target.length >= 5 
-                console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
-                //this.AgregarItemDeVenta(this.productos[0]);
-                if(num==1){
-                  this.producto1 = this.productos[0]; 
-                this.focusLimpio();
-                }if(num ==2){
-                  this.producto2 = this.productos[0];
-                this.focusLimpio1();
-                }
-                console.log(this.productos[0])
-              }
-            }
+            this.producto1 = data[0]; 
+               
+            console.log(data[0])
           } else {
             this.focusLimpio();
-            this.focusLimpio1()
-            this.productos = null;
+            this.producto1 = null;
             this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
           }
           this.buscando = false;
         });
       }
     } else {
-      this.productos = null;
+      this.producto1 = null;
+      this.buscando = null;
+    }
+  }
+  async buscador2(ev){
+    this.buscando = true;
+
+    const target = ev.detail.value;
+
+    if (target.length) {
+      if (this.buscarCodigoBarra) {
+        this.buscadorService.BuscarV1(target).then( data => {
+          console.log(data);
+          if (data.length){
+            this.producto2 = data[0]; 
+  
+          } else {
+            this.focusLimpio1();
+            this.producto2 = null;
+            this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
+          }
+          this.buscando = false;
+        });
+      } else {
+        this.buscadorService.BuscarV1(target).then( data => {
+          console.log(data);
+          if (data.length){
+            console.log('sssssssssssssssssssssssssssssssssssssssssssssssssssssss');
+                //this.AgregarItemDeVenta(this.productos[0]);
+                this.producto2 = data[0];               
+                console.log(data[0])
+          } else {
+            this.focusLimpio1();
+            this.producto2 = null;
+            this.servGlobal.presentToast('No se encontro el producto', {color: 'danger'});
+          }
+          this.buscando = false;
+        });
+      }
+    } else {
+      this.producto2 = null;
       this.buscando = null;
     }
   }
   focusLimpio() {
+    console.log('limpiando datos');
     this.limpiarBuscador();
-    this.productos = null;
     this.search.value = null;
     this.search.setFocus();
   }
@@ -156,16 +165,13 @@ export class CambiosDevolucionesPage implements OnInit {
     this.buscando = null;
   }
   focusLimpio1() {
+    console.log('limpiando datos 1');
     this.limpiarBuscador();
-    this.productos = null;
     this.search1.value = null;
     this.search1.setFocus();
   }
-  limpiarBuscador1() {
-    this.buscando = null;
-  }
   async guardarCambios(){
-    if(this.producto1 || this.producto2){
+    if(this.producto1 && this.producto2){
       console.log(this.producto1); 
       console.log(this.producto2); 
       const formato = {
@@ -178,24 +184,22 @@ export class CambiosDevolucionesPage implements OnInit {
           nombre: this.producto2.nombre
         },
         fechaRegistro: formatDate(new Date(), 'dd-MM-yyyy', 'en')
-        
        }
       await this.dataApi.guardarCambioProducto(formato, this.sedes).then(async resp => {
-        console.log('guardando cambios');
-        this.servGlobal.presentToast('Se guardó cambio', {color: 'success'});
-        })
-        await this.dataApi.incrementarStockProducto(this.producto1.id,'andahuaylas',1).then(res => {
+        console.log('guardando cambios');        
+        console.log('rep', resp);
+
+        await this.dataApi.incrementarStockProducto(formato.producto.id,'andahuaylas',1).then(res => {
           this.servGlobal.presentToast('Se incrementó el stock', {color: 'success'});
         }).catch(err => this.servGlobal.presentToast('No se pudo incrementar el stock', {color: 'danger'}));
   
-        await this.dataApi.decrementarStockProducto(this.producto2.id,'andahuaylas',1).then(res => {
+        await this.dataApi.decrementarStockProducto(formato.cambio.id,'andahuaylas',1).then(res => {
           this.servGlobal.presentToast('Se redujo el stock', {color: 'success'});
         }).catch(err => this.servGlobal.presentToast('No se pudo incrementar el stock', {color: 'danger'}));
-        this.focusLimpio();
-        this.focusLimpio1();
+        })
         this.producto1 = null;
-        this.producto2 = null;
-      
+        this.producto2 = null;      
+        this.servGlobal.presentToast('Se guardó cambio', {color: 'success', position: 'top'});    
     }
     else{
       this.servGlobal.presentToast('Ingrese producto', {color: 'danger'});

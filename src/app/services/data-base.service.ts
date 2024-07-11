@@ -87,9 +87,11 @@ export class DataBaseService {
   }
   guardarCambioProducto(newCambio, sede: string) {
     // const sede1 =  sede.toLocaleLowerCase();
-    console.log('agregando cambios')
+    console.log('agregando cambios de producto')
     return this.afs.collection('sedes').doc(sede.toLowerCase()).collection('cambioProducto').ref.add(newCambio).then(data => {
+      console.log('guardando....')
       if (data.id) {
+        console.log('datos ingresados')
         return data.id;
       } else {
         return '';
@@ -526,7 +528,7 @@ export class DataBaseService {
   }
   obtenerListaCambios(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
-    return this.afs.collection('sedes').doc(sede1).collection('cambioProducto', ref => ref.orderBy('fechaRegistro', 'desc').limit(20))
+    return this.afs.collection('sedes').doc(sede1).collection('cambioProducto', ref => ref.orderBy('fechaRegistro', 'asc').limit(20))
     .snapshotChanges().pipe(map(changes => {
       const datos: ProductoInterface[] = [];
 
