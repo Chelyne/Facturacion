@@ -40,7 +40,7 @@ export class ConfirmarVentaPage implements OnInit {
   nombreEmpresa = GENERAL_CONFIG.datosEmpresa.razon_social;
   dominioFac = GENERAL_CONFIG.datosEmpresa.url;
 
-  tipoComprobante = 'n. venta';
+  tipoComprobante = 'boleta';
   serieComprobante: string;
   tipoPago = 'efectivo';
 
