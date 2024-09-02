@@ -79,7 +79,7 @@
         </div>
         <ion-content class="buscadorContent" color="light" *ngIf="productos">
           <div class="productos" *ngIf="productos">
-            <ion-card mode="ios" class="cardBuscador" *ngFor="let prod of productos" (click)="AgregarItemDeVenta(prod)">
+            <ion-card mode="ios" class="cardBuscador" *ngFor="let prod of productos" (click)="ComprobarStock(prod)">
               <ion-row class="ion-justify-content-center ion-align-items-center">
                 <ion-col size-xs="3" class="colImg">
                   <div class="buscarImg">
@@ -161,7 +161,7 @@
           <ion-grid class="productos" *ngIf="listaProductos.length">
             <ion-row>
               <ion-col size-lg="3" size-md="3" size-sm="4" size-xs="4" *ngFor="let producto of listaProductos">
-                <ion-card mode="ios" (click)="AgregarItemDeVenta(producto)">
+                <ion-card mode="ios" (click)="ComprobarStock(producto)">
                   <div class="imagenProducto">
                     <img *ngIf="producto.img" src="{{producto.img}}" alt="">
                     <img *ngIf="!producto.img" src="../../../assets/img/producto_default.png" alt="">

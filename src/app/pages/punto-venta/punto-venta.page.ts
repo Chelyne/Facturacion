@@ -164,6 +164,16 @@ export class PuntoVentaPage implements OnInit {
     });
   }
 
+  async ComprobarStock(productoSelect: ProductoInterface){
+    if(productoSelect.cantStock >0){
+      this.AgregarItemDeVenta(productoSelect);
+
+    }else {
+      this.servGlobal.presentToast('No tiene Stock', {color: 'danger' ,duracion: 500, position: 'top'});
+    }
+
+  }
+
   async AgregarItemDeVenta(productoSelect: ProductoInterface){
     try {
       let varianteSelected: VariantesInterface;

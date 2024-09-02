@@ -768,7 +768,7 @@ export class CajaChicaPage implements OnInit {
               // Fecha: datosCaja.FechaConsulta,
               Caja: datosCaja.nombreVendedor ? datosCaja.nombreVendedor.toUpperCase() : null,
               Cantidad: datos.cantidad ? datos.cantidad : null,
-              'Precio Compra': datos.precioCompra ? datos.precioCompra: null,
+              'Precio Compra': datos.producto.precioCompra ? datos.producto.precioCompra: null,
               'Precio Venta': datos.totalxprod ? datos.totalxprod: null,
               'Total': datos.totalxprod && datos.cantidad? (datos.totalxprod * datos.cantidad).toFixed(2)  : null,
             };
