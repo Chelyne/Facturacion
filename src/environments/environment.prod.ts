@@ -16,13 +16,13 @@
 export const environment = {
   production: true,
   firebaseConfig: {
-    apiKey: 'AIzaSyBOGG8rAAF6Vbh8acFNKZRVsgK5BPRpFwo',
-    authDomain: 'facturaciontooby.firebaseapp.com',
-    projectId: 'facturaciontooby',
-    storageBucket: 'facturaciontooby.appspot.com',
-    messagingSenderId: '881542252579',
-    appId: '1:881542252579:web:c7e95e674367d6ff9ec996',
-    measurementId: 'G-KQ9E3XQ5KS'
+    apiKey: "AIzaSyC685sZZcKA3h-XsW6bTrAG7A9zF6e3bQE",
+    authDomain: "gruponaveros-51cc0.firebaseapp.com",
+    projectId: "gruponaveros-51cc0",
+    storageBucket: "gruponaveros-51cc0.firebasestorage.app",
+    messagingSenderId: "546077848484",
+    appId: "1:546077848484:web:92ca24ffe90059da384731",
+    measurementId: "G-T7VXGBQGFG"
   }
 };
 
