@@ -186,6 +186,11 @@
               </ion-button>
             </ion-buttons>
             <ion-buttons slot="end">
+              <ion-button title="RESERVAR productos de la lista de venta" [disabled]="listaItemsDeVenta.length===0" (click)="reservarFiar('reservar')" color="success">
+                <ion-icon slot="icon-only" name="hourglass-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+            <ion-buttons slot="end">
               <ion-button [disabled]="listaItemsDeVenta.length===0" (click)="QuitarListaDeVenta()" color="danger">
                 <ion-icon slot="icon-only" name="trash-bin"></ion-icon>
               </ion-button>

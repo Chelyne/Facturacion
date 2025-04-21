@@ -202,6 +202,10 @@ const routes: Routes = [
     path: 'lista-mis-traspasos',
     loadChildren: () => import('./pages/lista-mis-traspasos/lista-mis-traspasos.module').then( m => m.ListaMisTraspasosPageModule)
   },
+  {
+    path: 'modal-reserva-fiado',
+    loadChildren: () => import('./modals/modal-reserva-fiado/modal-reserva-fiado.module').then( m => m.ModalReservaFiadoPageModule)
+  },
 
 
 

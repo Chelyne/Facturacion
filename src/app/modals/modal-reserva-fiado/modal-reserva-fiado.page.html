@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title color="primary">{{dataModal.evento | titlecase}} Productos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">
+          <ion-icon slot="icon-only" name="close-outline" color="primary"></ion-icon>
+      </ion-button>
+  </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- <ion-card>
+    <ion-card-header color="primary">
+      <ion-label color="light">Registrar {{dataModal.evento | titlecase}}</ion-label>
+    </ion-card-header>
+    <ion-card-content> -->
+      <form autocomplete="off">
+        <ion-item>
+          <ion-label color="primary" position="stacked">Cliente </ion-label>
+          <ion-input readonly type="text" placeholder="Cliente" value="{{dataModal.cliente.nombre | titlecase}}"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label color="primary" position="stacked">Adelanto Inicial</ion-label>
+          <ion-input [readonly]="dataModal.readonly" [(ngModel)]="adelanto" name="adelanto" type="number" placeholder="S/. 0.00"></ion-input>
+          <ion-item color="light" slot="end" lines="none" *ngIf="dataModal.readonly">
+            <ion-label position="stacked" color="primary">Agregar adelanto</ion-label>
+            <ion-input [(ngModel)]="nuevoAdelanto" name="nuevoAdelanto" type="number" placeholder="Adelanto"></ion-input>
+            <ion-buttons slot="end">
+              <ion-button (click)="addAdelanto()">
+                <ion-icon slot="icon-only" name="add-circle" color="success"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item>
+        </ion-item>
+        <ion-item *ngIf="!dataModal.readonly ||  dataModal.descripcion">
+          <ion-label color="primary" position="stacked">Descripción</ion-label>
+          <ion-textarea [readonly]="dataModal.readonly" [(ngModel)]="descripcion" name="descripcion" placeholder="Descripcion..."></ion-textarea>
+        </ion-item>
+        <ion-item *ngIf="!dataModal.readonly ||  dataModal.fechaEntrega">
+          <ion-label color="primary" position="stacked">Fecha de entrega</ion-label>
+          <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaEntrega" name="fechaEntrega" type="datetime-local" placeholder="Fecha"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="!dataModal.readonly ||  dataModal.fechaProximaCita">
+          <ion-label color="primary" position="stacked">Fecha de próxima Cita</ion-label>
+          <ion-input maxlength="200" [readonly]="dataModal.readonly" [(ngModel)]="fechaProximaCita" name="fechaProximaCita" type="datetime-local" placeholder="Fecha proxima cita"></ion-input>
+        </ion-item>
+        <ion-card *ngIf="dataModal.listaAdelantos && dataModal.listaAdelantos.length" mode="ios" class="ion-no-border ion-no-padding">
+          <ion-item-divider>
+            <ion-label>Lista de adelantos</ion-label>
+          </ion-item-divider>
+          <ion-item lines="none" *ngFor="let ade of dataModal.listaAdelantos; index as i">
+            <ion-badge color="primary" mode="ios">{{i+1}}</ion-badge> &nbsp; &nbsp;
+            <ion-label>S/. {{ade.monto.toFixed(2)}}</ion-label>
+            <ion-label class="ion-text-right">{{ade.fecha.seconds*1000 | date: 'short'}}</ion-label>
+          </ion-item>
+        </ion-card>
+        <ion-item-divider lines='none'>
+          <ion-label color="primary">Productos</ion-label>
+          <ion-badge slot="end">
+            <ion-label color="light">S/. {{totalGeneral.toFixed(2)}}</ion-label>
+          </ion-badge>
+        </ion-item-divider>
+        <ion-card *ngFor="let item of dataModal.productos">
+          <ion-item lines="none">
+            <ion-label>{{item.cantidad}}  {{item.producto.nombre | titlecase}}</ion-label>
+            <ion-label class="ion-text-right" slot="end">s/. {{item.totalxprod}}</ion-label>
+          </ion-item>
+        </ion-card>
+      </form>
+    <!-- </ion-card-content>
+  </ion-card>-->
+</ion-content> 
+
+<ion-footer *ngIf="!dataModal.readonly">
+  <ion-item>
+    <ion-button slot="end" (click)="guardarReservarFiar()">
+      <ion-label color="light">{{dataModal.evento}}</ion-label>
+    </ion-button>
+  </ion-item>
+</ion-footer>

@@ -23,6 +23,7 @@ import { ModalIngresosEgresosPage } from '../../modals/modal-ingresos-egresos/mo
 import { PopoverVariantesComponent } from '../../components/popover-variantes/popover-variantes.component';
 import { CajaChicaInterface } from '../../models/CajaChica';
 import { AgregarMensajeComprobantePage } from 'src/app/modals/agregar-mensaje-comprobante/agregar-mensaje-comprobante.page';
+import { ModalReservaFiadoPage } from 'src/app/modals/modal-reserva-fiado/modal-reserva-fiado.page';
 
 @Component({
   selector: 'app-punto-venta',
@@ -710,5 +711,49 @@ export class PuntoVentaPage implements OnInit {
     });
     return await modal.present();
   }
+  // ......................................
+  // RESERVAR Y FIAR FUNCIONALIDAD GATTOP
+
+  // RESERVAR
+  reservarFiar(accion: string){
+    if (!this.cajaChica) {
+      this.servGlobal.presentToast('Por favor aperture su caja chica', {color: 'danger'});
+      return;
+    }
+    if (this.cliente) {
+      if (this.hayProductosVentaCero()) {
+        this.servGlobal.presentToast('No puedes agregar productos con precio s/. 0.00', {color: 'danger'});
+      } else {
+        // CREO QUE SE DEBERIA BORRRAR LAS 2 LINEAS
+        // this.listaDeVentas.push(this.CrearItemDeVentas());
+        // console.log(this.listaDeVentas);
+        this.modalReservaFiado(accion);
+      }
+    } else {
+      this.servGlobal.presentToast('Selecione un cliente', {color: 'danger'});
+    }
+  }
+
+  async modalReservaFiado(accion: string){
+    const modal =  await this.modalCtlr.create({
+      component: ModalReservaFiadoPage,
+      componentProps: {
+        dataModal: {
+          evento: accion,
+          cliente: this.cliente,
+          productos: this.listaItemsDeVenta
+        }
+      }
+    });
+    await modal.present();
+    const {data} = await modal.onWillDismiss();
+    if (data && data.data === true) {
+      this.listaItemsDeVenta = [];
+      this.cliente = null;
+      this.importeTotalPagar = 0;
+    }
+  }
+
+  // ......................................
 }
 
