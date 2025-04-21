@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { CategoriaInterface } from '../models/CategoriaInterface';
 import { ClienteInterface } from '../models/cliente-interface';
 import { ProductoInterface } from '../models/ProductoInterface';
-import { CompraInterface } from '../models/Compra';
+import { CompraInterface, TraspasoInterface } from '../models/Compra';
 import { VentaInterface } from '../models/venta/venta';
 import { formatDate } from '@angular/common';
 import { ProveedorInterface } from '../models/proveedor';
@@ -14,6 +14,7 @@ import { EmpresaInterface } from 'src/app/models/api-peru/empresa';
 import { CDRInterface } from 'src/app/models/api-peru/cdr-interface';
 import { ContadorDeSerieInterface } from 'src/app/models/serie';
 import { ItemDeVentaInterface } from '../models/venta/item-de-venta';
+//import { getFirestore, doc, setDoc } from "firebase/firestore";
 
 @Injectable({
   providedIn: 'root'
@@ -147,6 +148,14 @@ export class DataBaseService {
     }).catch(err => {
       throw String('fail');
     });
+  }
+  async guardarProductoId(idProd: string, newProducto: ProductoInterface, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productos')
+    .doc(idProd).set({...newProducto})
+    .then(() => 'exito').catch(err => {
+      throw String ('fail');
+    });
+    
   }
 
   // guardarProductoID(newProducto: ProductoInterface, sede: string, id: string) {
@@ -338,6 +347,20 @@ export class DataBaseService {
     });
   }
 
+
+  guardarTraspaso(newTraspaso: TraspasoInterface) {
+    return this.afs.collection('Traspasos').ref.add(newTraspaso)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
+
   // Guardar Nuevo Proveedor
   guardarProveedor(newProveedor: ProveedorInterface) {
     return this.afs.collection('proveedores').ref.add(newProveedor).then(data => {
@@ -501,6 +524,55 @@ export class DataBaseService {
       return datos;
     }));
   }
+  // obtenerListaTraspasos() {
+  //   return this.afs.collection('Traspasos', ref => ref.orderBy('fechaDeEmision', 'desc').limit(20))
+  //   .snapshotChanges().pipe(map(changes => {
+  //     const datos: TraspasoInterface[] = [];
+
+  //     changes.map(action => {
+  //       datos.push({
+  //         id: action.payload.doc.id,
+  //         ...action.payload.doc.data() as TraspasoInterface
+  //       });
+  //     });
+  //     console.log(datos);
+  //     return datos;
+  //   }));
+  // }
+  obtenerListaTraspasoSede(sede) {
+    const sede1 = sede.toLocaleLowerCase();
+    return this.afs
+    .collection('Traspasos', ref => ref.where('sedeDestino', '==',sede1 ).orderBy('fechaDeEmision', 'desc').limit(25))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: TraspasoInterface[] = [];
+      changes.map(action => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()as TraspasoInterface
+        });
+        console.log('base de datos',action.payload.doc.id)
+      });     
+      
+      return datos;
+    }));
+  }
+  obtenerMiListaTraspasoSede(sede) {
+    const sede1 = sede.toLocaleLowerCase();
+    return this.afs
+    .collection('Traspasos', ref => ref.where('sedeOrigen', '==',sede1 ).orderBy('fechaDeEmision', 'desc').limit(25))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: TraspasoInterface[] = [];
+      changes.map(action => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()as TraspasoInterface
+        });
+        console.log('base de datos',action.payload.doc.id)
+      });     
+      
+      return datos;
+    }));
+  }
 
   obtenerListaProductosTodos(sede: string) {
     const sede1 = sede.toLocaleLowerCase();
@@ -583,6 +655,27 @@ export class DataBaseService {
       return datos;
     }).catch(err => {
       console.log('no se pudo obtener caja chica', err);
+      throw String ('fail');
+    });
+  }
+  // VALIDAR PRODUCTO
+  validarProducto(codigoProd: string, sede: string) {
+    //console.log('obteniedno producto de: ', codigoProd, ' de la sede ', sede);
+    return this.afs.collection('sedes').doc(sede).collection('productos').ref.where( 'codigo', '==', codigoProd)
+    .get().then( snapshot => {
+      //console.log('buscando en base de datos');
+      // if (snapshot.empty) {
+      //   return false;
+      // } else {
+      //   return true;
+      // }
+      const datos: any[] = [];
+      snapshot.forEach((doc) => {
+        datos.push( {...doc.data(), id: doc.id});
+      });
+      return datos;
+    }).catch(err => {
+      console.log('no se pudo obtener el producto', err);
       throw String ('fail');
     });
   }
@@ -1208,6 +1301,15 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  // ACTUALIZAR Estado  de TRASLADO
+  actualizarDatosTraslado(itemTraspaso:TraspasoInterface ) {
+    return this.afs.collection('Traspasos')
+    .doc(itemTraspaso.id).ref.update({estado: itemTraspaso.estado,fechaAceptacion: itemTraspaso.fechaAceptacion,responsableAcepta: itemTraspaso.responsableAcepta })
+    .then(() => 'exito').catch(err => {
+      console.log('error', err);
+      throw String('fail');
+    });
+  }
 
 
   // ----------------------------------------------------------- */
@@ -1216,6 +1318,12 @@ export class DataBaseService {
   eliminarCategoria(idCategoria: string, sede: string) {
     const sede1 = sede.toLocaleLowerCase();
     return this.afs.doc<CategoriaInterface>(`sedes/${sede1}/categorias/${idCategoria}`).delete().then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+  eliminarTraspaso(idTraspaso: string) {
+    return this.afs.doc(`/Traspasos/${idTraspaso}`).delete().then(() => 'exito')
     .catch(err => {
       throw String('fail');
     });

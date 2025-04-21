@@ -42,7 +42,6 @@
             }
         ]
     },
-
     {
         "icon": "cash-outline",
         "name": "Ventas",
@@ -54,7 +53,27 @@
             }
         ]
     },
-
+    {
+        "icon": "git-compare",
+        "name": "Traspasos",
+        "sub": [{
+                "icon": "receipt-outline",
+                "name": "Nuevo",
+                "redirecTo": "/traspasos"
+            },
+            {
+                "icon": "list-outline",
+                "name": "Mis Traspasos",
+                "redirecTo": "/lista-mis-traspasos"
+            },
+            {
+                "icon": "list-outline",
+                "name": "Lista de Traspasos",
+                "redirecTo": "/lista-traspasos"
+            }
+            
+        ]
+    },
     {
         "icon": "storefront-outline",
         "name": "Inventario",

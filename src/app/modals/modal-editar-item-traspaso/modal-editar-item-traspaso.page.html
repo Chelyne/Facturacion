@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{dataModal.itemCompra.cantidad > 0 ? 'Editar Item de Traspaso': 'Agregar Item de Traspaso'}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">
+        <ion-icon color="primary" slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="formItemDeCompras">
+    <ion-item lines="none">
+      <ion-label position="floating" color="primary">Nombre del producto<ion-text color="danger">*</ion-text></ion-label>
+      <ion-input  type="text" formControlName="nombre" placeholder="Nombre" required  readonly color="primary"></ion-input>
+    </ion-item>
+    <ion-grid>
+      <ion-row>
+          <ion-col size-lg="6">
+          <ion-item lines="none">
+            <ion-label position="floating" color="primary">Cantidades<ion-text color="danger">*</ion-text></ion-label>
+            <ion-input type="number" formControlName="cantidad" placeholder="00" required (keypress)="decimalOnlyValidation($event)"></ion-input>
+          </ion-item>
+          <div class="alertDanger" *ngIf="cantidad.invalid && (cantidad.dirty || cantidad.touched)">
+            <div class="mensajeError" *ngIf="cantidad.errors.required">
+              *Ingrese cantidad: 00.00
+            </div>
+            <div class="mensajeError" *ngIf="cantidad.errors.pattern">
+              *solo ingrese formato decimal: 00.00
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="12">
+          <ion-label> En: {{dataModal.itemCompra.producto.medida}}</ion-label>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-item>
+    <ion-button slot="end" size="small" block color="danger" slot="end" (click)="cerrarModal()">
+      <ion-label color="light">cancelar</ion-label>
+    </ion-button>
+    <ion-button slot="end" size="small"  block color="success"
+    [disabled]="formItemDeCompras.invalid" slot="end" (click)="modificarItemDeCompra()">
+      <ion-label color="light">{{dataModal.itemCompra.cantidad > 0 ? 'Editar': 'Agregar'}}</ion-label>
+    </ion-button>
+  </ion-item>
+</ion-footer>

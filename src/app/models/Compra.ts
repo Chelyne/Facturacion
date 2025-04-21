@@ -23,4 +23,29 @@ export interface ItemDeCompraInterface {
     descuento?: number;
     totalCompraxProducto?: number;
 }
+//TRSAPASOS
 
+export interface UsuarioTraspasoInterface {
+    id?: string;
+    nombre?: string;
+    dni?: string;
+    apellidos?: string;
+}
+
+
+export interface TraspasoInterface {
+    id?: string;
+    listaItemTraspaso?: ItemDeTraspasoInterface[];
+    sedeDestino?: string;
+    sedeOrigen?: string;
+    fechaDeEmision?: string|{seconds?: number, nanoseconds?: number }|Date| any  ;
+    fechaAceptacion?: string|{seconds?: number, nanoseconds?: number }|Date | any ; 
+    responsableEnvio?:UsuarioTraspasoInterface;
+    responsableAcepta?:UsuarioTraspasoInterface;
+    estado?:'pendiente' | 'rechazado' | 'aceptado'
+}
+export interface ItemDeTraspasoInterface {
+    id?: string;
+    producto?: ProductoInterface;
+    cantidad?: number;
+}

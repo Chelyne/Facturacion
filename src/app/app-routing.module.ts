@@ -178,10 +178,32 @@ const routes: Routes = [
     path: 'reporte-intentos-venta',
     loadChildren: () => import('./pages/reporte-intentos-venta/reporte-intentos-venta.module').then( m => m.ReporteIntentosVentaPageModule),
     canActivate: [AuthGuard, NoVendedorGuard]
-  },  {
+  },
+  {
     path: 'agregar-mensaje-comprobante',
     loadChildren: () => import('./modals/agregar-mensaje-comprobante/agregar-mensaje-comprobante.module').then( m => m.AgregarMensajeComprobantePageModule)
   },
+  {
+    path: 'traspasos',
+    loadChildren: () => import('./pages/traspasos/traspasos.module').then( m => m.TraspasosPageModule)
+  },
+  {
+    path: 'lista-traspasos',
+    loadChildren: () => import('./pages/lista-traspasos/lista-traspasos.module').then( m => m.ListaTraspasosPageModule)
+  },
+  {
+    path: 'modal-editar-item-traspaso',
+    loadChildren: () => import('./modals/modal-editar-item-traspaso/modal-editar-item-traspaso.module').then( m => m.ModalEditarItemTraspasoPageModule)
+  },
+  {
+    path: 'modal-detalles-traspaso',
+    loadChildren: () => import('./modals/modal-detalles-traspaso/modal-detalles-traspaso.module').then( m => m.ModalDetallesTraspasoPageModule)
+  },  {
+    path: 'lista-mis-traspasos',
+    loadChildren: () => import('./pages/lista-mis-traspasos/lista-mis-traspasos.module').then( m => m.ListaMisTraspasosPageModule)
+  },
+
+
 
 
   // {

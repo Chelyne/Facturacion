@@ -215,7 +215,7 @@ export class EditarProductoPage implements OnInit {
       cantidad: new FormControl(this.dataProducto.cantidad, [Validators.required, Validators.min(1)]),
       medida: new FormControl(this.dataProducto.medida, [Validators.required]),
       marca: new FormControl(this.dataProducto.marca, [Validators.minLength(3), Validators.maxLength(20)]),
-      codigo: new FormControl(this.dataProducto.codigo, [Validators.minLength(1), Validators.maxLength(20)]),
+      codigo: new FormControl(this.dataProducto.codigo, [Validators.required,Validators.minLength(1), Validators.maxLength(20)]),
       codigoBarra: new FormControl(this.dataProducto.codigoBarra, [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl(this.dataProducto.precio, [Validators.required]),
       cantStock: new FormControl(this.dataProducto.cantStock),
@@ -295,6 +295,8 @@ export class EditarProductoPage implements OnInit {
 
     } else {
       this.mensaje = 'completa todos los campos';
+      console.log('complete todo los campos');
+      this.globalservice.presentToast('Complete todos los campos correctamente', {color: 'danger', position: 'top'});
     }
     console.log('zzzzzzzzzzzzzzzzzzzzzzzzzzzzz');
   }
