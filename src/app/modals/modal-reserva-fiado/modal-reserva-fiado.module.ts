@@ -13,7 +13,7 @@ import { ModalReservaFiadoPage } from './modal-reserva-fiado.page';
     CommonModule,
     FormsModule,
     IonicModule,    
-    ReactiveFormsModule,
+    //ReactiveFormsModule,
     ModalReservaFiadoPageRoutingModule
   ],
   declarations: [ModalReservaFiadoPage]
