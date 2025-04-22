@@ -111,6 +111,14 @@ export class DataBaseService {
       throw String('fail');
     });
   }
+  // ACTUALIZAR Reserva Fiado a PAGADO
+  actualizarPagoReservaFiado(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({pagado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
   // INGRESO Y EGRESO
   guardarIngresoEgresoFecha(ingresoEgreso: any, sede: string, fecha: string) {
     // const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'es');

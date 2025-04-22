@@ -15,7 +15,7 @@ export interface VentaInterface {
     idListaProductos?: string;
     listaItemsDeVenta?: ItemDeVentaInterface[];
     enviado?: boolean; // true o false
-    cdrStatus?: string; // ? NOTE: Este item esta en el cdr ya no se usa
+    cdrStatus?: string; // ? NOTE: Este item esta en el cdr
     cdr?: CDRInterface;
     bolsa?: boolean;
     cantidadBolsa?: number;
@@ -27,9 +27,9 @@ export interface VentaInterface {
     montoBase?: number; /** 1.18*totalPagarVenta */
     estadoVenta?: 'registrado' | 'anulado' | 'enviado'; // string
     montoPagado?: number; /** Monto con el que pago el cliente */
-    // cdrAnulado?: CDRInterface;
-    // fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
-    cdrAnulado?: CDRAnuladoInteface;
+    cdrAnulado?: CDRInterface;
+    fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
+    extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
     idCajaChica?: string;
 }
 

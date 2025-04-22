@@ -280,7 +280,8 @@ export class EditarProductoPage implements OnInit {
       console.log('ccccccccccccccccccccccccccccc');
 
       /** guardar producto */
-      this.dataApi.actualizarProducto(producto).then(() => {
+      this.dataApi.actualizarProducto(producto).then((data) => {
+        console.log(data);
 
         this.cerrarModal();
         this.globalservice.presentToast('Producto se actualizó correctamente', {color: 'success', position: 'top'});
@@ -316,7 +317,7 @@ export class EditarProductoPage implements OnInit {
 
     /** config */
     const path = 'productos';
-    const name = this.dataProducto.sede + this.datePipe.transform(new Date(), 'medium');
+    const name = this.sede + this.datePipe.transform(new Date(), 'medium');
     const file = this.imagenTargetFile; // imagenTargetFile
     console.log('fffffffffffffffffffffffffffff', file, path, name);
     const res = await this.globalservice.subirImagen(file, path, name).catch(() => '');
@@ -339,7 +340,7 @@ export class EditarProductoPage implements OnInit {
       nombre: refProdForm.nombre.toLowerCase(),
       cantidad: parseFloat(refProdForm.cantidad),
       precio: parseFloat(refProdForm.precio),
-      sede: this.dataProducto.sede,
+      sede: this.sede.toLowerCase(),
       medida: refProdForm.medida.toLowerCase(),
       cantStock: parseFloat(refProdForm.cantStock) || 0,
       // categoria: 'petshop',

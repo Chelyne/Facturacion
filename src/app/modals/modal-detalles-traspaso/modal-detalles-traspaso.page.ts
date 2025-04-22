@@ -15,7 +15,7 @@ export class ModalDetallesTraspasoPage implements OnInit {
     itemTraspaso:TraspasoInterface,
     seEdita: boolean
       };
-    dataTraspaso;
+    dataTraspaso: TraspasoInterface;
     seEdita;
     datosAdmi = this.storage.datosAdmi;
     loading;
@@ -33,8 +33,18 @@ export class ModalDetallesTraspasoPage implements OnInit {
    ngOnInit() {
     console.log('DATA MODAL ONINIT', this.dataModal);
     this.dataTraspaso = this.dataModal.itemTraspaso;
+    if(this.dataTraspaso.fechaAceptacion === null){
+      this.dataTraspaso.fechaAceptacion = ' ';
+
+    }
+    if(this.dataTraspaso.responsableAcepta === null){
+      this.dataTraspaso.responsableAcepta = {
+        nombre:' '
+      }
+
+    }
     this.seEdita = this.dataModal.seEdita;
-    console.log('SEEDITA', this.seEdita);
+    console.log('SEEDITA', this.seEdita,this.dataTraspaso);
     this.validarProducto(this.dataTraspaso.listaItemTraspaso);
 
   }
@@ -94,9 +104,9 @@ export class ModalDetallesTraspasoPage implements OnInit {
 
   async ActualizarStock(){
     // AUMENTA PRODUTOS ENVIADOS
-    if(this.ListaProductosNoExiste.length){
+    if(this.ListaProductosNoExiste.length){ //EXISTE PRODUCTO?
       //agrega producto nuevo
-      for (const element of this.ListaProductosNoExiste) {
+      for (const element of this.ListaProductosNoExiste) { //AGREGA UN NUEVO EN SEDE DESTINO
         element.producto.cantStock = element.cantidad;
 
         console.log('producto Agregado', element.id,element.producto, this.dataTraspaso.sedeDestino);
@@ -104,7 +114,7 @@ export class ModalDetallesTraspasoPage implements OnInit {
         
       }
     }
-    if(this.ListaProductosExiste.length){
+     if(this.ListaProductosExiste.length){
       // actualiza stock de produtos existente
       for (const itemCompra of this.ListaProductosExiste) {
         console.log('producto actualizado', itemCompra);
@@ -116,8 +126,10 @@ export class ModalDetallesTraspasoPage implements OnInit {
     for (const itemCompra of this.dataTraspaso.listaItemTraspaso) {
       console.log('reduce stock de almacen', itemCompra);
       console.log('sede origen',this.dataTraspaso.sedeOrigen)      
-      await this.dataApi.incrementarStockProducto(itemCompra.id, this.dataTraspaso.sedeOrigen, itemCompra.cantidad);
-    }   
+      await this.dataApi.decrementarStockProducto(itemCompra.id, this.dataTraspaso.sedeOrigen, itemCompra.cantidad);
+    }
+    this.updateAceptarTraslado(this.dataTraspaso);
+    this.cerrarModal();
   }
 
   async validarProducto(ListaProdTraspasar){

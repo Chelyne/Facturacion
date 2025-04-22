@@ -69,6 +69,12 @@ export class ListaTraspasosPage implements OnInit {
           console.log(element.fechaDeEmision,typeof element.fechaDeEmision) ;
           element.fechaDeEmision = new Date(moment.unix(element.fechaDeEmision.seconds).format('D MMM YYYY H:mm'));
           element.fechaDeEmision = formatDate(element.fechaDeEmision, 'dd-MM-yyyy', 'en');                  
+          
+          if(element.fechaAceptacion){
+            element.fechaAceptacion = new Date(moment.unix(element.fechaAceptacion.seconds).format('D MMM YYYY H:mm'));
+            element.fechaAceptacion = formatDate(element.fechaAceptacion, 'dd-MM-yyyy', 'en');
+
+          }              
         }
         this.listaDeTraspasos = data;
         this.sinDatos = false;
