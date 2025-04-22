@@ -206,6 +206,10 @@ const routes: Routes = [
     path: 'modal-reserva-fiado',
     loadChildren: () => import('./modals/modal-reserva-fiado/modal-reserva-fiado.module').then( m => m.ModalReservaFiadoPageModule)
   },
+  {
+    path: 'reservados',
+    loadChildren: () => import('./pages/reservados/reservados.module').then( m => m.ReservadosPageModule)
+  },
 
 
 

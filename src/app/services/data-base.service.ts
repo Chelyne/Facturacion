@@ -60,6 +60,92 @@ export class DataBaseService {
   // ----------------------------------------------------------- */
   //                          ANCHOR GUARDAR                            */
   // ----------------------------------------------------------- */
+  obtenerReservasPagadosPendientes(sede: string, tipo: 'reservar', estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).orderBy('fecha', 'desc').limit(22))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+  obtenerReservasPendientesSinAnular(sede: string, tipo: 'reservar', estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('pagado', '==', estado).where('anulado', '==', false).orderBy('fecha', 'desc').limit(300))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+
+  obtenerReservasAnulados(sede: string, tipo: 'reservar') {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados', ref =>
+    ref.where('evento', '==', tipo).where('anulado', '==', true).orderBy('fecha', 'desc').limit(10))
+    .snapshotChanges().pipe(map(changes => {
+      const datos: any[] = [];
+      changes.map((action: any) => {
+        datos.push({
+          id: action.payload.doc.id,
+          ...action.payload.doc.data()
+        });
+      });
+      return datos;
+    }));
+  }
+   // ACTUALIZAR ESTADO RESERVA
+   actualizarEstadoReserva(sede: string, id: string, estado: boolean) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({anulado: estado}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
+  // INGRESO Y EGRESO
+  guardarIngresoEgresoFecha(ingresoEgreso: any, sede: string, fecha: string) {
+    // const fecha = formatDate(new Date(), 'dd-MM-yyyy', 'es');
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('ingresosEgresos').doc(fecha).collection('ingresosEgresosDia').ref.add(ingresoEgreso)
+    .then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+}
+
+  guardarReservaFiado(newData: any, sede: string) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('reservasFiados').ref.add(newData).then(data => {
+      if (data.id) {
+        return data.id;
+      } else {
+        return '';
+      }
+    }).catch(err => {
+      throw String('fail');
+    });
+  }
+  // ACTUALIZAR Reserva Fiado Agregar nuevo adelanto
+  actualizarPagoReservaFiadoAdelanto(sede: string, id: string, adelanto1: number, listaAdelantos1: any[]) {
+    return this.afs.collection('sedes').doc(sede.toLocaleLowerCase())
+    .collection('reservasFiados').doc(id).ref.update({adelanto: adelanto1, listaAdelantos: listaAdelantos1}).then(() => 'exito')
+    .catch(err => {
+      throw String('fail');
+    });
+  }
   guardarCategoria(newCategoria: CategoriaInterface, sede: string) {
     // const sede1 =  sede.toLocaleLowerCase();
     return this.afs.collection('sedes').doc(sede.toLowerCase()).collection('categorias').ref.add(newCategoria).then(data => {

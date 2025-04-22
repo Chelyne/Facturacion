@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { AlertController, LoadingController, ModalController } from '@ionic/angular';
 import { GlobalService } from 'src/app/global/global.service';
@@ -11,9 +12,9 @@ import { StorageService } from 'src/app/services/storage.service';
   selector: 'app-modal-reserva-fiado',
   templateUrl: './modal-reserva-fiado.page.html',
   styleUrls: ['./modal-reserva-fiado.page.scss'],
+  providers: [DatePipe]
 })
 export class ModalReservaFiadoPage implements OnInit {
-
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
   dniVendedor = this.storage.datosAdmi.dni;
   nombreVendedor = this.storage.datosAdmi.nombre;
@@ -35,7 +36,7 @@ export class ModalReservaFiadoPage implements OnInit {
   nuevoAdelanto = 0;
   descripcion: string;
   fechaEntrega: Date;
-  fechaProximaCita: Date;
+  //fechaProximaCita: Date;
   totalGeneral = 0;
   loading;
   datosCaja: CajaChicaInterface;
@@ -54,7 +55,6 @@ export class ModalReservaFiadoPage implements OnInit {
       this.adelanto = this.dataModal.adelanto;
       this.descripcion = this.dataModal.descripcion;
       this.fechaEntrega = this.dataModal.fechaEntrega;
-      this.fechaProximaCita = this.dataModal.fechaProximaCita;
     }
   }
   ionViewDidEnter() {
@@ -108,9 +108,7 @@ export class ModalReservaFiadoPage implements OnInit {
     if (this.fechaEntrega) {
       data.fechaEntrega = this.fechaEntrega;
     }
-    if (this.fechaProximaCita) {
-      data.fechaProximaCita = this.fechaProximaCita;
-    }
+   
     this.dataApi.guardarReservaFiado(data, this.sede).then(id => {
       if (id) {
         const ingresoEgreso = {
@@ -243,5 +241,4 @@ export class ModalReservaFiadoPage implements OnInit {
       this.servGlobal.presentToast('Agregue un monto para agregar nuevo adelanto');
     }
   }
-
 }

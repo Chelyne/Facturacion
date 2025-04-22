@@ -735,6 +735,7 @@ export class PuntoVentaPage implements OnInit {
   }
 
   async modalReservaFiado(accion: string){
+    console.log('accion,', this.cliente, this.listaItemsDeVenta)
     const modal =  await this.modalCtlr.create({
       component: ModalReservaFiadoPage,
       componentProps: {

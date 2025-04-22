@@ -1,0 +1,229 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary" menu="primerMenu">
+      </ion-menu-button>
+    </ion-buttons>
+    <ion-title color="primary">Reservados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="reporteProductosPendientes()">
+        <ion-icon slot="icon-only" name="document-text-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="light">
+    <ion-segment color="primary" (ionChange)="segmentChanged($event)" [(ngModel)]="valorSegment">
+      <ion-segment-button value="pendientes" id="pendientes">
+        <ion-icon name="hourglass-outline"></ion-icon>
+        <ion-label>Pendientes</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pagados" id="pagados">
+        <ion-icon name="cash-outline"></ion-icon>
+        <ion-label>Pagados</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="anulados" id="anulados">
+        <ion-icon name="close-circle-outline"></ion-icon>
+        <ion-label>Anulados</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-slides #sliderRef (ionSlideWillChange)="getNumSlide(sliderRef)">
+    <ion-slide>
+      <div class="sinDatos" *ngIf="sinPendientes===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="gift-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe productos reservados pendientes</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="(sinPendientes===null || sinPendientes===undefined)">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaPendientes">
+            <ion-card mode="ios">
+              <ion-badge  *ngIf="!item.anulado" [color]="item.color">
+                <ion-label>{{item.diasRestantes}} Dias</ion-label>
+              </ion-badge>
+              <ion-badge  *ngIf="item.anulado" color="danger">
+                <ion-label>Anulado</ion-label>
+              </ion-badge>
+              <ion-badge class="vendedor" *ngIf="item.nombreVendedor" color="primary">
+                <ion-label>{{(item.nombreDespacho?item.nombreDespacho:item.nombreVendedor) | titlecase}}</ion-label>
+              </ion-badge>
+              <ion-card-content>
+                <ion-card-title class="ion-text-left">{{item.cliente.nombre | titlecase}}</ion-card-title>
+              </ion-card-content>
+              <ion-item lines="none">
+                <ion-card-subtitle>{{item.fecha}}</ion-card-subtitle>
+                <ion-card-subtitle slot="end" color="primary">F. Entrega: {{item.fechaEntrega}}</ion-card-subtitle>
+              </ion-item>
+              <ion-item lines="none" color="light">
+                <ion-label><b>Adelanto:</b> S/. {{item.adelanto.toFixed(2)}}</ion-label>
+                <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
+                  <ion-label>Ver Detalles</ion-label>
+                </ion-button>
+                <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
+                <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
+                  <ion-label color="light">Anulado</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="ComprobarCajaParaAnular($event, item)" color="medium" slot="end" expand="block">
+                  <ion-label color="light">Anular Reserva</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">
+                  <ion-label color="light">ir a Pagar</ion-label>
+                </ion-button>
+              </ion-item>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+    <ion-slide>
+      <div class="sinDatos" *ngIf="sinPagados===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="gift-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe productos reservados pagados</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="(sinPagados===null || sinPagados===undefined)">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaPagados">
+            <ion-card mode="ios">
+              <ion-badge  *ngIf="item.pagado" color="success">
+                <ion-label>Pagado</ion-label>
+              </ion-badge>
+              <ion-badge class="vendedor" *ngIf="item.nombreVendedor" color="primary">
+                <ion-label>{{item.nombreVendedor | titlecase}}</ion-label>
+              </ion-badge>
+              <ion-card-content>
+                <ion-card-title class="ion-text-left">{{item.cliente.nombre | titlecase}}</ion-card-title>
+              </ion-card-content>
+              <ion-item lines="none">
+                <ion-card-subtitle>{{item.fecha}}</ion-card-subtitle>
+                <ion-card-subtitle slot="end" color="primary">F. Entrega: {{item.fechaEntrega}}</ion-card-subtitle>
+              </ion-item>
+              <ion-item lines="none" color="light">
+                <ion-label>S/. {{item.adelanto.toFixed(2)}}</ion-label>
+                <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
+                  <ion-label>Ver Detalles</ion-label>
+                </ion-button>
+                <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
+                <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
+                  <ion-label color="light">Anulado</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="confirmeAnular(item)" color="danger" slot="end" expand="block">
+                  <ion-label color="light">Anular Reserva</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">
+                  <ion-label color="light">ir a Pagar</ion-label>
+                </ion-button>
+              </ion-item>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+    <ion-slide>
+      <div class="sinDatos" *ngIf="sinAnulados===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="gift-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe productos reservados anulados</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="(sinAnulados===null || sinAnulados===undefined)">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaAnulados">
+            <ion-card mode="ios">
+              <ion-badge  *ngIf="!item.anulado" [color]="item.color">
+                <ion-label>{{item.diasRestantes}} Dias</ion-label>
+              </ion-badge>
+              <ion-badge  *ngIf="item.anulado" color="danger">
+                <ion-label>Anulado</ion-label>
+              </ion-badge>
+              <ion-badge class="vendedor" *ngIf="item.nombreVendedor" color="primary">
+                <ion-label>{{item.nombreVendedor | titlecase}}</ion-label>
+              </ion-badge>
+              <ion-card-content>
+                <ion-card-title class="ion-text-left">{{item.cliente.nombre | titlecase}}</ion-card-title>
+              </ion-card-content>
+              <ion-item lines="none">
+                <ion-card-subtitle>{{item.fecha}}</ion-card-subtitle>
+                <ion-card-subtitle slot="end" color="primary">F. Entrega: {{item.fechaEntrega}}</ion-card-subtitle>
+              </ion-item>
+              <ion-item lines="none" color="light">
+                <ion-label>S/. {{item.adelanto.toFixed(2)}}</ion-label>
+                <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
+                  <ion-label>Ver Detalles</ion-label>
+                </ion-button>
+                <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
+                <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
+                  <ion-label color="light">Anulado</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="confirmeAnular(item)" color="danger" slot="end" expand="block">
+                  <ion-label color="light">Anular Reserva</ion-label>
+                </ion-button>
+                <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">
+                  <ion-label color="light">ir a Pagar</ion-label>
+                </ion-button>
+              </ion-item>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+  </ion-slides>
+  <!-- <ion-grid>
+    <ion-row>
+      <ion-col size-lg="6" size-md="12" size-sm="12" size-xs="12" *ngFor="let item of listaReservas">
+        <ion-card mode="ios">
+          <ion-badge  *ngIf="!item.anulado" [color]="item.color">
+            <ion-label>{{item.diasRestantes}} Dias</ion-label>
+          </ion-badge>
+          <ion-badge  *ngIf="item.anulado" color="danger">
+            <ion-label>Anulado</ion-label>
+          </ion-badge>
+          <ion-card-content>
+            <ion-card-title>{{item.cliente.nombre | titlecase}}</ion-card-title>
+          </ion-card-content>
+          <ion-item lines="none">
+            <ion-card-subtitle>{{item.fecha}}</ion-card-subtitle>
+            <ion-card-subtitle slot="end" color="primary">F. Entrega: {{item.fechaEntrega}}</ion-card-subtitle>
+          </ion-item>
+          <ion-item lines="none" color="light">
+            <ion-label>S/. {{item.adelanto.toFixed(2)}}</ion-label>
+            <ion-button (click)="modalReservaFiado(item)" color="primary" fill="outline" slot="end" expand="block">
+              <ion-label>Ver Detalles</ion-label>
+            </ion-button>
+            <ion-icon *ngIf="item.pagado" color="success" name="checkmark-circle"></ion-icon>
+            <ion-button disabled *ngIf="item.anulado" color="danger" expand="block">
+              <ion-label color="light">Anulado</ion-label>
+            </ion-button>
+            <ion-button *ngIf="!item.pagado && !item.anulado" (click)="confirmeAnular(item)" color="danger" slot="end" expand="block">
+              <ion-label color="light">Anular Reserva</ion-label>
+            </ion-button>
+            <ion-button *ngIf="!item.pagado && !item.anulado" (click)="irPagar(item)" color="success" slot="end" expand="block">
+              <ion-label color="light">ir a Pagar</ion-label>
+            </ion-button>
+          </ion-item>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid> -->
+  
+</ion-content>

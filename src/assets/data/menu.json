@@ -50,6 +50,11 @@
                 "icon": "document-text-outline",
                 "name": "Lista de ventas",
                 "redirecTo": "/lista-de-ventas"
+            },
+            {
+                "icon": "document-text-outline",
+                "name": "Ventas Reservadas",
+                "redirecTo": "/reservados"
             }
         ]
     },
