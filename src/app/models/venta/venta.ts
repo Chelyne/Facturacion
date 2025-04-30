@@ -27,7 +27,7 @@ export interface VentaInterface {
     montoBase?: number; /** 1.18*totalPagarVenta */
     estadoVenta?: 'registrado' | 'anulado' | 'enviado'; // string
     montoPagado?: number; /** Monto con el que pago el cliente */
-    cdrAnulado?: CDRInterface;
+    cdrAnulado?: CDRAnuladoInteface;
     fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
     extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
     idCajaChica?: string;
