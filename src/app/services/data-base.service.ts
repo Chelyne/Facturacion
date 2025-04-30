@@ -273,7 +273,7 @@ export class DataBaseService {
     const promesa = new Promise( (resolve, reject) => {
       this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('productosVenta').add(data).then( guardado => {
         console.log(guardado);
-        const dataVenta = {
+        const dataVenta:any = {
           idListaProductos: guardado.id,
           cliente: venta.cliente,
           vendedor: venta.vendedor,
@@ -291,8 +291,11 @@ export class DataBaseService {
           igv: venta.igv,
           montoBase: venta.montoBase,
           montoPagado: venta.montoPagado,
-          idCajaChica: venta.idCajaChica
+          idCajaChica: venta.idCajaChica,
         };
+        if(venta.datosPagoMultiple){
+          dataVenta.datosPagoMultiple =venta.datosPagoMultiple;
+        }
         // tslint:disable-next-line:max-line-length
         this.afs.collection('sedes').doc(sede.toLocaleLowerCase()).collection('ventas').doc(id).collection('ventasDia').add(dataVenta).then(ventas => {
           resolve(ventas.id);

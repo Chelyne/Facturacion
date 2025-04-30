@@ -270,7 +270,7 @@ export class CajaChicaPage implements OnInit {
       doc.setFont('bolditalic', 'bold');
       doc.text( 'TOTAL SIN SALDO INICIAL: ' + 'S./ ' + (data.totalEfectivo + this.ingresoCaja - this.egresoCaja).toFixed(2), 185, 145);
       // tslint:disable-next-line:max-line-length
-      this.totalEnCaja = datosCaja.saldoInicial + data.totalGeneral - data.totalTargeta + this.ingresoCaja - this.egresoCaja;
+      this.totalEnCaja = datosCaja.saldoInicial + data.totalGeneral - data.totalTargeta + this.ingresoCaja - this.egresoCaja- data.totalYape;
       doc.text( 'TOTAL CAJA: ' + 'S./ ' + (this.totalEnCaja ).toFixed(2), 40, 145);
 
       const metodoPago = [
@@ -331,6 +331,16 @@ export class CajaChicaPage implements OnInit {
 
           }else {
             totalGeneral1 =  totalGeneral1 + doc.totalPagarVenta  ;
+            if(doc.datosPagoMultiple){
+              totalEfectivo1 =  totalEfectivo1 + doc.datosPagoMultiple.montoEfectivo;
+              doc.tipoPago = doc.tipoPago + ' - ' + doc.datosPagoMultiple.tipoSegundoPago;
+              if(doc.datosPagoMultiple.tipoSegundoPago== 'tarjeta') {
+                totalTargeta1 += doc.datosPagoMultiple.montoFaltante;
+              }
+              if(doc.datosPagoMultiple.tipoSegundoPago== 'appDigital'){
+                totalYape1 += doc.datosPagoMultiple.montoFaltante;
+              }            
+            }else {            
 
             if (doc.tipoPago === 'efectivo') {
               totalEfectivo1 =  totalEfectivo1 + doc.totalPagarVenta;
@@ -341,6 +351,7 @@ export class CajaChicaPage implements OnInit {
             if (doc.tipoPago === 'appDigital') {
               totalYape1 =  totalYape1 + doc.totalPagarVenta;
             }
+            }            
 
           }
           let formato: any;
@@ -414,7 +425,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'Fecha y hora cierre: ' + datosCaja.FechaCierre , 185, 90);
       doc.setFont('bolditalic', 'bold');
       // tslint:disable-next-line:max-line-length
-      doc.text( 'Total Caja: ' + (data.totalGeneral + datosCaja.saldoInicial + this.ingresoCaja - this.egresoCaja - data.totalTargeta).toFixed(2), 320, 90);
+      doc.text( 'Total Caja: ' + (data.totalGeneral + datosCaja.saldoInicial + this.ingresoCaja - this.egresoCaja - data.totalTargeta - data.totalYape).toFixed(2), 320, 90);
       const metodoPago = [
         [1, 'Efectivo', data.totalEfectivo.toFixed(2)],
         [2, 'Tarjeta de credito o debito', data.totalTargeta.toFixed(2)],
@@ -423,7 +434,7 @@ export class CajaChicaPage implements OnInit {
         [5, 'Ingresos', this.ingresoCaja.toFixed(2)],
         [6, 'Egresos', this.egresoCaja.toFixed(2)],
         [7, 'Saldo Inicial Caja', datosCaja.saldoInicial.toFixed(2)],
-        [8, 'TOTAL CAJA', (data.totalGeneral + datosCaja.saldoInicial + this.ingresoCaja - this.egresoCaja - data.totalTargeta).toFixed(2)],
+        [8, 'TOTAL CAJA', (data.totalGeneral + datosCaja.saldoInicial + this.ingresoCaja - this.egresoCaja - data.totalTargeta-data.totalYape).toFixed(2)],
       ];
       doc.autoTable({
         head: [['#', 'Descripción', 'suma']],
@@ -532,17 +543,32 @@ export class CajaChicaPage implements OnInit {
           totalAnulados1 += item.totalPagarVenta;
         }else {
           totalVentas1 += item.totalPagarVenta;
-          if (item.tipoPago === 'efectivo') {
-            totalEfectivo1 += item.totalPagarVenta;
-          }
-          if (item.tipoPago === 'tarjeta') {
-            totalETarjeta1 += item.totalPagarVenta;
-          }
-          if (item.tipoPago === 'appDigital') {
-            totalYape1 += item.totalPagarVenta;
-          }
-          if (item.descuentoVenta) {
-            descuento1 += item.descuentoVenta;
+          if(item.datosPagoMultiple){
+            totalEfectivo1 =  totalEfectivo1 + item.datosPagoMultiple.montoEfectivo;
+            item.tipoPago = item.tipoPago + ' - ' + item.datosPagoMultiple.tipoSegundoPago;
+            if(item.datosPagoMultiple.tipoSegundoPago== 'tarjeta') {
+              totalETarjeta1 += item.datosPagoMultiple.montoFaltante;
+            }
+            if(item.datosPagoMultiple.tipoSegundoPago== 'appDigital'){
+              totalYape1 += item.datosPagoMultiple.montoFaltante;
+            } 
+            if (item.descuentoVenta) {
+              descuento1 += item.descuentoVenta;
+            }           
+          }else { 
+
+              if (item.tipoPago === 'efectivo') {
+                totalEfectivo1 += item.totalPagarVenta;
+              }
+              if (item.tipoPago === 'tarjeta') {
+                totalETarjeta1 += item.totalPagarVenta;
+              }
+              if (item.tipoPago === 'appDigital') {
+                totalYape1 += item.totalPagarVenta;
+              }
+              if (item.descuentoVenta) {
+                descuento1 += item.descuentoVenta;
+              }
           }
         }
       }
@@ -621,7 +647,7 @@ export class CajaChicaPage implements OnInit {
       doc.text( 'Total Efectivo: ' + DatosFormateados.totalEfectivo.toFixed(2) , 40, 120);
       doc.text( 'Total Tarjeta: ' + DatosFormateados.totalTarjeta.toFixed(2) , 180, 120);
       // tslint:disable-next-line:max-line-length
-      this.totalEnCaja = datosCaja.saldoInicial + DatosFormateados.totalVentas + (datosIngresos.ingresos - datosIngresos.egresos ) - DatosFormateados.totalTarjeta;
+      this.totalEnCaja = datosCaja.saldoInicial + DatosFormateados.totalVentas + (datosIngresos.ingresos - datosIngresos.egresos ) - DatosFormateados.totalTarjeta - DatosFormateados.totalYape;
       doc.text( 'Total App Digital: ' + (DatosFormateados.totalYape).toFixed(2) , 300, 120);
       doc.text( 'TOTAL CAJA: ' + (this.totalEnCaja).toFixed(2) , 40, 130);
 
@@ -745,7 +771,7 @@ export class CajaChicaPage implements OnInit {
     let sumaTotal = 0;
     let sumaTarjeta = 0;
     let sumaYape = 0;
-    return this.dataApi.obtenerVentasDiaTarjeta(this.sede, fechaFormateada).then(ventas => {
+    return this.dataApi.obtenerVentasDiaTarjeta(this.sede, fechaFormateada).then((ventas : any) => {
       console.log('ventas por tarjeta', ventas);
       if (ventas.length === 0){
           formatoListaVentasTarjeta = [];
@@ -763,14 +789,30 @@ export class CajaChicaPage implements OnInit {
           console.log(datos);
           contador++ ;
           if (datos.estadoVenta !== 'anulado'){
-            sumaTotal += datos.totalPagarVenta;
+            if(datos.datosPagoMultiple){
+              sumaTotal += datos.datosPagoMultiple.montoFaltante;
+              datos.tipoPago = datos.tipoPago + ' - ' + datos.datosPagoMultiple.tipoSegundoPago;
+
+              datos.totalPagarVenta = datos.datosPagoMultiple.montoFaltante;
+
+              if(datos.datosPagoMultiple.tipoSegundoPago== 'tarjeta') {
+                sumaTarjeta += datos.datosPagoMultiple.montoFaltante;
+              }
+              if(datos.datosPagoMultiple.tipoSegundoPago== 'appDigital'){
+                sumaYape += datos.datosPagoMultiple.montoFaltante;
+              }
+            
+            }else{
+              sumaTotal += datos.totalPagarVenta;
             if (datos.tipoPago === 'tarjeta'){
               sumaTarjeta += datos.totalPagarVenta;
             }
             if (datos.tipoPago === 'appDigital'){
               sumaYape += datos.totalPagarVenta;
             }
+            }
           }
+        
           let formato: any;
           formato = [
             contador,

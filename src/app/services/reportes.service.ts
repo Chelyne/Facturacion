@@ -170,7 +170,20 @@ export class ReportesService {
               notasAnuladas1 = datos.totalPagarVenta;
             }
           }else {
-            totalVentas1 += datos.totalPagarVenta;
+
+            if(datos.datosPagoMultiple){
+              totalVentas1 += datos.totalPagarVenta;
+              totalEfectivo1 += datos.datosPagoMultiple.montoEfectivo;
+
+              if(datos.datosPagoMultiple.tipoSegundoPago== 'tarjeta') {
+                totalETarjeta1 += datos.datosPagoMultiple.montoFaltante;
+              }
+              if(datos.datosPagoMultiple.tipoSegundoPago== 'appDigital'){
+                totalYape1 += datos.datosPagoMultiple.montoFaltante;
+              }
+            
+            }else{
+              totalVentas1 += datos.totalPagarVenta;
             if (datos.tipoPago === 'efectivo') {
               totalEfectivo1 += datos.totalPagarVenta;
             }
@@ -180,6 +193,8 @@ export class ReportesService {
             if (datos.tipoPago === 'appDigital') {
               totalYape1 += datos.totalPagarVenta;
             }
+            }
+            
           }
           if (datos.tipoComprobante === 'boleta'){
             numBoletas1++;

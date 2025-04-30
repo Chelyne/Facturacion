@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { ConfirmarVentaService } from 'src/app/services/confirmar-venta.service';
-import { MenuController, LoadingController } from '@ionic/angular';
+import { MenuController, LoadingController, ModalController } from '@ionic/angular';
 import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -19,6 +19,7 @@ import { GLOBAL_FACTOR_ICBPER } from 'src/config/otherConfig';
 import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
 import { Observable, timer } from 'rxjs';
 import { GENERAL_CONFIG } from 'src/config/generalConfig';
+import { DosFormasPagoPage } from 'src/app/modals/dos-formas-pago/dos-formas-pago.page';
 
 
 @Component({
@@ -45,6 +46,8 @@ export class ConfirmarVentaPage implements OnInit {
   tipoComprobante = 'boleta';
   serieComprobante: string;
   tipoPago = 'efectivo';
+  pagoMultiple = false;
+  datosPagoMultiple ;
 
   // Variables para la interaccion con el usuario
   vuelto = 0;
@@ -85,7 +88,8 @@ export class ConfirmarVentaPage implements OnInit {
     private dataApi: DataBaseService,
     private storage: StorageService,
     private loadingController: LoadingController,
-    private servGlobal: GlobalService
+    private servGlobal: GlobalService,
+    private modalController: ModalController
   ) {
     this.formPago = this.createFormPago();
   }
@@ -303,6 +307,9 @@ export class ConfirmarVentaPage implements OnInit {
       this.venta.cantidadBolsa = this.cantidadBolsa;
       this.venta.listaItemsDeVenta = this.cambiarPrecioUnitarioSiLoRequiere(this.venta.listaItemsDeVenta);
       this.venta.montoPagado = this.montoEntrante;
+      if(this.pagoMultiple){
+        this.venta.datosPagoMultiple = this.datosPagoMultiple;
+      }
       console.log('Se generó el pago');
       this.obtenerCorrelacionComprobante().then((numero: ContadorDeSerieInterface[]) => {
           this.venta.numeroComprobante = (numero[0].correlacion + 1).toString();
@@ -382,7 +389,34 @@ export class ConfirmarVentaPage implements OnInit {
     this.tipoPago = tipo;
     if (this.tipoPago === 'tarjeta' || this.tipoPago === 'appDigital') {
       this.ponerMontoExactoYCalularVuelto();
+      this.pagoMultiple = false;
     }
+    if(this.tipoPago ==='pagoMultiple'){
+      console.log('aqui vamos a poner dos formas de pago');
+      this.abrirModalFormasdePago();
+    }
+    if(this.tipoPago ==='efectivo'){this.pagoMultiple = false;}
+    
+  }
+  async abrirModalFormasdePago(){
+     const modal = await this.modalController.create({
+          component: DosFormasPagoPage,
+          cssClass: 'my-custom-class',
+          backdropDismiss: true,
+          componentProps: {
+            montoTotal: this.importeTotal,
+          }
+        });
+      await modal.present();
+      const { data } = await modal.onDidDismiss();
+
+  if (data) {
+    this.pagoMultiple = true;
+    this.datosPagoMultiple = data;
+    console.log('Datos del modal:', data);
+    // Puedes hacer algo con esos datos aquí
+  }
+
   }
 
   getImage() {

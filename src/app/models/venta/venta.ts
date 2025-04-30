@@ -31,6 +31,11 @@ export interface VentaInterface {
     fechaDeAnulacion?: string|{seconds?: number, nanoseconds?: number }|Date;
     extra?: {adelanto: number, id: string, evento: 'reservar' | 'fiar'};
     idCajaChica?: string;
+    datosPagoMultiple?: {
+        montoEfectivo?: number,
+        tipoSegundoPago?: string,
+        montoFaltante?: number
+    }
 }
 
 export interface CDRAnuladoInteface {

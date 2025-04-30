@@ -181,34 +181,48 @@ const routes: Routes = [
   },
   {
     path: 'agregar-mensaje-comprobante',
-    loadChildren: () => import('./modals/agregar-mensaje-comprobante/agregar-mensaje-comprobante.module').then( m => m.AgregarMensajeComprobantePageModule)
+    loadChildren: () => import('./modals/agregar-mensaje-comprobante/agregar-mensaje-comprobante.module').then( m => m.AgregarMensajeComprobantePageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'traspasos',
-    loadChildren: () => import('./pages/traspasos/traspasos.module').then( m => m.TraspasosPageModule)
+    loadChildren: () => import('./pages/traspasos/traspasos.module').then( m => m.TraspasosPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'lista-traspasos',
-    loadChildren: () => import('./pages/lista-traspasos/lista-traspasos.module').then( m => m.ListaTraspasosPageModule)
+    loadChildren: () => import('./pages/lista-traspasos/lista-traspasos.module').then( m => m.ListaTraspasosPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'modal-editar-item-traspaso',
-    loadChildren: () => import('./modals/modal-editar-item-traspaso/modal-editar-item-traspaso.module').then( m => m.ModalEditarItemTraspasoPageModule)
+    loadChildren: () => import('./modals/modal-editar-item-traspaso/modal-editar-item-traspaso.module').then( m => m.ModalEditarItemTraspasoPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'modal-detalles-traspaso',
-    loadChildren: () => import('./modals/modal-detalles-traspaso/modal-detalles-traspaso.module').then( m => m.ModalDetallesTraspasoPageModule)
-  },  {
+    loadChildren: () => import('./modals/modal-detalles-traspaso/modal-detalles-traspaso.module').then( m => m.ModalDetallesTraspasoPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
     path: 'lista-mis-traspasos',
-    loadChildren: () => import('./pages/lista-mis-traspasos/lista-mis-traspasos.module').then( m => m.ListaMisTraspasosPageModule)
+    loadChildren: () => import('./pages/lista-mis-traspasos/lista-mis-traspasos.module').then( m => m.ListaMisTraspasosPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'modal-reserva-fiado',
-    loadChildren: () => import('./modals/modal-reserva-fiado/modal-reserva-fiado.module').then( m => m.ModalReservaFiadoPageModule)
+    loadChildren: () => import('./modals/modal-reserva-fiado/modal-reserva-fiado.module').then( m => m.ModalReservaFiadoPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'reservados',
-    loadChildren: () => import('./pages/reservados/reservados.module').then( m => m.ReservadosPageModule)
+    loadChildren: () => import('./pages/reservados/reservados.module').then( m => m.ReservadosPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'dos-formas-pago',
+    loadChildren: () => import('./modals/dos-formas-pago/dos-formas-pago.module').then( m => m.DosFormasPagoPageModule),
+    canActivate: [AuthGuard]
   },
 
 

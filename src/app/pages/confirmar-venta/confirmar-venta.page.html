@@ -158,7 +158,7 @@
               </ion-col>
               <ion-col size="8">
                 <ion-row style="height: 100%;">
-                  <ion-col size="4" style="height: 100%;">
+                  <ion-col size="3" style="height: 100%;">
                     <ion-button (click)="seleccionTipoPago('efectivo')" *ngIf="tipoPago!=='efectivo'" fill="outline" expand="block" style="height: 90%;">
                       <ion-icon name="cash-outline" color="primary"></ion-icon>&nbsp;
                       <ion-label color="primary">Efectivo</ion-label>
@@ -168,7 +168,7 @@
                       <ion-label color="light">Efectivo</ion-label>
                     </ion-button>
                   </ion-col>
-                  <ion-col size="4" style="height: 100%;">
+                  <ion-col size="3" style="height: 100%;">
                     <ion-button (click)="seleccionTipoPago('tarjeta')" *ngIf="tipoPago!=='tarjeta'" fill="outline" expand="block" style="height: 90%;">
                       <ion-icon name="card-outline" color="primary"></ion-icon>&nbsp;
                       <ion-label color="primary">Tarjeta</ion-label>
@@ -178,7 +178,7 @@
                       <ion-label color="light">Tarjeta</ion-label>
                     </ion-button>
                   </ion-col>
-                  <ion-col size="4" style="height: 100%;">
+                  <ion-col size="3" style="height: 100%;">
                     <ion-button (click)="seleccionTipoPago('appDigital')" *ngIf="tipoPago!=='appDigital'" fill="outline" expand="block" style="height: 90%;">
                       <ion-icon name="phone-portrait-outline" color="primary"></ion-icon>&nbsp;
                       <ion-label color="primary">App Digital</ion-label>
@@ -188,7 +188,25 @@
                       <ion-label color="light">App Digital</ion-label>
                     </ion-button>
                   </ion-col>
+                  <ion-col size="3" style="height: 100%;">
+                    <ion-button (click)="seleccionTipoPago('pagoMultiple')" *ngIf="tipoPago!=='pagoMultiple'" fill="outline" expand="block" style="height: 90%;">
+                      <ion-icon name="phone-portrait-outline" color="primary"></ion-icon>&nbsp;
+                      <ion-label color="primary">Pago Múltiple</ion-label>
+                    </ion-button>
+                    <ion-button (click)="seleccionTipoPago('pagoMultiple')" *ngIf="tipoPago==='pagoMultiple'" expand="block" style="height: 90%;">
+                      <ion-icon name="phone-portrait-outline" color="light"></ion-icon>&nbsp;
+                      <ion-label color="light">Pago Múltiple</ion-label>
+                    </ion-button>
+                  </ion-col>
                 </ion-row>
+              </ion-col>
+            </ion-row>
+            <ion-row *ngIf="pagoMultiple">
+              <ion-col size="6">
+                Efectivo:  {{datosPagoMultiple.montoEfectivo.toFixed(2)}}
+              </ion-col>
+              <ion-col size="6">
+                {{datosPagoMultiple.tipoSegundoPago | titlecase}}: {{datosPagoMultiple.montoFaltante.toFixed(2)}}
               </ion-col>
             </ion-row>
           </ion-grid>
