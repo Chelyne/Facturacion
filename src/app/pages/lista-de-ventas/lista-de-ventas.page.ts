@@ -20,6 +20,7 @@ export class ListaDeVentasPage implements OnInit {
   listaDeVentas: VentaInterface[] = [];
   listaDeProductos = [];
   sede = this.storage.datosAdmi.sede;
+  dniCaja = this.storage.datosAdmi.dni;
   // fechaventas = '02-01-2021';
   // fechaventasReverso = '2021-01-02';
 
@@ -59,7 +60,7 @@ export class ListaDeVentasPage implements OnInit {
   ) {
     this.ventasForm = this.createFormGroup();
     this.setEnviroment();
-    console.log(this.fechaConsulta);
+    console.log(this.fechaConsulta, this.dniCaja);
    }
 
   ngOnInit() {
