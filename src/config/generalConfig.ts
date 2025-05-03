@@ -12,7 +12,7 @@ export const GENERAL_CONFIG = {
         apisPeruId: 5259,
         url: 'https://gruponaveros-andahuaylas.web.app/'
     },
-    listaSedes: ['andahuaylas', 'constitucion'],
+    listaSedes: ['andahuaylas', 'constitucion', 'almacen'],
     sedes: {
         andahuaylas: {
             direccion: {
@@ -33,6 +33,24 @@ export const GENERAL_CONFIG = {
             }
         },
         constitucion: {
+            direccion: {
+                ubigueo: '030201',
+                direccion : 'Jr. CONSTITUCIÓN 296 APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
+                direccionCorta: 'Jr. Constitución 296 - Andahuaylas',
+                referencia: 'A media cuadra de Inkafarma',
+                codigoPais: 'PE',
+                departamento: 'APURIMAC',
+                provincia: 'ANDAHUAYLAS',
+                distrito: 'ANDAHUAYLAS'
+            },
+            telefono: '991 857 572',
+            caja1: {
+                boleta: 'B002',
+                factura: 'F002',
+                notaVenta: 'NV02'
+            }
+        },
+        almacen: {
             direccion: {
                 ubigueo: '030201',
                 direccion : 'Jr. CONSTITUCIÓN 296 APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
