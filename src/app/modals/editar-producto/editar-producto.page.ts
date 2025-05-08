@@ -282,7 +282,7 @@ export class EditarProductoPage implements OnInit {
       nombre: new FormControl(this.dataProducto.nombre, [Validators.required, Validators.minLength(3), Validators.maxLength(60)]),
       cantidad: new FormControl(this.dataProducto.cantidad, [Validators.required, Validators.min(1)]),
       medida: new FormControl(this.dataProducto.medida, [Validators.required]),
-      marca: new FormControl(this.dataProducto.marca, [Validators.minLength(3), Validators.maxLength(20)]),
+      marca: new FormControl(this.dataProducto.marca, [Validators.minLength(2), Validators.maxLength(20)]),
       codigo: new FormControl(this.dataProducto.codigo, [Validators.minLength(1), Validators.maxLength(20)]),
       codigoBarra: new FormControl(this.dataProducto.codigoBarra, [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl(this.dataProducto.precio, [Validators.required]),
@@ -392,7 +392,15 @@ export class EditarProductoPage implements OnInit {
       }
 
     } else {
+      console.log('invalido', this.updateForm);
       this.mensaje = 'completa todos los campos';
+      Object.keys(this.updateForm.controls).forEach(campo => {
+        const control = this.updateForm.get(campo);
+        if (control && control.invalid) {
+          console.log(`El campo "${campo}" es inválido. Errores:`, control.errors);
+          this.globalservice.presentToast(`El campo "${campo}" es inválido. Errores:` + control.errors, {color: 'danger', position: 'top'});
+        }
+      });
     }
     console.log('zzzzzzzzzzzzzzzzzzzzzzzzzzzzz');
   }
