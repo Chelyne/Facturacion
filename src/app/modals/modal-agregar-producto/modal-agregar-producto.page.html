@@ -184,6 +184,12 @@
               <ion-input type="date" formControlName="fechaDeVencimiento" class="form-control"></ion-input>
             </ion-item>
           </ion-col>
+           <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
+            <ion-item lines="none">
+              <ion-label color="primary" position="stacked">Precio de compra: &nbsp; <ion-badge *ngIf="productoForm.value.precio && productoForm.value.precioCompra" color="success" mode="ios">Margen: {{(productoForm.value.precio/productoForm.value.precioCompra).toFixed(2)}}</ion-badge></ion-label>
+              <ion-input type="number" formControlName="precioCompra" class="form-control"></ion-input>
+            </ion-item>
+          </ion-col>
           <ion-col size="12 " size-xs="12" size-sm="12" size-md="12" size-lg="12">
             <ion-item lines="none">
               <ion-label color="primary" position="floating">Ingrese la marca</ion-label>

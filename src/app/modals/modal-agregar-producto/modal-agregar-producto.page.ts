@@ -68,7 +68,8 @@ export class ModalAgregarProductoPage implements OnInit {
       codigo: new FormControl('', [Validators.required,Validators.minLength(1), Validators.maxLength(20)]),
       codigoBarra: new FormControl('', [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl('', [Validators.required]),
-      cantStock: new FormControl(''),
+      cantStock: new FormControl(''),      
+      precioCompra: new FormControl(),
       fechaDeVencimiento: new FormControl(),
       img: new FormControl(''),
       fechaRegistro: new FormControl(''),
@@ -89,7 +90,8 @@ export class ModalAgregarProductoPage implements OnInit {
   get codigoBarra() { return this.productoForm.get('codigoBarra'); }
   get precio() { return this.productoForm.get('precio'); }
   get cantStock() { return this.productoForm.get('cantStock'); }
-  get fechaDeVencimiento() { return this.productoForm.get('fechaDeVencimiento'); }
+  get fechaDeVencimiento() { return this.productoForm.get('fechaDeVencimiento'); }  
+  get precioCompra() { return this.productoForm.get('precioCompra'); }
 
   onResetForm() {
     this.productoForm.reset();
@@ -258,7 +260,8 @@ export class ModalAgregarProductoPage implements OnInit {
       img: this.imagenUrl,
       nombre: refProdForm.nombre.toLowerCase(),
       cantidad: parseFloat(refProdForm.cantidad),
-      precio: parseFloat(refProdForm.precio),
+      precio: parseFloat(refProdForm.precio),      
+      precioCompra: parseFloat(refProdForm.precioCompra),
       sede: this.sede,
       medida: refProdForm.medida.toLowerCase(),
       cantStock: parseFloat(refProdForm.cantStock) || 0,
