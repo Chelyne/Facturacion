@@ -5,11 +5,11 @@ export const GENERAL_CONFIG = {
     },
     datosEmpresa: {
         logo: '../../../assets/img/logo_app.png',
-        ruc: '10484223837',
-        razon_social: 'NAVEROS HERHUAY ROGER',
+        ruc: '10710069480',
+        razon_social: 'TAIPE HUAYHUAS FLOR DE LIZ',
         nombreComercial: 'GRUPO NAVEROS',
-        token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ1c2VybmFtZSI6ImZyaWVuZHNjb2RlIiwiY29tcGFueSI6IjEwNDg0MjIzODM3IiwiaWF0IjoxNzQzNjI3NDI0LCJleHAiOjgwNTA4Mjc0MjR9.dWTq6MCaVc4de64rZ0tQQbPnLEn5ZgYAt9MtjK8LQERGC3YfNv65ijNzOzrkQXlXQJ-BZkSysfrdh4BTHA4M34CSvGNhs3Z6Fn4FtSN8ZDnePVZfscXWclr-mBTJkXbYs2jdkRb5cdOVx5hlkdiEWGrT3nl618lEObFOJ_Wso7bIaTUN62uxpLna4CjLb0WL-b1ftVU9LGCOHfBb061gO1uBQGdvFVEhleqloveFHyioxQaOuzZYEiWE-nPdAYymQj0CMRX-zmzeW-v56O5iOQlI5wBtd7KfDbqco6YVc4WIySPwGCtRo9DXQ1z0FNoIbcpLgb5aZ-NgbHY5BDfyf-V1mbkHupupZxuIY70Ds7ZcnpwCRqmCDzfLO6lBRGUtzzCmKsYuNMLhA0INpYapM5-ZeO8zxHkBAomoRo6-uvU3KmLKZb8JHHlTBnAF-ZDujdoXRuhhvrToYmftjsC5qdviwK0Gzx9Et-zoInkVPPIoBvGPNjIVSLi9xErHDr8eY51k59EsjoYrc0xm_x5mXnqsE6KTDH7t9oxsJ_DRGpVUoBw_tPf9au__ddJMdcek0KoouATRwMP6pLSh9b1ouOuRY8N2EsBo4WxqtupD6Z-TUyPmvrGXsREKbJ7rruq-mi1zROXmRDuhJnF_jeqmmaF-NZApHMPkuOdGK6YMzSA',
-        apisPeruId: 5259,
+        token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ1c2VybmFtZSI6ImZyaWVuZHNjb2RlIiwiY29tcGFueSI6IjEwNzEwMDY5NDgwIiwiaWF0IjoxNzU2MTM0OTI4LCJleHAiOjgwNjMzMzQ5Mjh9.PrA0MXwa0QG6iQH1v1vAoJe45NSTayiY-_Pw5mYRI2HR0iiM8uazUoGCV98W1eruWhfl9EAUVapxeHflkazSntndmlH0L1yZ14y5KHbm4BDt2X2pP4bsy9xyPlKtL0fY7KdsLfB92M9FiPmHzVSd1T1W8twtyVolWwsgJPjuWbcTWx7pOqsOotFxbTisZ2evw9cxKf5IXOmSC2_0xe2UZJZbAB5U_N7pJEltTwwj4BmJ0v0ZYmaigc8UMg7UmQ44ZQuiamBtSa6LmhCi-VEU-SSP-V0QZUeqHTlVWKkfhFR0J5t7BIAYxMn-azZGcnNPCHdvI2DoLgzO2O6jl_IZQrqqK6-vJLe2Rb73eLQtW8LHdOUoSL37J-V_hd8J-xqaChJd42avuYKg7Xv2BSJI3vecRm_GXsF5WObgkGmCtyTNoOHq187-rEcSbEub9hSpxBe7m0j_2PGXC7dmeECNnWS53dQax9UoJ9GQZoHgcrNY99PrpjMYpSXj34d03iAvxU90jM7cMATL2dbnL-vmVRurIkHYks45VxMzzMJwF2jLm9eI0tOIdBT0wBbX-TYSQbyZoBhq_qzgXjM8igmcAzh3mfSE7Kx-fAAgcA4x6M1QJIXOfploTQ0W1UD1r_sD5WHm5xL4dtwroAURVzO7pEcZizdlYW6wGXZ1FOSnMbk',
+        apisPeruId: 5490,
         url: 'https://gruponaveros-andahuaylas.web.app/'
     },
     listaSedes: ['andahuaylas', 'constitucion', 'almacen'],
