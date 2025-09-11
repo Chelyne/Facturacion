@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary" menu="primerMenu">
+      </ion-menu-button>
+    </ion-buttons>
+    <ion-title color="primary">Lista de Lunas</ion-title>
+    <ion-buttons slot="end" color="primary">
+      <ion-button (click)="presentModalAgregarTipoLunas()" slot="end"  color="primary" fill="outline" shape="round">
+              <ion-icon slot="start" name="add"></ion-icon>
+              Agregar Tipo Luna
+            </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+   <ion-toolbar color="light">
+    <ion-segment color="primary" (ionChange)="segmentChanged($event)" [(ngModel)]="valorSegment">
+      <ion-segment-button value="monofocal" id="monofocal">
+        <!-- <ion-icon name="hourglass-outline"></ion-icon> -->
+        <ion-label>Monofocal</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="bifocal" id="bifocal">
+        <!-- <ion-icon name="cash-outline"></ion-icon> -->
+        <ion-label>Bifocal</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="multifocal" id="multifocal">
+        <!-- <ion-icon name="close-circle-outline"></ion-icon> -->
+        <ion-label>Multifocal</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+ <ion-slides #sliderRef (ionSlideWillChange)="getNumSlide(sliderRef)">
+    <ion-slide>
+      <div class="sinDatos" *ngIf="sinMonofocal===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="gift-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe Lunas Monofocales</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="(sinMonofocal===null || sinMonofocal===undefined)">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+
+  <ion-grid *ngIf="sinMonofocal===false">
+        <ion-row class="headerItems">
+          <ion-col size="1"><ion-label color="light">#</ion-label></ion-col>
+          <ion-col size="8"><ion-label color="light">Tipo Luna</ion-label></ion-col>
+          <ion-col size="3"><ion-label color="light">Acción</ion-label></ion-col>
+        </ion-row>
+        <ion-row *ngFor="let luna of listaMonofocal; let i = index"
+        class="contentPROD" > 
+         <ion-col size="1">{{i+1}}</ion-col>
+        <ion-col size="8">{{luna.nombre | titlecase}}</ion-col>
+        <ion-col size="3"><ion-label color="light">
+           <ion-button size="small" color="danger" (click)="alertEliminarTipoLuna(luna)">
+              <ion-icon color="light" name="trash" ></ion-icon>
+           </ion-button>
+            </ion-label></ion-col>
+      </ion-row>
+  </ion-grid>
+      </ion-slide>
+    <ion-slide>
+      <div class="sinDatos" *ngIf="sinBifocal===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="gift-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe Lunas Bifocales</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="(sinBifocal===null || sinBifocal===undefined)">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+
+  <ion-grid *ngIf="sinBifocal===false">
+        <ion-row class="headerItems">
+          <ion-col size="1"><ion-label color="light">#</ion-label></ion-col>
+          <ion-col size="8"><ion-label color="light">Tipo Luna</ion-label></ion-col>
+          <ion-col size="3"><ion-label color="light">Acción</ion-label></ion-col>
+        </ion-row>
+        <ion-row *ngFor="let luna of listaBifocal; let i = index"
+        class="contentPROD" > 
+         <ion-col size="1">{{i+1}}</ion-col>
+        <ion-col size="8">{{luna.nombre | titlecase}}</ion-col>
+        <ion-col size="3"><ion-label color="light">
+           <ion-button size="small" color="danger" (click)="alertEliminarTipoLuna(luna)">
+              <ion-icon color="light" name="trash" ></ion-icon>
+           </ion-button>
+            </ion-label></ion-col>
+      </ion-row>
+  </ion-grid>
+      </ion-slide>
+    <ion-slide>
+      <div class="sinDatos" *ngIf="sinMultifocal===true">
+        <div class="textoSindatos">
+          <ion-icon class="icono" name="gift-outline" color="medium"></ion-icon> <br><br>
+          <ion-label color="medium">No existe Lunas Multifocal</ion-label> <br> <br>
+        </div>
+      </div>
+      <div class="cargando" *ngIf="(sinMultifocal===null || sinMultifocal===undefined)">
+        <div class="textoCargando">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+        </div>
+      </div>
+
+  <ion-grid *ngIf="sinMultifocal===false">
+        <ion-row class="headerItems">
+          <ion-col size="1"><ion-label color="light">#</ion-label></ion-col>
+          <ion-col size="8"><ion-label color="light">Tipo Luna</ion-label></ion-col>
+          <ion-col size="3"><ion-label color="light">Acción</ion-label></ion-col>
+        </ion-row>
+        <ion-row *ngFor="let luna of listaMultifocal; let i = index"
+        class="contentPROD" > 
+         <ion-col size="1">{{i+1}}</ion-col>
+        <ion-col size="8">{{luna.nombre | titlecase}}</ion-col>
+        <ion-col size="3"><ion-label color="light">
+           <ion-button size="small" color="danger" (click)="alertEliminarTipoLuna(luna)">
+              <ion-icon color="light" name="trash" ></ion-icon>
+           </ion-button>
+            </ion-label></ion-col>
+      </ion-row>
+  </ion-grid>
+      </ion-slide>
+       </ion-slides>
+</ion-content>
