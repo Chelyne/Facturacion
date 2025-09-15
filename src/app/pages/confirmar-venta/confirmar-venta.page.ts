@@ -514,6 +514,10 @@ export class ConfirmarVentaPage implements OnInit {
     if (this.tipoPago === 'tarjeta' || this.tipoPago === 'yape') {
       this.ponerMontoExactoYCalularVuelto();
     }
+    if(this.tipoPago === 'yape'){
+      this.AbrirModalYapeQr();
+
+    }
   }
 
   getImage() {

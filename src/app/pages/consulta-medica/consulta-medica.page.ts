@@ -1134,6 +1134,10 @@ export class ConsultaMedicaPage implements OnInit {
       this.servGlobal.presentToast('Elija un tipo de luna', {position:'top', color:'danger'});
     }
   }
-
-
+  onMetodoChange(event: any) {
+  const val = event.detail ? event.detail.value : event.target.value;
+  if (val === 'yape') {
+    this.AbrirModalYapeQr();
+  }
+}
 }
