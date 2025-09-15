@@ -23,6 +23,7 @@ import { HistorialClienteInterface, ProductosHistorialCliente } from '../../mode
 import { GENERAL_CONFIG } from 'src/config/generalConfig';
 import { ModalAgregarTipoLunaPage } from 'src/app/modals/modal-agregar-tipo-luna/modal-agregar-tipo-luna.page';
 import { NumberOnlyValidation } from 'src/app/global/validadores';
+import { VerQrYapePage } from 'src/app/modals/ver-qr-yape/ver-qr-yape.page';
 
 @Component({
   selector: 'app-consulta-medica',
@@ -274,8 +275,15 @@ export class ConsultaMedicaPage implements OnInit {
     const { data } = await modal.onWillDismiss();
     if (data && data.data) {
       console.log('DATA: ', data);
-      this.nombreMontura = data.data.nombre;
-      this.AgregarItemDeVenta(data.data);
+      if(data.data.cantStock <=0){
+        console.log('no se puede agregar un producto que no tiene stock'); 
+        this.servGlobal.presentToast('No Hay stock, escoja otro producto', {color: 'danger', position: 'bottom'});
+      }else {
+        this.nombreMontura = data.data.nombre;
+        this.AgregarItemDeVenta(data.data);
+      }
+
+      
     }
   }
 
@@ -303,6 +311,13 @@ export class ConsultaMedicaPage implements OnInit {
     console.log('random')
     return (Math.floor((Math.random() * 999999) + 1)).toString();
   }
+
+  async AbrirModalYapeQr(){
+      const modal =  await this.modalController.create({
+        component: VerQrYapePage,
+        });
+      return await modal.present();
+    }
 
   async AgregarItemDeVenta(productoSelect: ProductoInterface){
     if (!productoSelect.id) {
@@ -1119,6 +1134,10 @@ export class ConsultaMedicaPage implements OnInit {
       this.servGlobal.presentToast('Elija un tipo de luna', {position:'top', color:'danger'});
     }
   }
-
-
+  onMetodoChange(event: any) {
+  const val = event.detail ? event.detail.value : event.target.value;
+  if (val === 'yape') {
+    this.AbrirModalYapeQr();
+  }
+}
 }

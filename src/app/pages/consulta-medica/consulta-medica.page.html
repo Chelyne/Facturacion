@@ -330,12 +330,18 @@
               </ion-item>
               <ion-item lines="none" *ngIf="seReserva">
                 <ion-label color="primary" position="stacked">Metodo de pago</ion-label>
-                <ion-select interface="popover" placeholder="Seleccione" [(ngModel)]="tipoPago" [interfaceOptions]="{cssClass: 'ionSelects'}">
+                <ion-select interface="popover" placeholder="Seleccione" [(ngModel)]="tipoPago" [interfaceOptions]="{cssClass: 'ionSelects'}" (ionChange)="onMetodoChange($event)">
                   <ion-select-option value="efectivo">Efectivo</ion-select-option>
                   <ion-select-option value="tarjeta">Tarjeta</ion-select-option>
                   <ion-select-option value="yape">Yape</ion-select-option>
                 </ion-select>
               </ion-item>
+              <!-- <ion-item lines="none">
+                <ion-label color="primary" position="stacked">Yape QR</ion-label>
+                <ion-button (click)="AbrirModalYapeQr()">
+                  <ion-icon  slot="icon-only" name="qr-code-outline"></ion-icon>
+                </ion-button>
+              </ion-item> -->
               <!-- <ion-item>
                 <ion-label color="primary" position="stacked">Proxima cita: </ion-label>
                 <ion-input type="date" placeholder="0.00" value=""></ion-input>

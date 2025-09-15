@@ -5,7 +5,7 @@
       </ion-menu-button>
     </ion-buttons>
     <ion-title color="primary">Lista de Ventas</ion-title>
-    <ion-item slot="end" [color]="(enviroment && enviroment!=='beta') ? 'success' : 'medium'" *ngIf = "dniCaja === '70148737'" >
+    <ion-item slot="end" [color]="(enviroment && enviroment!=='beta') ? 'success' : 'medium'" *ngIf = "dniCaja === '70148737'">
       <ion-spinner color="light" *ngIf="!enviroment" name="crescent"></ion-spinner>
       <ion-label *ngIf="enviroment">{{enviroment | titlecase}}</ion-label>
       <ion-toggle [disabled]="!enviroment" color="light" (click)="cambiarBetaProduccion()" [(ngModel)]="activo"></ion-toggle>
@@ -268,6 +268,10 @@
                 <ion-button *ngIf="!venta.cdr" color="success" (click)="enviarUnComprobante(venta)">
                   Enviar
                 </ion-button>
+<<<<<<< HEAD
+=======
+              
+>>>>>>> DesarrolloFacOpticaCuscoAndahuaylas
               </ion-input>
               <ion-input readonly>
                 <ion-button *ngIf="venta.cdr" color="tertiary" (click)="descargarZIP(venta)">

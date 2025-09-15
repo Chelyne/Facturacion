@@ -14,8 +14,27 @@ export const GENERAL_CONFIG = {
         dominio: 'https://facturacionopticalatino.web.app',
         email: 'opticalatino@gmail.com'
     },
+    listaSedes: ['ramoncastilla'],
     sedes: {
-        andahuaylas: {
+        // andahuaylas: {
+        //     direccion: {
+        //         ubigueo: '030201',
+        //         direccion : 'Jr. Juan Antonio Trelles N° 336 APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',
+        //         direccionCorta: 'Jr. Juan Antonio Trelles N° 336 - Andahuaylas',
+        //         referencia: 'Cel: 984674700 - 945196683',
+        //         codigoPais: 'PE',
+        //         departamento: 'APURIMAC',
+        //         provincia: 'ANDAHUAYLAS',
+        //         distrito: 'ANDAHUAYLAS'
+        //     },
+        //     telefono: '083 466046',
+        //     caja1: {
+        //         boleta: 'B001',
+        //         factura: 'F001',
+        //         notaVenta: 'NV01'
+        //     }
+        // },
+        ramoncastilla: {
             direccion: {
                 ubigueo: '030201',
                 direccion : 'Jr. Hugo Pesce N° 129 APURIMAC - ANDAHUAYLAS - ANDAHUAYLAS',

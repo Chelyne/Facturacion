@@ -81,6 +81,11 @@
             },
             {
                 "icon": "receipt-outline",
+                "name": "Lista de Lunas",
+                "redirecTo": "/lista-lunas"
+            },
+            {
+                "icon": "receipt-outline",
                 "name": "Categorias",
                 "redirecTo": "/categorias"
             },

@@ -193,7 +193,8 @@ export class AgregarHistorialPage implements OnInit {
     this.fechaAtencion = null;
     this.tipo = 'monofocal';
     // this.listaRegalo = [];
-    this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+    // this.listaLuna = GENERAL_CONFIG.lunas[this.tipo];
+    this.ObtenerListaLunaTipo(this.tipo);
   }
 
   CrearItemDeHistorial(): any{
