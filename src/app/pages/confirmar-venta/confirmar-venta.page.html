@@ -191,11 +191,11 @@
                     </ion-button>
                   </ion-col>
                   <ion-col size="4" style="height: 100%;">
-                    <ion-button (click)="seleccionTipoPago('yape')" *ngIf="tipoPago!=='yape'" fill="outline" expand="block" style="height: 90%;">
+                    <ion-button (click)="seleccionTipoPago('yape')" *ngIf="tipoPago!=='yape'" fill="outline" expand="block" style="height: 90%;" (click)="AbrirModalYapeQr()">
                       <ion-icon name="logo-yahoo" color="primary"></ion-icon>&nbsp;
                       <ion-label color="primary">Yape</ion-label>
                     </ion-button>
-                    <ion-button *ngIf="tipoPago==='yape'" expand="block" style="height: 90%;">
+                    <ion-button *ngIf="tipoPago==='yape'" expand="block" style="height: 90%;" (click)="AbrirModalYapeQr()">
                       <ion-icon name="logo-yahoo" color="light"></ion-icon>&nbsp;
                       <ion-label color="light">Yape</ion-label>
                     </ion-button>
