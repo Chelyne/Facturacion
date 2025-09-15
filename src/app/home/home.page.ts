@@ -352,21 +352,21 @@ export class HomePage {
   //       });
   //     } );
   //   }
-  async subirLunas(){
-    console.log('subir lunas');
-    // tslint:disable-next-line:no-string-literal
-    const datos: any = GENERAL_CONFIG.lunas['multifocal'];
-    console.log('subir lunas', datos);
-    let contador = 0;
-    for (const item of datos) {
-      // contador++;
-      item.tipoLuna = 'multifocal';
-      // console.log(contador, item);
-      // nuevos
-      await this.afs.collection('sedes').doc('andahuaylas').collection('tipoLunas').add(item).then( resp => {
-        console.log(contador, 'Ingresado', resp);
-        contador++;
-        }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
-    }
-  }
+  // async subirLunas(){
+  //   console.log('subir lunas');
+  //   // tslint:disable-next-line:no-string-literal
+  //   const datos: any = GENERAL_CONFIG.lunas['multifocal'];
+  //   console.log('subir lunas', datos);
+  //   let contador = 0;
+  //   for (const item of datos) {
+  //     // contador++;
+  //     item.tipoLuna = 'multifocal';
+  //     // console.log(contador, item);
+  //     // nuevos
+  //     await this.afs.collection('sedes').doc('andahuaylas').collection('tipoLunas').add(item).then( resp => {
+  //       console.log(contador, 'Ingresado', resp);
+  //       contador++;
+  //       }).catch(error => {console.error('No se  pudo ingresar los datos', error); });
+  //   }
+  // }
 }

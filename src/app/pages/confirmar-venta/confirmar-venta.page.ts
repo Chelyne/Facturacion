@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VentaInterface } from 'src/app/models/venta/venta';
 import { ConfirmarVentaService } from 'src/app/services/confirmar-venta.service';
-import { MenuController, LoadingController, AlertController } from '@ionic/angular';
+import { MenuController, LoadingController, AlertController, ModalController } from '@ionic/angular';
 import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -21,6 +21,7 @@ import { DECIMAL_REGEXP_PATTERN } from 'src/app/global/validadores';
 import { BoletasFacturasService } from '../../services/boletas-facturas.service';
 import { HistorialClienteInterface, ProductosHistorialCliente } from 'src/app/models/historialCliente';
 import { CajaChicaInterface } from 'src/app/models/CajaChica';
+import { VerQrYapePage } from 'src/app/modals/ver-qr-yape/ver-qr-yape.page';
 
 @Component({
   selector: 'app-confirmar-venta',
@@ -92,7 +93,8 @@ export class ConfirmarVentaPage implements OnInit {
     private loadingController: LoadingController,
     private servGlobal: GlobalService,
     private comprobanteSrv: BoletasFacturasService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private modalController: ModalController
   ) {
     this.formPago = this.createFormPago();
     console.log(this.fechaMinimo);
@@ -511,6 +513,10 @@ export class ConfirmarVentaPage implements OnInit {
     this.tipoPago = tipo;
     if (this.tipoPago === 'tarjeta' || this.tipoPago === 'yape') {
       this.ponerMontoExactoYCalularVuelto();
+    }
+    if(this.tipoPago === 'yape'){
+      this.AbrirModalYapeQr();
+
     }
   }
 
@@ -1143,4 +1149,10 @@ export class ConfirmarVentaPage implements OnInit {
     console.log('AUX', aux);
     return aux;
  }
+  async AbrirModalYapeQr(){
+      const modal =  await this.modalController.create({
+        component: VerQrYapePage,
+        });
+      return await modal.present();
+    }
 }
