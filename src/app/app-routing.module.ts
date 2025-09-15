@@ -221,7 +221,8 @@ const routes: Routes = [
   {
     path: 'lista-lunas',
     loadChildren: () => import('./pages/lista-lunas/lista-lunas.module').then( m => m.ListaLunasPageModule)
-  },  {
+  },
+  {
     path: 'ver-qr-yape',
     loadChildren: () => import('./modals/ver-qr-yape/ver-qr-yape.module').then( m => m.VerQrYapePageModule)
   },
