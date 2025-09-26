@@ -124,7 +124,10 @@ export class ReporteVentasPage implements OnInit {
               'Codigo Barra': datos.codigoBarra ? datos.codigoBarra : null,
               Stock: datos.cantStock ? datos.cantStock  : null,
               Categoria: datos.subCategoria ? datos.subCategoria : null,
-              Estado: null
+              'Precio Compra': datos.precioCompra ? datos.precioCompra : null,
+              'Precio Venta': datos.precio ? datos.precio : null,
+              Estado: null,
+
             };
             this.loading.dismiss();
             dataExcel.push(formato);
