@@ -20,6 +20,7 @@ export class ListaDeVentasPage implements OnInit {
   listaDeVentas: VentaInterface[] = [];
   listaDeProductos = [];
   sede = this.storage.datosAdmi.sede;
+  user = this.storage.datosAdmi.nombre;
   // fechaventas = '02-01-2021';
   // fechaventasReverso = '2021-01-02';
 
