@@ -185,7 +185,11 @@ const routes: Routes = [
   {
     path: 'generar-comprobante',
     loadChildren: () => import('./pages/generar-comprobante/generar-comprobante.module').then( m => m.GenerarComprobantePageModule)
+  },  {
+    path: 'servicio-suspendido',
+    loadChildren: () => import('./pages/servicio-suspendido/servicio-suspendido.module').then( m => m.ServicioSuspendidoPageModule)
   },
+
 ];
 
 @NgModule({

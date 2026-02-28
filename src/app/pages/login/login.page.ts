@@ -72,7 +72,8 @@ export class LoginPage implements OnInit {
             this.loading.dismiss();
             this.authService.logOut();
           } else {
-            this.router.navigate(['/home']);
+            // this.router.navigate(['/home']);
+            this.router.navigate(['/servicio-suspendido']);
             this.onResetForm();
             this.menuCtrl.enable(true);
             this.loading.dismiss();
@@ -95,7 +96,8 @@ export class LoginPage implements OnInit {
                   this.presentToast('Usuario creado correctamente');
                   // this.dataApi.actualizarToken(this.token, this.LoginForm.value.email);
                   this.storage.cargarDatosLogin().then(() => {
-                    this.router.navigate(['/home']);
+                   // this.router.navigate(['/home']);
+                    this.router.navigate(['/servicio-suspendido']);
                     this.onResetForm();
                     this.menuCtrl.enable(true);
                     this.loading.dismiss();
