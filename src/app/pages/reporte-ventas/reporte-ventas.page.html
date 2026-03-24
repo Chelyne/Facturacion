@@ -147,6 +147,40 @@
           </ion-card-content>
         </ion-card>
       </ion-col>
+
+      <ion-col size-lg="6">
+        <ion-card mode="ios">
+          <ion-card-content>
+            <ion-item color="transparent" lines="none">
+              <ion-icon class="icono" color="primary" name="stats-chart-outline"></ion-icon>
+              <ion-card-title>Reporte UTILIDAD</ion-card-title> &nbsp;&nbsp;&nbsp;
+            </ion-item>
+              <ion-item >
+                <ion-label>Año</ion-label>
+                <ion-select [(ngModel)]="seleccion.anio"  interface="popover" cancelText="Cancelar" okText="Aceptar" mode="ios">
+                  <ion-select-option [value]="anioAnterior">
+                    {{ anioAnterior }}
+                  </ion-select-option>
+                  <ion-select-option [value]="anio">
+                    {{ anio }}
+                  </ion-select-option>
+                </ion-select>
+              </ion-item>
+
+              <ion-item>
+                <ion-label>Mes</ion-label>
+                <ion-select [(ngModel)]="seleccion.mes" interface="popover" cancelText="Cancelar" okText="Aceptar" mode="ios">
+                  <ion-select-option *ngFor="let mes of mesesAnio" [value]="mes.valor">
+                    {{ mes.nombre }}
+                  </ion-select-option>
+                </ion-select>
+              </ion-item>
+            <ion-button size="small" fill="outline" expand="block" (click)="ObtenerUtilidadMes()">
+              <ion-label>Consultar</ion-label>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
     </ion-row>
   </ion-grid>
   <!-- <ion-button expand="block" (click)="ObtenerVentasMesAnioDescargarComprobantes(5,2021)">DESCARGAR COMPROBANTES DEL MES</ion-button> -->

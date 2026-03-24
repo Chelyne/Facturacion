@@ -219,7 +219,7 @@ export class EditarProductoPage implements OnInit {
       codigoBarra: new FormControl(this.dataProducto.codigoBarra, [Validators.minLength(1), Validators.maxLength(15)]),
       precio: new FormControl(this.dataProducto.precio, [Validators.required]),
       cantStock: new FormControl(this.dataProducto.cantStock),
-      precioCompra: new FormControl(this.dataProducto.precioCompra ? this.dataProducto.precioCompra : 0),
+      precioCompra: new FormControl(this.dataProducto["precioCompra "] ?? this.dataProducto.precioCompra ?? 0),
       fechaDeVencimiento: new FormControl(this.dataProducto.fechaDeVencimiento),
       img: new FormControl(this.dataProducto.img),
       sede: new FormControl(this.dataProducto.sede),

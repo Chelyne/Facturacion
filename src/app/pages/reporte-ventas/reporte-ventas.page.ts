@@ -24,6 +24,14 @@ import { CategoriaInterface } from '../../models/CategoriaInterface';
   styleUrls: ['./reporte-ventas.page.scss'],
 })
 export class ReporteVentasPage implements OnInit {
+  anioAnterior: number;
+  anio: number;
+  mesesAnio: any[] = [];
+  seleccion: any = {
+  mes: null,
+  anio: null
+  };
+  arrayAnio = [];
   arrayMes = [];
   sede = this.storage.datosAdmi.sede.toLocaleLowerCase();
   ventasDiaForm: FormGroup;
@@ -62,6 +70,25 @@ export class ReporteVentasPage implements OnInit {
     this.ObtenerCategorias();
 
     // this.ObtenerVentas();
+    const hoy = new Date();
+  this.anioAnterior = hoy.getFullYear() - 1;
+  this.anio =  hoy.getFullYear();
+
+  this.mesesAnio = [
+    { nombre: 'Enero', valor: 1 },
+    { nombre: 'Febrero', valor: 2 },
+    { nombre: 'Marzo', valor: 3 },
+    { nombre: 'Abril', valor: 4 },
+    { nombre: 'Mayo', valor: 5 },
+    { nombre: 'Junio', valor: 6 },
+    { nombre: 'Julio', valor: 7 },
+    { nombre: 'Agosto', valor: 8 },
+    { nombre: 'Septiembre', valor: 9 },
+    { nombre: 'Octubre', valor: 10 },
+    { nombre: 'Noviembre', valor: 11 },
+    { nombre: 'Diciembre', valor: 12 },
+  ];
+  this.seleccion.anio = this.anioAnterior;
   }
 
   createFormGroup() {
@@ -117,6 +144,7 @@ export class ReporteVentasPage implements OnInit {
       }else{
         for (const datos of data) {
           if (datos.medida !== 'servicios'){
+            datos.precioCompra = datos["precioCompra "] ?? datos.precioCompra ?? 0;
             const formato: any = {
               UID: datos.id,
               'Nombre Producto': datos.nombre.toUpperCase(),
@@ -582,6 +610,129 @@ export class ReporteVentasPage implements OnInit {
 
     }
 
+  }
+  // LISTA DE PRODUCTOS POR MES
+  ObtenerUtilidadMes(){
+    console.log(this.seleccion.mes);
+    console.log(this.seleccion.anio);
+    if(this.seleccion.mes){
+      this.presentLoading('Por favor espere.....');
+      this.ObtenerVentasMesAnioProducto(this.seleccion.mes, this.seleccion.anio).then(() => {
+      this.loading.dismiss();
+    });
+    } else {
+      this.globalSrv.presentToast('Seleccione mes', {color: 'warning', position: 'top'});
+      }
+  }
+   async ObtenerVentasMesAnioProducto(mes: number, anio: number) {
+    this.arrayMes = [];
+    let formatoFecha: string;
+    for (let contador = 1 ; contador <= 31; contador++) {
+      formatoFecha = ((contador <= 9 ) ? '0' + contador : contador) + '-' + ((mes <= 9 ) ? '0' + mes : mes)  + '-' + anio;
+      await this.dataApi.obtenerVentasPorDia(this.sede.toLocaleLowerCase(), formatoFecha).then(async (res: any) => {
+        if (res.length === 0) {
+          console.log('no hay datos de dia', contador );
+        }else {
+          console.log('datos de dia', contador );
+          console.log('datos ', res );
+          for (const venta of res) {
+             this.arrayMes = [...this.arrayMes, venta];
+           }
+        }
+        if (contador === 31) {
+        console.log('VENTAS:', this.arrayMes);
+        if (!this.arrayMes.length) {
+          this.globalSrv.presentToast('No hay productos de sede: ' + this.sede, {color: 'danger', position: 'top'});
+        } else {
+          // tslint:disable-next-line:no-shadowed-variable
+          let contador = 0;
+          console.log('total ', this.arrayMes);
+          for (const venta of this.arrayMes) {
+            contador++;
+            await this.dataApi.obtenerProductosDeVenta(venta.idListaProductos, this.sede ).then( productoVenta => {
+              let  precioCompra = 0;
+              console.log('producto venta', productoVenta);
+              for (const item2 of productoVenta) {
+                  //venta.productos = item2;
+                  //precioCompra=+item2.producto.
+                  venta.productos = productoVenta.map(item2 => item2);
+                  venta.productoVenta = productoVenta.map(item2 => item2);
+                  console.log('item:' ,  item2.producto.nombre + '(' + item2.producto.precio  + ')');
+              }
+              if (contador === this.arrayMes.length) {
+              console.log(this.arrayMes);
+             const productos = this.obtenerProductosConVenta(this.arrayMes)
+             console.log(productos)
+             this.exelProductos(productos);
+              }
+            });
+          }
+        }
+        }
+      });
+    }
+  }
+
+obtenerProductosConVenta(datos) {
+  return datos.flatMap(venta =>
+    venta.productos.map((producto: any) => (
+      {
+      ...producto,
+      cliente: venta.cliente.nombre.toUpperCase(),
+      tipoDoc: venta.cliente.tipoDoc.toUpperCase(),
+      numDoc: venta.cliente.numDoc,
+      tipoComprobante: venta.tipoComprobante.toUpperCase(),
+      serieComprobante: venta.serieComprobante,
+      numComprobante: venta.numeroComprobante,
+      serieNum: venta.serieComprobante + '-' +
+      this.digitosFaltantes('0', (8 - venta.numeroComprobante.length)) +
+      venta.numeroComprobante,
+      montoPagadoCom: venta.totalPagarVenta,
+      metPago: venta.tipoPago.toUpperCase(),
+      estadoComp: venta.estadoVenta,
+    }))
+  );
+}
+async exelProductos(data) {
+    console.log('PRODUCTOS', data);
+    // tslint:disable-next-line:prefer-const
+    let dataExcel = [];
+    if (data.length === 0) {
+      console.log('toast de no hay datos');
+      this.globalSrv.presentToast('No existe datos del mes ', {color: 'danger', position: 'top'});
+    }else {
+      let contador = 0;
+      console.log('datos', data);
+      for (const datos of data) {
+        contador ++;
+        console.log(contador,datos)
+        //let FechaConsulta = new Date(moment.unix(datos.fecha.seconds).format('D MMM YYYY H:mm'));
+        datos.producto.precioCompra = datos.producto["precioCompra "] ?? datos.producto.precioCompra ?? 0;
+        const utilidad = datos.producto.precioCompra=== 0  ? 'SIN PRECIO COMPRA': datos.totalxprod -( datos.cantidad * (datos.producto.precioCompra));
+         const formato: any = {
+          'CLIENTE: ': datos.cliente,
+          'TIPO DOC: ': datos.tipoDoc,
+          'NUM DOC: ': datos.numDoc,
+          'TIPO COMPROBANTE: ': datos.tipoComprobante,
+          'SERIE: ': datos.serieComprobante,
+          'NUM COMPROBANTE: ': datos.numComprobante,
+          'SERIE- NUM: ': datos.serieNum,
+          'METODO DE PAGO': datos.metPago,
+          'ESTADO': datos.estadoComp,
+          'PRODUCTO: ': datos.producto.nombre,
+          'MONTO PAGADO COMPROBANTE': datos.montoPagadoCom,
+          'CANTIDAD: ': datos.cantidad,
+          'PRECIO UNIT.': datos.montoNeto,
+          'PRECIO COMPRA: ': datos.producto.precioCompra??0,          
+          'TOTAL POR PRODUCTO': datos.totalxprod,
+          'UTILIDAD: ': utilidad,
+         }
+          dataExcel.push(formato);
+        if (contador === data.length){
+          this.excelService.exportAsExcelFile(dataExcel, 'ReporteProductos ');
+        }      
+      }
+    }
   }
 
 }
